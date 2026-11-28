@@ -196,6 +196,30 @@ const GAYA = {
   return { GAYA, INK, PAPERC, TONE, TONE2 };
 };
 
+GAYA_PUSTAKA['studio-gelap'] = () => {   // dari projects/anatomi-3d-contoh/
+const INK = '#F4EDE6', BG1 = '#2B1E2A', BG2 = '#0F0B12';
+const GAYA = {
+  ink: '#22161E', hi: '#FFB36B', card: '#FFF4EA',
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); ctx.fillStyle = rgba(col, o.fill ?? 1); ctx.fill(p); if (o.line !== false) { ctx.strokeStyle = '#22161E'; ctx.lineWidth = o.lw ?? 4; ctx.lineJoin = 'round'; ctx.stroke(p); } },
+  line(pts, lw, col = '#22161E', id, a = 1) { ctx.strokeStyle = rgba(col, a); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(pathOf(pts, false)); },
+  bg(t) { const g = ctx.createRadialGradient(540, 820, 80, 540, 900, 1200); g.addColorStop(0, BG1); g.addColorStop(1, BG2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); },
+  trans(k, drawPrev) { ctx.save(); ctx.globalAlpha = 1 - ease(k); drawPrev(); ctx.restore(); },   // larut halus
+  post() { const g = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); },
+};
+  return { GAYA };
+};
+GAYA_PUSTAKA['kosmik'] = () => {   // dari projects/cosmic-motion-contoh/
+const GAYA = {
+  ink: '#0A1030', hi: '#8FC8FF', card: '#EAF2FF',
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); ctx.fillStyle = rgba(col, o.fill ?? 1); ctx.fill(p); if (o.line !== false) { ctx.strokeStyle = '#0A1030'; ctx.lineWidth = o.lw ?? 4; ctx.lineJoin = 'round'; ctx.stroke(p); } },
+  line(pts, lw, col = '#0A1030', id, a = 1) { ctx.strokeStyle = rgba(col, a); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(pathOf(pts, false)); },
+  bg() { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#05081A'); g.addColorStop(1, '#0B0820'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); },
+  trans(k, drawPrev) { ctx.save(); ctx.globalAlpha = 1 - ease(k); drawPrev(); ctx.restore(); },
+  post() { const g = ctx.createRadialGradient(540, 960, 650, 540, 960, 1300); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.5)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); },
+};
+  return { GAYA };
+};
+
 // ---------- palet standar per gaya (dipakai adegan.js & ikon.js) ----------
 // aksen = warna utama penekanan, aksen2/aksen3 = pendamping, teks = warna teks tanpa kartu di atas latar, gelap = latar gelap?
 const PAL_PUSTAKA = {
@@ -208,12 +232,45 @@ const PAL_PUSTAKA = {
   'line-art':     { aksen: '#E0605A', aksen2: '#5B8FC7', aksen3: '#F7D98B', baik: '#6DBE8A', teks: '#28323C', gelap: false },
   'papan-gabus':  { aksen: '#E5533D', aksen2: '#8FCFF5', aksen3: '#FFE36E', baik: '#A6E3A0', teks: '#2B2420', gelap: false },
   'manga':        { aksen: '#E0483E', aksen2: '#4A7BD0', aksen3: '#F5C542', baik: '#4FA36A', teks: '#141414', gelap: false },
+  'studio-gelap': { aksen: '#FFB36B', aksen2: '#7FC8F8', aksen3: '#F4B7C5', baik: '#7CD992', teks: '#F4EDE6', gelap: true },
+  'kosmik':       { aksen: '#8FC8FF', aksen2: '#C38BFF', aksen3: '#FFD27A', baik: '#7CE0B4', teks: '#EAF2FF', gelap: true },
 };
+// ---------- gaya dari pustaka skill (file .js dimuat otomatis saat dipilih) ----------
+const _PC = { aksen: '#E2575B', aksen2: '#5B8FC7', aksen3: '#FFD36E', baik: '#6DBE8A', teks: '#2A1F2D', gelap: false };
+const _MM = { aksen: '#E4572E', aksen2: '#3E7CB1', aksen3: '#F4D35E', baik: '#76B041', teks: '#1F1B1A', gelap: false };
+const GAYA_SKILL = {   // nama: [file pustaka, () => GAYA, palet]
+  'papercut-senja':  ['papercut', () => PC.gaya({ palet: 'senja' }), _PC],
+  'papercut-laut':   ['papercut', () => PC.gaya({ palet: 'laut' }), _PC],
+  'papercut-hutan':  ['papercut', () => PC.gaya({ palet: 'hutan' }), _PC],
+  'papercut-permen': ['papercut', () => PC.gaya({ palet: 'permen' }), _PC],
+  'papercut-malam':  ['papercut', () => PC.gaya({ palet: 'malam' }), { ..._PC, teks: '#FFF4E4', gelap: true }],
+  'kolase-kraft':    ['campuran', () => MM.gaya({ latar: 'kraft' }), _MM],
+  'kolase-koran':    ['campuran', () => MM.gaya({ latar: 'koran' }), _MM],
+  'kolase-kotak':    ['campuran', () => MM.gaya({ latar: 'kotak' }), _MM],
+  'kolase-garis':    ['campuran', () => MM.gaya({ latar: 'garis' }), _MM],
+  'papan-tulis':     ['papantulis', () => WB.gaya(), { aksen: '#D93A3A', aksen2: '#1F5FBF', aksen3: '#F08A24', baik: '#2E9E4F', teks: '#222222', gelap: false }],
+  'dokumenter-arsip':  ['dokumenter', () => DOK.gaya({ nada: 'arsip' }), { aksen: '#D8B26A', aksen2: '#B33A2E', aksen3: '#E9DFC8', baik: '#8FAF7A', teks: '#F3EFE6', gelap: true }],
+  'dokumenter-modern': ['dokumenter', () => DOK.gaya({ nada: 'modern' }), { aksen: '#D8B26A', aksen2: '#B33A2E', aksen3: '#E9DFC8', baik: '#8FAF7A', teks: '#F3EFE6', gelap: true }],
+  'infografis-gelap':  ['infografis', () => IG.gaya({ tema: 'gelap' }), { aksen: '#e76624', aksen2: '#338ced', aksen3: '#d28e05', baik: '#00a888', teks: '#F4F6FB', gelap: true }],
+  'infografis-terang': ['infografis', () => IG.gaya({ tema: 'terang' }), { aksen: '#f47230', aksen2: '#257de0', aksen3: '#f2a600', baik: '#00b894', teks: '#1A1A22', gelap: false }],
+  'kinetik':           ['kinetik', () => KT.gaya({ caption: true }), { aksen: '#FFD166', aksen2: '#EF476F', aksen3: '#7B5CFF', baik: '#06D6A0', teks: '#F5F2FF', gelap: true }],
+};
+GAYA_SKILL.papercut = GAYA_SKILL['papercut-senja'];
+const SEMUA_GAYA = () => [...Object.keys(GAYA_PUSTAKA), ...Object.keys(GAYA_SKILL).filter(n => n !== 'papercut')];
+function _muatSkrip(nama) { return new Promise((ok, gagal) => { const el = document.createElement('script'); el.src = (window.GAYA_DASAR || '../_bersama/') + nama + '.js';
+  el.onload = ok; el.onerror = () => gagal(new Error('pustaka gaya tidak bisa dimuat: ' + el.src)); document.head.appendChild(el); }); }
 let PAL = PAL_PUSTAKA['line-art'], GAYA_ISI = {};
-// pakaiGaya('cat-air') → objek GAYA. Isi lain gaya itu (konstanta warnanya) ada di GAYA_ISI, misalnya GAYA_ISI.P.
-// Gaya dari skill juga bisa: pakaiGaya('papercut', { palet: 'malam' }) bila papercut.js dimuat.
+// pakaiGaya('cat-air') → objek GAYA. Daftar semua gaya: SEMUA_GAYA(). Aturan §9: tidak boleh sama dengan video sebelumnya.
+// Gaya skill (papercut-*, kolase-*, papan-tulis, dokumenter-*, infografis-*, kinetik) memuat file pustakanya sendiri;
+// fungsi pustakanya (PC, MM, WB, DOK, IG, KT) bisa dipakai di adegan 'kustom' setelah window.ready.
 function pakaiGaya(nama, o = {}) {
-  if (nama === 'papercut' && window.PC) { PAL = { aksen: '#E2575B', aksen2: '#5B8FC7', aksen3: '#FFD36E', baik: '#6DBE8A', teks: '#2A1F2D', gelap: o.palet === 'malam', ...o.pal }; return PC.gaya(o); }
-  if (!GAYA_PUSTAKA[nama]) throw new Error(`gaya "${nama}" tidak ada. Pilihan: ${Object.keys(GAYA_PUSTAKA).join(', ')}`);
+  if (GAYA_SKILL[nama]) {
+    const [file, buat, pal] = GAYA_SKILL[nama]; PAL = { ...pal, ...o.pal };
+    const wadah = { ink: '#222222', hi: pal.aksen3, card: '#FFFFFF', shape() {}, line() {}, bg() {}, post() {}, trans(k, lama) { lama(); } };
+    window.ready = window.ready.then(async () => { const ada = { papercut: 'PC', campuran: 'MM', papantulis: 'WB', dokumenter: 'DOK', infografis: 'IG', kinetik: 'KT' }[file];
+      if (!eval('typeof ' + ada + " !== 'undefined'")) await _muatSkrip(file); Object.assign(wadah, buat()); if (wadah.init) wadah.init(); return true; });
+    return wadah;
+  }
+  if (!GAYA_PUSTAKA[nama]) throw new Error(`gaya "${nama}" tidak ada. Pilihan: ${SEMUA_GAYA().join(', ')}`);
   GAYA_ISI = GAYA_PUSTAKA[nama](); PAL = { ...PAL_PUSTAKA[nama], ...o.pal }; return GAYA_ISI.GAYA;
 }

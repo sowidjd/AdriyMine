@@ -5,7 +5,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 
 | File | Isi |
 |---|---|
-| `gaya.js` | 9 gaya siap pakai: `cukil-kayu`, `microgame`, `flat-malam`, `peta-bintang`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga` (+ `papercut` bila `papercut.js` dimuat) |
+| `gaya.js` | **26 gaya**: dari video lama `cukil-kayu`, `microgame`, `flat-malam`, `peta-bintang`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga`, `studio-gelap`, `kosmik`; dari skill `papercut-senja/laut/hutan/permen/malam`, `kolase-kraft/koran/kotak/garis`, `papan-tulis`, `dokumenter-arsip/modern`, `infografis-gelap/terang`, `kinetik` (pustaka skill dimuat otomatis). Daftar: `SEMUA_GAYA()` |
 | `ikon.js` | 37 ikon yang ikut gaya aktif |
 | `adegan.js` | 14 templat adegan + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
@@ -64,6 +64,8 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `akhir` | kartu "Stay Curious, World!" (otomatis ditambahkan untuk kalimat `z`) | |
 
 **Ikon** (`ikon.js`): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
+
+**Ciri khas gaya skill** (bukit kertas papercut, tangan menggambar whiteboard, Ken Burns dokumenter, grafik infografis, kata bergerak kinetik) dipakai lewat adegan `kustom` dengan fungsi pustakanya (`PC`, `MM`, `WB`, `DOK`, `IG`, `KT`, lihat SKILL.md masing-masing). Templat biasa memberi latar, tekstur, garis, dan transisi gaya itu.
 
 **Warna:** `PAL.aksen`, `PAL.aksen2`, `PAL.aksen3`, `PAL.baik`, `PAL.teks` (`PAL.gelap` = latar gelap). Semuanya mengikuti gaya aktif.
 

@@ -30,6 +30,9 @@ copyFileSync(resolve(ROOT, 'hyperframes/lib/gsap.min.js'), resolve(out, 'gsap.mi
 // pustaka bersama lain yang dipakai video (three.js, anatomi3d.js, kosmik3d.js, …) ikut disalin
 for (const [, f] of html.matchAll(/<script src="\.\.\/_bersama\/([^"]+)"><\/script>/g)) if (f !== 'dasar.js') {
   mkdirSync(dirname(resolve(out, 'lib', f)), { recursive: true }); copyFileSync(resolve(ROOT, '_bersama', f), resolve(out, 'lib', f)); }
+// gaya skill dimuat otomatis oleh gaya.js (papercut, campuran, …): salin semua pustaka gaya ke lib/ juga
+if (existsSync(resolve(out, 'lib', 'gaya.js'))) { for (const f of ['papercut', 'campuran', 'papantulis', 'dokumenter', 'infografis', 'kinetik']) copyFileSync(resolve(ROOT, '_bersama', f + '.js'), resolve(out, 'lib', f + '.js'));
+  const gj = resolve(out, 'lib', 'gaya.js'); writeFileSync(gj, readFileSync(gj, 'utf8').replace("window.GAYA_DASAR || '../_bersama/'", "'lib/'")); }
 // tokoh orang ADRIY (tokoh.js): gambar pose dari projects/karakter/aset, ditautkan (bukan disalin, ±460 MB) sebagai hf/aset
 if (existsSync(resolve(out, 'lib', 'tokoh.js'))) {
   const aset = resolve(ROOT, 'karakter/aset');
