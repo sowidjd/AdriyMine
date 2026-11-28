@@ -9,7 +9,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `ikon.js` | 67 ikon yang ikut gaya aktif |
 | `latar.js` | 20 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |
-| `adegan.js` | 46 templat adegan (termasuk 7 adegan khas gaya skill) + 8 efek + cuaca + SFX otomatis |
+| `adegan.js` | 47 templat adegan (termasuk 16 situasi siap pakai & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -38,6 +38,13 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `latar` | tempat kejadian dari `latar.js`, mis. `'kelas'`. Untuk semua adegan sekaligus: `ADEGAN([...], { latar: 'kamar' })`. Kerapatan lapisan redup: `latarRedup` (bawaan .3) |
 | `efek` | `{ 'h3': 'konfeti', 'h4+0.3': ['kilat', 'getar'] }`. Pilihan: `konfeti`, `kilat` (layar putih sekejap), `getar` (kamera bergetar), `garis-cepat` (garis manga), `ledakan` (ledakan komik di belakang isi), `bintang` (kilau), `sorot` (lampu sorot sampai akhir adegan), `freeze` ("TUNGGU DULU!"). Masing-masing punya SFX otomatis. |
 | `cuaca` | `'hujan'` atau `'salju'` sepanjang adegan |
+| `gerak` | isi adegan bergerak: `mantul`, `putar`, `goyang`, `melayang`, `jatuh`, `masuk-kiri`, `masuk-kanan`, `zoom-in`, `denyut`, `getar`, `timbul` |
+| `kamera` | `dorong` (zoom pelan), `tarik`, `geser-kiri`, `geser-kanan`, `naik`, `turun`, `tangan` (goyang kamera tangan), `fokus` (ke titik `fokus: [x, y]`) |
+| `transisi` | cara masuk ke adegan ini: `geser-kiri`, `geser-atas`, `zoom`, `putar`, `lingkaran`, `tirai`, `kilat`, `larut` (bawaan: transisi gaya) |
+| `partikel` | `debu`, `gelembung`, `daun`, `kunang`, `asap`, `bintang`, `hati`, `uang`, `zzz`, `not`, `air-mata` (boleh array) |
+| `cahaya` | §7: `malam`, `pagi`, `siang`, `senja`, `lampu`, `hp` (gelap + cahaya layar), `gelap`, `sorot-atas`. Berganti halus per kalimat: `{ h1: 'malam', 'h3+0.5': 'pagi' }` |
+| `tandai` | `[{ x, y, r, teks, pada, warna }]`: lingkaran tergambar tangan + panah + label pada bagian penting |
+| `judulGerak` | animasi judul atas: `ketik`, `naik`, `stempel`, `gelombang`, `geser` |
 | `objek` | gambar hewan/benda dari katalog (templat `gambar`, `zoom`, `galeri`, `dialog`). Cari namanya: `python3 projects/_bersama/cari_objek.py kucing` |
 
 **Muka Adriy:** `neutral`, `curious`, `happy`, `laugh`, `worried`, `sad`, `surprised`, `shock`, `sleepy`, `squint`, `star`. Untuk tokoh orang, muka diubah jadi pose (kaget→kaget, curious→pikir, worried→tanya, happy→senang, laugh→rayakan), atau tulis **nama pose langsung**: `netral`, `sapa`, `jelaskan`, `tunjuk`, `angkat`, `jalan`, `kaget`, `pikir`, `pegang`, `sentuh`, `lihat`, `ajak`, `senang`, `tanya`, `banding`, `rayakan`, `simpulkan`, `tunjukkan`. Tiap templat punya pose bawaan (daftar→tunjuk, banding→banding, pilihan→ajak, …).
@@ -93,6 +100,29 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `meteran` | tingkat/level (hijau → merah) | `nilai` (0–100), `kiri`, `kanan`, `label` |
 | `tangga` | langkah menuju tujuan | `langkah: [...]` (≤5), `tujuan` |
 
+**Situasi siap pakai** (`pakai: 'situasi', jenis: '…'`). Latar, benda dari aset, gerak, partikel, cahaya, dan pose ADRIY sudah terpasang. Semua kolom umum tetap bisa ditimpa, dan benda bisa ditambah dengan `tambah: [{ objek, x, y, w, gerak }]`:
+
+| `jenis` | Isi |
+|---|---|
+| `kasur-malam` | HP melayang, kasur, jam dinding, cahaya HP |
+| `alarm-pagi` | jam weker bergetar + bunyi alarm, kasur, cahaya pagi |
+| `kelas-ujian` | meja, buku, jam berdenyut |
+| `belanja-online` | HP, keranjang memantul, dompet, hujan uang |
+| `kerja-laptop` | meja, laptop, kopi beruap, cahaya lampu |
+| `makan` | meja, mangkuk beruap |
+| `macet` | bus, mobil, motor bergetar, kamera tangan |
+| `hujan` | jendela, payung, hujan, cahaya malam |
+| `olahraga` | bola memantul, sepatu, cahaya pagi |
+| `tidur` | kasur, lampu, zzz, cahaya malam |
+| `belajar` | meja, buku melayang, lampu |
+| `sakit` | kasur, termometer, pil, gelas air, cahaya redup |
+| `liburan` | pantai, payung, bola |
+| `peliharaan` | kucing, anjing, hati beterbangan |
+| `nonton-tv` | televisi berdenyut, cahaya layar |
+| `musik` | gitar bergoyang, not musik |
+
+`rancang_adegan.py` otomatis memakai situasi, cahaya per bagian (§7), transisi per bagian, dan kamera di hook.
+
 **Adegan khas gaya skill.** Pustakanya dimuat otomatis, dan bisa dipakai dengan gaya apa pun:
 
 | `pakai` | Dari skill | Kolom |
@@ -112,7 +142,7 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 
 **Ikon** (`ikon.js`, 67): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah, mobil, pesawat, sepeda, sekolah, tas, pensil, laptop, jam-pasir, kunci, hadiah, piala, medali, bendera, lokasi, kompas, telinga, gigi, tulang, virus, pil, apel, mangkuk, kopi, hujan, gunung, daun, bunga, ikan, wifi, musik, tidur. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
 
-Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), dan `-4/` (diagram, efek, latar baru). Data contoh, bukan fakta.
+Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), `-4/` (diagram, efek, latar baru), dan `-5/` (16 situasi + pustaka animasi). Data contoh, bukan fakta.
 
 **Ciri khas gaya skill** (bukit kertas papercut, tangan menggambar whiteboard, Ken Burns dokumenter, grafik infografis, kata bergerak kinetik) dipakai lewat adegan `kustom` dengan fungsi pustakanya (`PC`, `MM`, `WB`, `DOK`, `IG`, `KT`, lihat SKILL.md masing-masing). Templat biasa memberi latar, tekstur, garis, dan transisi gaya itu.
 

@@ -134,7 +134,7 @@ Ini yang wajib berganti antarvideo, dengan jarak tidak boleh sama sebagai beriku
 
 **Suasana & cahaya (§5, §7):**
 - Suasana berganti: masalah (redup) → penjelasan → solusi (cerah) → penutup (hangat).
-- Minimal 2 pergantian cahaya, momen terpenting paling terang.
+- Minimal 2 pergantian cahaya, momen terpenting paling terang. Pakai kolom `cahaya` (mis. `{ m1: 'malam', s1: 'pagi' }`).
 - Musik hanya CC0 (`ambil_musik.py`) atau buatan kode.
 
 **Latar (§6):**

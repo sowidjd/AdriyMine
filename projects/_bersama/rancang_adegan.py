@@ -23,6 +23,11 @@ LATAR = [('kelas|sekolah|ujian|guru', 'kelas'), ('kamar|kasur|tidur', 'kamar'), 
   ('laut|ikan|paus|gurita|menyelam', 'bawah-laut'), ('angkasa|planet|bintang|galaksi|astronot', 'angkasa'), ('peneliti|penelitian|ilmuwan|laborator', 'lab'), ('kantor|kerja|rapat', 'kantor'),
   ('taman|main', 'taman'), ('pasar|belanja|toko', 'pasar'), ('dokter|rumah sakit|pasien', 'rumah-sakit'), ('sawah|petani|desa', 'sawah'), ('gunung|mendaki', 'gunung'), ('perpustakaan|buku', 'perpustakaan'),
   ('kamar mandi|mandi|toilet', 'kamar-mandi'), ('panggung|konser', 'panggung'), ('malam|gelap', 'malam'), ('rumah|keluarga|sofa', 'rumah')]
+SITUASI = [('kasur|rebahan|scroll|begadang', 'kasur-malam'), ('alarm|weker|bangun telat|kesiangan', 'alarm-pagi'), ('ujian|ulangan|kelas', 'kelas-ujian'), ('belanja online|checkout|keranjang|ongkir|diskon', 'belanja-online'),
+  ('laptop|lembur|kerja', 'kerja-laptop'), ('makan|lapar|masak|nasi', 'makan'), ('macet|jalan raya|kendaraan|klakson', 'macet'), ('hujan|basah|payung', 'hujan'), ('olahraga|lari|jogging', 'olahraga'),
+  ('tidur|ngantuk|mimpi', 'tidur'), ('belajar|tugas|pr\\b|baca buku', 'belajar'), ('sakit|demam|flu|pusing', 'sakit'), ('liburan|pantai|jalan-jalan', 'liburan'), ('kucing|anjing|peliharaan', 'peliharaan'),
+  ('nonton|televisi|tv\\b|film', 'nonton-tv'), ('lagu|musik|nyanyi', 'musik')]
+TRANS = ['geser-kiri', 'zoom', 'lingkaran', 'tirai', 'geser-atas', 'putar', 'larut']
 TUBUH = ['otak', 'mata', 'telinga', 'mulut', 'leher', 'jantung', 'paru', 'perut', 'usus', 'hati', 'ginjal', 'tangan', 'kaki', 'lutut', 'tulang', 'kulit']
 ANGKA_KATA = {'satu': 1, 'dua': 2, 'tiga': 3, 'empat': 4, 'lima': 5, 'enam': 6, 'tujuh': 7, 'delapan': 8, 'sembilan': 9, 'sepuluh': 10, 'sebelas': 11, 'dua belas': 12, 'dua puluh': 20, 'tiga puluh': 30, 'lima puluh': 50, 'seratus': 100, 'seribu': 1000}
 def cari(pola, t): return next((v for p, v in pola if re.search(r'\b(' + p + r')', t)), None)
@@ -66,7 +71,9 @@ for g in grup:
     obj = next((o for k, o in KATA_OBJ if re.search(r'\b' + re.escape(k) + r'\b', t)), None)
     ang = angka(t); tub = [x for x in TUBUH if re.search(r'\b' + x + r'\b', t)]
     pil = re.search(r'([\w ]{2,25}?),\s*([\w ]{2,25}?),?\s*atau\s+([\w ]{2,25}?)\s*[?.!]', teks) or re.search(r'\b([\w]{2,20}(?: [\w]{2,20})?)\s+atau\s+([\w]{2,20}(?: [\w]{2,20})?)\s*\?', teks)
+    sit = cari(SITUASI, t) if b in 'hm' else None
     if 'a1' in ids: sp['pakai'] = 'nama-akun'
+    elif sit and sit not in [o_[2] for o_ in out]: sp.update(pakai='situasi', jenis=sit)
     elif b == 'c':
         sp['pakai'] = 'pilihan'; opsi = [x.strip().upper() for x in pil.groups()] if pil else ['A', 'B', 'C']; sp['pilihan'] = [o for o in opsi if o][:3]; sp['ajakan'] = '*' + (g[1]['text'] if len(g) > 1 else 'Tulis di komentar!').split('?')[-1].strip()[:28] + '*'
     elif re.search(r'\b(mitos|katanya|kata orang|banyak yang (kira|percaya))\b', t) and len(g) > 1: sp.update(pakai='mitos-fakta', mitos=g[0]['text'][:70], fakta=g[-1]['text'][:70], pada=ids[-1])
@@ -94,11 +101,18 @@ for g in grup:
     if ef: sp['efek'] = ef
     kata = {l['id'] + '+0.3': w for l in g for w in re.findall(r'\b([A-Z]{4,}!*)', l['text'])}
     if kata: sp['kata'] = kata
+    if out and b != re.match(r'[a-z]+', out[-1][1]).group(): sp['transisi'] = TRANS[len(out) % len(TRANS)]
+    if sp['pakai'] != 'situasi':
+        if b == 'h': sp['kamera'] = 'tangan'
+        if b == 'p' and sp.get('kata'): sp['kamera'] = 'dorong'
+        if b == 's' and ids[0] == next((l['id'] for l in L if l['id'].startswith('s')), None): sp['cahaya'] = 'pagi'; sp.setdefault('partikel', 'debu')
+        if b == 'm' and re.search(r'\b(malam|gelap|tengah malam|jam (satu|dua|tiga) pagi)\b', t): sp['cahaya'] = 'malam'
+        if b == 'r': sp['cahaya'] = 'senja'
     sp = {k: v for k, v in sp.items() if v not in (None, {}, [])}
-    out.append(('  ' + js(sp).replace('"pakai"', 'pakai').replace('"baris"', 'baris'), ids[0]))
-    ringkas.append(f"{sp['baris']:10} {sp['pakai']:12} {sp.get('latar', ''):10} {(sp.get('objek') or sp.get('ikon') or '')}")
+    out.append(('  ' + js(sp).replace('"pakai"', 'pakai').replace('"baris"', 'baris'), ids[0], sp.get('jenis')))
+    ringkas.append(f"{sp['baris']:10} {sp['pakai']:12} {sp.get('latar', ''):10} {(sp.get('jenis') or sp.get('objek') or sp.get('ikon') or '')} {sp.get('cahaya', '')}")
 # kunci JSON → gaya JS (tanpa tanda kutip pada nama kolom)
-baris = [re.sub(r'"([a-zA-Z_]+)":', r'\1: ', o) for o, _ in out]
+baris = [re.sub(r'"([a-zA-Z_]+)":', r'\1: ', o) for o, _, _ in out]
 print('\n'.join(ringkas)); print(f'— {len(baris)} adegan dari {len(L)} kalimat (+ penutup z otomatis)')
 if '--lihat' not in sys.argv:
     p = os.path.join(D, 'index.html'); h = open(p).read(); a, z = h.index('// ADEGAN-MULAI'), h.index('// ADEGAN-SELESAI')

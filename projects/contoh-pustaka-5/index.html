@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 5</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'line-art');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 5: pustaka animasi: 16 situasi siap pakai + kamera, transisi, partikel, cahaya, tandai, judulGerak.
+const JENIS = ['kasur-malam', 'alarm-pagi', 'kelas-ujian', 'belanja-online', 'kerja-laptop', 'makan', 'macet', 'hujan', 'olahraga', 'tidur', 'belajar', 'sakit', 'liburan', 'peliharaan', 'nonton-tv', 'musik'];
+const TRANS = ['geser-kiri', 'zoom', 'putar', 'lingkaran', 'tirai', 'kilat', 'larut', 'geser-atas'];
+const JG = ['ketik', 'naik', 'stempel', 'gelombang', 'geser'];
+ADEGAN([
+  ...JENIS.map((j, i) => ({ pakai: 'situasi', jenis: j, baris: 's' + (i + 1), judul: 'situasi: *' + j + '*', transisi: TRANS[i % TRANS.length], judulGerak: JG[i % JG.length], sfx: false })),
+  { pakai: 'ikon', baris: 'x1', ikon: 'otak', gerak: 'denyut', kamera: 'dorong', partikel: ['bintang', 'kunang'], cahaya: { x1: 'malam', 'x1+1.4': 'pagi' }, judul: 'cahaya *malam → pagi*', judulGerak: 'stempel' },
+  { pakai: 'gambar', baris: 'x2', objek: 'gajah', lebar: 520, gerak: 'masuk-kanan', kamera: 'geser-kiri', tandai: [{ x: 470, y: 720, r: 90, teks: 'belalai' }], judul: '*tandai* bagian penting', transisi: 'zoom' },
+  { pakai: 'kata-kunci', baris: 'x3', teks: 'HEMAT TOKEN', sub: 'cukup *1 baris data*', gerak: 'mantul', partikel: 'hati', kamera: 'tangan', judulGerak: 'ketik', judul: 'animasi tanpa *kode*' },
+]);
+</script></body></html>
