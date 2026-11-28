@@ -1,6 +1,7 @@
 """Buat folder video baru + kerangka naskah sesuai alur §12, CTA §11/§13, nama channel §10 (hemat token).
 
-  python3 projects/_bersama/naskah_baru.py <nama-folder> "<Judul>" --gaya neon --tokoh lab --nama N4 [--suara hasan]
+  python3 projects/_bersama/naskah_baru.py <nama-folder> "<Judul>" [--gaya neon] [--tokoh lab] --nama N4 [--suara hasan]
+  (tanpa --gaya/--tokoh: otomatis dari saran rencana.py)
 
 Hasil di projects/<nama-folder>/:
   naskah.json   kerangka 45 kalimat (id, bagian, petunjuk). Isi "text" & "cap" yang masih "…"; hapus/tambah baris sesuai kebutuhan.
@@ -13,7 +14,12 @@ import json, os, sys, shutil
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 a = sys.argv[1:]; opsi = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 if len(a) < 2: print(__doc__); sys.exit(1)
-nama, judul = a[0], a[1]; gaya, tokoh, kodeN, suara = opsi('--gaya', 'line-art'), opsi('--tokoh', 'santai'), opsi('--nama', 'N4'), opsi('--suara', 'hasan')
+nama, judul = a[0], a[1]; gaya, tokoh, kodeN, suara = opsi('--gaya'), opsi('--tokoh'), opsi('--nama', 'N4'), opsi('--suara', 'hasan')
+if not gaya or not tokoh:   # bawaan: saran rencana.py untuk tema berikutnya (gaya pertama yang beda dari video sebelumnya)
+    import subprocess, re as _re
+    out = subprocess.run(['python3', os.path.join(R, 'projects/_bersama/rencana.py')], capture_output=True, text=True).stdout
+    mg = _re.search(r'GAYA §9 \(.*?\): ([\w-]+)', out); mt = _re.search(r'OUTFIT ADRIY §15: ([\w-]+)', out)
+    gaya = gaya or (mg.group(1) if mg else 'cat-air'); tokoh = tokoh or (mt.group(1) if mt else 'santai')
 D = os.path.join(R, 'projects', nama)
 if os.path.exists(os.path.join(D, 'naskah.json')) and '--timpa' not in a: print(f'✗ {D}/naskah.json sudah ada (pakai --timpa)'); sys.exit(1)
 os.makedirs(D, exist_ok=True)

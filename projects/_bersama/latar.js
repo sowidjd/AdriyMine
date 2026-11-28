@@ -64,7 +64,19 @@ const LATAR = {};
 }
 const LATAR_GELAP = ['angkasa', 'malam', 'panggung', 'bawah-laut'];
 // gambar latar + lapisan redup. redup bawaan .3 (latar terang) / .25 (latar gelap gaya)
+let _LATAR_KANVAS = null;
+// Latar menyatu dengan gaya aktif: digambar dulu ke kanvas terpisah, lalu ditempel ke atas latar gaya (GAYA.bg)
+//   gaya terang → tembus pandang (tekstur/warna gaya tetap terlihat) · gaya gelap → siluet berwarna aksen gaya
+//   o.kuat: 0–1 (bawaan .62 terang / .34 gelap) · o.asli: true = warna asli latar tanpa penyesuaian (seperti dulu)
 function gambarLatar(nama, t, o = {}) {
   const f = LATAR[nama]; if (!f) throw new Error(`latar "${nama}" tidak ada. Pilihan: ${Object.keys(LATAR).join(', ')}`);
-  ctx.save(); f(t); ctx.restore(); const r = o.redup ?? .3; if (r > 0) { ctx.fillStyle = (PAL.gelap || LATAR_GELAP.includes(nama)) ? `rgba(10,12,24,${r})` : `rgba(255,253,247,${r})`; ctx.fillRect(0, 0, W, H); }
+  if (o.asli) { ctx.save(); f(t); ctx.restore(); const r = o.redup ?? .3; if (r > 0) { ctx.fillStyle = (PAL.gelap || LATAR_GELAP.includes(nama)) ? `rgba(10,12,24,${r})` : `rgba(255,253,247,${r})`; ctx.fillRect(0, 0, W, H); } return; }
+  if (!_LATAR_KANVAS) { _LATAR_KANVAS = document.createElement('canvas'); _LATAR_KANVAS.width = W; _LATAR_KANVAS.height = H; }
+  const utama = ctx, z = _LATAR_KANVAS.getContext('2d'); z.setTransform(1, 0, 0, 1, 0, 0); z.globalAlpha = 1; z.globalCompositeOperation = 'source-over'; z.clearRect(0, 0, W, H);
+  ctx = z; try { ctx.save(); f(t); ctx.restore(); } finally { ctx = utama; }
+  if (PAL.gelap) {   // siluet berwarna: bentuk latar diwarnai aksen gaya, digelapkan
+    z.globalCompositeOperation = 'source-atop'; z.globalAlpha = .82; z.fillStyle = mixh(PAL.aksen2, '#000000', .45); z.fillRect(0, 0, W, H); z.globalAlpha = 1; z.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.globalAlpha = o.kuat ?? .34; ctx.drawImage(_LATAR_KANVAS, 0, 0); ctx.restore();
+  } else { ctx.save(); ctx.globalAlpha = o.kuat ?? .62; ctx.drawImage(_LATAR_KANVAS, 0, 0); ctx.restore(); }
+  const r = o.redup ?? .12; if (r > 0) { ctx.fillStyle = PAL.gelap ? `rgba(0,0,0,${r})` : `rgba(255,255,255,${r})`; ctx.fillRect(0, 0, W, H); }
 }

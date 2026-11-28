@@ -35,7 +35,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `pada` | waktu isi utama muncul (bawaan: awal adegan + 0,3 s) |
 | `sfx` | `false` = matikan SFX otomatis. Atau tambahan `[['h3+0.2', 'saya:tubuh_detak_jantung.wav', .8]]` (nama dari `projects/sfx/ANDALAN.md`) |
 | `fokus` | `[x, y]` titik zoom kamera |
-| `latar` | tempat kejadian dari `latar.js`, mis. `'kelas'`. Untuk semua adegan sekaligus: `ADEGAN([...], { latar: 'kamar' })`. Kerapatan lapisan redup: `latarRedup` (bawaan .3) |
+| `latar` | tempat kejadian dari `latar.js`, mis. `'kelas'`. Untuk semua adegan sekaligus: `ADEGAN([...], { latar: 'kamar' })`. Latar **menyatu dengan gaya**: gaya terang → tembus pandang, gaya gelap → siluet berwarna aksen. Atur dengan `latarKuat` (0–1); `latarAsli: true` = warna asli latar |
 | `efek` | `{ 'h3': 'konfeti', 'h4+0.3': ['kilat', 'getar'] }`. Pilihan: `konfeti`, `kilat` (layar putih sekejap), `getar` (kamera bergetar), `garis-cepat` (garis manga), `ledakan` (ledakan komik di belakang isi), `bintang` (kilau), `sorot` (lampu sorot sampai akhir adegan), `freeze` ("TUNGGU DULU!"). Masing-masing punya SFX otomatis. |
 | `cuaca` | `'hujan'` atau `'salju'` sepanjang adegan |
 | `gerak` | isi adegan bergerak: `mantul`, `putar`, `goyang`, `melayang`, `jatuh`, `masuk-kiri`, `masuk-kanan`, `zoom-in`, `denyut`, `getar`, `timbul` |

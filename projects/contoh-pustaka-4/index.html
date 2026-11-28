@@ -6,7 +6,7 @@ html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto
 <script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
 <script>
 // CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
-const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'line-art');
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'blueprint');
 pakaiTokoh(Q.get('tokoh') || 'santai');
 // CONTOH 4: templat diagram (timbangan, venn, piramida, tabel, jam-24, tubuh, meteran, tangga) + efek + 6 latar baru (data contoh, bukan fakta).
 ADEGAN([
