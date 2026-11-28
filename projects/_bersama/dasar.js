@@ -180,5 +180,5 @@ function renderAt(t) {
   return cv.toDataURL('image/jpeg', .9);
 }
 window.renderAt = renderAt; window.setTL = setTL;
-window.ready = (async () => { await document.fonts.load(`700 40px Fredoka`); await document.fonts.load(`500 40px Fredoka`); if (GAYA.init) GAYA.init(); return true; })();
+window.ready = (async () => { await new Promise(r => document.readyState === 'loading' ? addEventListener('DOMContentLoaded', r) : r()); await document.fonts.load(`700 40px Fredoka`); await document.fonts.load(`500 40px Fredoka`); if (GAYA.init) GAYA.init(); return true; })();
 if (!location.search.includes('render') && !window.HF_MODE) window.ready.then(async () => { const tl = await (await fetch('timeline.json')).json(); setTL(tl); const s0 = performance.now(); (function loop() { renderAt(((performance.now() - s0) / 1000) % TL.duration); requestAnimationFrame(loop); })(); });

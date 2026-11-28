@@ -1,0 +1,86 @@
+# Pustaka adegan: video cepat dari data
+
+Video Canvas tidak perlu lagi digambar dari nol. Isinya ditulis sebagai **daftar adegan** (data), sedangkan gambar, gerak, Adriy, SFX, transisi, caption, stempel nama channel, dan kartu penutup dikerjakan pustaka.
+Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekitar 25 baris).
+
+| File | Isi |
+|---|---|
+| `gaya.js` | 9 gaya siap pakai: `cukil-kayu`, `microgame`, `flat-malam`, `peta-bintang`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga` (+ `papercut` bila `papercut.js` dimuat) |
+| `ikon.js` | 37 ikon yang ikut gaya aktif |
+| `adegan.js` | 14 templat adegan + SFX otomatis |
+| `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
+
+## Alur video baru
+
+1. Siapkan naskah dan narasi seperti biasa (aturan.md, pustaka suara §17), sampai ada `timeline.json` (id kalimat `h1`, `m1`, …, `a1` nama channel, `z` penutup).
+2. Salin `projects/contoh-pustaka/index.html` ke `projects/<nama>/`, pilih gaya (§9, tidak boleh sama dengan video sebelumnya), lalu tulis `ADEGAN([...])`.
+3. Cek: `node projects/_bersama/render.mjs projects/<nama> --lembar`. Hasilnya **1 gambar** berisi satu cuplikan per adegan. Lihat gambar ini, bukan banyak still terpisah.
+   - Mau mencoba gaya lain tanpa mengubah file? Tambahkan `--gaya=manga` (halaman harus membaca `?gaya=` seperti di contoh).
+4. Uji gerak: `… --cepat` (540p, ±15 s untuk video 50 s). Hasilnya `uji.mp4`.
+5. Render final: `node projects/_bersama/render.mjs projects/<nama>`. Hasilnya `video-tanpa-suara.mp4` + `cues.json`. Lalu jalankan `python3 projects/_bersama/campur.py projects/<nama>`.
+
+## Kolom umum setiap adegan
+
+| Kolom | Arti |
+|---|---|
+| `pakai` | nama templat |
+| `baris` | `'h1-h4'`, `['h1','h2']`, atau `'h1'` |
+| `judul` | `'teks'` atau `{ h1: 'teks', h3: 'teks lain' }`. `*kata*` = disorot. Teks berganti mengikuti kalimat. |
+| `adriy` | `'curious'` atau `{ h1: 'curious?', h3: 'shock!' }`. `false` = tanpa Adriy. Lihat daftar muka & tanda di bawah. |
+| `posisi` | `'bawah'`, `'kiri'`, `'kanan'`, `'tengah'`, atau `[x, y, ukuran]` (bawaan sesuai templat) |
+| `kata` | `{ 'h3+0.4': 'KRUUUK!' }`: kata besar bergetar + gelombang + kamera menyentak + bunyi benturan |
+| `pada` | waktu isi utama muncul (bawaan: awal adegan + 0,3 s) |
+| `sfx` | `false` = matikan SFX otomatis. Atau tambahan `[['h3+0.2', 'saya:tubuh_detak_jantung.wav', .8]]` (nama dari `projects/sfx/ANDALAN.md`) |
+| `fokus` | `[x, y]` titik zoom kamera |
+
+**Muka Adriy:** `neutral`, `curious`, `happy`, `laugh`, `worried`, `sad`, `surprised`, `shock`, `sleepy`, `squint`, `star`.
+**Tanda di belakang muka:** `!`, `?`, `idea`, `*` (kilau), `~` (not musik), `;` (keringat), `<3`, `z`.
+Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (opsi `clawd()` di `dasar.js`).
+
+**Waktu** di semua kolom bisa ditulis sebagai:
+- `'h3'`: awal kalimat h3
+- `'h3+0.5'`: setengah detik setelah awal h3
+- `'h3>'`: akhir kalimat h3
+- `1.2`: detik sejak adegan mulai
+
+## Templat
+
+| `pakai` | Untuk | Kolom khusus |
+|---|---|---|
+| `tanya` | hook, pertanyaan; Adriy besar | `ikon` |
+| `daftar` | poin muncul satu per satu (≤6) | `item: ['a', {teks, ikon, pada, warna, coret}]`, `susun: 'baris'/'daftar'` |
+| `angka` | angka besar menghitung naik | `angka`, `dari`, `satuan`, `label`, `desimal`, `depan`, `lama` |
+| `banding` | A vs B | `kiri`/`kanan: {judul, ikon, warna, teks}`, `pemenang`, `pilihPada` |
+| `langkah` | kartu tips bernomor | `no`, `teks`, `ikon`, `sub` |
+| `cap` | stempel BENAR / SALAH / MITOS / FAKTA | `jenis`, `warna` |
+| `waktu` | garis waktu | `titik: ['pagi', …]`, `penanda: [{teks, di: 0..1, pada, ikon}]`, `jalan` |
+| `persen` | cincin persen | `nilai`, `label`, `warna` |
+| `ikon` | 1–3 ikon besar | `ikon: 'otak'` atau `[...]`, `label` |
+| `gambar` | PNG (aset hewan/benda) | `src: 'projects/karakter/aset/objek/…png'`, `lebar`, `label`, `y` |
+| `pilihan` | CTA: pilih di komentar | `pilihan: [...]`, `ajakan`, `ajakanPada` |
+| `nama-akun` | stempel channel + Adriy gembira + sting §10 | `pada` |
+| `kustom` | adegan khusus yang tidak ada templatnya | `gambar(t, a, sp)` berisi kode Canvas biasa |
+| `akhir` | kartu "Stay Curious, World!" (otomatis ditambahkan untuk kalimat `z`) | |
+
+**Ikon** (`ikon.js`): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
+
+**Warna:** `PAL.aksen`, `PAL.aksen2`, `PAL.aksen3`, `PAL.baik`, `PAL.teks` (`PAL.gelap` = latar gelap). Semuanya mengikuti gaya aktif.
+
+## Kapan pakai `kustom`
+
+Pakai templat untuk sebagian besar adegan, lalu `kustom` hanya untuk 1–3 adegan yang menjadi "momen khas" video (misalnya perut dibelah, peta rute burung). Cara ini menghemat waktu dan token tanpa membuat semua video terlihat sama.
+
+**SFX otomatis** (bisa diubah lewat `SFX_BAWAAN.nama = ['saya:…wav', vol]`):
+
+| Momen | SFX |
+|---|---|
+| pindah adegan | whoosh |
+| item muncul | pop |
+| `kata` | impact |
+| `cap` benar | ding |
+| `cap` salah/mitos | buzzer |
+| `angka` | data-progress |
+| `nama-akun` | sting-bright-short |
+| penutup | sting-warm-long |
+
+Tambahan lain bisa ditulis di `window.cuesTambahan = () => { c(waktu, 'kit:…', vol); }`.

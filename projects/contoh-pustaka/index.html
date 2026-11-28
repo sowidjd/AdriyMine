@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script>
+<script>
+// CONTOH: seluruh video ditulis sebagai data adegan (lihat projects/_bersama/ADEGAN.md). Ganti gaya cukup 1 kata.
+const GAYA = pakaiGaya(new URLSearchParams(location.search).get('gaya') || 'cat-air');
+ADEGAN([
+  { pakai: 'tanya', baris: 'h1', ikon: 'gelas', judul: 'Minum *berapa gelas* sehari?', adriy: 'curious?' },
+  { pakai: 'persen', baris: 'h2', nilai: 60, label: 'tubuh orang dewasa = *air*', judul: 'Tubuhmu *sebagian besar* air', adriy: { h2: 'surprised!' } },
+  { pakai: 'daftar', baris: 'm1-m2', judul: { m1: 'Kalau *kurang minum*...', m2: 'Yang terasa:' }, pada: 'm2',
+    item: [{ teks: 'pusing', ikon: 'otak' }, { teks: 'lemas', ikon: 'baterai' }, { teks: 'susah fokus', ikon: 'mata' }], adriy: { m1: 'worried', m2: 'worried;' } },
+  { pakai: 'angka', baris: 'p1-p2', angka: 2, desimal: 1, depan: '±', satuan: 'liter / hari', label: 'tergantung *cuaca & aktivitas*', judul: 'Orang dewasa butuh', adriy: 'happy' },
+  { pakai: 'banding', baris: 'p3-p4', kiri: { judul: 'Teh manis', ikon: 'gelas', warna: '#F2C26B' }, kanan: { judul: 'Air putih', ikon: 'tetes' },
+    pemenang: 'kanan', pilihPada: 'p4', judul: { p3: 'Mana yang *lebih baik?*', p4: '*Air putih* juara' }, adriy: { p3: 'curious?', p4: 'happy*' } },
+  { pakai: 'ikon', baris: 'p5', ikon: 'termometer', label: 'haus = *sudah kurang*', judul: 'Jangan tunggu *haus*', kata: { 'p5+0.6': 'HAUS!' }, adriy: 'shock!' },
+  { pakai: 'nama-akun', baris: 'a1' },
+  { pakai: 'langkah', baris: 's1', no: 1, teks: 'Bawa *botol minum*', ikon: 'gelas', sub: 'taruh di meja' },
+  { pakai: 'waktu', baris: 's2', titik: ['pagi', 'siang', 'sore', 'malam'], penanda: [{ teks: 'segelas', di: .1 }, { teks: 'segelas', di: .45 }, { teks: 'segelas', di: .8 }],
+    jalan: true, judul: 'Sedikit tapi *sering*', adriy: 'happy' },
+  { pakai: 'cap', baris: 's3-s4', jenis: 'mitos', pada: 's4', judul: { s3: 'Wajib *8 gelas* persis?', s4: 'Kebutuhan tiap orang *beda*' }, adriy: { s3: 'curious?', s4: 'squint' } },
+  { pakai: 'pilihan', baris: 'c1-c2', pilihan: ['DINGIN', 'HANGAT', 'BIASA'], ajakan: 'Tulis di *komentar!*', ajakanPada: 'c2', judul: 'Kamu *tim* yang mana?', adriy: 'happy' },
+]);
+</script></body></html>
