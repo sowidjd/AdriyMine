@@ -1,0 +1,106 @@
+"""Draf data ADEGAN otomatis dari naskah.json (hemat token: AI cukup memperbaiki, tidak menulis dari nol).
+
+  python3 projects/_bersama/rancang_adegan.py projects/<nama>            tulis draf ke index.html (antara ADEGAN-MULAI/SELESAI)
+  python3 projects/_bersama/rancang_adegan.py projects/<nama> --lihat    hanya tampilkan ringkasan
+
+Aturan sederhana: kalimat dikelompokkan per 2–3 (tidak melewati batas bagian h/m/d/p/s/r/c), lalu templat dipilih dari isi:
+angka → angka · persen → persen · "mitos/katanya" → mitos-fakta · "A atau B?" → banding · daftar "a, b, dan c" → daftar ·
+"pertama/kedua…" di solusi → langkah · nama hewan/benda di katalog → gambar (objek) · kata tubuh → tubuh · pertanyaan → tanya ·
+a1 → nama-akun · CTA → pilihan · lainnya → ikon (dari kata kunci) atau kata-kunci. Latar dari kata tempat, muka ADRIY dari "style",
+efek dari tanda seru / "tiba-tiba" / "tapi". HASILNYA DRAF: periksa dengan render.mjs --lembar dan perbaiki seperlunya.
+"""
+import json, os, re, sys
+D = os.path.abspath(sys.argv[1]); R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+N = json.load(open(os.path.join(D, 'naskah.json'))); L = [l for l in N['lines'] if not l.get('lewati')]
+s = open(os.path.join(R, 'projects/_bersama/objek_peta.js')).read(); OBJ = json.loads(s[s.index('OBJEK_PETA = ') + 13:s.rindex(']') + 1])
+KATA_OBJ = sorted(((k, o[0]) for o in OBJ for k in o[4] if len(k) > 3), key=lambda x: -len(x[0]))
+IKON = [('hp|ponsel|handphone|layar|notifikasi', 'hp'), ('tidur|ngantuk|kasur|begadang', 'tidur'), ('otak|pikir|ingat|lupa', 'otak'), ('uang|rupiah|harga|bayar|belanja|ongkir', 'uang'),
+  ('air|minum|haus', 'tetes'), ('jantung|cinta|sayang', 'hati'), ('jam|waktu|menit|detik|telat', 'jam'), ('panas|suhu|demam', 'termometer'), ('api|bakar', 'api'), ('listrik|baterai|energi|cas', 'baterai'),
+  ('internet|wifi|sinyal|online', 'wifi'), ('mata|lihat', 'mata'), ('makan|lapar|nasi', 'mangkuk'), ('kopi', 'kopi'), ('virus|kuman|bakteri|sakit', 'virus'), ('obat|pil', 'pil'), ('buku|belajar|baca', 'buku'),
+  ('sekolah|kelas|guru', 'sekolah'), ('bumi|dunia|planet', 'bumi'), ('bulan|malam', 'bulan'), ('matahari|siang|pagi', 'matahari'), ('hujan|awan|cuaca', 'hujan'), ('musik|lagu|nada', 'musik'),
+  ('ide|tahu|ternyata', 'lampu'), ('rahasia|kunci', 'kunci'), ('menang|juara|rekor', 'piala'), ('mobil|jalan raya|macet', 'mobil'), ('pesawat|terbang', 'pesawat'), ('kamera|foto', 'kamera'), ('bahaya|awas|hati-hati', 'seru')]
+LATAR = [('kelas|sekolah|ujian|guru', 'kelas'), ('kamar|kasur|tidur', 'kamar'), ('dapur|masak|kulkas', 'dapur'), ('kota|jalan raya|macet|gedung', 'kota'), ('hutan|pohon', 'hutan'), ('pantai|pasir', 'pantai'),
+  ('laut|ikan|paus|gurita|menyelam', 'bawah-laut'), ('angkasa|planet|bintang|galaksi|astronot', 'angkasa'), ('peneliti|penelitian|ilmuwan|laborator', 'lab'), ('kantor|kerja|rapat', 'kantor'),
+  ('taman|main', 'taman'), ('pasar|belanja|toko', 'pasar'), ('dokter|rumah sakit|pasien', 'rumah-sakit'), ('sawah|petani|desa', 'sawah'), ('gunung|mendaki', 'gunung'), ('perpustakaan|buku', 'perpustakaan'),
+  ('kamar mandi|mandi|toilet', 'kamar-mandi'), ('panggung|konser', 'panggung'), ('malam|gelap', 'malam'), ('rumah|keluarga|sofa', 'rumah')]
+TUBUH = ['otak', 'mata', 'telinga', 'mulut', 'leher', 'jantung', 'paru', 'perut', 'usus', 'hati', 'ginjal', 'tangan', 'kaki', 'lutut', 'tulang', 'kulit']
+ANGKA_KATA = {'satu': 1, 'dua': 2, 'tiga': 3, 'empat': 4, 'lima': 5, 'enam': 6, 'tujuh': 7, 'delapan': 8, 'sembilan': 9, 'sepuluh': 10, 'sebelas': 11, 'dua belas': 12, 'dua puluh': 20, 'tiga puluh': 30, 'lima puluh': 50, 'seratus': 100, 'seribu': 1000}
+def cari(pola, t): return next((v for p, v in pola if re.search(r'\b(' + p + r')', t)), None)
+def muka(style, teks):
+    s = (style or '').lower()
+    for k, v in [('panic', 'shock!'), ('shock', 'shock!'), ('surpris', 'surprised!'), ('scared', 'worried;'), ('tense', 'worried'), ('suspense', 'curious?'), ('sad', 'sad'), ('worr', 'worried'),
+                 ('excit', 'happy*'), ('proud', 'rayakan'), ('playful', 'laugh'), ('comedic', 'laugh'), ('skeptic', 'tanya'), ('curious', 'curious?' if '?' in teks else 'pikir'), ('explain', 'jelaskan'),
+                 ('encourag', 'tunjukkan'), ('warm', 'happy'), ('friendly', 'happy'), ('calm', 'netral'), ('reflect', 'pikir')]:
+        if k in s: return v
+    return 'curious'
+def angka(t):
+    m = re.search(r'(\d+(?:[.,]\d+)?)\s*(%|persen|[a-zA-Z]+)?', t)
+    if m: v = float(m.group(1).replace('.', '').replace(',', '.')) if re.match(r'\d{1,3}(\.\d{3})+$', m.group(1)) else float(m.group(1).replace(',', '.')); return v, (m.group(2) or '')
+    for k in sorted(ANGKA_KATA, key=len, reverse=True):
+        m = re.search(r'\b' + k + r'\b\s*(%|persen|[a-z]+)?', t)
+        if m and (m.group(1) or '') not in ('', 'yang', 'dan', 'atau', 'orang') or (m and k in ('seratus', 'seribu')): return float(ANGKA_KATA[k]), (m.group(1) or '')
+    return None
+def pendek(cap, kunci):   # judul atas: kalimat pendek apa adanya; kalau panjang, klausa pertama (≤ 7 kata); kalau tetap panjang, kata kuncinya
+    c = cap.strip(); kata = lambda x: len(x.replace('*', '').split())
+    if kata(c) <= 7: return c
+    for kl in re.split(r'(?<=[,.?!:;])\s+', c):
+        kl = kl.strip(' ,'); 
+        if 2 <= kata(kl) <= 7: return kl
+    k = re.findall(r'\*([^*]+)\*', c) or kunci[:1]; return ('*' + k[0] + '*') if k else ' '.join(c.replace('*', '').split()[:6]) + '…'
+js = lambda v: json.dumps(v, ensure_ascii=False)
+# ---- kelompokkan kalimat ----
+grup, cur = [], []
+for l in L:
+    b = re.match(r'[a-z]+', l['id']).group()
+    if l['id'] in ('a1', 'z') or (cur and (re.match(r'[a-z]+', cur[0]['id']).group() != b or len(cur) >= (3 if b in 'mps' else 9 if b == 'c' else 2) or cur[0]['id'] == 'a1')) and not l['id'] == 'a1b':
+        if cur: grup.append(cur)
+        cur = []
+    cur.append(l)
+if cur: grup.append(cur)
+grup = [g for g in grup if g[0]['id'] != 'z']
+out, ringkas, latar_ = [], [], None
+for g in grup:
+    ids = [l['id'] for l in g]; teks = ' '.join(l['text'] for l in g); t = teks.lower(); b = re.match(r'[a-z]+', ids[0]).group()
+    sp = {'pakai': None, 'baris': ids[0] if len(ids) == 1 else f'{ids[0]}-{ids[-1]}'}
+    la = cari(LATAR, t); latar_ = la or (latar_ if b == re.match(r'[a-z]+', (out[-1][1] if out else 'x')).group() else None)
+    obj = next((o for k, o in KATA_OBJ if re.search(r'\b' + re.escape(k) + r'\b', t)), None)
+    ang = angka(t); tub = [x for x in TUBUH if re.search(r'\b' + x + r'\b', t)]
+    pil = re.search(r'([\w ]{2,25}?),\s*([\w ]{2,25}?),?\s*atau\s+([\w ]{2,25}?)\s*[?.!]', teks) or re.search(r'\b([\w]{2,20}(?: [\w]{2,20})?)\s+atau\s+([\w]{2,20}(?: [\w]{2,20})?)\s*\?', teks)
+    if 'a1' in ids: sp['pakai'] = 'nama-akun'
+    elif b == 'c':
+        sp['pakai'] = 'pilihan'; opsi = [x.strip().upper() for x in pil.groups()] if pil else ['A', 'B', 'C']; sp['pilihan'] = [o for o in opsi if o][:3]; sp['ajakan'] = '*' + (g[1]['text'] if len(g) > 1 else 'Tulis di komentar!').split('?')[-1].strip()[:28] + '*'
+    elif re.search(r'\b(mitos|katanya|kata orang|banyak yang (kira|percaya))\b', t) and len(g) > 1: sp.update(pakai='mitos-fakta', mitos=g[0]['text'][:70], fakta=g[-1]['text'][:70], pada=ids[-1])
+    elif ang and re.search(r'%|persen', t): sp.update(pakai='persen', nilai=min(100, ang[0]), label=pendek(g[0]['cap'], g[0].get('kunci', [])))
+    elif ang and b in 'hmdp': sp.update(pakai='angka', angka=ang[0], satuan=ang[1] if ang[1] not in ('kali', 'dan') else ang[1], label=pendek(g[-1]['cap'], g[-1].get('kunci', [])))
+    elif pil and len(pil.groups()) == 2: sp.update(pakai='banding', kiri={'judul': pil.group(1).strip().capitalize()}, kanan={'judul': pil.group(2).strip().capitalize()})
+    elif b == 's' and re.search(r'\b(pertama|kedua|ketiga|keempat|langkah|caranya)\b', t):
+        no = {'pertama': 1, 'kedua': 2, 'ketiga': 3, 'keempat': 4}; n_ = next((v for k, v in no.items() if k in t), None); sp.update(pakai='langkah', no=n_, teks=pendek(g[0]['cap'], g[0].get('kunci', [])), ikon=cari(IKON, t) or 'centang')
+    elif m := re.search(r'(\w+(?: \w+)?), (\w+(?: \w+)?),? (?:dan|sampai) (\w+(?: \w+)?)', teks): sp.update(pakai='daftar', item=[x for x in m.groups()])
+    elif len(tub) >= 1 and b in 'pd': sp.update(pakai='tubuh', sorot=tub[:2], label=tub[:2])
+    elif obj and b in 'hmdp': sp.update(pakai='gambar' if b != 'p' else 'zoom', objek=obj, label=pendek(g[0]['cap'], g[0].get('kunci', [])) if b != 'p' else None)
+    elif '?' in teks and b in 'hdms': sp.update(pakai='tanya', ikon=cari(IKON, t))
+    elif cari(IKON, t): sp.update(pakai='ikon', ikon=cari(IKON, t))
+    else: k = (re.findall(r'\*([^*]+)\*', g[0]['cap']) or g[0].get('kunci') or [g[0]['text'].split()[0]])[0]; sp.update(pakai='kata-kunci', teks=k.upper())
+    if sp['pakai'] not in ('nama-akun', 'kata-kunci'): sp['judul'] = {l['id']: pendek(l['cap'], l.get('kunci', [])) for l in g if l.get('cap')} or None
+    if sp.get('judul') and len(sp['judul']) == 1: sp['judul'] = list(sp['judul'].values())[0]
+    if sp['pakai'] != 'nama-akun': sp['adriy'] = {l['id']: muka(l.get('style'), l['text']) for l in g}
+    if latar_ and b in 'hmsr': sp['latar'] = latar_
+    ef = {}
+    for l in g:
+        if re.search(r'\btiba-tiba\b', l['text'].lower()): ef[l['id']] = 'kilat'
+        elif l['text'].strip().endswith('!') and b in 'hm': ef[l['id']] = 'getar'
+        elif re.match(r'(tapi|padahal|tunggu)\b', l['text'].lower()) and b in 'dp': ef[l['id']] = 'freeze'
+    if b == 'r': ef[ids[-1]] = 'bintang'
+    if ef: sp['efek'] = ef
+    kata = {l['id'] + '+0.3': w for l in g for w in re.findall(r'\b([A-Z]{4,}!*)', l['text'])}
+    if kata: sp['kata'] = kata
+    sp = {k: v for k, v in sp.items() if v not in (None, {}, [])}
+    out.append(('  ' + js(sp).replace('"pakai"', 'pakai').replace('"baris"', 'baris'), ids[0]))
+    ringkas.append(f"{sp['baris']:10} {sp['pakai']:12} {sp.get('latar', ''):10} {(sp.get('objek') or sp.get('ikon') or '')}")
+# kunci JSON → gaya JS (tanpa tanda kutip pada nama kolom)
+baris = [re.sub(r'"([a-zA-Z_]+)":', r'\1: ', o) for o, _ in out]
+print('\n'.join(ringkas)); print(f'— {len(baris)} adegan dari {len(L)} kalimat (+ penutup z otomatis)')
+if '--lihat' not in sys.argv:
+    p = os.path.join(D, 'index.html'); h = open(p).read(); a, z = h.index('// ADEGAN-MULAI'), h.index('// ADEGAN-SELESAI')
+    h = h[:a] + '// ADEGAN-MULAI (draf otomatis rancang_adegan.py: periksa & perbaiki)\n' + ',\n'.join(baris) + ',\n  ' + h[z:]
+    open(p, 'w').write(h); print(f'✓ ditulis ke {p}. Cek: node projects/_bersama/render.mjs {os.path.relpath(D, R)} --lembar')

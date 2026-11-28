@@ -125,9 +125,11 @@ function brandStamp(x, y, age, life) {
   ctx.save(); ctx.globalAlpha = out * clamp(age / .08);
   const g = ctx.createRadialGradient(x, y, 0, x, y, 420); g.addColorStop(0, 'rgba(255,214,140,0.55)'); g.addColorStop(1, 'rgba(255,214,140,0)'); ctx.fillStyle = g; ctx.fillRect(x - 420, y - 420, 840, 840);
   ctx.translate(x, y); ctx.rotate(-.05); ctx.scale(k, k);
-  GAYA.shape(rr(-330, -95, 660, 190, 34), '#FFE9B8', 9100, { fill: .98, text: true });
-  GAYA.line(rr(-312, -77, 624, 154, 26).concat([[-312 + 26, -77]]), 2.4, '#33241C', 9101, .8);
-  GAYA.shape(ell(-225, 0, 58, 58, 28), C.cream, 9102, { fill: .98, text: true });
+  // lencana & kartu penutup digambar dengan warna TETAP (bukan GAYA) supaya sama di setiap video (§10, §11)
+  const kartuTetap = (pts, isi, garis, lw) => { const p = pathOf(pts); ctx.fillStyle = isi; ctx.fill(p); ctx.strokeStyle = garis; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(p); };
+  kartuTetap(rr(-330, -95, 660, 190, 34), '#FFE9B8', '#33241C', 5);
+  ctx.strokeStyle = 'rgba(51,36,28,0.8)'; ctx.lineWidth = 2.4; ctx.stroke(pathOf(rr(-312, -77, 624, 154, 26)));
+  kartuTetap(ell(-225, 0, 58, 58, 28), C.cream, '#33241C', 4);
   if (!(typeof TOKOH_ORANG !== 'undefined' && TOKOH_ORANG.siap && TOKOH_ORANG.wajah(-225, 0, 52))) { GAYA.shape(ell(-225, 4, 50, 50, 28), ADRIY.body, 9103, { fill: 1 }); for (const d of [-1, 1]) { GAYA.shape(ell(-225 + d * 19, -6, 17, 17, 18), '#FFFFFF', 9104 + d, { fill: 1, lw: 3 }); ctx.fillStyle = '#33241C'; ctx.beginPath(); ctx.arc(-225 + d * 19, -5, 7, 0, TAU); ctx.fill(); } GAYA.shape([[-233, 14], [-217, 14], [-225, 30]], ADRIY.beak, 9107, { fill: 1, lw: 2 }); GAYA.shape([[-262, 36], [-188, 36], [-196, 48], [-254, 48]], ADRIY.scarf, 9108, { fill: 1, lw: 2 }); }
   ctx.font = `700 76px ${FONT}`; ctx.fillStyle = '#33241C'; ctx.textBaseline = 'middle'; ctx.fillText('Adriy.Project', -150, 4);
   ctx.restore();
@@ -139,7 +141,7 @@ function endCard(t, start) {   // "Stay Curious, World!": last line, same card i
   ctx.fillStyle = 'rgba(20,18,16,0.35)'; ctx.fillRect(0, 0, W, H);
   const g = ctx.createRadialGradient(540, 820, 0, 540, 820, 600); g.addColorStop(0, 'rgba(255,220,150,0.5)'); g.addColorStop(1, 'rgba(255,220,150,0)'); ctx.fillStyle = g; ctx.fillRect(0, 200, W, 1300);
   ctx.translate(540, 820); ctx.scale(k, k);
-  GAYA.shape(rr(-400, -230, 800, 460, 40), '#FFF3D6', 9200, { fill: .99, text: true });
+  { const p = pathOf(rr(-400, -230, 800, 460, 40)); ctx.fillStyle = '#FFF3D6'; ctx.fill(p); ctx.strokeStyle = '#33241C'; ctx.lineWidth = 5; ctx.stroke(p); }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#33241C';
   ctx.font = `700 104px ${FONT}`; ctx.fillText('Stay Curious,', 0, -78);
   ctx.fillStyle = '#C4572F'; ctx.fillText('World!', 0, 52);
