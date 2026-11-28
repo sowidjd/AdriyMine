@@ -18,7 +18,12 @@ const TOKOH_ORANG = {
     if (gagal.length) throw new Error(`Aset tokoh ADRIY tidak ditemukan (${gagal.length} file, mis. ${this.dasar + gagal[0]}). Jalankan: bash projects/karakter/ambil_aset.sh`);
     this.siap = true;
   },
-  _siluet(im) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d'); q.drawImage(im, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#FFFFFF'; q.fillRect(0, 0, c.width, c.height); return c; },
+  // stiker siap pakai (dibuat SEKALI per pose): garis tepi putih + bayangan lembut + gambar. PAD = tepi tambahan di setiap sisi
+  PAD: 40,
+  _siluet(im) { const sil = document.createElement('canvas'); sil.width = im.width; sil.height = im.height; const q = sil.getContext('2d'); q.drawImage(im, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#FFFFFF'; q.fillRect(0, 0, sil.width, sil.height);
+    const P = this.PAD, c = document.createElement('canvas'); c.width = im.width + 2 * P; c.height = im.height + 2 * P; const z = c.getContext('2d'), t = 8;
+    z.save(); z.shadowColor = 'rgba(0,0,0,0.25)'; z.shadowBlur = 18; z.shadowOffsetY = 7; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; z.drawImage(sil, P + Math.cos(a) * t, P + Math.sin(a) * t); } z.restore();
+    z.drawImage(im, P, P); return c; },
   pilihPose(o) {
     if (o.pose) return o.pose; const F = o.face || 'neutral';
     if (o.arms && o.arms[1] > 1.2) return F === 'happy' || F === 'laugh' ? 'rayakan' : 'angkat';
@@ -33,10 +38,7 @@ const TOKOH_ORANG = {
     ctx.save(); ctx.translate(x, y + (o.dy || 0) * u);
     ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.beginPath(); ctx.ellipse(0, 0, dw * .42, tinggi * .025, 0, 0, TAU); ctx.fill();   // bayangan kaki
     ctx.scale(1 + sq * .35, (1 - sq * .45) * napas);
-    const sil = this.siluet[f], t = Math.max(4, tinggi * .009);   // garis tepi putih ala stiker: menyatukan foto dengan gaya apa pun
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = tinggi * .02; ctx.shadowOffsetY = tinggi * .008;
-    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ctx.drawImage(sil, -dw / 2 + Math.cos(a) * t, -dh + Math.sin(a) * t, dw, dh); } ctx.restore();
-    ctx.drawImage(im, -dw / 2, -dh, dw, dh); ctx.restore();
+    const st = this.siluet[f], pd = this.PAD * s; ctx.drawImage(st, -dw / 2 - pd, -dh - pd, dw + 2 * pd, dh + 2 * pd); ctx.restore();
     if (o.mark) mark(o.mark, x + (x < 540 ? -1 : 1) * tinggi * .2, y - tinggi * .93 + (o.dy || 0) * u, u * 1.5, o.markAge ?? 1);
   },
   // wajah dalam lingkaran (untuk lencana nama channel)
