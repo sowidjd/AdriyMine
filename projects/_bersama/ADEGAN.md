@@ -5,7 +5,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 
 | File | Isi |
 |---|---|
-| `gaya.js` | **36 gaya**. Kertas/terang: `cukil-kayu`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga`, `papercut-senja/laut/hutan/permen`, `kolase-kraft/koran/kotak/garis`, `papan-tulis`, `infografis-terang`. Non-kertas: `neon`, `pixel`, `papan-kapur`, `clay`, `flat-cerah`, `retro-80an`, `blueprint`, `kaca`, `minimal-hitam`, `pop-art`, `microgame`, `flat-malam`, `peta-bintang`, `studio-gelap`, `kosmik`, `papercut-malam`, `dokumenter-arsip/modern`, `infografis-gelap`, `kinetik`. Daftar: `SEMUA_GAYA()` |
+| `gaya.js` | **50 gaya**. Kertas/terang: `cukil-kayu`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga`, `papercut-senja/laut/hutan/permen`, `kolase-kraft/koran/kotak/garis`, `papan-tulis`, `infografis-terang`, `krayon`, `pastel`. Nuansa Indonesia: `batik`, `wayang`. Non-kertas: `neon`, `pixel`, `papan-kapur`, `clay`, `flat-cerah`, `retro-80an`, `blueprint`, `kaca`, `minimal-hitam`, `pop-art`, `noir`, `kartun`, `hologram`, `terminal`, `emas`, `gradien`, `stiker`, `vaporwave`, `es`, `tropis`, `microgame`, `flat-malam`, `peta-bintang`, `studio-gelap`, `kosmik`, `papercut-malam`, `dokumenter-arsip/modern`, `infografis-gelap`, `kinetik`. Daftar: `SEMUA_GAYA()` |
 | `ikon.js` | 67 ikon yang ikut gaya aktif |
 | `latar.js` | 20 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |

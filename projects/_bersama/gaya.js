@@ -333,6 +333,91 @@ GAYA_PUSTAKA['pop-art'] = () => {   // pop art komik: kuning cerah, titik halfto
   return { GAYA };
 };
 
+// ---------- 14 gaya tambahan ----------
+const _lum = c => { const v = parseInt(c.slice(1), 16); return ((v >> 16) * .3 + ((v >> 8) & 255) * .59 + (v & 255) * .11) / 255; };
+const _abu = c => { const l = Math.round(_lum(c) * 255).toString(16).padStart(2, '0'); return '#' + l + l + l; };
+const _sederhana = (o) => ({ line(pts, lw, col = o.ink, id, a = 1) { ctx.strokeStyle = rgba(col, a); ctx.lineWidth = lw; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(pathOf(pts, false)); },
+  trans(k, lama) { ctx.save(); ctx.globalAlpha = 1 - ease(k); lama(); ctx.restore(); }, post() {}, ...o });
+GAYA_PUSTAKA['noir'] = () => ({ GAYA: _sederhana({ ink: '#111111', hi: '#C8102E', card: '#F2F2F2',   // film noir hitam-putih, hujan, satu aksen merah
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); ctx.fillStyle = rgba(o.text ? '#F2F2F2' : (col === PAL.aksen ? col : _abu(col)), o.fill ?? 1); ctx.fill(p); if (o.line !== false) { ctx.strokeStyle = '#050505'; ctx.lineWidth = (o.lw ?? 4) * 1.3; ctx.stroke(p); } },
+  bg(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3A3A3A'); g.addColorStop(1, '#0E0E0E'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,0.05)'; for (let i = 0; i < 8; i++) ctx.fillRect(i * 150 - 80 + 60, 0, 40, H); },
+  post(t) { ctx.strokeStyle = 'rgba(220,220,220,0.18)'; ctx.lineWidth = 2; for (let i = 0; i < 70; i++) { const x = (hash(i) * W + t * 60) % W, y = (hash(i + 3) * H + t * 1500) % H; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 40); ctx.stroke(); }
+    const g = ctx.createRadialGradient(540, 900, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); } }) });
+GAYA_PUSTAKA['kartun'] = () => ({ GAYA: _sederhana({ ink: '#20203A', hi: '#FFD23F', card: '#FFFFFF',   // kartun Sabtu pagi: garis tebal bergoyang, bayangan sel
+  shape(pts, col, id, o = {}) { const p = pathOf(pts), b = bbox(pts); ctx.fillStyle = rgba(col, o.fill ?? 1); ctx.fill(p);
+    if (!o.text && b[3] - b[1] > 30) { ctx.save(); ctx.clip(p); ctx.fillStyle = 'rgba(30,20,60,0.16)'; ctx.beginPath(); ctx.ellipse(b[0] + (b[2] - b[0]) * .7, b[3], (b[2] - b[0]) * .7, (b[3] - b[1]) * .55, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+    if (o.line !== false) { ctx.save(); ctx.translate((hash(id + BOIL) - .5) * 2.5, (hash(id * 3 + BOIL) - .5) * 2.5); ctx.strokeStyle = '#20203A'; ctx.lineWidth = (o.lw ?? 4) * 1.8; ctx.lineJoin = 'round'; ctx.stroke(p); ctx.restore(); } },
+  bg(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#6EC6FF'); g.addColorStop(1, '#D8F1FF'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = 'rgba(255,255,255,0.9)'; const x = (hash(i) * W + t * 15 * (i + 1)) % (W + 300) - 150, y = 180 + i * 260; for (const [dx, dy, r] of [[0, 0, 60], [60, -20, 70], [120, 0, 55]]) { ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, TAU); ctx.fill(); } }
+    ctx.fillStyle = '#8BD36B'; ctx.beginPath(); ctx.ellipse(540, 1900, 900, 420, 0, 0, TAU); ctx.fill(); },
+  trans(k, lama) { ctx.save(); ctx.beginPath(); ctx.arc(540, 960, 1150 * (1 - easeIn(k)), 0, TAU); ctx.clip(); lama(); ctx.restore(); } }) });
+GAYA_PUSTAKA['hologram'] = () => ({ GAYA: _sederhana({ ink: '#E6FDFF', hi: '#00F0FF', card: '#06233A',   // hologram sci-fi: biru muda tembus pandang, garis pindai, kedip
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); if (o.text) { ctx.fillStyle = 'rgba(6,35,58,0.9)'; ctx.fill(p); ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 2.5; ctx.stroke(p); return; }
+    const c = mixh(col, '#00E5FF', .6); ctx.fillStyle = rgba(c, .2 * (o.fill ?? 1)); ctx.fill(p); if (o.line === false) return; ctx.save(); ctx.translate(-3, 0); ctx.strokeStyle = 'rgba(255,60,120,0.5)'; ctx.lineWidth = 3; ctx.stroke(p); ctx.restore(); ctx.strokeStyle = rgba(mixh(c, '#FFFFFF', .4), .95); ctx.lineWidth = 3; ctx.stroke(p); },
+  line(pts, lw, col = '#E6FDFF', id, a = 1) { ctx.strokeStyle = rgba(mixh(col, '#00E5FF', .5), a); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke(pathOf(pts, false)); },
+  bg(t) { const g = ctx.createRadialGradient(540, 1000, 100, 540, 1000, 1200); g.addColorStop(0, '#0B3550'); g.addColorStop(1, '#020A14'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(0,240,255,0.25)'; ctx.lineWidth = 2; for (let r = 1; r < 5; r++) { ctx.beginPath(); ctx.ellipse(540, 1560, r * 140, r * 34, 0, 0, TAU); ctx.stroke(); } },
+  post(t) { ctx.fillStyle = 'rgba(0,240,255,0.05)'; for (let y = (t * 120) % 8; y < H; y += 8) ctx.fillRect(0, y, W, 2); if (hash(Math.floor(t * 10)) > .93) { ctx.fillStyle = 'rgba(0,240,255,0.06)'; ctx.fillRect(0, 0, W, H); } } }) });
+GAYA_PUSTAKA['terminal'] = () => ({ GAYA: _sederhana({ ink: '#39FF7A', hi: '#39FF7A', card: '#020A04',   // layar hacker: hijau di atas hitam, kursor, hujan kode
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); ctx.fillStyle = o.text ? 'rgba(2,10,4,0.95)' : rgba('#39FF7A', .1 * (o.fill ?? 1)); ctx.fill(p); if (o.line !== false || o.text) { ctx.strokeStyle = o.text ? '#39FF7A' : rgba(mixh(col, '#39FF7A', .65), 1); ctx.lineWidth = 3; ctx.stroke(p); } },
+  line(pts, lw, col, id, a = 1) { ctx.strokeStyle = rgba('#39FF7A', a); ctx.lineWidth = Math.max(2, lw * .7); ctx.lineCap = 'square'; ctx.stroke(pathOf(pts, false)); },
+  bg(t) { ctx.fillStyle = '#010401'; ctx.fillRect(0, 0, W, H); ctx.font = '22px monospace'; for (let c = 0; c < 36; c++) { const x = c * 30, off = (t * (60 + hash(c) * 120) + hash(c + 1) * H) % (H + 400) - 400;
+      for (let k = 0; k < 14; k++) { ctx.fillStyle = `rgba(57,255,122,${.22 * (1 - k / 14)})`; ctx.fillText(String.fromCharCode(48 + Math.floor(hash(c * 31 + k + Math.floor(t * 6)) * 42)), x, off - k * 28); } } },
+  post() { ctx.fillStyle = 'rgba(0,0,0,0.18)'; for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 2); } }) });
+GAYA_PUSTAKA['emas'] = () => ({ GAYA: _sederhana({ ink: '#F5E6B8', hi: '#D4AF37', card: '#141210',   // mewah hitam-emas, garis art deco
+  shape(pts, col, id, o = {}) { const p = pathOf(pts), b = bbox(pts); if (o.text) { ctx.fillStyle = '#141210'; ctx.fill(p); ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 3; ctx.stroke(p); return; }
+    ctx.fillStyle = rgba(mixh(col, '#141210', .55), o.fill ?? 1); ctx.fill(p); if (o.line !== false) { const g = ctx.createLinearGradient(b[0], b[1], b[2], b[3]); g.addColorStop(0, '#F7E7A1'); g.addColorStop(.5, '#B8892B'); g.addColorStop(1, '#F7E7A1'); ctx.strokeStyle = g; ctx.lineWidth = o.lw ?? 4; ctx.stroke(p); } },
+  line(pts, lw, col, id, a = 1) { ctx.strokeStyle = rgba('#D4AF37', a); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke(pathOf(pts, false)); },
+  bg() { ctx.fillStyle = '#0B0A09'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(212,175,55,0.35)'; ctx.lineWidth = 2; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(540, 1920); ctx.lineTo(i * 135, 1300); ctx.stroke(); } ctx.strokeRect(40, 40, W - 80, H - 80); ctx.strokeRect(56, 56, W - 112, H - 112); },
+  trans(k, lama) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(540 - 600 * ease(k), 0, 1200 * ease(k), H); ctx.clip('evenodd'); lama(); ctx.restore(); } }) });
+GAYA_PUSTAKA['gradien'] = () => ({ GAYA: _sederhana({ ink: '#1B1530', hi: '#FFFFFF', card: '#FFFFFF',   // gradasi modern bergerak, bentuk putih membulat
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); if (!o.text && o.line !== false) { ctx.save(); ctx.translate(0, 12); ctx.fillStyle = 'rgba(40,10,80,0.18)'; ctx.fill(p); ctx.restore(); } ctx.fillStyle = rgba(o.text ? '#FFFFFF' : mixh(col, '#FFFFFF', .12), o.fill ?? 1); ctx.fill(p); },
+  bg(t) { const a = t * .15, g = ctx.createLinearGradient(540 + Math.cos(a) * 900, 960 + Math.sin(a) * 900, 540 - Math.cos(a) * 900, 960 - Math.sin(a) * 900); g.addColorStop(0, '#6A11CB'); g.addColorStop(.5, '#E5466B'); g.addColorStop(1, '#FFB347'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); },
+  trans(k, lama) { ctx.save(); ctx.translate(0, -H * easeIn(k)); lama(); ctx.restore(); } }) });
+GAYA_PUSTAKA['stiker'] = () => ({ GAYA: _sederhana({ ink: '#1E1E2C', hi: '#FFE14D', card: '#FFFFFF',   // semua jadi stiker: tepi putih tebal + bayangan di atas latar bertitik
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); if (!o.text && o.line !== false) { ctx.save(); ctx.translate(6, 10); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fill(p); ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.stroke(p); ctx.restore(); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(p); }
+    ctx.fillStyle = rgba(col, o.fill ?? 1); ctx.fill(p); if (o.text) { ctx.lineWidth = 5; ctx.strokeStyle = '#1E1E2C'; ctx.stroke(p); } },
+  bg() { ctx.fillStyle = '#29C7AC'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,0.16)'; for (let y = 0; y < H; y += 60) for (let x = (y / 60 % 2) * 30; x < W; x += 60) { ctx.beginPath(); ctx.arc(x, y, 7, 0, TAU); ctx.fill(); } },
+  trans(k, lama) { ctx.save(); const e = ease(k); ctx.translate(540, 960); ctx.rotate(-.3 * e); ctx.scale(1 - e, 1 - e); ctx.translate(-540, -960); lama(); ctx.restore(); } }) });
+GAYA_PUSTAKA['batik'] = () => { let POLA = null; return { GAYA: _sederhana({ ink: '#3B2314', hi: '#E0A84B', card: '#FFF4E0',   // batik kawung: pola cokelat-krem, garis tinta cokelat
+  init() { POLA = document.createElement('canvas'); POLA.width = POLA.height = 120; const z = POLA.getContext('2d'); z.fillStyle = '#7A4A26'; z.fillRect(0, 0, 120, 120);
+    for (const [x, y] of [[0, 0], [120, 0], [0, 120], [120, 120], [60, 60]]) for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; z.save(); z.translate(x + Math.cos(a) * 22, y + Math.sin(a) * 22); z.rotate(a); z.fillStyle = '#E9D2A6'; z.beginPath(); z.ellipse(0, 0, 20, 11, 0, 0, TAU); z.fill(); z.fillStyle = '#7A4A26'; z.beginPath(); z.arc(0, 0, 4, 0, TAU); z.fill(); z.restore(); } },
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); ctx.fillStyle = rgba(o.text ? '#FFF4E0' : mixh(col, '#C98B4A', .25), o.fill ?? 1); ctx.fill(p); if (o.line !== false) { ctx.strokeStyle = '#3B2314'; ctx.lineWidth = o.lw ?? 4; ctx.lineJoin = 'round'; ctx.stroke(p);
+    if (!o.text) { ctx.save(); ctx.setLineDash([2, 9]); ctx.lineCap = 'round'; ctx.lineWidth = 3; ctx.translate(0, 0); ctx.strokeStyle = 'rgba(59,35,20,0.5)'; ctx.scale(1, 1); ctx.stroke(p); ctx.restore(); } } },
+  bg() { ctx.fillStyle = ctx.createPattern(POLA, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,244,224,0.55)'; ctx.fillRect(70, 180, W - 140, H - 400); ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 6; ctx.strokeRect(70, 180, W - 140, H - 400); },
+  trans(k, lama) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H * (1 - ease(k))); ctx.clip(); lama(); ctx.restore(); } }) }; };
+GAYA_PUSTAKA['wayang'] = () => ({ GAYA: _sederhana({ ink: '#2A160C', hi: '#F2B544', card: '#FBE7C2',   // wayang kulit: bayangan gelap berukir di depan cahaya blencong oranye
+  shape(pts, col, id, o = {}) { const p = pathOf(pts), b = bbox(pts); if (o.text) { ctx.fillStyle = '#FBE7C2'; ctx.fill(p); ctx.strokeStyle = '#2A160C'; ctx.lineWidth = 4; ctx.stroke(p); return; }
+    ctx.fillStyle = rgba(mixh(col, '#2A160C', .72), o.fill ?? 1); ctx.fill(p); if ((b[2] - b[0]) > 50 && (b[3] - b[1]) > 50) { ctx.save(); ctx.clip(p); ctx.fillStyle = 'rgba(255,190,90,0.55)'; for (let y = b[1] + 18; y < b[3]; y += 26) for (let x = b[0] + 18 + ((y - b[1]) / 26 % 2) * 13; x < b[2]; x += 26) { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, TAU); ctx.fill(); } ctx.restore(); }
+    if (o.line !== false) { ctx.strokeStyle = '#120804'; ctx.lineWidth = o.lw ?? 4; ctx.stroke(p); } },
+  bg(t) { const g = ctx.createRadialGradient(540, 760, 80, 540, 900, 1250); g.addColorStop(0, '#FFE3A6'); g.addColorStop(.55, '#E9932E'); g.addColorStop(1, '#5A2508'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(40,18,6,0.85)'; ctx.fillRect(0, 1560, W, H); for (let i = 0; i < 2; i++) { const x = i ? 960 : 120; ctx.beginPath(); ctx.moveTo(x, 1560); ctx.quadraticCurveTo(x + (i ? -1 : 1) * 60, 900, x + (i ? -1 : 1) * 10, 420); ctx.quadraticCurveTo(x + (i ? -1 : 1) * 120, 900, x + (i ? -1 : 1) * 40, 1560); ctx.fill(); } },
+  post(t) { ctx.fillStyle = `rgba(255,200,120,${.04 + .03 * Math.sin(t * 9)})`; ctx.fillRect(0, 0, W, H); } }) });
+GAYA_PUSTAKA['krayon'] = () => ({ GAYA: _sederhana({ ink: '#2B2B3A', hi: '#FFD84D', card: '#FFFFFF',   // gambar krayon anak: arsiran lilin kasar, garis bergetar
+  shape(pts, col, id, o = {}) { const p = pathOf(pts), b = bbox(pts); if (o.text) { ctx.fillStyle = '#FFFFFF'; ctx.fill(p); } else { ctx.save(); ctx.clip(p); ctx.strokeStyle = rgba(col, .85); ctx.lineWidth = 7; ctx.lineCap = 'round';
+      for (let x = b[0] - (b[3] - b[1]); x < b[2]; x += 9) { const j = (hash(id + x) - .5) * 6; ctx.beginPath(); ctx.moveTo(x + j, b[3] + 4); ctx.lineTo(x + (b[3] - b[1]) * .5 + j, b[1] - 4); ctx.stroke(); } ctx.restore(); }
+    if (o.line !== false) for (let k = 0; k < 2; k++) { ctx.save(); ctx.translate((hash(id + k * 7 + BOIL) - .5) * 4, (hash(id * 5 + k + BOIL) - .5) * 4); ctx.strokeStyle = rgba(o.text ? '#2B2B3A' : mixh(col, '#2B2B3A', .5), .8); ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke(p); ctx.restore(); } },
+  line(pts, lw, col = '#2B2B3A', id = 1, a = 1) { for (let k = 0; k < 2; k++) { ctx.save(); ctx.translate((hash(id + k + BOIL) - .5) * 4, 0); ctx.strokeStyle = rgba(col, a * .75); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke(pathOf(pts, false)); ctx.restore(); } },
+  bg() { ctx.fillStyle = '#FFFDF5'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(80,160,230,0.5)'; ctx.lineWidth = 10; ctx.beginPath(); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, 1560 + Math.sin(x * .02) * 14); ctx.stroke(); ctx.fillStyle = 'rgba(255,215,77,0.85)'; ctx.beginPath(); ctx.arc(950, 160, 90, 0, TAU); ctx.fill(); } }) });
+GAYA_PUSTAKA['pastel'] = () => ({ GAYA: _sederhana({ ink: '#5A4E6B', hi: '#FFD6E5', card: '#FFFFFF',   // pastel lembut: tanpa garis, sudut membulat, latar lembut
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); ctx.fillStyle = rgba(o.text ? '#FFFFFF' : mixh(col, '#FFFFFF', .45), o.fill ?? 1); ctx.fill(p); if (o.text) { ctx.strokeStyle = '#EADCF5'; ctx.lineWidth = 4; ctx.stroke(p); } },
+  bg() { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FDE2EC'); g.addColorStop(.5, '#EADCF8'); g.addColorStop(1, '#D9F0F3'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) { ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.arc(hash(i) * W, hash(i + 3) * H, 80 + hash(i + 5) * 140, 0, TAU); ctx.fill(); } } }) });
+GAYA_PUSTAKA['vaporwave'] = () => ({ GAYA: _sederhana({ ink: '#2A1B4D', hi: '#FF71CE', card: '#FFFFFF',   // vaporwave: merah muda-tosca, lantai papan catur, garis ganda
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); if (!o.text && o.line !== false) { ctx.save(); ctx.translate(8, 8); ctx.strokeStyle = '#01CDFE'; ctx.lineWidth = 5; ctx.stroke(p); ctx.restore(); } ctx.fillStyle = rgba(col, o.fill ?? 1); ctx.fill(p); if (o.line !== false) { ctx.strokeStyle = '#FF71CE'; ctx.lineWidth = 5; ctx.stroke(p); } },
+  bg(t) { const g = ctx.createLinearGradient(0, 0, 0, 1200); g.addColorStop(0, '#FFB3E6'); g.addColorStop(1, '#B967FF'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1200); ctx.fillStyle = '#05FFA1'; ctx.globalAlpha = .25; ctx.beginPath(); ctx.arc(540, 1200, 300, Math.PI, 0); ctx.fill(); ctx.globalAlpha = 1;
+    for (let r = 0; r < 12; r++) for (let c = -6; c < 6; c++) { const y0 = 1200 + Math.pow(r / 12, 1.6) * 720, y1 = 1200 + Math.pow((r + 1) / 12, 1.6) * 720, sx = 1 + r * .35; ctx.fillStyle = (r + c) % 2 ? '#2A1B4D' : '#F5F5F5'; ctx.fillRect(540 + c * 90 * sx, y0, 90 * sx + 1, y1 - y0 + 1); } } }) });
+GAYA_PUSTAKA['es'] = () => ({ GAYA: _sederhana({ ink: '#123A5A', hi: '#BFF0FF', card: '#F4FCFF',   // es & salju: biru dingin, tepi putih beku, kilau
+  shape(pts, col, id, o = {}) { const p = pathOf(pts), b = bbox(pts); ctx.fillStyle = rgba(o.text ? '#F4FCFF' : mixh(col, '#BFE9FF', .45), o.fill ?? 1); ctx.fill(p); if (o.line !== false) { ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = (o.lw ?? 4) * 1.5; ctx.stroke(p); ctx.strokeStyle = 'rgba(18,58,90,0.5)'; ctx.lineWidth = 2; ctx.stroke(p); }
+    if (!o.text && b[2] - b[0] > 60) { ctx.save(); ctx.clip(p); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(b[0], b[1], (b[2] - b[0]) * .18, b[3] - b[1]); ctx.restore(); } },
+  bg(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#CDEFFF'); g.addColorStop(1, '#6FB7E6'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) { const k = .5 + .5 * Math.sin(t * 3 + i); ctx.fillStyle = `rgba(255,255,255,${.3 + .6 * k})`; ctx.save(); ctx.translate(hash(i) * W, hash(i + 2) * H); ctx.rotate(Math.PI / 4); ctx.fillRect(-2, -8 * k - 2, 4, 16 * k + 4); ctx.fillRect(-8 * k - 2, -2, 16 * k + 4, 4); ctx.restore(); } } }) });
+GAYA_PUSTAKA['tropis'] = () => ({ GAYA: _sederhana({ ink: '#14361F', hi: '#FFC93C', card: '#FFFBEA',   // tropis: daun monstera besar di pojok, warna hangat
+  shape(pts, col, id, o = {}) { const p = pathOf(pts); ctx.fillStyle = rgba(col, o.fill ?? 1); ctx.fill(p); if (o.line !== false) { ctx.strokeStyle = '#14361F'; ctx.lineWidth = o.lw ?? 4; ctx.lineJoin = 'round'; ctx.stroke(p); } },
+  bg(t) { ctx.fillStyle = '#FFE8A3'; ctx.fillRect(0, 0, W, H);
+    const daun = (x, y, s, r, c) => { ctx.save(); ctx.translate(x, y); ctx.rotate(r + Math.sin(t * 1.2 + x) * .03); ctx.scale(s, s); ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(0, 0, 140, 230, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#FFE8A3'; ctx.lineWidth = 10; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(0, i * 55); ctx.lineTo(i % 2 ? 160 : -160, i * 55 - 40); ctx.stroke(); } ctx.restore(); };
+    daun(40, 160, 1.3, -.6, '#2E8B57'); daun(1040, 260, 1.1, .7, '#3BAA6A'); daun(-20, 1700, 1.4, .5, '#2E8B57'); daun(1100, 1600, 1.2, -.5, '#45B97A'); } }) });
+
 // ---------- palet standar per gaya (dipakai adegan.js & ikon.js) ----------
 // aksen = warna utama penekanan, aksen2/aksen3 = pendamping, teks = warna teks tanpa kartu di atas latar, gelap = latar gelap?
 const PAL_PUSTAKA = {
@@ -357,6 +442,20 @@ const PAL_PUSTAKA = {
   'kaca':          { aksen: '#FF5C8A', aksen2: '#4D8DFF', aksen3: '#FFC94D', baik: '#2FBF71', teks: '#1F2340', gelap: false },
   'minimal-hitam': { aksen: '#FFD23F', aksen2: '#5AC8FA', aksen3: '#FF6B6B', baik: '#34C759', teks: '#F2F2F2', gelap: true },
   'pop-art':       { aksen: '#FF3B30', aksen2: '#0A84FF', aksen3: '#FFFFFF', baik: '#34C759', teks: '#111111', gelap: false },
+  'noir':          { aksen: '#C8102E', aksen2: '#9A9A9A', aksen3: '#D9D9D9', baik: '#BDBDBD', teks: '#F2F2F2', gelap: true },
+  'kartun':        { aksen: '#FF5A5F', aksen2: '#3D7DFF', aksen3: '#FFD23F', baik: '#3CCB6C', teks: '#20203A', gelap: false },
+  'hologram':      { aksen: '#00F0FF', aksen2: '#7B9CFF', aksen3: '#B8FFF9', baik: '#6EFFC8', teks: '#E6FDFF', gelap: true },
+  'terminal':      { aksen: '#39FF7A', aksen2: '#2BD964', aksen3: '#A8FFC4', baik: '#39FF7A', teks: '#39FF7A', gelap: true },
+  'emas':          { aksen: '#D4AF37', aksen2: '#8E7CC3', aksen3: '#F5E6B8', baik: '#7FB77E', teks: '#F5E6B8', gelap: true },
+  'gradien':       { aksen: '#FF4F81', aksen2: '#5B6CFF', aksen3: '#FFD166', baik: '#2EC4B6', teks: '#FFFFFF', gelap: true },
+  'stiker':        { aksen: '#FF4D6D', aksen2: '#3A86FF', aksen3: '#FFE14D', baik: '#06D6A0', teks: '#1E1E2C', gelap: false },
+  'batik':         { aksen: '#B5532B', aksen2: '#3E5C76', aksen3: '#E0A84B', baik: '#6B8E4E', teks: '#3B2314', gelap: false },
+  'wayang':        { aksen: '#C0392B', aksen2: '#8E5B2E', aksen3: '#F2B544', baik: '#6E8B3D', teks: '#2A160C', gelap: false },
+  'krayon':        { aksen: '#FF5A5F', aksen2: '#4D96FF', aksen3: '#FFD84D', baik: '#6BCB77', teks: '#2B2B3A', gelap: false },
+  'pastel':        { aksen: '#F49AC2', aksen2: '#9AB8F4', aksen3: '#FFE29A', baik: '#9AE3C0', teks: '#5A4E6B', gelap: false },
+  'vaporwave':     { aksen: '#FF71CE', aksen2: '#01CDFE', aksen3: '#FFFB96', baik: '#05FFA1', teks: '#2A1B4D', gelap: false },
+  'es':            { aksen: '#4FA3E0', aksen2: '#7B8CDE', aksen3: '#FFFFFF', baik: '#5CC8B0', teks: '#123A5A', gelap: false },
+  'tropis':        { aksen: '#FF6B35', aksen2: '#2E86AB', aksen3: '#FFC93C', baik: '#2E8B57', teks: '#14361F', gelap: false },
 };
 // ---------- gaya dari pustaka skill (file .js dimuat otomatis saat dipilih) ----------
 const _PC = { aksen: '#E2575B', aksen2: '#5B8FC7', aksen3: '#FFD36E', baik: '#6DBE8A', teks: '#2A1F2D', gelap: false };
