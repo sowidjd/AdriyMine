@@ -46,6 +46,20 @@ const LATAR = {};
       lantai(1500, '#6B4A2E'); },
     rumah(t) { dinding('#F1E3CF'); jendela(120, 260, 280, 320, '#BFDDF2', 9890); S(rr(520, 980, 480, 200, 30), '#D27D5A', 9894); S(rr(540, 900, 140, 120, 24), '#D27D5A', 9895); S(rr(840, 900, 140, 120, 24), '#D27D5A', 9896);
       S(rr(640, 280, 280, 200, 8), '#FFFFFF', 9897); S(ell(780, 380, 60, 60, 24), '#F4B183', 9898, { lw: 3 }); lantai(1480, '#C89F74'); },
+    'rumah-sakit'(t) { dinding('#EAF2F4'); S(rr(-20, 880, 1120, 30, 4), '#BFD6DC', 9900); S(rr(80, 980, 560, 120, 16), '#FFFFFF', 9901); S(rr(80, 940, 160, 70, 18), '#DDEBF0', 9902); for (const x of [120, 600]) L([[x, 1100], [x, 1300]], 8, '#9AA3AD', 9903 + x);
+      S(rr(780, 260, 200, 200, 16), '#FFFFFF', 9905); S(rr(860, 290, 40, 140, 4), '#E0605A', 9906, { line: false }); S(rr(810, 340, 140, 40, 4), '#E0605A', 9907, { line: false }); L([[760, 600], [760, 1100]], 6, '#9AA3AD', 9908); S(rr(720, 560, 80, 110, 14), '#CDE8F5', 9909); lantai(1480, '#CFDCE0'); },
+    pasar(t) { dinding('#F6E7CF'); for (let i = 0; i < 3; i++) { const x = 40 + i * 350; for (let j = 0; j < 5; j++) S([[x + j * 60, 400], [x + j * 60 + 60, 400], [x + j * 60 + 60, 470], [x + j * 60, 470]], j % 2 ? '#FFFFFF' : ['#E0605A', '#5B8FC7', '#6DBE8A'][i], 9910 + i * 5 + j, { lw: 3 });
+        S(rr(x, 900, 300, 220, 8), '#C99A69', 9930 + i); for (let k = 0; k < 6; k++) S(ell(x + 40 + (k % 3) * 110, 880 - Math.floor(k / 3) * 50, 40, 32, 16), ['#F2C94C', '#E0605A', '#6DBE8A'][(k + i) % 3], 9940 + i * 6 + k, { lw: 3 }); L([[x + 10, 470], [x + 10, 1120]], 6, '#8C6A48', 9960 + i); L([[x + 290, 470], [x + 290, 1120]], 6, '#8C6A48', 9963 + i); }
+      lantai(1480, '#BFA27E'); },
+    sawah(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#A9DBF5'); g.addColorStop(1, '#EAF7FD'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); S([[-20, 900], [300, 640], [620, 900]], '#7FA88F', 9970); S([[380, 900], [760, 560], [1100, 900]], '#6E9C80', 9971); awan(700, 300, 1, 9972);
+      for (let k = 0; k < 4; k++) { const y = 900 + k * 160; S(kotak(-20, y, W + 40, 160), ['#A8D08D', '#93C47D', '#7FB86A', '#6DAA5C'][k], 9973 + k, { lw: 3 }); for (let x = 20 + (k % 2) * 30; x < W; x += 60) L([[x, y + 120], [x + Math.sin(t * 2 + x) * 4, y + 70]], 4, '#4E8E55', 9980 + k * 20 + x); } },
+    gunung(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9CC8EC'); g.addColorStop(1, '#E6F2FB'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); awan(300, 300, 1.1, 9990);
+      S([[-100, 1200], [330, 420], [760, 1200]], '#7A8FA6', 9991); S([[330, 420], [260, 560], [320, 530], [380, 580], [400, 540]], '#FFFFFF', 9992); S([[340, 1200], [800, 560], [1200, 1200]], '#8FA3B8', 9993); S([[800, 560], [740, 660], [800, 640], [850, 680]], '#FFFFFF', 9994);
+      for (let i = 0; i < 7; i++) pohon(60 + i * 160, 1380, 1, '#4E8E55', 9995 + i * 2); lantai(1380, '#86BF73'); },
+    perpustakaan(t) { dinding('#EFE3D0'); for (let r = 0; r < 4; r++) { S(rr(60, 260 + r * 230, 960, 22, 3), '#8C6A48', 10000 + r); for (let i = 0; i < 16; i++) { const w = 40 + hash(i + r * 16) * 20, h = 140 + hash(i * 3 + r) * 60;
+        S(rr(80 + i * 58, 260 + r * 230 - h, w, h, 3), ['#B33A3A', '#3E7CB1', '#3BA36B', '#E3A33B', '#7A4FC2'][(i + r) % 5], 10010 + r * 16 + i, { lw: 2 }); } } lantai(1480, '#A88560'); },
+    'kamar-mandi'(t) { dinding('#E8F4F6'); for (let y = 160; y < 1480; y += 90) L([[0, y], [W, y]], 2, '#C7DDE2', 10100 + y, .8); for (let x = 0; x < W; x += 90) L([[x, 0], [x, 1480]], 2, '#C7DDE2', 10200 + x, .8);
+      S(rr(640, 300, 300, 380, 30), '#DDEFF5', 10300, { lw: 6 }); S(rr(600, 860, 380, 60, 10), '#FFFFFF', 10301); S(ell(790, 960, 170, 70, 30), '#FFFFFF', 10302); S(rr(60, 1000, 420, 240, 40), '#FFFFFF', 10303); lantai(1480, '#BCD5DB'); },
   });
 }
 const LATAR_GELAP = ['angkasa', 'malam', 'panggung', 'bawah-laut'];

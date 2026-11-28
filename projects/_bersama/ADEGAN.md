@@ -7,9 +7,9 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 |---|---|
 | `gaya.js` | **26 gaya**: dari video lama `cukil-kayu`, `microgame`, `flat-malam`, `peta-bintang`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga`, `studio-gelap`, `kosmik`; dari skill `papercut-senja/laut/hutan/permen/malam`, `kolase-kraft/koran/kotak/garis`, `papan-tulis`, `dokumenter-arsip/modern`, `infografis-gelap/terang`, `kinetik` (pustaka skill dimuat otomatis). Daftar: `SEMUA_GAYA()` |
 | `ikon.js` | 67 ikon yang ikut gaya aktif |
-| `latar.js` | 14 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah |
+| `latar.js` | 20 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |
-| `adegan.js` | 38 templat adegan (termasuk 7 adegan khas gaya skill) + SFX otomatis |
+| `adegan.js` | 46 templat adegan (termasuk 7 adegan khas gaya skill) + 8 efek + cuaca + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -36,6 +36,8 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `sfx` | `false` = matikan SFX otomatis. Atau tambahan `[['h3+0.2', 'saya:tubuh_detak_jantung.wav', .8]]` (nama dari `projects/sfx/ANDALAN.md`) |
 | `fokus` | `[x, y]` titik zoom kamera |
 | `latar` | tempat kejadian dari `latar.js`, mis. `'kelas'`. Untuk semua adegan sekaligus: `ADEGAN([...], { latar: 'kamar' })`. Kerapatan lapisan redup: `latarRedup` (bawaan .3) |
+| `efek` | `{ 'h3': 'konfeti', 'h4+0.3': ['kilat', 'getar'] }`. Pilihan: `konfeti`, `kilat` (layar putih sekejap), `getar` (kamera bergetar), `garis-cepat` (garis manga), `ledakan` (ledakan komik di belakang isi), `bintang` (kilau), `sorot` (lampu sorot sampai akhir adegan), `freeze` ("TUNGGU DULU!"). Masing-masing punya SFX otomatis. |
+| `cuaca` | `'hujan'` atau `'salju'` sepanjang adegan |
 | `objek` | gambar hewan/benda dari katalog (templat `gambar`, `zoom`, `galeri`, `dialog`). Cari namanya: `python3 projects/_bersama/cari_objek.py kucing` |
 
 **Muka Adriy:** `neutral`, `curious`, `happy`, `laugh`, `worried`, `sad`, `surprised`, `shock`, `sleepy`, `squint`, `star`. Untuk tokoh orang, muka diubah jadi pose (kaget→kaget, curious→pikir, worried→tanya, happy→senang, laugh→rayakan), atau tulis **nama pose langsung**: `netral`, `sapa`, `jelaskan`, `tunjuk`, `angkat`, `jalan`, `kaget`, `pikir`, `pegang`, `sentuh`, `lihat`, `ajak`, `senang`, `tanya`, `banding`, `rayakan`, `simpulkan`, `tunjukkan`. Tiap templat punya pose bawaan (daftar→tunjuk, banding→banding, pilihan→ajak, …).
@@ -82,6 +84,14 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `kuis` | tebak-tebakan pilihan ganda + hitung mundur + jawaban dibuka | `tanya`, `pilihan: [...]`, `jawab` (indeks), `pada`, `jawabPada` |
 | `dialog` | ADRIY mengobrol dengan hewan/benda | `lawan: 'kucing'` atau `{objek, ikon, nama}`, `bicara: [{siapa: 'adriy'/'lawan', teks, pada}]` |
 | `galeri` | kisi gambar objek/ikon berlabel (≤6) | `item: [{objek, ikon, src, label, pada}]` |
+| `timbangan` | mana yang lebih berat/penting | `kiri`/`kanan: {label, ikon/objek, berat}`, `pada` |
+| `venn` | dua hal: beda & samanya | `kiri`/`kanan: {label, item: [...]}`, `tengah: [...]` |
+| `piramida` | tingkatan (puncak → dasar) | `tingkat: [...]` |
+| `tabel` | perbandingan berbaris | `kolom: ['', 'A', 'B']`, `isi: [['Gula', '✗', '✓'], …]`, `sorot` (kolom) |
+| `jam-24` | pembagian waktu sehari | `segmen: [{dari, sampai, label, warna}]`, `jarum`, `jalan` |
+| `tubuh` | bagian tubuh yang disorot | `sorot: ['otak', 'perut']` (otak, mata, telinga, mulut, leher, jantung, paru, perut, usus, hati, ginjal, tangan, kaki, lutut, tulang, kulit), `label` |
+| `meteran` | tingkat/level (hijau → merah) | `nilai` (0–100), `kiri`, `kanan`, `label` |
+| `tangga` | langkah menuju tujuan | `langkah: [...]` (≤5), `tujuan` |
 
 **Adegan khas gaya skill.** Pustakanya dimuat otomatis, dan bisa dipakai dengan gaya apa pun:
 
@@ -102,7 +112,7 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 
 **Ikon** (`ikon.js`, 67): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah, mobil, pesawat, sepeda, sekolah, tas, pensil, laptop, jam-pasir, kunci, hadiah, piala, medali, bendera, lokasi, kompas, telinga, gigi, tulang, virus, pil, apel, mangkuk, kopi, hujan, gunung, daun, bunga, ikan, wifi, musik, tidur. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
 
-Contoh semua templat tambahan: `projects/contoh-pustaka-2/` dan `projects/contoh-pustaka-3/` (latar, objek, kuis, dialog, galeri). Data contoh, bukan fakta.
+Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), dan `-4/` (diagram, efek, latar baru). Data contoh, bukan fakta.
 
 **Ciri khas gaya skill** (bukit kertas papercut, tangan menggambar whiteboard, Ken Burns dokumenter, grafik infografis, kata bergerak kinetik) dipakai lewat adegan `kustom` dengan fungsi pustakanya (`PC`, `MM`, `WB`, `DOK`, `IG`, `KT`, lihat SKILL.md masing-masing). Templat biasa memberi latar, tekstur, garis, dan transisi gaya itu.
 

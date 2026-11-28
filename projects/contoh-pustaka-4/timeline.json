@@ -1,0 +1,95 @@
+{
+ "duration": 50.35,
+ "lines": [
+  {
+   "id": "a",
+   "t0": 0.3,
+   "t1": 3.7,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "b",
+   "t0": 3.95,
+   "t1": 7.35,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "c",
+   "t0": 7.6,
+   "t1": 11.0,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "d",
+   "t0": 11.25,
+   "t1": 14.65,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "e",
+   "t0": 14.9,
+   "t1": 18.3,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "f",
+   "t0": 18.55,
+   "t1": 21.95,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "g",
+   "t0": 22.2,
+   "t1": 25.6,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "h",
+   "t0": 25.85,
+   "t1": 29.25,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "l1",
+   "t0": 29.5,
+   "t1": 32.1,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "l2",
+   "t0": 32.35,
+   "t1": 34.95,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "l3",
+   "t0": 35.2,
+   "t1": 37.8,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "l4",
+   "t0": 38.05,
+   "t1": 40.65,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "l5",
+   "t0": 40.9,
+   "t1": 43.5,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "l6",
+   "t0": 43.75,
+   "t1": 46.35,
+   "cap": "Contoh pustaka 4."
+  },
+  {
+   "id": "z",
+   "t0": 46.6,
+   "t1": 49.6,
+   "cap": "Stay curious, World!"
+  }
+ ]
+}

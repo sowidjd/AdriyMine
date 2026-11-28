@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 4</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'line-art');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 4: templat diagram (timbangan, venn, piramida, tabel, jam-24, tubuh, meteran, tangga) + efek + 6 latar baru (data contoh, bukan fakta).
+ADEGAN([
+  { pakai: 'timbangan', baris: 'a', kiri: { label: '1 kg kapas', ikon: 'awan', berat: 1 }, kanan: { label: '1 kg besi', objek: 'palu', berat: 1 }, judul: 'Mana yang *lebih berat?*', efek: { 'a+1.2': 'getar' } },
+  { pakai: 'venn', baris: 'b', kiri: { label: 'Kucing', item: ['mengeong', 'menjilat bulu'] }, kanan: { label: 'Anjing', item: ['menggonggong', 'diajak jalan'] }, tengah: ['berbulu', 'setia'], judul: 'Sama & *beda*', efek: { 'b+1.6': 'bintang' } },
+  { pakai: 'piramida', baris: 'c', tingkat: ['Gula', 'Lauk', 'Sayur & buah', 'Nasi & roti'], judul: 'Piramida *makanan*', efek: { 'c+2.8': 'konfeti' } },
+  { pakai: 'tabel', baris: 'd', kolom: ['', 'Air putih', 'Soda'], isi: [['Gula', '✗', '✓'], ['Bikin segar', '✓', '✓'], ['Sehat tiap hari', '✓', '✗']], sorot: 1, judul: 'Bandingkan', efek: { 'd+2.2': 'sorot' } },
+  { pakai: 'jam-24', baris: 'e', segmen: [{ dari: 22, sampai: 6, label: 'tidur' }, { dari: 7, sampai: 14, label: 'sekolah' }], jarum: 21, jalan: true, judul: 'Sehari *24 jam*', cuaca: 'hujan' },
+  { pakai: 'tubuh', baris: 'f', sorot: ['otak', 'perut'], label: ['otak', 'perut'], judul: 'Yang *bekerja* saat tidur', efek: { 'f+0.6': 'kilat' } },
+  { pakai: 'meteran', baris: 'g', nilai: 85, kiri: 'santai', kanan: 'stres', label: 'level *stres* begadang', judul: 'Stres-o-meter', efek: { 'g+0.2': ['ledakan', 'garis-cepat'] } },
+  { pakai: 'tangga', baris: 'h', langkah: ['tidur cukup', 'sarapan', 'olahraga', 'fokus'], tujuan: 'Nilai *naik!*', judul: 'Naik *pelan-pelan*', efek: { 'h+3.2': 'freeze' } },
+  ...['rumah-sakit', 'pasar', 'sawah', 'gunung', 'perpustakaan', 'kamar-mandi'].map((n, i) => ({ pakai: 'tanya', baris: 'l' + (i + 1), latar: n, judul: 'latar: *' + n + '*', adriy: 'happy', sfx: false, cuaca: n === 'gunung' ? 'salju' : undefined })),
+]);
+</script></body></html>
