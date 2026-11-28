@@ -26,7 +26,13 @@ LATAR = [('kelas|sekolah|ujian|guru', 'kelas'), ('kamar|kasur|tidur', 'kamar'), 
 SITUASI = [('kasur|rebahan|scroll|begadang', 'kasur-malam'), ('alarm|weker|bangun telat|kesiangan', 'alarm-pagi'), ('ujian|ulangan|kelas', 'kelas-ujian'), ('belanja online|checkout|keranjang|ongkir|diskon', 'belanja-online'),
   ('laptop|lembur|kerja', 'kerja-laptop'), ('makan|lapar|masak|nasi', 'makan'), ('macet|jalan raya|kendaraan|klakson', 'macet'), ('hujan|basah|payung', 'hujan'), ('olahraga|lari|jogging', 'olahraga'),
   ('tidur|ngantuk|mimpi', 'tidur'), ('belajar|tugas|pr\\b|baca buku', 'belajar'), ('sakit|demam|flu|pusing', 'sakit'), ('liburan|pantai|jalan-jalan', 'liburan'), ('kucing|anjing|peliharaan', 'peliharaan'),
-  ('nonton|televisi|tv\\b|film', 'nonton-tv'), ('lagu|musik|nyanyi', 'musik')]
+  ('nonton|televisi|tv\\b', 'nonton-tv'), ('lagu|musik|nyanyi', 'musik'), ('chat|pesan|balas', 'chat-malam'), ('notifikasi|notif', 'notif-banyak'), ('game|main hp', 'main-game'),
+  ('foto|selfie|kamera', 'foto-selfie'), ('menyelam|bawah laut|terumbu', 'menyelam'), ('kapal|perahu|lumba', 'pantai-kapal'), ('harimau|orangutan|hutan', 'hewan-hutan'), ('sapi|kambing|ternak', 'peternakan'),
+  ('galau|sedih|kesepian', 'galau-hujan'), ('teman|sahabat|ulang tahun', 'senang-teman'), ('malu|salah tingkah', 'malu-merah'), ('robot|\\bai\\b|kecerdasan buatan', 'robot-ai'),
+  ('lemot|sinyal|wifi|internet', 'internet-lemot'), ('deadline|tenggat|lembur', 'deadline'), ('telat sekolah|terlambat', 'telat-sekolah'), ('astronot|roket|antariksa', 'astronot'),
+  ('bintang|teleskop|langit malam', 'lihat-bintang'), ('motor|ojek', 'naik-motor'), ('kereta|stasiun|krl', 'naik-kereta'), ('pesawat|bandara|terbang', 'naik-pesawat'), ('museum|kuno|purba', 'museum'),
+  ('zaman dulu|sejarah|nenek moyang', 'zaman-dulu'), ('nabung|tabungan|celengan', 'nabung-uang'), ('jajan|warung|bakso|sate', 'jajan-warung'), ('masak|goreng|wajan', 'masak-dapur'),
+  ('dokter|periksa|klinik', 'periksa-dokter'), ('sepak bola|bola|pertandingan', 'olahraga-bola'), ('bioskop|film', 'nonton-bioskop'), ('kebun|tanaman|menanam', 'berkebun'), ('obeng|bengkel|perbaiki', 'bengkel-alat')]
 TRANS = ['geser-kiri', 'zoom', 'lingkaran', 'tirai', 'geser-atas', 'putar', 'larut']
 TUBUH = ['otak', 'mata', 'telinga', 'mulut', 'leher', 'jantung', 'paru', 'perut', 'usus', 'hati', 'ginjal', 'tangan', 'kaki', 'lutut', 'tulang', 'kulit']
 ANGKA_KATA = {'satu': 1, 'dua': 2, 'tiga': 3, 'empat': 4, 'lima': 5, 'enam': 6, 'tujuh': 7, 'delapan': 8, 'sembilan': 9, 'sepuluh': 10, 'sebelas': 11, 'dua belas': 12, 'dua puluh': 20, 'tiga puluh': 30, 'lima puluh': 50, 'seratus': 100, 'seribu': 1000}

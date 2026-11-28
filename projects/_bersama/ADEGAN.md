@@ -7,9 +7,9 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 |---|---|
 | `gaya.js` | **50 gaya**. Kertas/terang: `cukil-kayu`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga`, `papercut-senja/laut/hutan/permen`, `kolase-kraft/koran/kotak/garis`, `papan-tulis`, `infografis-terang`, `krayon`, `pastel`. Nuansa Indonesia: `batik`, `wayang`. Non-kertas: `neon`, `pixel`, `papan-kapur`, `clay`, `flat-cerah`, `retro-80an`, `blueprint`, `kaca`, `minimal-hitam`, `pop-art`, `noir`, `kartun`, `hologram`, `terminal`, `emas`, `gradien`, `stiker`, `vaporwave`, `es`, `tropis`, `microgame`, `flat-malam`, `peta-bintang`, `studio-gelap`, `kosmik`, `papercut-malam`, `dokumenter-arsip/modern`, `infografis-gelap`, `kinetik`. Daftar: `SEMUA_GAYA()` |
 | `ikon.js` | 67 ikon yang ikut gaya aktif |
-| `latar.js` | 20 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi |
+| `latar.js` | 26 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi, warung, stasiun, museum, bioskop, kebun, lapangan |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |
-| `adegan.js` | 47 templat adegan (termasuk 16 situasi siap pakai & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
+| `adegan.js` | 47 templat adegan (termasuk 46 situasi siap pakai & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -121,6 +121,22 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `nonton-tv` | televisi berdenyut, cahaya layar |
 | `musik` | gitar bergoyang, not musik |
 
+30 situasi tambahan (dikelompokkan per tema §1):
+
+| Tema | `jenis` |
+|---|---|
+| 📱 Digital | `chat-malam`, `notif-banyak`, `main-game`, `foto-selfie` |
+| 🌊 Laut | `menyelam`, `pantai-kapal` |
+| 🐾 Hewan & alam | `hewan-hutan`, `peternakan`, `berkebun` |
+| 😳 Perasaan | `galau-hujan`, `senang-teman`, `malu-merah` |
+| 🤖 Teknologi | `robot-ai`, `internet-lemot`, `bengkel-alat` |
+| ⏰ Waktu | `deadline`, `telat-sekolah` |
+| 🚀 Luar angkasa | `astronot`, `lihat-bintang` |
+| 🚆 Kendaraan & kota | `naik-motor`, `naik-kereta`, `naik-pesawat` |
+| 📜 Sejarah | `museum`, `zaman-dulu` |
+| 💸 Uang | `nabung-uang`, `jajan-warung` |
+| 🫀 Tubuh & sehari-hari | `masak-dapur`, `periksa-dokter`, `olahraga-bola`, `nonton-bioskop` |
+
 `rancang_adegan.py` otomatis memakai situasi, cahaya per bagian (§7), transisi per bagian, dan kamera di hook.
 
 **Adegan khas gaya skill.** Pustakanya dimuat otomatis, dan bisa dipakai dengan gaya apa pun:
@@ -142,7 +158,7 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 
 **Ikon** (`ikon.js`, 67): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah, mobil, pesawat, sepeda, sekolah, tas, pensil, laptop, jam-pasir, kunci, hadiah, piala, medali, bendera, lokasi, kompas, telinga, gigi, tulang, virus, pil, apel, mangkuk, kopi, hujan, gunung, daun, bunga, ikan, wifi, musik, tidur. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
 
-Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), `-4/` (diagram, efek, latar baru), dan `-5/` (16 situasi + pustaka animasi). Data contoh, bukan fakta.
+Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), `-4/` (diagram, efek, latar baru), `-5/` (16 situasi + pustaka animasi), dan `-6/` (30 situasi tambahan + 6 latar). Data contoh, bukan fakta.
 
 **Ciri khas gaya skill** (bukit kertas papercut, tangan menggambar whiteboard, Ken Burns dokumenter, grafik infografis, kata bergerak kinetik) dipakai lewat adegan `kustom` dengan fungsi pustakanya (`PC`, `MM`, `WB`, `DOK`, `IG`, `KT`, lihat SKILL.md masing-masing). Templat biasa memberi latar, tekstur, garis, dan transisi gaya itu.
 

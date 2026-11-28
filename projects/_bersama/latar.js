@@ -60,6 +60,23 @@ const LATAR = {};
         S(rr(80 + i * 58, 260 + r * 230 - h, w, h, 3), ['#B33A3A', '#3E7CB1', '#3BA36B', '#E3A33B', '#7A4FC2'][(i + r) % 5], 10010 + r * 16 + i, { lw: 2 }); } } lantai(1480, '#A88560'); },
     'kamar-mandi'(t) { dinding('#E8F4F6'); for (let y = 160; y < 1480; y += 90) L([[0, y], [W, y]], 2, '#C7DDE2', 10100 + y, .8); for (let x = 0; x < W; x += 90) L([[x, 0], [x, 1480]], 2, '#C7DDE2', 10200 + x, .8);
       S(rr(640, 300, 300, 380, 30), '#DDEFF5', 10300, { lw: 6 }); S(rr(600, 860, 380, 60, 10), '#FFFFFF', 10301); S(ell(790, 960, 170, 70, 30), '#FFFFFF', 10302); S(rr(60, 1000, 420, 240, 40), '#FFFFFF', 10303); lantai(1480, '#BCD5DB'); },
+    warung(t) { dinding('#F4E3C3'); for (let j = 0; j < 9; j++) S([[j * 125 - 10, 240], [j * 125 + 115, 240], [j * 125 + 100, 330], [j * 125 + 5, 330]], j % 2 ? '#FFFFFF' : '#2F8F5B', 10400 + j, { lw: 3 });
+      S(rr(60, 900, 960, 40, 6), '#8C6A48', 10410); S(kotak(60, 940, 960, 300), '#C99A69', 10411); for (let r = 0; r < 2; r++) for (let k = 0; k < 7; k++) S(rr(110 + k * 130, 420 + r * 200, 90, 140, 8), ['#E0605A', '#F2C94C', '#5B8FC7', '#6DBE8A'][(k + r) % 4], 10420 + r * 7 + k, { lw: 3 });
+      S(rr(120, 820, 150, 80, 10), '#F2DDB0', 10440); S(rr(760, 800, 120, 100, 50), '#E9F3FB', 10441); lantai(1480, '#B08C62'); },
+    stasiun(t) { dinding('#E6E9EE'); S(kotak(-20, 200, W + 40, 60), '#3E5C76', 10450); for (let x = 60; x < W; x += 240) L([[x, 260], [x, 1180]], 14, '#7A8FA6', 10451 + x);
+      const kx = 1200 - ((t * 260) % 2600); S(rr(kx, 640, 1100, 420, 40), '#E9EEF5', 10470); S(kotak(kx, 860, 1100, 60), '#D2463C', 10471, { lw: 3 }); for (let k = 0; k < 6; k++) S(rr(kx + 60 + k * 170, 690, 120, 120, 12), '#9CC8EC', 10472 + k, { lw: 3 });
+      S(kotak(-20, 1180, W + 40, 60), '#F2C94C', 10480); lantai(1240, '#9AA3AD'); },
+    museum(t) { dinding('#EFE7DA'); for (const x of [80, 920]) { S(rr(x, 260, 80, 1100, 6), '#E4D8C4', 10490 + x); S(rr(x - 20, 240, 120, 40, 6), '#D6C7AE', 10491 + x); }
+      S(rr(300, 300, 480, 340, 6), '#C9A35B', 10495, { lw: 8 }); S(rr(330, 330, 420, 280, 2), '#6E8B9C', 10496); S([[360, 580], [470, 420], [560, 520], [640, 450], [720, 580]], '#4E6B5A', 10497, { lw: 2 });
+      S(rr(420, 1000, 240, 260, 6), '#FFFFFF', 10498); S(ell(540, 960, 70, 50, 24), '#B5532B', 10499); lantai(1480, '#C2A27E'); },
+    bioskop(t) { ctx.fillStyle = '#1A1220'; ctx.fillRect(0, 0, W, H); const k = .7 + .3 * Math.sin(t * 5); S(rr(80, 220, 920, 520, 10), '#C8DCFF', 10500, { lw: 6 });
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(540, 1500, 540, 740); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(180,210,255,${.18 * k})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(480, 1500); ctx.lineTo(80, 740); ctx.lineTo(1000, 740); ctx.lineTo(600, 1500); ctx.fill(); ctx.restore();
+      for (let r = 0; r < 3; r++) for (let k2 = 0; k2 < 6; k2++) S(rr(60 + k2 * 165, 1180 + r * 140, 140, 120, 20), '#8E2B3A', 10510 + r * 6 + k2, { lw: 3 }); },
+    kebun(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#BFE6F7'); g.addColorStop(1, '#EAF7EA'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); awan(300, 280, 1, 10530);
+      lantai(1100, '#8BBF6B'); for (let k = 0; k < 4; k++) { const y = 1150 + k * 120; S(rr(-20, y, W + 40, 60, 20), '#9C7A4F', 10540 + k); for (let x = 60 + (k % 2) * 60; x < W; x += 130) { S(ell(x, y - 10, 34, 40, 16), '#5FA857', 10550 + k * 10 + x); if ((x + k) % 3 === 0) S(ell(x + 10, y - 30, 14, 14, 12), '#E0605A', 10560 + k * 10 + x); } } },
+    lapangan(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9FD3F7'); g.addColorStop(1, '#E9F6FD'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); S(ell(860, 260, 80, 80, 30), '#FFD86B', 10600);
+      S(kotak(-20, 900, W + 40, H), '#6DB25A', 10601); for (let k = 0; k < 6; k++) S(kotak(-20, 900 + k * 180, W + 40, 90), '#7DC066', 10602 + k, { line: false });
+      L([[540, 900], [540, H]], 8, '#FFFFFF', 10610, .9); L(ell(540, 1300, 160, 90, 40).concat([[700, 1300]]), 8, '#FFFFFF', 10611, .9); for (const x of [120, 960]) { L([[x - 60, 1000], [x - 60, 820], [x + 60, 820], [x + 60, 1000]], 10, '#FFFFFF', 10620 + x); } },
   });
 }
 const LATAR_GELAP = ['angkasa', 'malam', 'panggung', 'bawah-laut'];

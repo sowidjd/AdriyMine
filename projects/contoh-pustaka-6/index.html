@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 6</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'kartun');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 6: 30 situasi tambahan (semua tema §1) + 6 latar baru. Coba gaya lain: render.mjs ... --gaya=neon
+const JENIS = ['chat-malam', 'notif-banyak', 'main-game', 'foto-selfie', 'menyelam', 'pantai-kapal', 'hewan-hutan', 'peternakan', 'galau-hujan', 'senang-teman', 'malu-merah', 'robot-ai', 'internet-lemot', 'deadline', 'telat-sekolah',
+  'astronot', 'lihat-bintang', 'naik-motor', 'naik-kereta', 'naik-pesawat', 'museum', 'zaman-dulu', 'nabung-uang', 'jajan-warung', 'masak-dapur', 'periksa-dokter', 'olahraga-bola', 'nonton-bioskop', 'berkebun', 'bengkel-alat'];
+ADEGAN([
+  ...JENIS.map((j, i) => ({ pakai: 'situasi', jenis: j, baris: 's' + (i + 1), judul: '*' + j + '*', sfx: false })),
+  ...['warung', 'stasiun', 'museum', 'bioskop', 'kebun', 'lapangan'].map((n, i) => ({ pakai: 'tanya', baris: 'l' + (i + 1), latar: n, judul: 'latar: *' + n + '*', adriy: 'happy', sfx: false })),
+]);
+</script></body></html>
