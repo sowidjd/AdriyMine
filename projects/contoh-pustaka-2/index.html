@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 2</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'line-art');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+ADEGAN([
+  { pakai: 'chat', baris: 'a', nama: 'Rina', pesan: [{ teks: 'Kamu belum tidur?' }, { dari: 'kanan', teks: 'Belum, scroll dulu 😅' }, { teks: 'Udah jam 2 lho!' }], judul: 'Jam *2 pagi*...' },
+  { pakai: 'notif', baris: 'b', jam: '02.13', notif: [{ app: 'Game', teks: 'Energi penuh! Main lagi?', ikon: 'petir' }, { app: 'Video', teks: '5 video baru untukmu', ikon: 'kamera' }, { app: 'Chat', teks: '12 pesan belum dibaca', ikon: 'bicara' }] },
+  { pakai: 'sebab', baris: 'c', rantai: [{ teks: 'Begadang', ikon: 'bulan' }, { teks: 'Kurang tidur', ikon: 'tidur' }, { teks: 'Susah fokus', ikon: 'otak' }, { teks: '*Nilai turun*', ikon: 'buku' }], judul: 'Efek *domino*' },
+  { pakai: 'proses', baris: 'd', langkah: [{ teks: 'Begadang', ikon: 'bulan' }, { teks: 'Ngantuk', ikon: 'tidur' }, { teks: 'Kopi', ikon: 'kopi' }, { teks: 'Susah tidur', ikon: 'mata' }], judul: 'Lingkaran *setan*' },
+  { pakai: 'peringkat', baris: 'e', item: [{ teks: 'Main HP di kasur', ikon: 'hp' }, { teks: 'Kopi sore', ikon: 'kopi' }, { teks: 'Tidur siang kelamaan', ikon: 'tidur' }], judul: 'Top 3 *biang begadang*' },
+  { pakai: 'sebelum-sesudah', baris: 'f', sebelum: { teks: 'Tidur jam 02.00', ikon: 'bulan' }, sesudah: { teks: 'Tidur jam 22.00', ikon: 'matahari' }, pada: 1.6 },
+  { pakai: 'grafik', baris: 'g', data: [{ label: 'Anak', nilai: 10 }, { label: 'Remaja', nilai: 9 }, { label: 'Dewasa', nilai: 8 }], satuan: ' jam', sorot: 1, judul: 'Butuh tidur *berapa jam?*' },
+  { pakai: 'kutipan', baris: 'h', teks: 'Tidur di jam yang *sama* setiap hari lebih penting dari tidur panjang sesekali.', sumber: 'contoh kutipan' },
+  { pakai: 'checklist', baris: 'i', item: ['HP di luar kamar', 'Lampu redup', { teks: 'Kopi jam 9 malam', silang: true }, 'Tidur jam sama'], judul: 'Cek *malam ini*' },
+  { pakai: 'skala', baris: 'j', item: [{ label: 'Dewasa', nilai: 8, ikon: 'otak' }, { label: 'Remaja', nilai: 9.5, ikon: 'otak' }, { label: 'Bayi', nilai: 15, ikon: 'otak' }], judul: 'Butuh tidur *berbeda*' },
+  { pakai: 'hitung-mundur', baris: 'k', dari: 3, akhir: 'TIDUR!', pada: .4 },
+  { pakai: 'kata-kunci', baris: 'l', teks: 'KONSISTEN', sub: 'itu *kuncinya*' },
+  { pakai: 'mitos-fakta', baris: 'm', mitos: 'Tidur siang lama = ganti tidur malam', fakta: 'Belum tentu, ritme tubuh bisa kacau', pada: 1.6 },
+  { pakai: 'pro-kontra', baris: 'n', pro: ['Badan segar', 'Fokus naik'], kontra: ['Malam susah tidur', 'Pusing kalau kelamaan'], judulPro: 'Tidur siang', judulKontra: 'Kelamaan', judul: 'Untung & *rugi*' },
+  { pakai: 'zoom', baris: 'o', ikon: 'otak', label: 'otak *membersihkan diri* saat tidur', judul: 'Lihat lebih *dekat*' },
+  { pakai: 'diorama', baris: 'p', palet: 'malam', isi: 'kota', teks: 'MALAM' },
+  { pakai: 'papan', baris: 'q', isi: ['Kunci tidur nyenyak', { gambar: 'lampu', warna: 'oranye' }, 'jam tidur tetap', { gambar: 'centang', warna: 'hijau' }] },
+  { pakai: 'arsip', baris: 'r', tahun: 1964, tempat: 'San Diego, AS', nama: 'Randy Gardner', peran: 'pelajar SMA', ikon: 'jam' },
+  { pakai: 'donat', baris: 's', data: [{ label: 'Ringan', nilai: 50 }, { label: 'Dalam', nilai: 25 }, { label: 'REM', nilai: 25 }], tengah: '50%', sub: 'tidur ringan', judul: 'Isi waktu *tidurmu*', sumber: 'data contoh' },
+  { pakai: 'piktogram', baris: 't', total: 10, isi: 3, label: '3 dari 10 remaja', judul: 'Kurang *tidur*', sumber: 'data contoh' },
+  { pakai: 'kinetik', baris: 'u' },
+  { pakai: 'kolase', baris: 'v', guntingan: ['TIDAK TIDUR', '11 HARI?!'], kliping: 'REKOR LAMA', cap: 'NYATA!', capPada: 1.6 },
+]);
+</script></body></html>

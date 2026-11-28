@@ -6,8 +6,8 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | File | Isi |
 |---|---|
 | `gaya.js` | **26 gaya**: dari video lama `cukil-kayu`, `microgame`, `flat-malam`, `peta-bintang`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga`, `studio-gelap`, `kosmik`; dari skill `papercut-senja/laut/hutan/permen/malam`, `kolase-kraft/koran/kotak/garis`, `papan-tulis`, `dokumenter-arsip/modern`, `infografis-gelap/terang`, `kinetik` (pustaka skill dimuat otomatis). Daftar: `SEMUA_GAYA()` |
-| `ikon.js` | 37 ikon yang ikut gaya aktif |
-| `adegan.js` | 14 templat adegan + SFX otomatis |
+| `ikon.js` | 67 ikon yang ikut gaya aktif |
+| `adegan.js` | 35 templat adegan (termasuk 7 adegan khas gaya skill) + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -60,10 +60,42 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `gambar` | PNG (aset hewan/benda) | `src: 'projects/karakter/aset/objek/…png'`, `lebar`, `label`, `y` |
 | `pilihan` | CTA: pilih di komentar | `pilihan: [...]`, `ajakan`, `ajakanPada` |
 | `nama-akun` | stempel channel + Adriy gembira + sting §10 | `pada` |
+| `chat` | percakapan di HP | `nama`, `pesan: [{dari: 'kiri'/'kanan', teks, pada}]` |
+| `notif` | notifikasi menumpuk di layar kunci | `jam`, `notif: [{app, teks, ikon, pada}]` |
+| `sebab` | rantai sebab-akibat ke bawah (≤4) | `rantai: ['a', {teks, ikon, pada}]` |
+| `proses` | siklus melingkar dengan panah | `langkah: [...]` (3–6), `tengah` |
+| `peringkat` | top-N, dibuka dari juara terakhir | `item: [#1, #2, …]` (`{teks, ikon}`) |
+| `sebelum-sesudah` | perubahan atas → bawah | `sebelum`/`sesudah: {judul, teks, ikon, warna}`, `pada` |
+| `grafik` | grafik batang sederhana | `data: [{label, nilai, warna}]`, `satuan`, `sorot`, `desimal` |
+| `kutipan` | kartu kutipan | `teks`, `sumber` (wajib untuk kutipan nyata) |
+| `checklist` | kotak centang terisi berurutan | `item: ['a', {teks, silang: true}]` |
+| `skala` | perbandingan ukuran (lingkaran) | `item: [{label, nilai, ikon, warna}]` |
+| `hitung-mundur` | 3, 2, 1 besar | `dari`, `akhir`, `jeda` |
+| `kata-kunci` | satu kata/frasa raksasa | `teks`, `sub`, `warna` |
+| `mitos-fakta` | mitos dicoret, fakta muncul | `mitos`, `fakta`, `pada` |
+| `pro-kontra` | dua kolom ✓ / ✗ | `pro: [...]`, `kontra: [...]`, `judulPro`, `judulKontra` |
+| `zoom` | kaca pembesar memperbesar ikon/gambar | `ikon` atau `src`, `label` |
+
+**Adegan khas gaya skill.** Pustakanya dimuat otomatis, dan bisa dipakai dengan gaya apa pun:
+
+| `pakai` | Dari skill | Kolom |
+|---|---|---|
+| `diorama` | papercut: pemandangan kertas berlapis naik | `palet: senja/laut/hutan/malam/permen`, `isi: bukit/kota/ombak/gunung`, `teks` |
+| `papan` | whiteboard: ditulis & digambar tangan | `isi: ['teks', {gambar: lampu/orang/grafik/centang/bintang/panah, warna}]`, `laju` |
+| `arsip` | dokumenter: film lama, Ken Burns, kartu tanggal, lower third | `tahun`, `tempat`, `nama`, `peran`, `src` atau `ikon`, `label` |
+| `donat` | infografis: donat | `data: [{label, nilai}]`, `tengah`, `sub`, `sumber` |
+| `piktogram` | infografis: "3 dari 10 orang" | `total`, `isi`, `label`, `sumber` |
+| `kinetik` | kinetic typography: kata narasi muncul ikut suara (caption disembunyikan) | `mode: ganti/tumpuk` |
+| `kolase` | mixed media: huruf guntingan, kliping, cap | `guntingan: ['BARIS 1', …]`, `kliping`, `cap`, `capPada` |
+
+| `pakai` | Untuk | Kolom khusus |
+|---|---|---|
 | `kustom` | adegan khusus yang tidak ada templatnya | `gambar(t, a, sp)` berisi kode Canvas biasa |
 | `akhir` | kartu "Stay Curious, World!" (otomatis ditambahkan untuk kalimat `z`) | |
 
-**Ikon** (`ikon.js`): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
+**Ikon** (`ikon.js`, 67): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah, mobil, pesawat, sepeda, sekolah, tas, pensil, laptop, jam-pasir, kunci, hadiah, piala, medali, bendera, lokasi, kompas, telinga, gigi, tulang, virus, pil, apel, mangkuk, kopi, hujan, gunung, daun, bunga, ikan, wifi, musik, tidur. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
+
+Contoh semua templat tambahan: `projects/contoh-pustaka-2/` (data contoh, bukan fakta).
 
 **Ciri khas gaya skill** (bukit kertas papercut, tangan menggambar whiteboard, Ken Burns dokumenter, grafik infografis, kata bergerak kinetik) dipakai lewat adegan `kustom` dengan fungsi pustakanya (`PC`, `MM`, `WB`, `DOK`, `IG`, `KT`, lihat SKILL.md masing-masing). Templat biasa memberi latar, tekstur, garis, dan transisi gaya itu.
 
