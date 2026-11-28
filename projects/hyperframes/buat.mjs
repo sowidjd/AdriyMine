@@ -5,7 +5,7 @@
 //   cd projects/gagak/hf && npx hyperframes@0.9.104 lint      (lalu: preview / render, lihat README.md)
 //
 // Animasi tetap ditulis seperti biasa di projects/<nama>/index.html; hf/ bisa dibuat ulang kapan saja.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync, readdirSync, symlinkSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,6 +30,13 @@ copyFileSync(resolve(ROOT, 'hyperframes/lib/gsap.min.js'), resolve(out, 'gsap.mi
 // pustaka bersama lain yang dipakai video (three.js, anatomi3d.js, kosmik3d.js, …) ikut disalin
 for (const [, f] of html.matchAll(/<script src="\.\.\/_bersama\/([^"]+)"><\/script>/g)) if (f !== 'dasar.js') {
   mkdirSync(dirname(resolve(out, 'lib', f)), { recursive: true }); copyFileSync(resolve(ROOT, '_bersama', f), resolve(out, 'lib', f)); }
+// tokoh orang ADRIY (tokoh.js): gambar pose dari projects/karakter/aset, ditautkan (bukan disalin, ±460 MB) sebagai hf/aset
+if (existsSync(resolve(out, 'lib', 'tokoh.js'))) {
+  const aset = resolve(ROOT, 'karakter/aset');
+  if (!existsSync(aset)) console.error('⚠ aset tokoh belum ada: jalankan bash projects/karakter/ambil_aset.sh');
+  symlinkSync(aset, resolve(out, 'aset'));
+  const tk = resolve(out, 'lib', 'tokoh.js'); writeFileSync(tk, readFileSync(tk, 'utf8').replace("window.TOKOH_DASAR || '../karakter/aset/'", "'aset/'"));
+}
 for (const f of readdirSync(resolve(ROOT, '_bersama/fonts'))) copyFileSync(resolve(ROOT, '_bersama/fonts', f), resolve(out, 'fonts', f));
 
 // suara: audio campuran (narasi + musik + efek) dari audio.py, kalau sudah ada

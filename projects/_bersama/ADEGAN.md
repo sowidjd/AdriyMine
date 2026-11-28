@@ -8,12 +8,13 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `gaya.js` | 9 gaya siap pakai: `cukil-kayu`, `microgame`, `flat-malam`, `peta-bintang`, `sketchbook`, `cat-air`, `line-art`, `papan-gabus`, `manga` (+ `papercut` bila `papercut.js` dimuat) |
 | `ikon.js` | 37 ikon yang ikut gaya aktif |
 | `adegan.js` | 14 templat adegan + SFX otomatis |
+| `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
 ## Alur video baru
 
 1. Siapkan naskah dan narasi seperti biasa (aturan.md, pustaka suara §17), sampai ada `timeline.json` (id kalimat `h1`, `m1`, …, `a1` nama channel, `z` penutup).
-2. Salin `projects/contoh-pustaka/index.html` ke `projects/<nama>/`, pilih gaya (§9, tidak boleh sama dengan video sebelumnya), lalu tulis `ADEGAN([...])`.
+2. Salin `projects/contoh-pustaka/index.html` ke `projects/<nama>/`, pilih gaya (§9, tidak boleh sama dengan video sebelumnya) dan outfit ADRIY sesuai topik (§15), lalu tulis `ADEGAN([...])`. Aset tokoh harus sudah diambil (`bash projects/karakter/ambil_aset.sh`).
 3. Cek: `node projects/_bersama/render.mjs projects/<nama> --lembar`. Hasilnya **1 gambar** berisi satu cuplikan per adegan. Lihat gambar ini, bukan banyak still terpisah.
    - Mau mencoba gaya lain tanpa mengubah file? Tambahkan `--gaya=manga` (halaman harus membaca `?gaya=` seperti di contoh).
 4. Uji gerak: `… --cepat` (540p, ±15 s untuk video 50 s). Hasilnya `uji.mp4`.
@@ -33,7 +34,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `sfx` | `false` = matikan SFX otomatis. Atau tambahan `[['h3+0.2', 'saya:tubuh_detak_jantung.wav', .8]]` (nama dari `projects/sfx/ANDALAN.md`) |
 | `fokus` | `[x, y]` titik zoom kamera |
 
-**Muka Adriy:** `neutral`, `curious`, `happy`, `laugh`, `worried`, `sad`, `surprised`, `shock`, `sleepy`, `squint`, `star`.
+**Muka Adriy:** `neutral`, `curious`, `happy`, `laugh`, `worried`, `sad`, `surprised`, `shock`, `sleepy`, `squint`, `star`. Untuk tokoh orang, muka diubah jadi pose (kaget→kaget, curious→pikir, worried→tanya, happy→senang, laugh→rayakan), atau tulis **nama pose langsung**: `netral`, `sapa`, `jelaskan`, `tunjuk`, `angkat`, `jalan`, `kaget`, `pikir`, `pegang`, `sentuh`, `lihat`, `ajak`, `senang`, `tanya`, `banding`, `rayakan`, `simpulkan`, `tunjukkan`. Tiap templat punya pose bawaan (daftar→tunjuk, banding→banding, pilihan→ajak, …).
 **Tanda di belakang muka:** `!`, `?`, `idea`, `*` (kilau), `~` (not musik), `;` (keringat), `<3`, `z`.
 Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (opsi `clawd()` di `dasar.js`).
 

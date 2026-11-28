@@ -347,17 +347,32 @@ Model suara bukan model khusus bahasa Indonesia, jadi beberapa tulisan salah dib
 - Kalimat maksimal **± 12 kata**. Kalimat panjang dipecah dua.
 - Setiap kalimat punya **kata kunci** yang wajib terdengar jelas (dicek otomatis dengan Whisper). Kalau gagal 4 kali, **ganti katanya**, jangan dipaksakan.
 
-## 15. Tokoh: ADRIY (burung hantu Arfiy World)
+## 15. Tokoh: ADRIY (orang, menggantikan burung hantu)
 
-Mulai sekarang semua video memakai tokoh sendiri: **Adriy**, burung hantu kecil yang penasaran (dipilih pemilik). Tokoh lama (Clawd) **tidak dipakai lagi**: ia maskot milik perusahaan lain, sedangkan Adriy milik Arfiy World.
+Mulai sekarang tokoh video adalah **ADRIY versi orang** (keputusan pemilik). Burung hantu Adriy **tidak dipakai lagi** untuk video baru. Video lama tetap seperti adanya.
 
-- **Lembar karakter resmi:** `projects/karakter/adriy-lembar-karakter.png` (sumber: `adriy.html`). Fungsi gambar: `adriy()` di `projects/_bersama/dasar.js` (nama lama `clawd()` masih jalan).
-- **Ciri wajib (tidak boleh diubah):** kacamata bulat besar, syal merah dengan ekor di kanan, jambul telinga, perut krem, paruh & kaki oranye.
-- **Warna tetap:** badan `#A9714B`, sayap `#8A5A3C`, perut `#F1DCC0`, paruh/kaki `#F2A23B`, syal `#D9534F`. Gaya animasi hanya mengubah cara goresan (tinta manga, cat air, pensil), bukan bentuk & warna.
-- **Ekspresi lewat mata di balik kacamata** (senang, ketawa, penasaran, kaget, bingung, sedih, kesal, ngantuk, takjub) + tanda bergambar (!, ?, keringat, awan, lampu ide).
-- **Gerak:** sayap = tangan (melambai, menunjuk); berkedip & bernapas otomatis.
-- **Lencana Arfiy World** memakai wajah Adriy (kacamata + paruh + syal).
-- Tokoh pendamping (teman, orang lain) boleh beda warna, tapi tidak boleh memakai kacamata bulat + syal merah (itu ciri khas Adriy).
+- **Aset:** `bash projects/karakter/ambil_aset.sh` → `projects/karakter/aset/<outfit>/pose/` (PNG transparan, dari repo privat `sowidjd/adriy-aset-karakter`).
+- **Cara pakai di video:** muat `tokoh_peta.js` + `tokoh.js` setelah `dasar.js`. Setelah itu `adriy()`/`clawd()` otomatis menggambar orang ADRIY. Contohnya ada di `projects/contoh-pustaka/index.html`, panduannya di `projects/_bersama/ADEGAN.md`.
+- **Outfit sesuai topik** (`pakaiTokoh('…')`):
+
+  | Outfit | Topik |
+  |---|---|
+  | `santai` | bawaan, masalah sehari-hari |
+  | `lab` | sains, tubuh, kesehatan, kimia |
+  | `angkasa` | luar angkasa |
+  | `penyelam` | laut |
+  | `arkeolog` | sejarah, penemuan |
+  | `formal` | uang, ekonomi, bisnis, berita |
+  | `travel` | tempat, negara, perjalanan |
+
+- **18 pose:** netral, sapa, jelaskan, tunjuk, angkat, jalan, kaget, pikir, pegang, sentuh, lihat, ajak, senang, tanya, banding, rayakan, simpulkan, tunjukkan.
+  - Ekspresi dipetakan otomatis: kaget→kaget, senang→senang, penasaran→pikir, bingung/khawatir→tanya, ide→simpulkan.
+  - Pose juga bisa dipilih langsung.
+- **Jangan dicerminkan** (ada tulisan ADRIY di baju), jangan diubah wajah/warnanya, dan jangan dibuat ulang dengan AI. Pakai gambar aset apa adanya. Garis tepi putih ala stiker dari `tokoh.js` membuatnya menyatu dengan gaya apa pun.
+- **Ekspresi lewat pose** + tanda bergambar (!, ?, keringat, lampu ide) di samping kepala, dan "take" (badan memantul) saat pose berganti.
+- **Lencana Arfiy World** memakai wajah ADRIY (otomatis dari `tokoh.js`).
+- **Privasi:** gambar aset dan hasil render yang memperlihatkan wajah (`lembar*.jpg`, `still_*.jpg`, `*.mp4`) **tidak masuk git** AdriyMine (repo publik). Video final diunggah pemilik ke TikTok.
+- Tokoh pendamping (teman, orang lain) boleh ada, tapi tidak boleh memakai baju bertulisan ADRIY.
 - Nama "Adriy" tidak perlu disebut di narasi; penyebutan nama akun tetap mengikuti §10.
 
 ## 16. Variasi antarvideo: hook, nama channel, dan CTA tidak boleh itu-itu terus (dari pemilik)

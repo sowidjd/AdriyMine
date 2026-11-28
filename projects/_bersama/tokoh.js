@@ -1,0 +1,48 @@
+// TOKOH ORANG ADRIY (pengganti burung hantu). Muat SETELAH dasar.js dan tokoh_peta.js:
+//   <script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script>
+// Setelah dimuat, adriy()/clawd() menggambar orang ADRIY dari aset PNG (projects/karakter/aset, ambil: bash projects/karakter/ambil_aset.sh).
+// Outfit: pakaiTokoh('lab') → santai (bawaan), travel, arkeolog, formal, angkasa, penyelam, lab.
+// Pose dipilih dari muka (kaget, senang, …) atau langsung: adriy(x, y, u, { pose: 'jelaskan' }).
+// Pose: netral sapa jelaskan tunjuk angkat jalan kaget pikir pegang sentuh lihat ajak senang tanya banding rayakan simpulkan tunjukkan
+// Tinggi tokoh = u × 30 px (u 18 ≈ 540 px). Gambar TIDAK pernah dicerminkan (ada tulisan ADRIY di baju).
+const TOKOH_ORANG = {
+  outfit: 'santai', dasar: window.TOKOH_DASAR || '../karakter/aset/', img: {}, siluet: {}, siap: false,
+  MUKA: { neutral: 'netral', curious: 'pikir', happy: 'senang', laugh: 'rayakan', worried: 'tanya', sad: 'tanya', surprised: 'kaget', shock: 'kaget',
+    sleepy: 'netral', squint: 'pikir', star: 'rayakan', angry: 'tanya' },
+  TANDA: { '?': 'tanya', idea: 'simpulkan', '!': 'kaget', sparkle: 'senang', heart: 'senang' },
+  peta() { const p = TOKOH_PETA[this.outfit]; if (!p) throw new Error('outfit tidak ada: ' + this.outfit + '. Pilihan: ' + Object.keys(TOKOH_PETA).join(', ')); return p; },
+  async muat() {
+    const P = this.peta(), daftar = [...Object.values(P.penuh).map(v => v[0]), ...Object.values(P.penuh.jalan || []), ...(P.dekat.netral || P.dekat.sapa || Object.values(P.dekat)[0] || []).slice(0, 1)];
+    const gagal = [];
+    await Promise.all(daftar.map(([f]) => this.img[f] ? null : new Promise(r => { const im = new Image(); im.onload = () => { this.img[f] = im; this.siluet[f] = this._siluet(im); r(); }; im.onerror = () => { gagal.push(f); r(); }; im.src = this.dasar + f; })));
+    if (gagal.length) throw new Error(`Aset tokoh ADRIY tidak ditemukan (${gagal.length} file, mis. ${this.dasar + gagal[0]}). Jalankan: bash projects/karakter/ambil_aset.sh`);
+    this.siap = true;
+  },
+  _siluet(im) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d'); q.drawImage(im, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#FFFFFF'; q.fillRect(0, 0, c.width, c.height); return c; },
+  pilihPose(o) {
+    if (o.pose) return o.pose; const F = o.face || 'neutral';
+    if (o.arms && o.arms[1] > 1.2) return F === 'happy' || F === 'laugh' ? 'rayakan' : 'angkat';
+    if (o.mark && this.TANDA[o.mark] && !['surprised', 'shock', 'happy', 'laugh'].includes(F)) return this.TANDA[o.mark];
+    return this.MUKA[F] || 'netral';
+  },
+  // gambar badan penuh; (x, y) = titik kaki
+  gambar(x, y, u, o = {}) {
+    const P = this.peta().penuh, nama = this.pilihPose(o), var_ = P[nama] || P.netral || Object.values(P)[0];
+    const [f, w, h, rowH] = nama === 'jalan' ? var_[Math.floor(T * 6) % var_.length] : var_[0], im = this.img[f]; if (!im) return;
+    const tinggi = u * 30, s = tinggi / rowH, dw = w * s, dh = h * s, sq = o.sq || 0, napas = 1 + .008 * Math.sin(T * 2.6 + x * .01);
+    ctx.save(); ctx.translate(x, y + (o.dy || 0) * u);
+    ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.beginPath(); ctx.ellipse(0, 0, dw * .42, tinggi * .025, 0, 0, TAU); ctx.fill();   // bayangan kaki
+    ctx.scale(1 + sq * .35, (1 - sq * .45) * napas);
+    const sil = this.siluet[f], t = Math.max(4, tinggi * .009);   // garis tepi putih ala stiker: menyatukan foto dengan gaya apa pun
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = tinggi * .02; ctx.shadowOffsetY = tinggi * .008;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ctx.drawImage(sil, -dw / 2 + Math.cos(a) * t, -dh + Math.sin(a) * t, dw, dh); } ctx.restore();
+    ctx.drawImage(im, -dw / 2, -dh, dw, dh); ctx.restore();
+    if (o.mark) mark(o.mark, x + (x < 540 ? -1 : 1) * tinggi * .2, y - tinggi * .93 + (o.dy || 0) * u, u * 1.5, o.markAge ?? 1);
+  },
+  // wajah dalam lingkaran (untuk lencana nama channel)
+  wajah(cx, cy, r) { const P = this.peta().dekat, v = (P.netral || P.sapa || Object.values(P)[0])[0], im = v && this.img[v[0]]; if (!im) return false;
+    const s = (r * 2.3) / im.width; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.clip();
+    ctx.drawImage(im, cx - im.width * s * .5, cy - im.height * s * .3, im.width * s, im.height * s); ctx.restore(); return true; },
+};
+function pakaiTokoh(outfit) { TOKOH_ORANG.outfit = outfit; TOKOH_ORANG.peta(); }
+window.ready = window.ready.then(() => TOKOH_ORANG.muat()).then(() => true);

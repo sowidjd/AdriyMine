@@ -1,3 +1,9 @@
 
 # HyperFrames: hasil buat.mjs (dibuat ulang kapan saja)
 projects/*/hf/
+
+# hasil render berisi wajah tokoh orang ADRIY: jangan masuk repo publik (aturan §15)
+projects/*/lembar*.jpg
+projects/*/still_*.jpg
+projects/*/*.mp4
+projects/*/.render/

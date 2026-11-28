@@ -1,9 +1,9 @@
 # AdriyMine
 
-Proyek video konten TikTok edukasi (akun **Arfiy World**, tokoh **Adriy**, burung hantu berkacamata & bersyal merah, lihat `projects/karakter/` dan aturan.md §15; narasi suara pemilik akun, bahasa Indonesia santai).
+Proyek video konten TikTok edukasi (akun **Arfiy World**, tokoh **ADRIY versi orang** (menggantikan burung hantu; gambar dari aset, `projects/_bersama/tokoh.js`, aturan.md §15); narasi suara pemilik akun, bahasa Indonesia santai).
 
 - **Sebelum membuat konten apa pun, baca dan ikuti `aturan.md`.** Setelah video jadi, cek dengan checklist di sana dan tambahkan baris ke tabel Riwayat.
-- Aset tokoh orang ADRIY (8 outfit, ±600 pose), hewan darat/laut & benda: `bash projects/karakter/ambil_aset.sh` → `projects/karakter/aset/` (dari repo sowidjd/Adriy-aset-karakter, tidak masuk git). Peta pose: `aset/<outfit>/peta.json`, katalog hewan/benda: `aset/objek/katalog.json`.
+- Aset tokoh orang ADRIY (8 outfit, ±600 pose; **wajib untuk video baru**, muat `tokoh_peta.js` + `tokoh.js`), hewan darat/laut & benda: `bash projects/karakter/ambil_aset.sh` → `projects/karakter/aset/` (dari repo sowidjd/Adriy-aset-karakter, tidak masuk git). Peta pose: `aset/<outfit>/peta.json`, katalog hewan/benda: `aset/objek/katalog.json`.
 - Ide tema: `projects/IDE-KONTEN.md`. Variasi hook, nama channel & CTA: `projects/VARIASI.md` (aturan §16). **Jangan usulkan judul/topik yang ada di `projects/SUDAH-DIBUAT.md`** (sudah dibuat pemilik).
 - Contoh video lengkap: `projects/bangun-pagi/` (naskah, animasi Canvas, audio, narasi VoxCPM2).
 - **Video cepat (utamakan):** tulis video sebagai data adegan dengan pustaka `projects/_bersama/ADEGAN.md` (9 gaya, 14 templat, 37 ikon, SFX otomatis); contoh `projects/contoh-pustaka/`. Cek dengan `node projects/_bersama/render.mjs projects/<nama> --lembar` (1 gambar), render paralel tanpa `--lembar`. Kode Canvas tangan hanya untuk 1–3 adegan khas (`pakai: 'kustom'`).

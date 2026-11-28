@@ -55,6 +55,7 @@ function caption(t) {   // narration line inside the safe box (y <= 1540)
 const ADRIY = { body: '#A9714B', wing: '#8A5A3C', belly: '#F1DCC0', glass: '#FFFFFF', beak: '#F2A23B', scarf: '#D9534F' };
 function clawd(x, y, u, o = {}) {
   if (HIDE_CLAWD && !o.end) return;
+  if (typeof TOKOH_ORANG !== 'undefined' && TOKOH_ORANG.siap) return o.end ? TOKOH_ORANG.gambar(x, 1720, 21, { pose: 'sapa' }) : TOKOH_ORANG.gambar(x, y, u, o);   // tokoh orang ADRIY (tokoh.js)
   const sq = o.sq || 0, id = 4000, F = o.face || 'neutral', S = GAYA.shape, L = GAYA.line, ink = GAYA.ink || C.ink;
   const body = o.color || ADRIY.body, wingC = o.dark || ADRIY.wing;
   const br = .012 * Math.sin(T * 2.6 + x * .01), blink = ['neutral', 'curious', 'worried', 'sad'].includes(F) && ((T + x * .003) % 3.4) < .12;
@@ -127,7 +128,7 @@ function brandStamp(x, y, age, life) {
   GAYA.shape(rr(-330, -95, 660, 190, 34), '#FFE9B8', 9100, { fill: .98, text: true });
   GAYA.line(rr(-312, -77, 624, 154, 26).concat([[-312 + 26, -77]]), 2.4, '#33241C', 9101, .8);
   GAYA.shape(ell(-225, 0, 58, 58, 28), C.cream, 9102, { fill: .98, text: true });
-  GAYA.shape(ell(-225, 4, 50, 50, 28), ADRIY.body, 9103, { fill: 1 }); for (const d of [-1, 1]) { GAYA.shape(ell(-225 + d * 19, -6, 17, 17, 18), '#FFFFFF', 9104 + d, { fill: 1, lw: 3 }); ctx.fillStyle = '#33241C'; ctx.beginPath(); ctx.arc(-225 + d * 19, -5, 7, 0, TAU); ctx.fill(); } GAYA.shape([[-233, 14], [-217, 14], [-225, 30]], ADRIY.beak, 9107, { fill: 1, lw: 2 }); GAYA.shape([[-262, 36], [-188, 36], [-196, 48], [-254, 48]], ADRIY.scarf, 9108, { fill: 1, lw: 2 });
+  if (!(typeof TOKOH_ORANG !== 'undefined' && TOKOH_ORANG.siap && TOKOH_ORANG.wajah(-225, 0, 52))) { GAYA.shape(ell(-225, 4, 50, 50, 28), ADRIY.body, 9103, { fill: 1 }); for (const d of [-1, 1]) { GAYA.shape(ell(-225 + d * 19, -6, 17, 17, 18), '#FFFFFF', 9104 + d, { fill: 1, lw: 3 }); ctx.fillStyle = '#33241C'; ctx.beginPath(); ctx.arc(-225 + d * 19, -5, 7, 0, TAU); ctx.fill(); } GAYA.shape([[-233, 14], [-217, 14], [-225, 30]], ADRIY.beak, 9107, { fill: 1, lw: 2 }); GAYA.shape([[-262, 36], [-188, 36], [-196, 48], [-254, 48]], ADRIY.scarf, 9108, { fill: 1, lw: 2 }); }
   ctx.font = `700 76px ${FONT}`; ctx.fillStyle = '#33241C'; ctx.textBaseline = 'middle'; ctx.fillText('Adriy.Project', -150, 4);
   ctx.restore();
 }
