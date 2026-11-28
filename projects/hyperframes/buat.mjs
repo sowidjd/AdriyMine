@@ -34,11 +34,11 @@ for (const [, f] of html.matchAll(/<script src="\.\.\/_bersama\/([^"]+)"><\/scri
 if (existsSync(resolve(out, 'lib', 'gaya.js'))) { for (const f of ['papercut', 'campuran', 'papantulis', 'dokumenter', 'infografis', 'kinetik']) copyFileSync(resolve(ROOT, '_bersama', f + '.js'), resolve(out, 'lib', f + '.js'));
   const gj = resolve(out, 'lib', 'gaya.js'); writeFileSync(gj, readFileSync(gj, 'utf8').replace("window.GAYA_DASAR || '../_bersama/'", "'lib/'")); }
 // tokoh orang ADRIY (tokoh.js): gambar pose dari projects/karakter/aset, ditautkan (bukan disalin, ±460 MB) sebagai hf/aset
-if (existsSync(resolve(out, 'lib', 'tokoh.js'))) {
+if (existsSync(resolve(out, 'lib', 'tokoh.js')) || existsSync(resolve(out, 'lib', 'objek_peta.js')) || html.includes('projects/karakter/aset/')) {
   const aset = resolve(ROOT, 'karakter/aset');
   if (!existsSync(aset)) console.error('⚠ aset tokoh belum ada: jalankan bash projects/karakter/ambil_aset.sh');
   symlinkSync(aset, resolve(out, 'aset'));
-  const tk = resolve(out, 'lib', 'tokoh.js'); writeFileSync(tk, readFileSync(tk, 'utf8').replace("window.TOKOH_DASAR || '../karakter/aset/'", "'aset/'"));
+  const tk = resolve(out, 'lib', 'tokoh.js'); if (existsSync(tk)) writeFileSync(tk, readFileSync(tk, 'utf8').replace("window.TOKOH_DASAR || '../karakter/aset/'", "'aset/'"));
 }
 for (const f of readdirSync(resolve(ROOT, '_bersama/fonts'))) copyFileSync(resolve(ROOT, '_bersama/fonts', f), resolve(out, 'fonts', f));
 

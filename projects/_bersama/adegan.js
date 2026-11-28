@@ -12,11 +12,16 @@
 // Waktu di mana pun: 'h3' (awal kalimat h3), 'h3+0.4', 'h3>' (akhir kalimat h3), atau angka (detik sejak adegan mulai).
 const TEMPLAT = {}, _SPEK = [], _GBR = {}, _IMG_JANJI = [];
 const _ADG = { sc: null };
-function ADEGAN(list) {
+function ADEGAN(list, umum = {}) {
   _SPEK.length = 0; list.forEach(s => _SPEK.push(s));
-  for (const s of list) for (const src of [s.src, ...(s.item || []).map(i => i && i.src)].filter(Boolean)) if (!_GBR[src]) {
+  for (const s of list) { if (umum.latar && s.latar === undefined && s.pakai !== 'akhir') s.latar = umum.latar;
+    if (s.objek && !s.src) s.src = objekSrc(s.objek);
+    for (const it of [...(s.item || []), ...(typeof s.lawan === 'object' ? [s.lawan] : [])]) if (it && typeof it === 'object' && it.objek && !it.src) it.src = objekSrc(it.objek);
+    if (typeof s.lawan === 'string') s.lawan = { objek: s.lawan, src: objekSrc(s.lawan) };
+    for (const it of [...(s.item || []), s.lawan].filter(x => x && typeof x === 'object')) it._src = it.src; }
+  for (const s of list) for (const src of [s.src, s.lawan && s.lawan.src, ...(s.item || []).map(i => i && i.src)].filter(Boolean)) if (!_GBR[src]) {
     const im = new Image(); _GBR[src] = im; _IMG_JANJI.push(new Promise(r => { im.onload = r; im.onerror = () => { console.log('gambar tidak ada: ' + src); r(); }; }));
-    im.src = /^(\.|\/|https?:|data:)/.test(src) ? src : '../../' + src; }
+    im.src = /^(\.|\/|https?:|data:)/.test(src) ? src : window.HF_MODE && src.startsWith('projects/karakter/aset/') ? src.replace('projects/karakter/aset/', 'aset/') : '../../' + src; }
   const libs = [...new Set(list.map(s => _BUTUH[s.pakai]).filter(Boolean))];
   window.ready = window.ready.then(() => Promise.all(_IMG_JANJI)).then(async () => { for (const f of libs) if (!eval(`typeof ${_GLOBAL[f]} !== 'undefined'`)) { await _muatSkrip(f); if (f === 'campuran') MM.init(); } return true; });
 }
@@ -265,6 +270,34 @@ TEMPLAT.kolase = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const a = t -
   if (sp.kliping) { MM.kliping(520, 800 + go(11, 2), 760, 440, sp.kliping, 12, { rot: -.04 + go(12, .006), k: seg(a, .4, 1.1) }); MM.selotip(220, 600, 160, -.6, 13); MM.selotip(830, 600, 160, .55, 14); }
   if (sp.cap) MM.cap(sp.cap, 620, 900, { k: seg(t, wkt(sp.capPada ?? 1.5, sp), wkt(sp.capPada ?? 1.5, sp) + .6), ukuran: 86, rot: -.16 }); } };
 
+// ======== OBJEK (aset hewan/benda), KUIS, DIALOG, GALERI ========
+// objek: nama dari katalog (cari: python3 projects/_bersama/cari_objek.py <kata>), atau kata seperti 'kucing'. Butuh objek_peta.js.
+function objekSrc(x) { if (!x || typeof OBJEK_PETA === 'undefined') return null; const q = String(x).toLowerCase().replace(/ /g, '_'), k = String(x).toLowerCase();
+  const r = OBJEK_PETA.find(o => o[0] === q) || OBJEK_PETA.find(o => o[4].includes(k)) || OBJEK_PETA.find(o => o[0].includes(q));
+  if (!r) { console.log('objek tidak ada di katalog: ' + x); return null; } return 'projects/karakter/aset/objek/' + r[1]; }
+function gambarObjek(src, x, y, lebar, a = 1, o = {}) { const im = _GBR[src]; if (!im || !im.width || a <= 0) return; const w = lebar, h = w * im.height / im.width, k = backOut(seg(a, 0, .4));
+  ctx.save(); ctx.translate(x, y + (o.ayun ?? 1) * Math.sin(T * 1.6 + x * .01) * 6); ctx.rotate((o.ayun ?? 1) * Math.sin(T * 1.1 + x) * .02); ctx.scale(k, k); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
+// kuis: pertanyaan pilihan ganda. tanya, pilihan: ['A','B','C'], jawab: indeks benar, pada = pilihan muncul, jawabPada = jawaban dibuka (ada hitung mundur sebelumnya)
+TEMPLAT.kuis = { posisi: 'kanan', pose: 'tanya', gambar(sp, t) { const a = umur(sp.pada ?? .3, t), aj = umur(sp.jawabPada ?? 3.5, t), P = sp.pilihan || [];
+  if (sp.tanya) tag(sp.tanya, 540, 520, 56, { age: umur(.1, t), maxW: 880, bg: mixh(PAL.aksen3, '#FFFFFF', .55) });
+  P.forEach((s, i) => { const ai = a - i * .35; if (ai <= 0) return; const y = 700 + i * 150, benar = i === sp.jawab, buka = aj > 0;
+    ctx.save(); ctx.globalAlpha *= buka && !benar ? lerp(1, .4, seg(aj, 0, .3)) : 1; const z = buka && benar ? 1 + .06 * backOut(seg(aj, 0, .3)) : 1; ctx.translate(470, y); ctx.scale(z, z); ctx.translate(-470, -y);
+    kartu(470, y, 700, 120, buka && benar ? mixh(PAL.baik, '#FFFFFF', .45) : GAYA.card, ai, () => { GAYA.shape(ell(-290, 0, 38, 38, 24), _warna(i), 1000 + i, {}); teks('ABCD'[i], -290, 3, 44, '#FFFFFF'); tag(s, 40, 0, 46, { bare: true, maxW: 500 }); });
+    if (buka) ikon(benar ? 'centang' : 'silang', 860, y, 80, { age: aj, goyang: 0 }); ctx.restore(); });
+  const sisa = wkt(sp.jawabPada ?? 3.5, sp) - t; if (a > P.length * .35 && sisa > 0 && sisa < 3) { const k = sisa % 1; ctx.save(); ctx.lineWidth = 14; ctx.strokeStyle = PAL.aksen; ctx.beginPath(); ctx.arc(900, 400, 60, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.stroke(); ctx.restore(); teks(String(Math.ceil(sisa)), 900, 404, 60, PAL.teks); } } };
+// dialog: ADRIY (kiri) mengobrol dengan lawan (kanan: objek/hewan, atau ikon). lawan: 'kucing' | {objek, ikon, nama}; bicara: [{siapa: 'adriy'|'lawan', teks, pada}]
+TEMPLAT.dialog = { posisi: 'kiri', pose: 'jelaskan', gambar(sp, t) { const lw = typeof sp.lawan === 'string' ? { objek: sp.lawan } : (sp.lawan || {}), a0 = umur(.1, t);
+  if (lw._src) gambarObjek(lw._src, 820, 1290, lw.lebar ?? 380, a0); else if (lw.ikon) ikon(lw.ikon, 820, 1300, 300, { age: a0 }); if (lw.nama) tag(lw.nama, 820, 1520, 40, { age: a0 - .2 });
+  const B = sp.bicara || [], aktif = B.map((b, i) => t - _muncul(sp, b, i, 1.6, .4)).reduce((j, ab, i) => ab > 0 ? i : j, -1);
+  B.forEach((b, i) => { const ab = t - _muncul(sp, b, i, 1.6, .4); if (ab <= 0 || i < aktif - 2) return; const kiri = b.siapa !== 'lawan', y = 520 + (i - Math.max(0, aktif - 2)) * 210;
+    const k = backOut(seg(ab, 0, .3)); ctx.save(); ctx.globalAlpha *= i === aktif ? 1 : .55; ctx.translate(kiri ? 400 : 680, y); ctx.scale(k, k);
+    const P = rr(-300, -80, 600, 160, 40), tx = kiri ? -150 : 150; P.splice(10, 0, [tx + 34, 80], [tx + (kiri ? -30 : 30), 132], [tx - 34, 80]); GAYA.shape(P, kiri ? GAYA.card : mixh(PAL.aksen2, '#FFFFFF', .6), 1010 + i, {});
+    tag(b.teks, 0, 0, 44, { bare: true, maxW: 540 }); ctx.restore(); }); } };
+// galeri: kisi gambar objek/ikon dengan label, muncul berurutan. item: [{objek|ikon|src, label, pada}] (≤6)
+TEMPLAT.galeri = { posisi: 'kanan', pose: 'tunjukkan', gambar(sp, t) { const I = sp.item.map(_item), n = I.length, kol = n <= 2 ? n : n <= 4 ? 2 : 3, bar = Math.ceil(n / kol), cw = 900 / kol, ch = Math.min(320, 640 / bar);
+  I.forEach((it, i) => { const ai = t - _muncul(sp, it, i, .6), x = 90 + cw * (i % kol + .5), y = 560 + ch * (Math.floor(i / kol) + .5); if (ai <= 0) return;
+    kartu(x, y, cw - 30, ch - 30, GAYA.card, ai, () => { const ukur = Math.min(cw, ch) - 110; if (it._src) gambarObjek(it._src, 0, -20, ukur, 1, { ayun: 0 }); else if (it.ikon) ikon(it.ikon, 0, -20, ukur * .8, { goyang: 0 }); if (it.label) teks(it.label, 0, ch / 2 - 50, 34, GAYA.ink); }); }); } };
+
 // ---- penyambung ke dasar.js ----
 const SFX_BAWAAN = {   // dipakai otomatis; boleh ditimpa: SFX_BAWAAN.muncul = 'saya:tubuh_gelembung_pop.wav'
   pindah: ['kit:whooshes/whoosh-fast-soft.wav', .3], muncul: ['kit:pops/pop-medium-in.wav', .45], kata: ['kit:impacts/impact-heavy-firm.wav', .6],
@@ -277,7 +310,7 @@ buildScenes = function () {
   const spek = _SPEK.slice(); if (LN.z && !spek.some(s => _rentang(s.baris).includes('z'))) spek.push({ pakai: 'akhir', baris: 'z', adriy: false });
   spek.forEach(_isi); GROUPS = spek.map(sp => [sp._nama, sp._ids]); CAM_PUNCH = [];
   spek.forEach(sp => { const tp = TEMPLAT[sp.pakai]; if (!tp) throw new Error(`templat "${sp.pakai}" tidak ada. Pilihan: ${Object.keys(TEMPLAT).join(', ')}`);
-    S[sp._nama] = t => { _ADG.sc = sp; if (_ADG.frameT !== T) { _ADG.frameT = T; window.TANPA_CAPTION = !!(tp.tanpaCaption || window._TANPA_CAPTION_GAYA); } tp.gambar(sp, t);
+    S[sp._nama] = t => { _ADG.sc = sp; if (_ADG.frameT !== T) { _ADG.frameT = T; window.TANPA_CAPTION = !!(tp.tanpaCaption || window._TANPA_CAPTION_GAYA); } if (sp.latar) gambarLatar(sp.latar, t, { redup: sp.latarRedup }); tp.gambar(sp, t);
       if (!tp.tanpaTokoh) { if (tp.adriy && sp.adriy == null) { const v = tp.adriy(sp, t); tokoh({ ...sp, adriy: v }, t, tp.posisi, { poseBawaan: tp.pose }); } else tokoh(sp, t, tp.posisi, { poseBawaan: tp.pose }); }
       if (sp.kata) for (const [k, s] of Object.entries(sp.kata)) { const a = t - wkt(k, sp); if (a > 0 && a < 2.2) { gelombang(540, 700, a, 3, PAL.aksen); kataBesar(s, 540, 700, s.length > 9 ? 100 : 130, PAL.aksen, a); } }
       judulAtas(sp, t); }; });
@@ -301,6 +334,9 @@ window.cues = () => {
     if (tp === 'cap') cc(wkt(sp.pada, sp), ['benar', 'fakta'].includes(sp.jenis) ? B.benar : B.salah);
     if (tp === 'nama-akun') cc(_stempel(sp), B.nama);
     if (tp === 'akhir') cc(sp._a, B.penutup);
+    if (tp === 'kuis') { (sp.pilihan || []).forEach((_, j) => cc(wkt(sp.pada ?? .3, sp) + j * .35, B.muncul)); cc(wkt(sp.jawabPada ?? 3.5, sp), B.benar); }
+    if (tp === 'dialog') (sp.bicara || []).forEach((b, j) => cc(_muncul(sp, b, j, 1.6, .4), B.muncul));
+    if (tp === 'galeri') sp.item.map(_item).forEach((it, j) => cc(_muncul(sp, it, j, .6), B.muncul));
     if (Array.isArray(sp.sfx)) sp.sfx.forEach(([w, f, g = .5]) => c(wkt(w, sp), f, g)); });
   if (window.cuesTambahan) window.cuesTambahan();
 };

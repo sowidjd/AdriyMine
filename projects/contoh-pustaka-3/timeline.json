@@ -1,0 +1,119 @@
+{
+ "duration": 59.35,
+ "lines": [
+  {
+   "id": "q",
+   "t0": 0.3,
+   "t1": 4.9,
+   "cap": "Hewan apa yang tidurnya paling lama?"
+  },
+  {
+   "id": "d",
+   "t0": 5.15,
+   "t1": 9.75,
+   "cap": "Kucingmu kenapa tidur terus?"
+  },
+  {
+   "id": "g",
+   "t0": 10.0,
+   "t1": 12.6,
+   "cap": "Ini teman-teman dari bawah laut."
+  },
+  {
+   "id": "o",
+   "t0": 12.85,
+   "t1": 15.45,
+   "cap": "Gajah ternyata cuma tidur dua jam."
+  },
+  {
+   "id": "l1",
+   "t0": 15.7,
+   "t1": 18.3,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l2",
+   "t0": 18.55,
+   "t1": 21.15,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l3",
+   "t0": 21.4,
+   "t1": 24.0,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l4",
+   "t0": 24.25,
+   "t1": 26.85,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l5",
+   "t0": 27.1,
+   "t1": 29.7,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l6",
+   "t0": 29.95,
+   "t1": 32.55,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l7",
+   "t0": 32.8,
+   "t1": 35.4,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l8",
+   "t0": 35.65,
+   "t1": 38.25,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l9",
+   "t0": 38.5,
+   "t1": 41.1,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l10",
+   "t0": 41.35,
+   "t1": 43.95,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l11",
+   "t0": 44.2,
+   "t1": 46.8,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l12",
+   "t0": 47.05,
+   "t1": 49.65,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l13",
+   "t0": 49.9,
+   "t1": 52.5,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "l14",
+   "t0": 52.75,
+   "t1": 55.35,
+   "cap": "Contoh latar."
+  },
+  {
+   "id": "z",
+   "t0": 55.6,
+   "t1": 58.6,
+   "cap": "Stay curious, World!"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+// PUSTAKA LATAR (aturan §6): tempat kejadian siap pakai, digambar dengan GAYA aktif. Muat setelah gaya.js.
+// Di data adegan: { pakai: 'daftar', latar: 'kelas', ... }   atau langsung: gambarLatar('kelas', t, { redup: .35 })
+// Latar dibuat agak redup (lapisan tipis warna latar) supaya isi adegan tetap terbaca. redup: 0 = penuh, 1 = hilang.
+// Lantai ada di y ±1500–1560 (kaki tokoh orang di 1610).
+const LATAR = {};
+{
+  const S = (p, c, id, o = {}) => GAYA.shape(p, c, id, o), L = (p, w, c, id, a = 1) => GAYA.line(p, w, c, id, a);
+  const kotak = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  const lantai = (y, c) => S(kotak(-20, y, W + 40, H - y + 20), c, 9600, { lw: 3 });
+  const dinding = c => { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); };
+  const jendela = (x, y, w, h, langit, id) => { S(rr(x, y, w, h, 10), langit, id, { lw: 6 }); L([[x + w / 2, y], [x + w / 2, y + h]], 6, GAYA.ink, id + 1); L([[x, y + h / 2], [x + w, y + h / 2]], 6, GAYA.ink, id + 2); };
+  const pohon = (x, y, s, c, id) => { S(rr(x - 12 * s, y - 120 * s, 24 * s, 120 * s, 4), '#8C6A48', id); S(ell(x, y - 170 * s, 80 * s, 90 * s, 24), c, id + 1); };
+  const awan = (x, y, s, id) => { const P = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * TAU, r = 1 + .2 * Math.sin(a * 5 + id); P.push([x + Math.cos(a) * 110 * s * r, y + Math.sin(a) * 42 * s * r]); } S(P, '#FFFFFF', id, { lw: 3 }); };
+  Object.assign(LATAR, {
+    kamar(t) { dinding('#E9DCC8'); jendela(640, 240, 300, 340, '#9CC8EC', 9601); S(kotak(-20, 1180, 520, 60), '#D9B98E', 9605); S(rr(40, 1060, 420, 140, 20), '#B8C9E6', 9606); S(rr(60, 1020, 140, 70, 20), '#FFFFFF', 9607);
+      S(rr(780, 900, 130, 300, 6), '#C7A77E', 9608); S(ell(845, 880, 60, 40, 20), '#F2C94C', 9609); lantai(1480, '#C9A982'); },
+    kelas(t) { dinding('#EFE6D2'); S(rr(140, 220, 800, 420, 12), '#2F5D50', 9610, { lw: 8 }); L([[200, 330], [520, 330]], 5, '#E8F0EA', 9611, .7); L([[200, 420], [700, 420]], 5, '#E8F0EA', 9612, .7);
+      S(ell(960, 180, 60, 60, 30), '#FFFFFF', 9613); L([[960, 180], [960, 140]], 5, GAYA.ink, 9614); for (let i = 0; i < 3; i++) { S(rr(80 + i * 340, 1250, 240, 30, 6), '#D9B98E', 9615 + i); } lantai(1480, '#BFA27E'); },
+    dapur(t) { dinding('#F3E9DD'); for (let y = 200; y < 900; y += 70) L([[0, y], [W, y]], 2, '#D8C9B5', 9620 + y, .6); S(rr(60, 760, 960, 40, 6), '#8C6A48', 9621); S(kotak(60, 800, 960, 380), '#E7D3B6', 9622);
+      S(rr(720, 360, 260, 400, 14), '#EDEFF2', 9623); L([[740, 520], [960, 520]], 5, GAYA.ink, 9624, .6); S(rr(140, 660, 200, 100, 10), '#9AA3AD', 9625); S(rr(400, 300, 220, 140, 8), '#FFFFFF', 9626); lantai(1480, '#D9C3A0'); },
+    kota(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9CC8EC'); g.addColorStop(1, '#E9F3FB'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); awan(260 + t * 8 % 200, 260, 1, 9630);
+      for (let i = 0; i < 7; i++) { const w = 120 + hash(i) * 80, h = 380 + hash(i + 9) * 500, x = i * 160 - 20; S(kotak(x, 1300 - h, w, h), ['#7A8FA6', '#8FA3B8', '#A3B4C6'][i % 3], 9631 + i, { lw: 3 });
+        for (let j = 0; j < 6; j++) S(rr(x + 20 + (j % 2) * (w / 2 - 10), 1300 - h + 40 + Math.floor(j / 2) * 90, w / 2 - 40, 50, 4), '#E9F3FB', 9640 + i * 6 + j, { lw: 0, line: false }); }
+      lantai(1300, '#5B6270'); for (let x = 40; x < W; x += 200) S(kotak(x, 1430, 110, 18), '#F2F2F2', 9690 + x, { line: false }); },
+    hutan(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#CFE8D2'); g.addColorStop(1, '#EAF4E2'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (let k = 0; k < 3; k++) for (let i = 0; i < 6; i++) pohon(i * 200 + (k % 2) * 100 - 40, 1000 + k * 200, 1.3 + k * .4, ['#9CCB8F', '#6FAE6A', '#4E8E55'][k], 9700 + k * 10 + i); lantai(1500, '#7BB06B'); },
+    pantai(t) { const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, '#8FD0F2'); g.addColorStop(1, '#D9F1FB'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); S(ell(820, 300, 90, 90, 30), '#FFD86B', 9750);
+      awan(240, 260, .9, 9751); const P = [[-20, 900]]; for (let x = -20; x <= W + 20; x += 30) P.push([x, 900 + Math.sin(x * .02 + t * 1.5) * 12]); P.push([W + 20, 1300], [-20, 1300]); S(P, '#4FA9D8', 9752, { lw: 3 });
+      const P2 = [[-20, 1250]]; for (let x = -20; x <= W + 20; x += 30) P2.push([x, 1250 + Math.sin(x * .03 + t * 2) * 10]); P2.push([W + 20, H + 20], [-20, H + 20]); S(P2, '#F2DDB0', 9753, { lw: 3 }); pohon(120, 1300, 1.2, '#6FAE6A', 9754); },
+    'bawah-laut'(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2E8BC0'); g.addColorStop(1, '#0B3C5D'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 18; i++) { const y = H - ((t * 60 + hash(i) * H) % H), x = hash(i + 3) * W + Math.sin(t + i) * 10; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 8 + hash(i) * 8, 0, TAU); ctx.stroke(); }
+      for (let i = 0; i < 6; i++) { const x = 60 + i * 190, P = []; for (let k = 0; k <= 10; k++) P.push([x + Math.sin(k * .7 + t * 1.5 + i) * 14, 1560 - k * 40]); L(P, 14, '#3FA36B', 9780 + i); } lantai(1540, '#D8C08E'); },
+    angkasa(t) { ctx.fillStyle = '#0B1026'; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 160; i++) { const tw = .5 + .5 * Math.sin(t * 2 + i); ctx.fillStyle = `rgba(255,255,255,${.3 + .6 * tw * hash(i + 5)})`; ctx.fillRect(hash(i) * W, hash(i + 1) * H, 2 + hash(i + 2) * 3, 2 + hash(i + 2) * 3); }
+      S(ell(860, 360, 130, 130, 40), '#E3A33B', 9790); L(ell(860, 360, 220, 50, 50, -.3), 8, '#F2C94C', 9791, .8); S(ell(150, 1500, 600, 260, 60), '#5A6178', 9792); },
+    lab(t) { dinding('#E6EEF2'); for (const y of [360, 600]) { S(rr(80, y, 920, 24, 4), '#9AA3AD', 9800 + y); for (let i = 0; i < 5; i++) { const x = 140 + i * 180; S([[x - 25, y], [x + 25, y], [x + 12, y - 70], [x + 12, y - 110], [x - 12, y - 110], [x - 12, y - 70]], ['#8FD3C9', '#F4B7C5', '#F7D98B', '#BFDDF2', '#C7B8EA'][i], 9810 + i + y, { lw: 3 }); } }
+      S(rr(-20, 1180, 1120, 50, 6), '#FFFFFF', 9830); lantai(1480, '#C9D3DA'); },
+    kantor(t) { dinding('#ECE8E1'); jendela(80, 220, 380, 420, '#BFDDF2', 9840); S(rr(560, 980, 460, 30, 5), '#8C6A48', 9844); S(rr(640, 760, 300, 200, 10), '#3C4350', 9845); S(rr(655, 775, 270, 160, 4), '#BFE3FF', 9846, { line: false });
+      S(rr(940, 640, 60, 340, 10), '#6FAE6A', 9847); lantai(1480, '#B8A88F'); },
+    taman(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#A9DBF5'); g.addColorStop(1, '#EAF7FD'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); awan(780 - t * 6 % 300, 260, 1, 9850);
+      pohon(140, 1300, 2, '#6FAE6A', 9851); pohon(960, 1300, 1.6, '#86BF73', 9853); lantai(1300, '#9CCB72'); S(rr(560, 1330, 300, 24, 6), '#B07A4A', 9855); for (const x of [580, 840]) L([[x, 1354], [x, 1420]], 8, '#6B4A2E', 9856 + x); },
+    malam(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#141B33'); g.addColorStop(1, '#2B3561'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 70; i++) { ctx.fillStyle = `rgba(255,255,230,${.3 + .5 * hash(i)})`; ctx.fillRect(hash(i) * W, hash(i + 4) * 900, 3, 3); } S(ell(820, 320, 80, 80, 30), '#FFF3CC', 9860);
+      for (let i = 0; i < 5; i++) { const x = i * 230 - 30, h = 260 + hash(i) * 200; S([[x, 1400], [x, 1400 - h], [x + 100, 1400 - h - 90], [x + 200, 1400 - h], [x + 200, 1400]], '#3B3F78', 9861 + i, { lw: 3 }); S(rr(x + 70, 1400 - h + 60, 60, 70, 4), '#FFD36E', 9870 + i, { line: false }); } lantai(1400, '#1F2547'); },
+    panggung(t) { ctx.fillStyle = '#2A1F2D'; ctx.fillRect(0, 0, W, H); for (const d of [-1, 1]) { const P = [[d < 0 ? -20 : W + 20, -20]]; for (let y = 0; y <= 1500; y += 50) P.push([(d < 0 ? 160 : W - 160) + Math.sin(y * .03) * 18 * d, y]); P.push([d < 0 ? -20 : W + 20, 1500]); S(P, '#B33A3A', 9880 + d, { lw: 3 }); }
+      for (const x of [300, 780]) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(x, 1300, 10, x, 1300, 420); g.addColorStop(0, 'rgba(255,230,160,0.35)'); g.addColorStop(1, 'rgba(255,230,160,0)'); ctx.fillStyle = g; ctx.fillRect(x - 420, 880, 840, 840); ctx.restore(); }
+      lantai(1500, '#6B4A2E'); },
+    rumah(t) { dinding('#F1E3CF'); jendela(120, 260, 280, 320, '#BFDDF2', 9890); S(rr(520, 980, 480, 200, 30), '#D27D5A', 9894); S(rr(540, 900, 140, 120, 24), '#D27D5A', 9895); S(rr(840, 900, 140, 120, 24), '#D27D5A', 9896);
+      S(rr(640, 280, 280, 200, 8), '#FFFFFF', 9897); S(ell(780, 380, 60, 60, 24), '#F4B183', 9898, { lw: 3 }); lantai(1480, '#C89F74'); },
+  });
+}
+const LATAR_GELAP = ['angkasa', 'malam', 'panggung', 'bawah-laut'];
+// gambar latar + lapisan redup. redup bawaan .3 (latar terang) / .25 (latar gelap gaya)
+function gambarLatar(nama, t, o = {}) {
+  const f = LATAR[nama]; if (!f) throw new Error(`latar "${nama}" tidak ada. Pilihan: ${Object.keys(LATAR).join(', ')}`);
+  ctx.save(); f(t); ctx.restore(); const r = o.redup ?? .3; if (r > 0) { ctx.fillStyle = (PAL.gelap || LATAR_GELAP.includes(nama)) ? `rgba(10,12,24,${r})` : `rgba(255,253,247,${r})`; ctx.fillRect(0, 0, W, H); }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 3</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'line-art');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 3: latar (§6), objek hewan/benda dari katalog, kuis, dialog, galeri (data contoh, bukan fakta).
+ADEGAN([
+  { pakai: 'kuis', baris: 'q', latar: 'kelas', tanya: 'Hewan mana yang tidur *paling lama?*', pilihan: ['Kucing', 'Koala', 'Gajah'], jawab: 1, pada: .6, jawabPada: 3.8 },
+  { pakai: 'dialog', baris: 'd', latar: 'rumah', lawan: { objek: 'kucing', nama: 'Si Belang' }, bicara: [{ teks: 'Kamu tidur terus, kenapa?' }, { siapa: 'lawan', teks: 'Hemat energi dong!' }, { teks: 'Pantes...' }] },
+  { pakai: 'galeri', baris: 'g', latar: 'bawah-laut', item: [{ objek: 'kepiting', label: 'kepiting' }, { objek: 'lobster', label: 'lobster' }, { objek: 'ikan tang', label: 'ikan tang' }, { objek: 'gurita', label: 'gurita' }], judul: 'Teman *bawah laut*' },
+  { pakai: 'gambar', baris: 'o', latar: 'hutan', objek: 'gajah', lebar: 600, label: 'gajah: ±2 jam/hari', judul: 'Tidur *paling sebentar*' },
+  ...['kamar', 'kelas', 'dapur', 'kota', 'hutan', 'pantai', 'bawah-laut', 'angkasa', 'lab', 'kantor', 'taman', 'malam', 'panggung', 'rumah'].map((n, i) => ({ pakai: 'tanya', baris: 'l' + (i + 1), latar: n, judul: 'latar: *' + n + '*', adriy: 'happy', sfx: false })),
+]);
+</script></body></html>
