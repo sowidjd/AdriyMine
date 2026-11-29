@@ -17873,6 +17873,186 @@
    "generation_id": "kfp2PG4NUuIyrvGmiOqT",
    "file": "amy/vo11.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vo12",
+   "suara": "amy",
+   "teks": "[playful] Di tengah malam, kamu tiba-tiba terbangun.",
+   "session_id": "PjTkJjJgeEjMOFNsmklU",
+   "generation_id": "xzd4hv3ZUfOaQewLq4ZN",
+   "file": "amy/vo12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo13",
+   "suara": "amy",
+   "teks": "[curious] Waktu hujan turun, ada yang terjadi di udara.",
+   "session_id": "2oUmPNKsg4jLJOIlMjGD",
+   "generation_id": "F2NTH4GBYcAgxg6j1bN6",
+   "file": "amy/vo13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo14",
+   "suara": "amy",
+   "teks": "[thoughtful] Saat kamu fokus, otak bekerja dua kali lebih keras.",
+   "session_id": "atjwNmprbdfF04xpLW63",
+   "generation_id": "QOzAkzJxzfPmTKUSLeqY",
+   "file": "amy/vo14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo15",
+   "suara": "amy",
+   "teks": "[curious] Ketika kamu berlari, jantung langsung menyesuaikan.",
+   "session_id": "G1IN7bOOIRAGDnjoRSSl",
+   "generation_id": "UL5cJAynmN0550s1AGaT",
+   "file": "amy/vo15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo16",
+   "suara": "amy",
+   "teks": "[playful] Pernah lupa nama orang padahal baru kenalan?",
+   "session_id": "VNRGkJ1LMWYgTgBPft8A",
+   "generation_id": "l4nZtB5x6eyUifhLCxnw",
+   "file": "amy/vo16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo17",
+   "suara": "amy",
+   "teks": "[curious] Pernah merasa deja vu?",
+   "session_id": "ZDU6H2GzPA28AVtmRRK3",
+   "generation_id": "S6FN9KVmqMWvJf2SxqXf",
+   "file": "amy/vo17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo18",
+   "suara": "amy",
+   "teks": "[playful] Pernah salah dengar, terus malu sendiri?",
+   "session_id": "Hgipki3xbqGvz072VOLl",
+   "generation_id": "eGAL9aEgoKahT3Uer6X7",
+   "file": "amy/vo18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo19",
+   "suara": "amy",
+   "teks": "[curious] Pernah merinding tanpa sebab?",
+   "session_id": "3IAJM4vvjt0Q8TE5yJXc",
+   "generation_id": "Wns1w803ffZHTO8DzEr9",
+   "file": "amy/vo19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo20",
+   "suara": "amy",
+   "teks": "[playful] Pernah lupa mau ngapain begitu masuk kamar?",
+   "session_id": "7KuEkL9pc9lwnnkKDYwZ",
+   "generation_id": "xjhzbFDq5fUEllC5Qq4H",
+   "file": "amy/vo20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo21",
+   "suara": "amy",
+   "teks": "[curious] Pernah merasa waktu berjalan sangat cepat?",
+   "session_id": "TcYaui0VwKwIeh6S59RC",
+   "generation_id": "8sbqOPypy6RDPryqLexd",
+   "file": "amy/vo21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo22",
+   "suara": "amy",
+   "teks": "[playful] Pernah ketawa sampai sakit perut?",
+   "session_id": "fKVQRv7aAhD5AwDoA0ZT",
+   "generation_id": "TD210RG96VZMy5dumE6d",
+   "file": "amy/vo22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo23",
+   "suara": "amy",
+   "teks": "[curious] Pernah tiba-tiba ingat kejadian memalukan?",
+   "session_id": "zZeFolRPtycNY1PlfoZu",
+   "generation_id": "nVCzTXbJz8gAepm5vVTU",
+   "file": "amy/vo23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo24",
+   "suara": "amy",
+   "teks": "[playful] Pernah bersin berkali-kali tanpa henti?",
+   "session_id": "BjFRtjaTC8jZT1RMDow4",
+   "generation_id": "IRvliasb2lwW50Hkxcwo",
+   "file": "amy/vo24.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp01",
+   "suara": "amy",
+   "teks": "[thoughtful] Lebih dari itu.",
+   "session_id": "BOyjHUxWI6ed5WZpR0jj",
+   "generation_id": "6hi4O4T3qR4NTIQ5TDYs",
+   "file": "amy/vp01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp02",
+   "suara": "amy",
+   "teks": "[confidently] Selain itu.",
+   "session_id": "JIlxufGFjDvVoaw9A4T7",
+   "generation_id": "gmuKYR3iksadFLd6igJI",
+   "file": "amy/vp02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp03",
+   "suara": "amy",
+   "teks": "[curious] Bahkan lebih dari itu.",
+   "session_id": "8Di7l0r3jJoCFwM1ikEG",
+   "generation_id": "Vdfp2ZiZWYB4GoABKUrV",
+   "file": "amy/vp03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp04",
+   "suara": "amy",
+   "teks": "[thoughtful] Di sisi lain.",
+   "session_id": "2N07LyZaZAPO66mWTB4I",
+   "generation_id": "XNeXaVqPqos9jtMhSEUY",
+   "file": "amy/vp04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp05",
+   "suara": "amy",
+   "teks": "[confidently] Sebaliknya.",
+   "session_id": "DNC33zHeulSlPCbHFrDz",
+   "generation_id": "vzEU9y3YfxpKwhx0OJi2",
+   "file": "amy/vp05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp06",
+   "suara": "amy",
+   "teks": "[curious] Anehnya.",
+   "session_id": "06Bv1JLHIyOncdMYUptI",
+   "generation_id": "0XjWWdvdXElh9IUqI1QV",
+   "file": "amy/vp06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp07",
+   "suara": "amy",
+   "teks": "[thoughtful] Menariknya.",
+   "session_id": "URtrBWqIxBD9Dxjbwjbf",
+   "generation_id": "MRBWLGlNNYUNU1jdrDuN",
+   "file": "amy/vp07.mp3",
+   "tahap": 10
   }
  ]
 }
