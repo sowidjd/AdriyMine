@@ -150,7 +150,7 @@ TEMPLAT.pilihan = { posisi: 'kiri', pose: 'ajak', gambar(sp, t) { const P = sp.p
   P.forEach((s, i) => { const x = 540 + (i - (P.length - 1) / 2) * 310, a = umur(sp.pada, t) - i * .5; kartu(x, 760, 270, 300, _warna(i), a, () => teks(s, 0, 0, s.length > 7 ? 44 : 56, GAYA.ink)); });
   const aj = umur(sp.ajakanPada ?? (sp.pada ? wkt(sp.pada) - sp._a + P.length * .5 + .4 : P.length * .5 + .7), t);
   if (sp.ajakan && aj > 0) { tag(sp.ajakan, 540, 1060, 66, { age: aj }); const k = .5 + .5 * Math.sin(T * 6); ikon('bicara', 860 + k * 14, 1200, 120, { age: aj - .2 }); } } };
-// nama-akun: stempel "Adriy.Project" + Adriy gembira (aturan §10). pada = saat stempel (bawaan: akhir kalimat pertama adegan - 0,15)
+// nama-akun: stempel "Arfiy World" + Adriy gembira (aturan §10). pada = saat stempel (bawaan: akhir kalimat pertama adegan - 0,15)
 const _stempel = sp => sp.pada ? wkt(sp.pada, sp) : sp._ids.length > 1 ? LN[sp._ids[0]].t1 - .15 : LN[sp._ids[0]].t0 + .6;   // 1 kalimat: stempel cepat supaya tampil ≥ 2 s
 TEMPLAT['nama-akun'] = { posisi: 'tengah', gambar(sp, t) { brandStamp(540, 620, t - _stempel(sp), TL.duration); },
   adriy: (sp, t) => { const st = _stempel(sp); return t < st ? 'curious' : { muka: 'happy', arms: [.6, 1.45 + .1 * Math.sin(T * 8)] }; } };

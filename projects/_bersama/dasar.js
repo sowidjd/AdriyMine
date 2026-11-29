@@ -49,7 +49,7 @@ function caption(t) {   // narration line inside the safe box (y <= 1540)
   for (const l of TL.lines) if (t >= l.t0 - .05 && t < l.t1 + .25 && l.cap) { tag(l.cap, W / 2, 1440, 52, { age: t - l.t0 + .05, life: l.t1 + .3 - l.t0, maxW: 800 }); break; }
 }
 
-// ---------- ADRIY: tokoh khas Adriy.Project (burung hantu kecil, kacamata bulat besar, syal merah) ----------
+// ---------- ADRIY: tokoh khas Arfiy World (burung hantu kecil, kacamata bulat besar, syal merah) ----------
 // Sama di semua gaya; GAYA hanya menentukan cara goresannya. Ukuran: u = satuan (tinggi ± 9,5u), (x, y) = titik kaki.
 // Nama fungsi `clawd` dipertahankan supaya adegan lama tetap jalan; pakai `adriy` untuk adegan baru.
 const ADRIY = { body: '#A9714B', wing: '#8A5A3C', belly: '#F1DCC0', glass: '#FFFFFF', beak: '#F2A23B', scarf: '#D9534F' };
@@ -131,7 +131,7 @@ function brandStamp(x, y, age, life) {
   ctx.strokeStyle = 'rgba(51,36,28,0.8)'; ctx.lineWidth = 2.4; ctx.stroke(pathOf(rr(-312, -77, 624, 154, 26)));
   kartuTetap(ell(-225, 0, 58, 58, 28), C.cream, '#33241C', 4);
   if (!(typeof TOKOH_ORANG !== 'undefined' && TOKOH_ORANG.siap && TOKOH_ORANG.wajah(-225, 0, 52))) { GAYA.shape(ell(-225, 4, 50, 50, 28), ADRIY.body, 9103, { fill: 1 }); for (const d of [-1, 1]) { GAYA.shape(ell(-225 + d * 19, -6, 17, 17, 18), '#FFFFFF', 9104 + d, { fill: 1, lw: 3 }); ctx.fillStyle = '#33241C'; ctx.beginPath(); ctx.arc(-225 + d * 19, -5, 7, 0, TAU); ctx.fill(); } GAYA.shape([[-233, 14], [-217, 14], [-225, 30]], ADRIY.beak, 9107, { fill: 1, lw: 2 }); GAYA.shape([[-262, 36], [-188, 36], [-196, 48], [-254, 48]], ADRIY.scarf, 9108, { fill: 1, lw: 2 }); }
-  ctx.font = `700 76px ${FONT}`; ctx.fillStyle = '#33241C'; ctx.textBaseline = 'middle'; ctx.fillText('Adriy.Project', -150, 4);
+  ctx.font = `700 76px ${FONT}`; ctx.fillStyle = '#33241C'; ctx.textBaseline = 'middle'; ctx.fillText('Arfiy World', -150, 4);
   ctx.restore();
 }
 function endCard(t, start) {   // "Stay Curious, World!": last line, same card in every video (aturan §11)
