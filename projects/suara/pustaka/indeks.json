@@ -15794,6 +15794,186 @@
    "generation_id": "sd4rxYc599cAPj0HCVes",
    "file": "amy/vc11.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vc12",
+   "suara": "amy",
+   "teks": "[thoughtful] Masuk akal.",
+   "session_id": "Xb0dmqceI3GuuHRxke6f",
+   "generation_id": "C417dc1uU7KcMV58m13Z",
+   "file": "amy/vc12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc13",
+   "suara": "amy",
+   "teks": "[playful] Tuh, kan.",
+   "session_id": "tGzeiRon7ZqLEwby0We7",
+   "generation_id": "YfZsp3ER2YKJoFjBwMoW",
+   "file": "amy/vc13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc14",
+   "suara": "amy",
+   "teks": "[surprised] Kok bisa, ya?",
+   "session_id": "8svXvLsq8daiMhFYLPfv",
+   "generation_id": "ZVhXujuEfgS8d3daVk3p",
+   "file": "amy/vc14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc15",
+   "suara": "amy",
+   "teks": "[amazed] Luar biasa sekali.",
+   "session_id": "vOlhQGA0P5A6fTWXJjzN",
+   "generation_id": "O3TAbX7Yjfs101WUhLJF",
+   "file": "amy/vc15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc16",
+   "suara": "amy",
+   "teks": "[laughing] Ya ampun.",
+   "session_id": "yZ5wX8pQL5jWQ4j6Z0yw",
+   "generation_id": "liHOaLGuRWvbUebZOqt0",
+   "file": "amy/vc16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc17",
+   "suara": "amy",
+   "teks": "[surprised] Nggak mungkin.",
+   "session_id": "oZgP4KdWtXDTYtmH2Sch",
+   "generation_id": "LmhcYx1iuUo5BvBh1iIz",
+   "file": "amy/vc17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc18",
+   "suara": "amy",
+   "teks": "[amazed] Ini sih level dewa.",
+   "session_id": "1dMmNxycgZuDW3srZSNN",
+   "generation_id": "reibxeN8ysZBqXvDohVm",
+   "file": "amy/vc18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc19",
+   "suara": "amy",
+   "teks": "[playful] Ngaku, siapa yang pernah?",
+   "session_id": "GmCZGLyvljJQmo6CxlKQ",
+   "generation_id": "GlPgfaSE1CpzU3xPT4ip",
+   "file": "amy/vc19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc20",
+   "suara": "amy",
+   "teks": "[surprised] Eh, beneran?",
+   "session_id": "AfLr8tpT5uYMM9MRTkKS",
+   "generation_id": "LLKGKFJj0PV8p42WA74U",
+   "file": "amy/vc20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc21",
+   "suara": "amy",
+   "teks": "[amazed] Merinding aku.",
+   "session_id": "vvM1yIyDJIeKfGeEBfHO",
+   "generation_id": "LsPRK00NKbfvOl4VQaFN",
+   "file": "amy/vc21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc22",
+   "suara": "amy",
+   "teks": "[thoughtful] Oh, pantesan.",
+   "session_id": "8UT7vpAwrbxuyqXhwP8C",
+   "generation_id": "J7vnClbJfEq4INWBPBIX",
+   "file": "amy/vc22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc23",
+   "suara": "amy",
+   "teks": "[playful] Hayo, ngaku.",
+   "session_id": "BUpE37AAHRqY09lyfsHC",
+   "generation_id": "cm5ov4eH01XNSjCEqBEl",
+   "file": "amy/vc23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc24",
+   "suara": "amy",
+   "teks": "[surprised] Tunggu, apa?",
+   "session_id": "ZwdgMKh6R8PoAaTIfAnw",
+   "generation_id": "gMiUyhghmrEQKxZGFNL8",
+   "file": "amy/vc24.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc25",
+   "suara": "amy",
+   "teks": "[amazed] Sekeren itu ternyata.",
+   "session_id": "cmdqM0wtVszWoS77WCRD",
+   "generation_id": "oTBKQuTgK132XrdaHKJu",
+   "file": "amy/vc25.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc26",
+   "suara": "amy",
+   "teks": "[thoughtful] Baru sadar aku.",
+   "session_id": "YKCFnmceannNoaJyYhKU",
+   "generation_id": "F5kNuFILA5UaAR1zr5Ng",
+   "file": "amy/vc26.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vc27",
+   "suara": "amy",
+   "teks": "[playful] Kaget, kan?",
+   "session_id": "17lZ310aG7ieJTTwqpah",
+   "generation_id": "Z91qbkhere2VjXKeFFiL",
+   "file": "amy/vc27.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd01",
+   "suara": "amy",
+   "teks": "[confidently] Tubuh kita bekerja tanpa henti, bahkan saat tidur.",
+   "session_id": "dYBIOHlOF8qE9ZlrW0wI",
+   "generation_id": "cK3yq5B6YZeF8cRdPnzm",
+   "file": "amy/vd01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd02",
+   "suara": "amy",
+   "teks": "[thoughtful] Otak selalu mencari jalan pintas.",
+   "session_id": "XsJFAsaq0Fs1f7l5cXLC",
+   "generation_id": "7XvZC5S50fxXnBM77QFx",
+   "file": "amy/vd02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd03",
+   "suara": "amy",
+   "teks": "[confidently] Ini cara tubuh memberi tanda.",
+   "session_id": "PqjLHzdqG95KyFPCipp4",
+   "generation_id": "1rXjMpIjVDHUijxhlvnb",
+   "file": "amy/vd03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd04",
+   "suara": "amy",
+   "teks": "[thoughtful] Setiap bagian punya tugasnya masing-masing.",
+   "session_id": "A46KpRSaSyOXjP5SAPkV",
+   "generation_id": "yETbBMe40vOdvDRkJ9Y3",
+   "file": "amy/vd04.mp3",
+   "tahap": 10
   }
  ]
 }
