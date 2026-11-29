@@ -14480,6 +14480,15 @@
    "generation_id": "YB2x3luLP7DSydx89wiU",
    "file": "hasan/vt07.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vt08",
+   "suara": "hasan",
+   "teks": "[curious] Ini kalau dilihat dari dalam.",
+   "session_id": "J3YTJ3FTwmioUAxYBLul",
+   "generation_id": "49iOqzqMmcrGNuEimt4a",
+   "file": "hasan/vt08.mp3",
+   "tahap": 10
   }
  ]
 }
