@@ -19,13 +19,15 @@ function ADEGAN(list, umum = {}) {
   for (const s of list) for (const d of [s.atas, s.bawah]) if (d && typeof d === 'object') { d._b = d.objek ? { objek: d.objek, _src: objekSrc(d.objek) } : d.ikon ? { ikon: d.ikon } : null; if (d._b && d._b.objek && !d._b._src) d._b = { teks: d.objek }; }
   for (const s of list) { const sb = x => { if (x == null) return x; const b = typeof x === 'string' ? _benda(x) : { ...x }; if (b.objek && !b.src) { b._src = objekSrc(b.objek); if (!b._src) b.teks = b.label || b.objek.replace(/_/g, ' '); } else if (b.src) b._src = b.src; return b; };
     if (s.benda) s._bendaS = sb(s.benda); if (s.dari && typeof s.dari === 'object' || typeof s.dari === 'string' && s.pakai === 'transformasi') s.dari = sb(s.dari); if (s.pakai === 'transformasi') s.ke = sb(s.ke);
-    if (s.peserta) s.peserta = s.peserta.map(p => p.objek ? sb(p) : p); if (s.urutan) s._urutan = s.urutan.map(sb); if (s.tahap) s._tahap = s.tahap.map(sb); }
+    if (s.peserta) s.peserta = s.peserta.map(p => p.objek ? sb(p) : p); if (s.urutan) s._urutan = s.urutan.map(sb); if (s.tahap) s._tahap = s.tahap.map(sb);
+    if (s.rumus) s._rumus = s.rumus.map(x => typeof x === 'string' && /^[+\-×÷=→x]$/.test(x) ? { op: x === 'x' ? '×' : x } : sb(x)); if (s.bahan) s._bahan = s.bahan.map(sb); if (s.pakai === 'resep' && s.hasil) s._hasil = sb(s.hasil);
+    if (s.pakai === 'geser-kartu') s._kartu = (s.kartu || []).map(k => { const o = typeof k === 'string' ? { teks: k } : { ...k }; if (o.benda) o._b = sb(o.benda); return o; }); }
   for (const s of list) { if (umum.latar && s.latar === undefined && s.pakai !== 'akhir') s.latar = umum.latar;
     if (s.objek && !s.src) s.src = objekSrc(s.objek);
     for (const it of [...(s.item || []), ...(typeof s.lawan === 'object' ? [s.lawan] : []), s.kiri, s.kanan]) if (it && typeof it === 'object' && it.objek && !it.src) it.src = objekSrc(it.objek);
     if (typeof s.lawan === 'string') s.lawan = { objek: s.lawan, src: objekSrc(s.lawan) };
     for (const it of [...(s.item || []), s.lawan, s.kiri, s.kanan].filter(x => x && typeof x === 'object')) it._src = it.src; }
-  for (const s of list) for (const src of [s.src, s.lawan && s.lawan.src, s.kiri && s.kiri.src, s.kanan && s.kanan.src, ...(s.item || []).map(i => i && i.src), ...(s._elem || []).map(e => e._src), s._bendaS?._src, s.dari?._src, s.ke?._src, ...(s.peserta || []).map(p => p._src), ...(s._urutan || []).map(u => u._src), ...(s._tahap || []).map(u => u._src), s.atas?._b?._src, s.bawah?._b?._src].filter(Boolean)) if (!_GBR[src]) {
+  for (const s of list) for (const src of [s.src, s.lawan && s.lawan.src, s.kiri && s.kiri.src, s.kanan && s.kanan.src, ...(s.item || []).map(i => i && i.src), ...(s._elem || []).map(e => e._src), s._bendaS?._src, s.dari?._src, s.ke?._src, ...(s.peserta || []).map(p => p._src), ...(s._urutan || []).map(u => u._src), ...(s._tahap || []).map(u => u._src), ...(s._rumus || []).map(u => u._src), ...(s._bahan || []).map(u => u._src), s._hasil?._src, ...(s._kartu || []).map(u => u._b?._src), s.atas?._b?._src, s.bawah?._b?._src].filter(Boolean)) if (!_GBR[src]) {
     const im = new Image(); _GBR[src] = im; _IMG_JANJI.push(new Promise(r => { im.onload = r; im.onerror = () => { console.log('gambar tidak ada: ' + src); r(); }; }));
     im.src = /^(\.|\/|https?:|data:)/.test(src) ? src : window.HF_MODE && src.startsWith('projects/karakter/aset/') ? src.replace('projects/karakter/aset/', 'aset/') : '../../' + src; }
   const libs = [...new Set(list.map(s => _BUTUH[s.pakai]).filter(Boolean))];
@@ -836,6 +838,82 @@ TEMPLAT.termometer = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const 
   (sp.penanda || []).forEach((m, i) => { const am = umur(m.pada ?? 1 + i * .6, t); if (am <= 0) return; const y = lerp(yb, yt, clamp((m.nilai - mn) / (mxv - mn), 0, 1)); GAYA.line([[x - 50, y], [x - 90, y]], 6, PAL.aksen, 3380 + i); tag(m.teks, 190, y, 32, { age: am, maxW: 250 }); });
   if (sp.label) tag(sp.label, 430, 1230, 38, { age: a - 1.5, maxW: 620 }); } };
 
+// ---- 10 templat tambahan (pustaka 13): balas-komentar profil geser-kartu rumus alur kotak-misteri struk tinggi peringatan resep ----
+const _rp = v => 'Rp' + Math.round(v).toLocaleString('id-ID'), _nm = it => it ? it.label || it.teks || String(it.objek || it.ikon || '').replace(/_/g, ' ') : '';
+function _stempelKecil(s, x, y, a, warna = PAL.aksen) { if (a <= 0) return; const k = a < .15 ? lerp(2, 1, a / .15) : 1; ctx.save(); ctx.translate(x, y); ctx.rotate(-.22); ctx.scale(k, k); ctx.globalAlpha *= seg(a, 0, .1) * .92;
+  ctx.font = `700 64px ${FONT}`; const w = ctx.measureText(s).width + 60; ctx.strokeStyle = warna; ctx.lineWidth = 9; ctx.strokeRect(-w / 2, -50, w, 100); teks(s, 0, 4, 64, warna); ctx.restore(); }
+// balas-komentar: stiker "Membalas komentar @nama" + jawaban. nama, komentar, jawab, jawabPada
+TEMPLAT['balas-komentar'] = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const a = umur(sp.pada ?? .1, t); if (a <= 0) return; const k = backOut(seg(a, 0, .35)), nama = sp.nama || 'penonton';
+  ctx.save(); ctx.translate(520, 620); ctx.rotate(-.03); ctx.scale(k, k); GAYA.shape(rr(-420, -120, 840, 240, 28), GAYA.card || '#FFF', 3400, { fill: .97 });
+  GAYA.shape(ell(-345, -55, 42, 42, 24), PAL.aksen2, 3401, {}); teks(nama[0].toUpperCase(), -345, -52, 44, '#FFFFFF'); teks('Membalas komentar @' + nama, -285, -58, 32, mixh(PAL.teks, GAYA.card || '#FFFFFF', .35), { ax: 'left' });
+  tag(sp.komentar || '…', 20, 40, 42, { bare: true, maxW: 760 }); ctx.restore();
+  if (sp.jawab) { const aj = umur(sp.jawabPada ?? 1.4, t); if (aj > 0) tag(sp.jawab, 470, 900, 52, { age: aj, maxW: 760, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); } } };
+// profil: kartu identitas hewan/benda/tokoh. nama, benda, data: [['Habitat', 'Hutan'], …] (≤5), label ('PROFIL'), cap, capPada
+TEMPLAT.profil = { posisi: 'kanan', pose: 'tunjukkan', gambar(sp, t) { const a = umur(sp.pada ?? .2, t); if (a <= 0) return; const D = (sp.data || []).slice(0, 5);
+  kartu(540, 800, 920, 560, GAYA.card, a, () => { GAYA.shape(rr(-460, -280, 920, 96, 26), PAL.aksen2, 3405, {}); teks((sp.label || 'PROFIL') + (sp.nama ? ': ' + sp.nama : ''), 0, -230, 44, '#FFFFFF'); });
+  if (a < .3) return; gambarBenda(sp._bendaS, 270, 830, 300, a - .3);
+  D.forEach(([kunci, isi], i) => { const ai = a - .5 - i * .35; if (ai <= 0) return; const y = 650 + i * 82; ctx.save(); ctx.globalAlpha *= seg(ai, 0, .25); teks(kunci, 470, y - 14, 28, mixh(PAL.teks, GAYA.card || '#FFFFFF', .4), { ax: 'left' }); teks(isi, 470, y + 20, 36, PAL.teks, { ax: 'left' }); ctx.restore(); });
+  if (sp.cap) _stempelKecil(sp.cap, 760, 1000, umur(sp.capPada ?? .8 + D.length * .35, t)); } };
+// geser-kartu: kartu digeser kanan (benar) / kiri (salah). kartu: [{teks, benda, benar, pada}], kiri ('MITOS'), kanan ('FAKTA')
+TEMPLAT['geser-kartu'] = { posisi: 'kanan', pose: 'pikir', gambar(sp, t) { const K = sp._kartu || [], n = K.length; if (!n) return; const t0 = wkt(sp.pada ?? .3, sp), per = Math.max(.9, (sp._b - t0 - .6) / n), ts = K.map((k, i) => k.pada != null ? wkt(k.pada, sp) : t0 + (i + 1) * per - .3);
+  teks('✗ ' + (sp.kiri || 'MITOS'), 200, 500, 40, PAL.aksen, { garis: GAYA.card || '#FFFFFF' }); teks((sp.kanan || 'FAKTA') + ' ✓', 880, 500, 40, PAL.baik, { garis: GAYA.card || '#FFFFFF' });
+  const depan = ts.findIndex(x => t < x + .6); for (let i = n - 1; i >= 0; i--) { const it = K[i], as = t - ts[i]; if (as > .6) continue; const d = i - Math.max(0, depan); if (d > 2) continue; const dir = it.benar ? 1 : -1, ks = as > 0 ? easeIn(seg(as, .15, .6)) : 0;
+    ctx.save(); ctx.translate(540 + dir * 900 * ks, 820 + d * 26); ctx.rotate(dir * .45 * ks + (as > 0 ? dir * .06 * seg(as, 0, .15) : 0)); ctx.scale(1 - d * .05, 1 - d * .05); if (t < t0) ctx.globalAlpha *= 0;
+    GAYA.shape(rr(-320, -250, 640, 500, 30), GAYA.card || '#FFF', 3410 + i, { fill: .98 }); if (d === 0) { if (it._b) gambarBenda(it._b, 0, -70, 240, 1); tag(it.teks || '', 0, it._b ? 150 : 0, it._b ? 40 : 50, { bare: true, maxW: 580 }); }
+    if (as > 0) _stempelKecil(it.benar ? (sp.kanan || 'FAKTA') : (sp.kiri || 'MITOS'), 0, -150, as, it.benar ? PAL.baik : PAL.aksen); ctx.restore(); } } };
+// rumus: persamaan bergambar. rumus: ['air', '+', 'gula', '=', {objek, label}] (operator: + - × ÷ = →)
+TEMPLAT.rumus = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const R = sp._rumus || [], n = R.length; if (!n) return; const a = umur(sp.pada ?? .3, t), jeda = sp.jeda ?? .55, lebar = R.map(r => r.op ? 90 : 230), tot = lebar.reduce((s, w) => s + w, 0), sk = Math.min(1, 960 / tot); let x = 540 - tot * sk / 2;
+  R.forEach((r, i) => { const w = lebar[i] * sk, cx = x + w / 2, ai = a - i * jeda; x += w; if (ai <= 0) return; const akhir = i === n - 1;
+    if (r.op) { const k = backOut(seg(ai, 0, .3)); ctx.save(); ctx.translate(cx, 780); ctx.scale(k, k); teks(r.op, 0, 0, 96, PAL.aksen, { garis: GAYA.card || '#FFFFFF' }); ctx.restore(); return; }
+    if (akhir) { ctx.save(); ctx.globalAlpha *= .35 * seg(ai, 0, .4); ctx.fillStyle = PAL.aksen3; ctx.beginPath(); ctx.arc(cx, 780, 150 * sk + 10 * Math.sin(t * 5), 0, TAU); ctx.fill(); ctx.restore(); }
+    gambarBenda(r, cx, 780, 200 * sk, ai); tag(_nm(r), cx, 960, 36 * Math.max(.8, sk), { age: ai - .2, maxW: w + 20 }); }); } };
+// alur: pohon keputusan YA / TIDAK. tanya, ya, tidak ('teks' atau {teks, ikon}), pilih: 'ya'|'tidak', pilihPada
+TEMPLAT.alur = { posisi: 'kanan', pose: 'pikir', gambar(sp, t) { const a = umur(sp.pada ?? .2, t); if (a <= 0) return; tag(sp.tanya || '?', 540, 560, 48, { age: a, maxW: 820, bg: mixh(PAL.aksen3, '#FFFFFF', .5) });
+  const ap = umur(sp.pilihPada ?? 99, t), pil = sp.pilih, B = [['ya', sp.ya || '…', 250, PAL.baik], ['tidak', sp.tidak || '…', 830, PAL.aksen]];
+  B.forEach(([lab, isi, x, c], i) => { const ai = a - .6 - i * .5; if (ai <= 0) return; ctx.save(); if (ap > 0 && pil && pil !== lab) ctx.globalAlpha *= lerp(1, .3, seg(ap, 0, .3));
+    _panah(540, 630, lerp(540, x, .95), 770, c, 3420 + i * 2, seg(ai, 0, .4)); tag(lab.toUpperCase(), lerp(540, x, .5) + (i ? 50 : -50), 690, 34, { age: ai - .2, bg: mixh(c, '#FFFFFF', .35) });
+    const it = _item(isi); kartu(x, 890, 380, 210, GAYA.card, ai - .3, () => { if (it.ikon) ikon(it.ikon, 0, -45, 86, { goyang: 0 }); tag(it.teks, 0, it.ikon ? 52 : 0, 34, { bare: true, maxW: 340 }); }); ctx.restore(); });
+  if (ap > 0 && pil) { const x = pil === 'ya' ? 250 : 830, k = seg(ap, 0, .4), O = ell(x, 890, 215, 130, 40); GAYA.line(O.slice(0, Math.max(2, Math.round(O.length * k))), 8, PAL.aksen3, 3430); } } };
+// kotak-misteri: kotak hadiah bergetar lalu terbuka. benda, bukaPada, jawab
+TEMPLAT['kotak-misteri'] = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const a = umur(sp.pada ?? .2, t), ab = umur(sp.bukaPada ?? 2.5, t); if (a <= 0) return; const cx = 470, cy = 960, k0 = backOut(seg(a, 0, .4)), sh = ab < 0 ? Math.sin(t * 30) * 7 * seg(a, .5, 2.2) : 0;
+  if (ab > 0) { const k = backOut(seg(ab, .1, .7)); ctx.save(); ctx.globalAlpha *= seg(ab, 0, .3); for (let i = 0; i < 10; i++) { const u = i / 10 * TAU + t * .6, r2 = 230 + 30 * Math.sin(t * 5 + i); GAYA.line([[cx + Math.cos(u) * 150, cy - 330 + Math.sin(u) * 150], [cx + Math.cos(u) * r2, cy - 330 + Math.sin(u) * r2]], 7, PAL.aksen3, 3440 + i); } ctx.restore();
+    gambarBenda(sp._bendaS, cx, lerp(cy, cy - 330, k), 280, ab - .1); }
+  ctx.save(); ctx.translate(cx + sh, cy); ctx.scale(k0, k0); GAYA.shape(rr(-200, -110, 400, 270, 16), PAL.aksen2, 3450, {}); GAYA.shape(rr(-30, -110, 60, 270, 0), PAL.aksen3, 3451, {}); if (ab <= 0) teks('?', 0, 30, 130, '#FFFFFF', { garis: GAYA.ink }); ctx.restore();
+  const lk = ab > 0 ? easeOut(seg(ab, 0, .5)) : 0; ctx.save(); ctx.translate(cx + sh + lk * 380, cy - 135 - lk * 330); ctx.rotate(lk * 1.3 + (ab < 0 ? Math.sin(t * 30) * .04 : 0)); ctx.scale(k0, k0); GAYA.shape(rr(-220, -38, 440, 76, 14), PAL.aksen2, 3452, {}); GAYA.shape(rr(-30, -38, 60, 76, 0), PAL.aksen3, 3453, {});
+  if (ab <= 0) for (const s of [-1, 1]) GAYA.shape(ell(s * 55, -70, 60, 30, 20, s * .5), PAL.aksen3, 3454 + (s > 0), {}); ctx.restore();
+  if (ab > 0 && (sp.jawab || _nm(sp._bendaS))) tag(sp.jawab || _nm(sp._bendaS), cx, 1180, 52, { age: ab - .4, bg: mixh(PAL.baik, '#FFFFFF', .5) }); } };
+// struk: nota belanja tercetak, total menghitung. item: [{teks, harga}], judulStruk, cap ('LUNAS'), capPada
+TEMPLAT.struk = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const a = umur(sp.pada ?? .2, t); if (a <= 0) return; const I = (sp.item || []).slice(0, 7), n = I.length, H2 = 230 + n * 66 + 110, x0 = 170, w = 580, y0 = 490, k = easeOut(seg(a, 0, .5 + n * .2));
+  GAYA.shape(rr(x0 - 30, y0 - 34, w + 60, 50, 14), GAYA.ink || '#333', 3460, {}); ctx.save(); ctx.beginPath(); ctx.rect(x0 - 10, y0, w + 20, H2 * k + 16); ctx.clip();
+  const P = [[x0, y0], [x0 + w, y0]]; for (let i = 0; i <= 14; i++) P.push([x0 + w - i * w / 14, y0 + H2 + (i % 2 ? 0 : 14)]); GAYA.shape(P, '#FFFDF5', 3461, { fill: .98 });
+  teks(sp.judulStruk || 'STRUK BELANJA', x0 + w / 2, y0 + 60, 36, '#333'); GAYA.line([[x0 + 20, y0 + 105], [x0 + w - 20, y0 + 105]], 3, '#BBB', 3462);
+  I.forEach((it, i) => { const y = y0 + 150 + i * 66; teks(it.teks, x0 + 28, y, 32, '#333', { ax: 'left' }); teks(_rp(it.harga || 0), x0 + w - 28, y, 32, '#333', { ax: 'right' }); });
+  const yT = y0 + 150 + n * 66 + 30, tot = I.reduce((s, i) => s + (i.harga || 0), 0); GAYA.line([[x0 + 20, yT - 32], [x0 + w - 20, yT - 32]], 3, '#BBB', 3463);
+  teks('TOTAL', x0 + 28, yT + 14, 40, '#333', { ax: 'left' }); teks(_rp(tot * easeOut(seg(a, .5 + n * .2, 1.7 + n * .2))), x0 + w - 28, yT + 14, 40, PAL.aksen, { ax: 'right' }); ctx.restore();
+  if (sp.cap) _stempelKecil(sp.cap, x0 + w / 2, y0 + H2 / 2 + 20, umur(sp.capPada ?? 2 + n * .2, t)); } };
+// tinggi: benda berjajar dengan tinggi sebanding + garis ukur. item: [{objek/ikon, label, nilai, satuan}] (≤4)
+TEMPLAT.tinggi = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const I = (sp.item || []).map(_item).slice(0, 4), n = I.length; if (!n) return; const mx = Math.max(...I.map(i => i.nilai || 1)), base = 1120, Hm = 560, a = umur(sp.pada ?? .3, t), x0 = 140, gap = n > 1 ? 520 / (n - 1) : 0;
+  ctx.save(); ctx.globalAlpha *= .25; for (let i = 0; i <= 4; i++) GAYA.line([[60, base - Hm * i / 4], [780, base - Hm * i / 4]], 2, PAL.teks, 3470 + i); ctx.restore(); GAYA.line([[60, base], [780, base]], 6, GAYA.ink, 3475);
+  I.forEach((it, i) => { const ai = a - i * .5; if (ai <= 0) return; const h = Hm * (it.nilai || 1) / mx * easeOut(seg(ai, 0, .6)), x = n > 1 ? x0 + i * gap : 400, im = it._src && _GBR[it._src];
+    if (it._src && im && im.width) { const lb = h * im.width / im.height; gambarObjek(it._src, x, base - h / 2, Math.min(lb, 300), 1, { ayun: 0 }); } else if (it.ikon) ikon(it.ikon, x, base - h / 2, h, { goyang: 0 }); else GAYA.shape(rr(x - 50, base - h, 100, h, 12), _warna(i), 3476 + i, {});
+    GAYA.line([[x + 95, base], [x + 95, base - h]], 4, PAL.aksen, 3480 + i); tag((it.nilai ?? '') + (it.satuan ? ' ' + it.satuan : ''), x, base - h - 40, 34, { age: ai - .5, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); tag(_nm(it), x, base + 50, 32, { age: ai - .2, maxW: 220 }); }); } };
+// peringatan: pita bahaya + segitiga "!" berdenyut. teks, sub
+TEMPLAT.peringatan = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const a = umur(sp.pada ?? .1, t); if (a <= 0) return; const k = easeOut(seg(a, 0, .35));
+  const pita = (y, rot, dir) => { ctx.save(); ctx.translate(540, y); ctx.rotate(rot); ctx.beginPath(); ctx.rect(-700, -42, 1400, 84); ctx.clip(); ctx.fillStyle = '#F2C230'; ctx.fillRect(-700, -42, 1400, 84); ctx.fillStyle = '#222';
+    const o = ((t * 120 * dir) % 120 + 120) % 120; for (let x = -840 + o; x < 760; x += 120) { ctx.beginPath(); ctx.moveTo(x, -42); ctx.lineTo(x + 60, -42); ctx.lineTo(x + 20, 42); ctx.lineTo(x - 40, 42); ctx.fill(); } ctx.restore(); };
+  pita(lerp(-120, 500, k), -.07, 1); pita(lerp(2100, 1240, k), .06, -1);
+  const s = (1 + .06 * Math.sin(t * 8)) * backOut(seg(a, .15, .5)); ctx.save(); ctx.translate(540, 790); ctx.scale(s, s); GAYA.shape([[0, -200], [225, 175], [-225, 175]], '#F2C230', 3490, {}); teks('!', 0, 50, 230, '#222'); ctx.restore();
+  if (sp.teks) tag(sp.teks, 460, 1050, 54, { age: a - .4, maxW: 780 }); if (sp.sub) tag(sp.sub, 460, 1140, 34, { age: a - .8, maxW: 760, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); } };
+// resep: bahan masuk panci satu per satu, lalu hasil muncul. bahan: ['telur', …], hasil, jeda, hasilPada
+TEMPLAT.resep = { posisi: 'kanan', pose: 'senang', gambar(sp, t) { const B = sp._bahan || [], n = B.length, a = umur(sp.pada ?? .3, t); if (a <= 0) return; const cx = 440, cy = 1010, per = sp.jeda ?? .9, ah = umur(sp.hasilPada ?? .3 + n * per + .5, t);
+  for (let i = 0; i < 3; i++) { const p = (t * .4 + i / 3) % 1; ctx.save(); ctx.globalAlpha *= .5 * (1 - p); ikon('awan', cx + (i - 1) * 70 + Math.sin(t + i) * 20, cy - 140 - p * 200, 80 + p * 60, { warna: '#E6E9EE', goyang: 0 }); ctx.restore(); }
+  let lbl = null; B.forEach((b, i) => { const ai = a - i * per; if (ai <= 0) return; const k = seg(ai, 0, .8); if (ai < per) lbl = [b, ai];
+    if (k < 1) { const sx = i % 2 ? 860 : 160; gambarBenda(b, lerp(sx, cx, k), lerp(600, cy - 70, k) - Math.sin(k * Math.PI) * 200, 170 * (1 - .4 * k), 1); }
+    else if (ai < 1.15) for (let j = 0; j < 6; j++) { const u = -Math.PI / 2 + (j - 2.5) * .35, d = (ai - .8) * 400; ctx.fillStyle = '#9FD3F0'; ctx.beginPath(); ctx.arc(cx + Math.cos(u) * d, cy - 80 + Math.sin(u) * d + d * d * .004, 9, 0, TAU); ctx.fill(); } });
+  GAYA.shape(rr(cx - 210, cy - 70, 420, 230, 50), '#5B6270', 3500, {}); GAYA.shape(ell(cx, cy - 70, 220, 34, 30), '#3E434E', 3501, {}); GAYA.line([[cx - 210, cy - 20], [cx - 270, cy - 30]], 18, '#3E434E', 3502); GAYA.line([[cx + 210, cy - 20], [cx + 270, cy - 30]], 18, '#3E434E', 3503);
+  if (ah > 0 && sp._hasil) { gambarBenda(sp._hasil, cx, cy - 120 - 200 * easeOut(seg(ah, 0, .5)), 260, ah); tag(_nm(sp._hasil), 540, 520, 50, { age: ah, bg: mixh(PAL.baik, '#FFFFFF', .5) }); }
+  else if (lbl) tag('+ ' + _nm(lbl[0]), 540, 520, 46, { age: lbl[1] }); } };
+
 // ======== PUSTAKA ANIMASI (kolom data di adegan mana pun; hemat token: tidak perlu menulis kode gerak) ========
 // gerak:     'mantul'|'putar'|'goyang'|'melayang'|'jatuh'|'masuk-kiri'|'masuk-kanan'|'zoom-in'|'denyut'|'getar'|'timbul'   (isi adegan bergerak)
 // kamera:    'dorong'|'tarik'|'geser-kiri'|'geser-kanan'|'naik'|'turun'|'tangan'|'fokus' (fokus: ke titik sp.fokus)
@@ -1053,6 +1131,16 @@ window.cues = () => {
     if (tp === 'rekor' && sp.nilai != null) cc(wkt(sp.pada ?? .2, sp) + .5, B.angka);
     if (tp === 'polling') cc(wkt(sp.hasilPada ?? 2.4, sp), B.benar);
     if (tp === 'termometer') cc(wkt(sp.pada ?? .3, sp) + .3, B.angka);
+    if (tp === 'balas-komentar') { cc(wkt(sp.pada ?? .1, sp), B.muncul); if (sp.jawab) cc(wkt(sp.jawabPada ?? 1.4, sp), B.muncul); }
+    if (tp === 'profil') (sp.data || []).slice(0, 5).forEach((_, j) => cc(wkt(sp.pada ?? .2, sp) + .5 + j * .35, B.muncul));
+    if (tp === 'geser-kartu') { const K = sp._kartu || [], t0 = wkt(sp.pada ?? .3, sp), per = Math.max(.9, (sp._b - t0 - .6) / Math.max(1, K.length)); K.forEach((k, j) => cc((k.pada != null ? wkt(k.pada, sp) : t0 + (j + 1) * per - .3) + .05, k.benar ? B.benar : B.salah)); }
+    if (tp === 'rumus') (sp._rumus || []).forEach((r, j, R) => cc(wkt(sp.pada ?? .3, sp) + j * (sp.jeda ?? .55), j === R.length - 1 ? B.benar : B.muncul));
+    if (tp === 'alur') { cc(wkt(sp.pada ?? .2, sp) + .6, B.muncul); cc(wkt(sp.pada ?? .2, sp) + 1.1, B.muncul); if (sp.pilih && sp.pilihPada) cc(wkt(sp.pilihPada, sp), B.benar); }
+    if (tp === 'kotak-misteri') cc(wkt(sp.bukaPada ?? 2.5, sp), B.benar);
+    if (tp === 'struk') cc(wkt(sp.pada ?? .2, sp) + .5 + (sp.item || []).length * .2, B.angka);
+    if (tp === 'tinggi') (sp.item || []).slice(0, 4).forEach((_, j) => cc(wkt(sp.pada ?? .3, sp) + j * .5, B.muncul));
+    if (tp === 'peringatan') cc(wkt(sp.pada ?? .1, sp) + .15, B.salah);
+    if (tp === 'resep') { (sp._bahan || []).forEach((_, j) => cc(wkt(sp.pada ?? .3, sp) + j * (sp.jeda ?? .9) + .8, B.muncul)); if (sp._hasil) cc(wkt(sp.hasilPada ?? .3 + (sp._bahan || []).length * (sp.jeda ?? .9) + .5, sp), B.benar); }
     for (const [w, n] of _efekDaftar(sp)) if (SFX_EFEK[n]) cc(w, SFX_EFEK[n]);
     if (Array.isArray(sp.sfx)) sp.sfx.forEach(([w, f, g = .5]) => c(wkt(w, sp), f, g)); });
   if (window.cuesTambahan) window.cuesTambahan();

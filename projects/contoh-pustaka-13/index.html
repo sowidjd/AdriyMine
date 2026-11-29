@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 13</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 13: 10 templat baru (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'krayon');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+ADEGAN([
+  { pakai: 'dekat', baris: 'd1', adriy: { d1: 'sapa', 'd1+1.5': 'jelaskan' }, ikon: 'bintang', judul: 'Pustaka *13*' },
+  { pakai: 'balas-komentar', baris: 'y1', judul: 'Ada yang *nanya*', nama: 'rara_kecil', komentar: 'Kak, kenapa kucing suka tidur?', jawab: 'Jawabannya ada di *video ini*!', jawabPada: 'y1+1.8' },
+  { pakai: 'profil', baris: 'y2', judul: 'Kenalan dulu', nama: 'Jerapah', benda: 'jerapah', data: [['Tinggi', 'contoh: 5 m'], ['Makanan', 'daun'], ['Habitat', 'sabana'], ['Ciri', 'leher panjang']], cap: 'UNIK', capPada: 'y2+3.4' },
+  { pakai: 'geser-kartu', baris: 'y3', judul: 'Mitos atau *fakta*?', kartu: [{ teks: 'Contoh pernyataan 1', benda: 'kucing_belang', benar: true }, { teks: 'Contoh pernyataan 2', benda: 'gajah', benar: false }, { teks: 'Contoh pernyataan 3', benar: true }] },
+  { pakai: 'rumus', baris: 'y4', judul: 'Rumus *kue*', rumus: ['telur', '+', 'gula', '+', 'susu', '=', 'kue'] },
+  { pakai: 'alur', baris: 'y5', judul: 'Harus *gimana*?', tanya: 'Sudah ngantuk?', ya: { teks: 'tidur sekarang', ikon: 'tidur' }, tidak: { teks: 'baca buku dulu', ikon: 'buku' }, pilih: 'ya', pilihPada: 'y5+3.4' },
+  { pakai: 'kotak-misteri', baris: 'y6', judul: 'Isinya *apa* ya?', benda: 'pisang', bukaPada: 'y6+2.6', jawab: 'Pisang!' },
+  { pakai: 'struk', baris: 'y7', judul: 'Jajan *sebulan*', item: [{ teks: 'Kopi', harga: 300000 }, { teks: 'Camilan', harga: 150000 }, { teks: 'Ongkir', harga: 90000 }, { teks: 'Langganan', harga: 60000 }], cap: 'BOROS!' },
+  { pakai: 'tinggi', baris: 'y8', judul: 'Siapa paling *tinggi*?', item: [{ objek: 'kucing_belang', label: 'kucing', nilai: 0.3, satuan: 'm' }, { objek: 'gajah', nilai: 3.3, satuan: 'm' }, { objek: 'jerapah', nilai: 5.5, satuan: 'm' }] },
+  { pakai: 'peringatan', baris: 'y9', judul: 'Awas!', teks: 'Jangan *ditiru* di rumah', sub: 'contoh teks peringatan' },
+  { pakai: 'resep', baris: 'y10', judul: 'Bikin *kue*', bahan: ['telur', 'gula', 'susu'], hasil: 'kue' },
+  { pakai: 'geser-kartu', baris: 'y11', judul: 'Benar atau *salah*?', kiri: 'SALAH', kanan: 'BENAR', kartu: [{ teks: 'Contoh A', benar: false }, { teks: 'Contoh B', benar: true }] },
+]);
+</script></body></html>
