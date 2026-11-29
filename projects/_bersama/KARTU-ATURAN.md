@@ -16,6 +16,8 @@ Ringkasan `aturan.md` untuk membuat video. Isinya ±1/5 panjang aturan lengkap, 
    Menulis draf data adegan ke `index.html`.
 6. `python3 projects/_bersama/buat_video.py projects/<nama> --tanpa-narasi --lembar`
    Cek tampilan sebelum merekam. Perbaiki adegan sampai bagus.
+6b. `python3 projects/_bersama/pilih_musik.py projects/<nama>`
+   Memilih musik CC0 per bagian (§5) dan menulis `musik.json`.
 7. `python3 projects/_bersama/buat_video.py projects/<nama>`
    Menyalin suara dari pustaka. Kalau masih ada kalimat yang belum direkam, perintah ini berhenti dan menampilkan daftarnya untuk direkam. Kalau semua sudah ada, lanjut: susun narasi → lembar → render → campur → cek.
 8. `python3 projects/_bersama/cek_video.py projects/<nama>`

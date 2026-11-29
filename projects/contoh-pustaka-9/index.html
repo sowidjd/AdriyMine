@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 9</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'gradien');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 9: gaya caption, belah layar, kartu bab, stop, kejutan, sumber, 40 ikon baru (data contoh, bukan fakta).
+const IK = ['sendok', 'kue', 'roti', 'telur', 'susu', 'es-krim', 'permen', 'wortel', 'kucing', 'anjing', 'burung', 'kupu', 'semut', 'payung', 'sepatu', 'kaos', 'topi', 'kacamata', 'gunting', 'penggaris',
+  'kardus', 'troli', 'struk', 'kartu', 'mikroskop', 'magnet', 'tabung', 'atom', 'dna', 'otot', 'paru', 'colokan', 'stik-game', 'headphone', 'mikrofon', 'play', 'jempol', 'bagikan', 'simpan', 'lonceng'];
+ADEGAN([
+  { pakai: 'ikon', baris: 'k1', ikon: 'bicara', judul: 'caption: *kotak*', caption: 'kotak' },
+  { pakai: 'ikon', baris: 'k2', ikon: 'musik', judul: 'caption: *karaoke*', caption: 'karaoke' },
+  { pakai: 'ikon', baris: 'k3', ikon: 'megafon', judul: 'caption: *besar*', caption: 'besar' },
+  { pakai: 'tanya', baris: 'k4', ikon: 'bicara', judul: 'caption: *gelembung*', caption: 'gelembung', posisi: 'kanan' },
+  { pakai: 'ikon', baris: 'k5', ikon: 'mata', judul: 'caption: *minimal*', caption: 'minimal', latar: 'kota' },
+  { pakai: 'bab', baris: 'b1', no: 2, teks: 'Kenapa bisa *begitu?*', ikon: 'kaca-pembesar' },
+  { pakai: 'stop', baris: 'st', sub: 'Jangan *scroll* dulu!' },
+  { pakai: 'kejutan', baris: 'kj', teks: '150×', sub: 'buka HP *sehari*', sumber: 'contoh, bukan data asli' },
+  { pakai: 'belah', baris: 'bl', atas: { latar: 'perpustakaan', objek: 'buku', label: '*Dulu*' }, bawah: { latar: 'kamar', objek: 'ponsel', label: '*Sekarang*' }, garis: 'vs' },
+  ...[0, 1, 2, 3, 4, 5, 6].map(i => ({ pakai: 'galeri', baris: 'i' + (i + 1), item: IK.slice(i * 6, i * 6 + 6).map(n => ({ ikon: n, label: n })), judul: 'ikon baru ' + (i * 6 + 1) + '–' + Math.min(40, i * 6 + 6), sfx: false })),
+], { caption: 'kotak' });
+</script></body></html>

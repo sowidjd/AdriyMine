@@ -1,0 +1,107 @@
+{
+ "duration": 59.25,
+ "lines": [
+  {
+   "id": "k1",
+   "t0": 0.3,
+   "t1": 3.5,
+   "cap": "Ini gaya caption kotak, yang biasa dipakai."
+  },
+  {
+   "id": "k2",
+   "t0": 3.75,
+   "t1": 6.95,
+   "cap": "Ini gaya karaoke, kata *menyala* ikut suara."
+  },
+  {
+   "id": "k3",
+   "t0": 7.2,
+   "t1": 10.4,
+   "cap": "Ini gaya besar, tebal dengan *garis hitam*."
+  },
+  {
+   "id": "k4",
+   "t0": 10.65,
+   "t1": 13.85,
+   "cap": "Ini gaya gelembung, seperti ADRIY *bicara*."
+  },
+  {
+   "id": "k5",
+   "t0": 14.1,
+   "t1": 17.3,
+   "cap": "Ini gaya minimal, cuma teks dan *bayangan*."
+  },
+  {
+   "id": "b1",
+   "t0": 17.55,
+   "t1": 20.75,
+   "cap": "Bagian kedua: kenapa bisa begitu?"
+  },
+  {
+   "id": "st",
+   "t0": 21.0,
+   "t1": 24.2,
+   "cap": "Berhenti dulu sebelum scroll!"
+  },
+  {
+   "id": "kj",
+   "t0": 24.45,
+   "t1": 27.65,
+   "cap": "Satu orang bisa buka HP *150 kali* sehari."
+  },
+  {
+   "id": "bl",
+   "t0": 27.9,
+   "t1": 31.1,
+   "cap": "Dulu dan sekarang, beda jauh."
+  },
+  {
+   "id": "i1",
+   "t0": 31.35,
+   "t1": 34.55,
+   "cap": "Ikon baru."
+  },
+  {
+   "id": "i2",
+   "t0": 34.8,
+   "t1": 38.0,
+   "cap": "Ikon baru."
+  },
+  {
+   "id": "i3",
+   "t0": 38.25,
+   "t1": 41.45,
+   "cap": "Ikon baru."
+  },
+  {
+   "id": "i4",
+   "t0": 41.7,
+   "t1": 44.9,
+   "cap": "Ikon baru."
+  },
+  {
+   "id": "i5",
+   "t0": 45.15,
+   "t1": 48.35,
+   "cap": "Ikon baru."
+  },
+  {
+   "id": "i6",
+   "t0": 48.6,
+   "t1": 51.8,
+   "cap": "Ikon baru."
+  },
+  {
+   "id": "i7",
+   "t0": 52.05,
+   "t1": 55.25,
+   "cap": "Ikon baru."
+  },
+  {
+   "id": "z",
+   "t0": 55.5,
+   "t1": 58.5,
+   "cap": "Stay curious, World!"
+  }
+ ]
+}
