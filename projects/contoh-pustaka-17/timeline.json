@@ -1,0 +1,173 @@
+{
+ "duration": 145.55,
+ "lines": [
+  {
+   "id": "k1",
+   "t0": 0.3,
+   "t1": 5.3,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k2",
+   "t0": 5.55,
+   "t1": 10.55,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k3",
+   "t0": 10.8,
+   "t1": 15.8,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k4",
+   "t0": 16.05,
+   "t1": 21.05,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k5",
+   "t0": 21.3,
+   "t1": 26.3,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k6",
+   "t0": 26.55,
+   "t1": 31.55,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k7",
+   "t0": 31.8,
+   "t1": 36.8,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k8",
+   "t0": 37.05,
+   "t1": 42.05,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k9",
+   "t0": 42.3,
+   "t1": 47.3,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k10",
+   "t0": 47.55,
+   "t1": 52.55,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k11",
+   "t0": 52.8,
+   "t1": 57.8,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k12",
+   "t0": 58.05,
+   "t1": 63.05,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k13",
+   "t0": 63.3,
+   "t1": 68.3,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k14",
+   "t0": 68.55,
+   "t1": 73.55,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k15",
+   "t0": 73.8,
+   "t1": 78.8,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k16",
+   "t0": 79.05,
+   "t1": 84.05,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k17",
+   "t0": 84.3,
+   "t1": 89.3,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k18",
+   "t0": 89.55,
+   "t1": 94.55,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k19",
+   "t0": 94.8,
+   "t1": 99.8,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k20",
+   "t0": 100.05,
+   "t1": 105.05,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k21",
+   "t0": 105.3,
+   "t1": 110.3,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k22",
+   "t0": 110.55,
+   "t1": 115.55,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k23",
+   "t0": 115.8,
+   "t1": 120.8,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k24",
+   "t0": 121.05,
+   "t1": 126.05,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k25",
+   "t0": 126.3,
+   "t1": 131.3,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k26",
+   "t0": 131.55,
+   "t1": 136.55,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "k27",
+   "t0": 136.8,
+   "t1": 141.8,
+   "cap": "Contoh adegan khas gaya."
+  },
+  {
+   "id": "z",
+   "t0": 142.05,
+   "t1": 145.05,
+   "cap": "Stay curious, World!"
+  }
+ ]
+}
