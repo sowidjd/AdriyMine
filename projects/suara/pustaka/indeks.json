@@ -18413,6 +18413,51 @@
    "generation_id": "Phgy8cseP2YB2rAZCJW2",
    "file": "amy/vq13.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vq14",
+   "suara": "amy",
+   "teks": "[thoughtful] Udara yang kita hirup terus bergerak.",
+   "session_id": "gOYJU9WSp0u2Z8bARd3H",
+   "generation_id": "OyxvOdyhg4COIVOvcGUf",
+   "file": "amy/vq14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq15",
+   "suara": "amy",
+   "teks": "[amazed] Cahaya bergerak sangat cepat.",
+   "session_id": "4AKE81sVIoKv3ZhOBQ3Z",
+   "generation_id": "9neWraUVwRPtmiiof81r",
+   "file": "amy/vq15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq16",
+   "suara": "amy",
+   "teks": "[confidently] Suara butuh perantara untuk merambat.",
+   "session_id": "hkgXknGS1kl2a5RFChnl",
+   "generation_id": "zCXbf2F8RjdKE2UJJT8l",
+   "file": "amy/vq16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq17",
+   "suara": "amy",
+   "teks": "[thoughtful] Bulan memengaruhi pasang surut air laut.",
+   "session_id": "fubznYeydOuZPsS9QN1r",
+   "generation_id": "rXEV0ihJab1mCqI9bBc3",
+   "file": "amy/vq17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq18",
+   "suara": "amy",
+   "teks": "[amazed] Ada makhluk yang hidup tanpa cahaya matahari.",
+   "session_id": "MmUqGSM3SU3iGCMEqqhd",
+   "generation_id": "72ORBdpKNkPaNYjl6mEv",
+   "file": "amy/vq18.mp3",
+   "tahap": 10
   }
  ]
 }
