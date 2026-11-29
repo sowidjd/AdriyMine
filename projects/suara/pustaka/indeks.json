@@ -14669,6 +14669,177 @@
    "generation_id": "4tUhdj1Qyvcm0CXbLZoL",
    "file": "hasan/vu13.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vu14",
+   "suara": "hasan",
+   "teks": "[curious] Ini dia tiga fakta yang jarang diketahui.",
+   "session_id": "7w58XZNFWKpZ3PsaPiU1",
+   "generation_id": "v6jKAJfKpRXLql8PDPEl",
+   "file": "hasan/vu14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu15",
+   "suara": "hasan",
+   "teks": "[curious] Ada dua jenis.",
+   "session_id": "IUQ0oKgeMFaGQ9PueVrR",
+   "generation_id": "58MenYbfFEHclxTul7pJ",
+   "file": "hasan/vu15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw01",
+   "suara": "hasan",
+   "teks": "[calmly] Kalau gejalanya terus berlanjut, periksakan ke dokter.",
+   "session_id": "kU1ZF70WdaUHqLVgsHIY",
+   "generation_id": "qsM7HYZIE45YY8QrbK1y",
+   "file": "hasan/vw01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw03",
+   "suara": "hasan",
+   "teks": "[friendly] Setiap tubuh berbeda, jadi sesuaikan dengan kondisimu.",
+   "session_id": "K2ZL9DfxjkBKD8JFbkVF",
+   "generation_id": "623lM58ZjUyw4vvgekJD",
+   "file": "hasan/vw03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw04",
+   "suara": "hasan",
+   "teks": "[calmly] Jangan mengobati diri sendiri tanpa tahu penyebabnya.",
+   "session_id": "O00NWg8UvCM1RIuiDpJV",
+   "generation_id": "9e5NIkeHGIcrVvfFJQvf",
+   "file": "hasan/vw04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw05",
+   "suara": "hasan",
+   "teks": "[confidently] Pola makan seimbang itu kuncinya.",
+   "session_id": "VwdknVZOCyE5fHyBfgBT",
+   "generation_id": "zWPGGzkMDqedyFjVPrpf",
+   "file": "hasan/vw05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw06",
+   "suara": "hasan",
+   "teks": "[friendly] Cukup tidur tujuh sampai delapan jam.",
+   "session_id": "LcUN9NafOujBrIX6hAiR",
+   "generation_id": "53GNhDTFHF9dBz9jBhEt",
+   "file": "hasan/vw06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw07",
+   "suara": "hasan",
+   "teks": "[calmly] Istirahat sejenak kalau matamu mulai lelah.",
+   "session_id": "Fboze2dGEqgAnmZTiUzn",
+   "generation_id": "Yry8pR7yHZlz8IB3mx1d",
+   "file": "hasan/vw07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw08",
+   "suara": "hasan",
+   "teks": "[confidently] Cuci tangan sebelum makan.",
+   "session_id": "Y99aQa17BeESevBsq8JU",
+   "generation_id": "BZIDw06Y8X7wEq5Mvdn8",
+   "file": "hasan/vw08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw09",
+   "suara": "hasan",
+   "teks": "[friendly] Jangan lupa sarapan.",
+   "session_id": "7P6QopkTKbVD0nC9OhGo",
+   "generation_id": "pHBCeERKP5XsMaXAZH3g",
+   "file": "hasan/vw09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw10",
+   "suara": "hasan",
+   "teks": "[calmly] Kurangi gula dan makanan berminyak.",
+   "session_id": "CLoXsVMLyJfS7iW5ERl9",
+   "generation_id": "tqIu4wiMmBzBleTfOOFW",
+   "file": "hasan/vw10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw11",
+   "suara": "hasan",
+   "teks": "[confidently] Sinar matahari pagi baik untuk tubuh.",
+   "session_id": "iUfI8YPdazy1oU2tl0Ib",
+   "generation_id": "8vCuGCa6VpAriKGjJhYA",
+   "file": "hasan/vw11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw12",
+   "suara": "hasan",
+   "teks": "[friendly] Perbanyak makan sayur dan buah.",
+   "session_id": "s4Gce3GKNSh0MThqLVY3",
+   "generation_id": "ZuXthCn3OmcYxonaPbpN",
+   "file": "hasan/vw12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw13",
+   "suara": "hasan",
+   "teks": "[calmly] Kalau terasa sakit, jangan dipaksakan.",
+   "session_id": "OAGDjWH0Jw4ueyfSRW6d",
+   "generation_id": "8YiULSulcdTNcVOtCaM1",
+   "file": "hasan/vw13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw14",
+   "suara": "hasan",
+   "teks": "[confidently] Olahraga ringan saja sudah cukup.",
+   "session_id": "L6lh4VI5RJJzj4vc2jgU",
+   "generation_id": "s2OnZw2j8Z5wKVkbv9JN",
+   "file": "hasan/vw14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw15",
+   "suara": "hasan",
+   "teks": "[friendly] Jalan kaki sepuluh menit pun ada manfaatnya.",
+   "session_id": "j5DjtHLihzDNYSYBhaSP",
+   "generation_id": "W5h8YlzUz7eT6KVUOuE0",
+   "file": "hasan/vw15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx01",
+   "suara": "hasan",
+   "teks": "[thoughtful] Suatu hari, ada seseorang yang penasaran.",
+   "session_id": "nusCv0EiO2ZoOnkVsHQc",
+   "generation_id": "GKVikOd2GBnAxx6HYxC6",
+   "file": "hasan/vx01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx02",
+   "suara": "hasan",
+   "teks": "[curious] Dia bertanya, kenapa hal ini terjadi?",
+   "session_id": "btiV0oxtwPEVIrRPEA0X",
+   "generation_id": "lReC1b3sZggcWfRkilDv",
+   "file": "hasan/vx02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx03",
+   "suara": "hasan",
+   "teks": "[thoughtful] Jawabannya ternyata mengubah segalanya.",
+   "session_id": "16crKJBfR59OZexTIQWC",
+   "generation_id": "BxBTEudRKrjbjTv3NUOJ",
+   "file": "hasan/vx03.mp3",
+   "tahap": 10
   }
  ]
 }
