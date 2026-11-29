@@ -15074,6 +15074,186 @@
    "generation_id": "YN9nathzoPQ5ikZsOVNd",
    "file": "hasan/vy13.mp3",
    "tahap": 10
+  },
+  {
+   "id": "va01",
+   "suara": "amy",
+   "teks": "[curious] Ada alasan kenapa kamu selalu begini.",
+   "session_id": "O6sQqMCBb8TV7QpdIBK4",
+   "generation_id": "bZX3NHVJkWTLb4WydZDx",
+   "file": "amy/va01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va02",
+   "suara": "amy",
+   "teks": "[mysterious] Ini rahasia kecil yang jarang dibahas.",
+   "session_id": "lU5eR4vHjQ7Ivf2kLpMV",
+   "generation_id": "CMT5TAB8xAs3p9RlPNpr",
+   "file": "amy/va02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va03",
+   "suara": "amy",
+   "teks": "[playful] Jangan skip dulu, yang ini seru.",
+   "session_id": "4RTFytTFOVCsA3jJjYzT",
+   "generation_id": "SjqCGVxwkQ8n1masS46t",
+   "file": "amy/va03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va04",
+   "suara": "amy",
+   "teks": "[curious] Kamu mungkin salah paham soal ini sejak kecil.",
+   "session_id": "JErcv3Y2Yjhchx6o0dWD",
+   "generation_id": "QlHoKvLdOtheQ0gvVp7P",
+   "file": "amy/va04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va05",
+   "suara": "amy",
+   "teks": "[surprised] Ternyata selama ini kita keliru.",
+   "session_id": "AENK67qDXIEZRM17Nqnf",
+   "generation_id": "Mb3roYPn0d8ez4BIFssz",
+   "file": "amy/va05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va06",
+   "suara": "amy",
+   "teks": "[curious] Satu pertanyaan sederhana, tapi jawabannya rumit.",
+   "session_id": "3pvkq81kwraY2SiVybW0",
+   "generation_id": "w0EKM0e4AfdgH0ZwnVAr",
+   "file": "amy/va06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va07",
+   "suara": "amy",
+   "teks": "[mysterious] Ada yang terjadi diam-diam di sekitarmu.",
+   "session_id": "iD2gu2JxqE3Ga6Apl3xz",
+   "generation_id": "rNdZnZzwxRj4103A9nLZ",
+   "file": "amy/va07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va08",
+   "suara": "amy",
+   "teks": "[playful] Siap-siap, setelah ini kamu bakal kepikiran terus.",
+   "session_id": "0SdtrbIpK1SxrqnI5awD",
+   "generation_id": "qblPb8MBUpvnsa9oH6fV",
+   "file": "amy/va08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va09",
+   "suara": "amy",
+   "teks": "[curious] Kenapa hal sekecil ini bisa sepenting itu?",
+   "session_id": "QdRmdZriz05hzhtcNJn3",
+   "generation_id": "nQgTY1G0bjAbNzyXzbv3",
+   "file": "amy/va09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va10",
+   "suara": "amy",
+   "teks": "[thoughtful] Hampir tiap hari kita lakukan, tapi jarang dipikirkan.",
+   "session_id": "G7a3EFXMfyni9wGed7r6",
+   "generation_id": "6VxKB6sdG8t1Ex0vmk7S",
+   "file": "amy/va10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va11",
+   "suara": "amy",
+   "teks": "[curious] Kamu tahu nggak, apa yang terjadi kalau ini hilang?",
+   "session_id": "ikSm6GwYxmzCaUFZr73o",
+   "generation_id": "tCV9nSQKRhg0NqylwRz9",
+   "file": "amy/va11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va12",
+   "suara": "amy",
+   "teks": "[surprised] Ini lebih aneh dari yang kamu kira.",
+   "session_id": "NNiVCcwyYLnxaUPYXJN8",
+   "generation_id": "xdBVs6WK87zagefEmYjX",
+   "file": "amy/va12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va13",
+   "suara": "amy",
+   "teks": "[playful] Coba tebak dulu, sebelum aku kasih tahu.",
+   "session_id": "LITOkEq7LtweK3KhJ0Fy",
+   "generation_id": "uFKhFJ8BdKHcl3HY9ZEK",
+   "file": "amy/va13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va14",
+   "suara": "amy",
+   "teks": "[curious] Ada satu fakta yang bikin aku nggak bisa tidur.",
+   "session_id": "4pdOrOtcFM8D8ZEv5Pbv",
+   "generation_id": "ETtXQg8KvaHjw7r35kpe",
+   "file": "amy/va14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va15",
+   "suara": "amy",
+   "teks": "[mysterious] Ini bukan sihir. Tapi rasanya seperti sihir.",
+   "session_id": "lzY6zbLKpw5yaJj58EDL",
+   "generation_id": "c91sGPieChMJv69Dv3UC",
+   "file": "amy/va15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va16",
+   "suara": "amy",
+   "teks": "[curious] Apa jadinya kalau kita nggak punya ini?",
+   "session_id": "eKPLSRsEGejADVHrEAvr",
+   "generation_id": "94Uu8NUhlw0MPikA8zkp",
+   "file": "amy/va16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va17",
+   "suara": "amy",
+   "teks": "[playful] Tahan napas, ini bagian yang bikin kaget.",
+   "session_id": "MNRbv03wFzHvia7g6voO",
+   "generation_id": "FNdTpPZ28pfP06q3IkUu",
+   "file": "amy/va17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va18",
+   "suara": "amy",
+   "teks": "[curious] Kamu pasti pernah merasakannya, tapi belum tahu namanya.",
+   "session_id": "o2uWTCe1fccUryfzPG9C",
+   "generation_id": "2ytgBc84cRJ77LsjYBzA",
+   "file": "amy/va18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va19",
+   "suara": "amy",
+   "teks": "[thoughtful] Semua orang mengalaminya, tapi jarang yang tahu sebabnya.",
+   "session_id": "IN31lbyh2CtzjelpjFeH",
+   "generation_id": "Naiwd5JYzIBIVPQNmjqI",
+   "file": "amy/va19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va20",
+   "suara": "amy",
+   "teks": "[surprised] Yang ini bikin banyak orang nggak percaya.",
+   "session_id": "B2eYWBivNRM1bPjCjGvu",
+   "generation_id": "qHxmFJdRNwfLgqEJNoPT",
+   "file": "amy/va20.mp3",
+   "tahap": 10
   }
  ]
 }
