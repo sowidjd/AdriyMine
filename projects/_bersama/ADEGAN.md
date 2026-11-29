@@ -289,6 +289,47 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `jepret` | bidikan kamera, kilat, foto polaroid jadi | `benda`, `jepretPada`, `teks` |
 | `stopwatch` | stopwatch menghitung sampai waktu tertentu | `detik` (mis. 9.58), `lama`, `label` |
 
+**Adegan khas versi 2 (pustaka 19)**: semua 50 gaya punya adegan khas kedua dengan suasana lain, supaya dua video bergaya sama tidak kembar. Pakai `{ pakai: 'khas', versi: 2 }`. Tanpa `versi` = versi 1. `resep.py` memilih versi 1 atau 2 otomatis per video. Contoh di `projects/contoh-pustaka-19/`.
+
+| `jenis` | Versi 2 | Kolom |
+|---|---|---|
+| `neon` | studio radio: layar LED teks berjalan, equalizer neon, gelombang suara, piringan berputar, ● LIVE | `teks`, `sub`, `warna` |
+| `pixel` | kotak dialog RPG 8-bit: peta petak, peti harta terbuka, potret ADRIY 8-bit, teks diketik | `teks`, `nama` |
+| `terminal` | dasbor pemantau: daftar cek [OK], grafik ASCII, radar memindai, kotak hasil | `isi: [...]`, `teks`, `judul`, `warna` |
+| `blueprint` | denah ruangan: dinding tergambar, pintu berayun, perabot, ukuran, arah utara | `teks`, `sub`, `isi: [3 nama ruang]`, `lebar` |
+| `pop-art` | 4 panel sablon warna berbeda dengan benda yang sama, halftone, teks tebal | `benda`/`ikon`, `teks`, `sub` |
+| `noir` | jalan hujan malam: lampu jalan, siluet berpayung, koran terbang dengan judul | `teks` (judul koran) |
+| `hologram` | bola bumi kawat berputar, titik lokasi, garis rute, panel koordinat | `teks`, `sub`, `warna` |
+| `papan-kapur` | grafik batang digambar kapur + garis tren + lingkaran + bintang BAGUS | `teks`, `data: [angka]`, `sub` |
+| `manga` | halaman pembuka bab: garis fokus, benda beraura, judul, nomor bab, efek suara | `benda`, `teks`, `bab`, `efek`, `sub` |
+| `wayang` | gunungan ditancapkan & berputar (ganti babak), gong bergetar | `teks`, `sub` |
+| `batik` | kain truntum dijemur & berkibar, teks di kain, daun jatuh | `teks`, `sub`, `warna` |
+| `retro-80an` | TV tabung menyala, layar CRT, boombox berdenyut, kaset berputar, VU meter | `teks`, `sub` |
+| `clay` | dasar laut plastisin stop-motion: ikan bulat, rumput laut, gelembung, bintang laut | `teks`, `warna` |
+| `kaca` | layar kunci HP kaca: jam, widget cuaca & langkah, notifikasi bertumpuk | `jam`, `tanggal`, `teks`, `notif: [{app, teks}]` |
+| `cukil-kayu` | poster cetak: sawah berpetak, matahari terbit bergaris, bangau terbang, judul blok | `teks` |
+| `microgame` | TANGKAP!: benda jatuh ke keranjang, skor naik, bar waktu, BERHASIL | `teks`, `sub`, `benda`/`ikon` |
+| `flat-malam` | kamar jam 2 pagi: jendela bulan, lampu meja, HP menyala di bantal, zzz | `teks`, `sub`, `jam` |
+| `peta-bintang` | teleskop kuningan + lingkaran lensa: rasi tergambar & bernama, catatan pengamat | `teks`, `sub`, `nama`, `rasi: [[x,y],…]` |
+| `sketchbook` | storyboard 3 panel pensil, benda bergerak antar-panel, catatan merah, pensil | `teks`, `benda`, `isi: [3 catatan]` |
+| `cat-air` | danau di kaki gunung: pantulan bergoyang, perahu layar, burung, sapuan judul | `teks`, `warna` |
+| `line-art` | satu garis tanpa putus menggambar rumah, pohon, matahari, lalu diwarnai | `teks`, `sub`, `warna` |
+| `papan-gabus` | papan rencana: kalender dilingkari, daftar tugas dicentang, kartu, benang | `teks`, `sub`, `isi: [3 tugas]`, `bulan` |
+| `studio-gelap` | panggung presentasi: tirai, layar besar menyala, mikrofon, lampu sorot, penonton | `teks`, `sub`, `ikon`/`benda` |
+| `kosmik` | roket melintas di depan planet raksasa, bintang warp, sabuk asteroid, panel misi | `teks`, `sub` |
+| `flat-cerah` | taman kota: pesepeda lewat, bangku, kolam & bebek, balon terlepas, papan petunjuk | `teks` |
+| `minimal-hitam` | garis waktu minimal: titik + tahun + kata muncul berurutan | `teks`, `sub`, `isi: [[tahun, kata], …]`, `warna` |
+| `kartun` | acara TV kartun: tirai terbuka, papan judul berbohlam, benda memantul di panggung | `teks`, `sub`, `benda` |
+| `emas` | piala emas berputar di podium marmer, sinar, konfeti emas, pita juara | `teks`, `sub` |
+| `gradien` | kartu UI melayang: statistik + grafik, avatar, tombol | `teks`, `sub`, `label`, `angka` |
+| `stiker` | laptop ditempeli stiker satu per satu, stiker judul terkelupas | `teks`, `isi: ['ikon', …]`, `warna` |
+| `krayon` | gambar anak di laut: ombak diarsir, perahu layar, ikan, matahari tersenyum | `teks` |
+| `pastel` | pesta teh: cangkir beruap hati, macaron bertumpuk, kue, vas bunga, kartu | `teks`, `sub` |
+| `vaporwave` | desktop 90-an: ikon, jendela Paint menggambar hati, kursor, taskbar teks berjalan | `teks`, `sub`, `judul`, `jam` |
+| `es` | danau beku di bawah aurora: retakan menjalar, penguin meluncur, cemara bersalju | `teks`, `sub` |
+| `tropis` | hutan tropis: daun monstera, air terjun berkabut, burung beo, kupu-kupu, papan kayu | `teks` |
+| gaya skill | papercut → diorama kota/gunung/ombak; kolase → huruf guntingan 2 baris + cap TERBUKTI; papan-tulis → grafik + panah + centang; dokumenter → arsip dengan kompas & tempat; infografis → piktogram; kinetik → mode tumpuk | sama seperti versi 1 (`isiAngka` untuk piktogram) |
+
 **Templat baru (pustaka 18)**, contoh di `projects/contoh-pustaka-18/`, dipakai juga oleh resep debat, tantangan-7-hari, pov-benda, wawancara, tiga-waktu, tiga-level, benar-salah-kilat, tiga-kantong, tiga-kata, pertanyaan-anak:
 
 | Templat | Isi | Kolom |
