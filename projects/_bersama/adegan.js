@@ -683,7 +683,7 @@ const SAINS = {
     if (a > .3) loop(520, 820, '#9AA3AD', 2310, 0); if (a > 1) loop(820, 1130, '#9AA3AD', 2311, .5); _lbl(sp, 'paru-paru: ambil O₂', 820, 520, a - .6); _lbl(sp, 'jantung memompa', 820, 820, a - .3); _lbl(sp, 'ke seluruh tubuh', 820, 1130, a - 1.3); },
   pencernaan(sp, t, a) { const S2 = [['mulut', 500, 480], ['kerongkongan', 500, 640], ['lambung', 560, 800], ['usus halus', 480, 960], ['usus besar', 560, 1120]]; GAYA.line(S2.map(s => [s[1], s[2]]), 30, '#F4B7C5', 2320);
     S2.forEach(([n, x, y], i) => { GAYA.shape(ell(x, y, 34, 34, 20), i === 2 ? '#E0605A' : '#F4B7C5', 2321 + i, {}); _lbl(sp, n, x < 520 ? 220 : 820, y, a - i * .5); });
-    const k = ((a * .22) % 1) * (S2.length - 1), j = Math.floor(k), f = k - j, x = lerp(S2[j][1], S2[j + 1][1], f), y = lerp(S2[j][2], S2[j + 1][2], f); ikon('apel', x, y, 60 * (1 - k / 6)); },
+    const k = (((Math.max(0, a) * .22) % 1)) * (S2.length - 1), j = Math.min(S2.length - 2, Math.floor(k)), f = k - j, x = lerp(S2[j][1], S2[j + 1][1], f), y = lerp(S2[j][2], S2[j + 1][2], f); ikon('apel', x, y, 60 * (1 - k / 6)); },
   'gelombang-suara'(sp, t, a) { ikon('megafon', 200, 800, 200); ikon('telinga', 900, 800, 180); for (let k = 0; k < 3; k++) { const P = []; for (let x = 300; x <= 800; x += 10) P.push([x, 800 + Math.sin((x - t * 300) * .03 + k) * (60 - k * 15) * seg(a, .2, .8)]); GAYA.line(P, 6 - k, [PAL.aksen, PAL.aksen2, PAL.aksen3][k], 2330 + k, .9 - k * .2); }
     _lbl(sp, 'getaran merambat lewat udara', 540, 1050, a - .8, 42) },
   listrik(sp, t, a) { const on = a > (sp.nyalaPada ?? 1.5); GAYA.line([[220, 620], [860, 620], [860, 1040], [220, 1040], [220, 620]], 10, GAYA.ink, 2340); ikon('baterai', 220, 830, 160); ikon('lampu', 540, 560, 180, { warna: on ? '#FFE066' : '#C9CED6' });
