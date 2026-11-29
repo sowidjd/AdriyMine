@@ -18053,6 +18053,186 @@
    "generation_id": "MRBWLGlNNYUNU1jdrDuN",
    "file": "amy/vp07.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vp08",
+   "suara": "amy",
+   "teks": "[confidently] Uniknya.",
+   "session_id": "MGfwlvYoHputyoidjebn",
+   "generation_id": "8DHIE73Lx4Fm57Lwqhy0",
+   "file": "amy/vp08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp09",
+   "suara": "amy",
+   "teks": "[curious] Hebatnya lagi.",
+   "session_id": "mDvuU7eVEbx8nX773Ptq",
+   "generation_id": "05zRD5zQXNdQa0SmrI41",
+   "file": "amy/vp09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp10",
+   "suara": "amy",
+   "teks": "[thoughtful] Sayangnya.",
+   "session_id": "77hhPS3YbaIJbDVHSwko",
+   "generation_id": "XjQV8TWlwYNCfrTiKwHy",
+   "file": "amy/vp10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp11",
+   "suara": "amy",
+   "teks": "[confidently] Untungnya.",
+   "session_id": "RGapx9udY9esv8y0Ls29",
+   "generation_id": "6FDFz7JsrSmv6afg03nd",
+   "file": "amy/vp11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp12",
+   "suara": "amy",
+   "teks": "[curious] Lucunya.",
+   "session_id": "uF2QDnXWOUEeEYtL4bLh",
+   "generation_id": "dOe6UInkXJqH1Kq1JoGA",
+   "file": "amy/vp12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp13",
+   "suara": "amy",
+   "teks": "[thoughtful] Masalahnya.",
+   "session_id": "p9mk84yk7H2M66x7zFqM",
+   "generation_id": "V668IMTMuGHo4mG3jhwO",
+   "file": "amy/vp13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp14",
+   "suara": "amy",
+   "teks": "[confidently] Jadi begini.",
+   "session_id": "jY7FxW10KQ1YiUVPDUAv",
+   "generation_id": "fCuPlaecyiXlvQuh9KWU",
+   "file": "amy/vp14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp15",
+   "suara": "amy",
+   "teks": "[curious] Contohnya.",
+   "session_id": "QYaqsVvrlnWIR5KZvvJ2",
+   "generation_id": "fh2jKdN6E09FZrbOnFrv",
+   "file": "amy/vp15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp16",
+   "suara": "amy",
+   "teks": "[thoughtful] Misalnya.",
+   "session_id": "QVm8qgRSUTknf8rsjvea",
+   "generation_id": "8ApFtmfLzeDIaeGyYuAR",
+   "file": "amy/vp16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp17",
+   "suara": "amy",
+   "teks": "[confidently] Artinya.",
+   "session_id": "jzr6Vvsadx5NG6S3TSnN",
+   "generation_id": "3KzJWEGaalCBGqu5fWYl",
+   "file": "amy/vp17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp18",
+   "suara": "amy",
+   "teks": "[curious] Kenapa?",
+   "session_id": "zG7rT1WZF7ZM2QOzgkMo",
+   "generation_id": "WCVsEhJTVi23O5eN2VBt",
+   "file": "amy/vp18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp19",
+   "suara": "amy",
+   "teks": "[thoughtful] Karena.",
+   "session_id": "LnahQGO8hffIQFDOv8Ds",
+   "generation_id": "df1uXiC16fUlowsouD2j",
+   "file": "amy/vp19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp20",
+   "suara": "amy",
+   "teks": "[confidently] Tapi ingat.",
+   "session_id": "FiOm5gA6fXJD3YMhURqr",
+   "generation_id": "F95qRp4HLAUqYCIJ7NA6",
+   "file": "amy/vp20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp21",
+   "suara": "amy",
+   "teks": "[curious] Dan ternyata.",
+   "session_id": "GFm5oR0Dj5ZwEeVj8dJi",
+   "generation_id": "2dr18g3vfzxZJsCeUDLQ",
+   "file": "amy/vp21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp22",
+   "suara": "amy",
+   "teks": "[thoughtful] Akhirnya.",
+   "session_id": "aVRhVebJUAMC7gk0ytXx",
+   "generation_id": "A3me1fbl9d5MX6bETp1o",
+   "file": "amy/vp22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp23",
+   "suara": "amy",
+   "teks": "[confidently] Pada akhirnya.",
+   "session_id": "Xz2D6LtgH914aohFUmUo",
+   "generation_id": "hwKLHhE4CnRhKkxWhEmZ",
+   "file": "amy/vp23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp24",
+   "suara": "amy",
+   "teks": "[curious] Sebenarnya.",
+   "session_id": "BfAG3b6BPheHluY1u7mH",
+   "generation_id": "6RJVX6diS1CFMkDlBMk0",
+   "file": "amy/vp24.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp25",
+   "suara": "amy",
+   "teks": "[thoughtful] Kalau begitu.",
+   "session_id": "fbBd47kj6bYUgDXNIaos",
+   "generation_id": "ezYub7k2oDDzPCTTj0IQ",
+   "file": "amy/vp25.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp26",
+   "suara": "amy",
+   "teks": "[confidently] Dengan kata lain.",
+   "session_id": "wHpl4prdXDh1Yw65JY1s",
+   "generation_id": "8iilxbYqiueUYS3mGysW",
+   "file": "amy/vp26.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp27",
+   "suara": "amy",
+   "teks": "[curious] Coba lihat ini.",
+   "session_id": "ZtwJfQcxKtjCVWbPZPYo",
+   "generation_id": "qwPfVhl1MTaTxncUZKz6",
+   "file": "amy/vp27.mp3",
+   "tahap": 10
   }
  ]
 }
