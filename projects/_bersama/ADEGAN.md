@@ -203,20 +203,20 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 
 | `jenis` | Tampilan | Kolom |
 |---|---|---|
-| `neon` | dinding bata gelap, papan neon menyala berkedip | `teks`, `sub`, `ikon`/`benda`, `warna` |
-| `pixel` | game 8-bit: awan, tanah bata, blok "?", tokoh melompat, koin, SKOR, "LEVEL UP!" | `teks` |
-| `terminal` | layar hijau, perintah diketik, kursor, progress bar | `isi: ['> perintah', …]`, `teks` (hasil), `laju`, `warna` |
-| `blueprint` | kertas biru berkisi, benda dipindai jadi gambar teknik, garis ukur, kotak judul | `benda`, `teks`, `lebar`, `tinggi`, `sub` |
-| `pop-art` | titik halftone, ledakan komik "KRAAK!", balon bicara | `teks`, `sub`, `warna` |
-| `noir` | hitam-putih, bayangan kerai, hujan, siluet bertopi, teks mesin ketik | `teks`, `benda` (jadi siluet) |
-| `hologram` | proyektor biru, bola wireframe / benda hologram, sudut HUD, data | `benda`/`ikon`, `teks`, `isi: [...]` |
-| `papan-kapur` | papan hijau, rumus ditulis kapur, debu kapur, dilingkari | `isi: ['rumus', …]`, `teks` |
-| `manga` | 3 panel, garis kecepatan, efek suara besar, screentone, balon | `benda`, `teks` ('DOKI!'), `sub` |
-| `wayang` | kelir bercahaya blencong, bayangan gunungan & wayang | `teks` |
-| `batik` | latar parang, bingkai kawung tumbuh, kartu tengah | `teks`, `sub`, `benda`/`ikon`, `warna` |
-| `retro-80an` | matahari bergaris, gunung, lantai kisi bergerak, teks krom | `teks`, `sub` |
-| `clay` | lempeng tanah liat, tokoh bulat memantul (squash & stretch) | `teks`, `benda`, `warna` |
-| `kaca` | gumpalan warna bergerak, kartu kaca buram (glassmorphism), chip | `teks`, `sub`, `ikon`/`benda`, `isi: [...]` |
+| `neon` | dinding bata, papan neon berkedip per huruf (satu huruf rusak), tanda BUKA, panah MASUK, kabel, lantai basah memantulkan cahaya | `teks`, `sub`, `ikon`/`benda`, `warna` |
+| `pixel` | game 8-bit buatan sendiri: langit bertingkat, bukit, pohon, rumput, blok bintang → permata, ADRIY versi 8-bit berjalan & melompat, slime, nyawa, skor, banner "LEVEL UP!" | `teks` |
+| `terminal` | jendela konsol, pohon file, grafik CPU, hujan karakter samar, perintah diketik, progress bar, kotak hasil | `isi: ['> perintah', …]`, `teks` (hasil), `laju`, `warna` |
+| `blueprint` | kisi berlabel A–H/1–7, pindaian benda, garis sumbu & ukur, catatan bergaris tunjuk, roda gigi berputar, kompas, kotak judul, stempel DISETUJUI | `benda`, `teks`, `lebar`, `tinggi`, `catatan: [...]`, `sub` |
+| `pop-art` | panel komik, halftone, garis aksi, ledakan utama + "POW!", bintang berputar, benda bergaya komik, balon bicara | `teks`, `teks2`, `sub`, `benda`, `warna` |
+| `noir` | kantor detektif hitam-putih: jendela berkerai, kota & bulan, hujan di kaca, lampu meja, kopi mengepul, berkas RAHASIA, siluet, butiran film | `teks`, `benda` (jadi siluet) |
+| `hologram` | lantai kisi, proyektor, benda hologram + 3 cincin orbit, partikel naik, panel data & grafik, radar, glitch | `benda`/`ikon`, `teks`, `isi: [...]` |
+| `papan-kapur` | bingkai kayu, judul & hari, rumus ditulis + batang kapur, coretan atom/panah/matahari, bekas hapusan, penghapus | `isi: ['rumus', …]`, `teks`, `hari` |
+| `manga` | 3 panel, kotak narasi, garis kecepatan, efek suara, kilau, balon bicara, panel mata besar berkilau + keringat, screentone | `benda`, `teks` ('DOKI!'), `narasi`, `sub` |
+| `wayang` | kelir berbingkai ukir, lampu blencong menyala, gunungan berukir, dua wayang berhadapan (tangan bergerak), bayangan ganda, gedebog | `teks` |
+| `batik` | latar sogan + parang, bingkai kawung tumbuh, mega mendung di sudut, kartu isen-isen, pita judul, canting menetes | `teks`, `sub`, `benda`/`ikon`, `warna` |
+| `retro-80an` | bintang & bintang jatuh, matahari bergaris, gunung garis neon, pohon palem, lantai kisi, teks krom, tampilan VHS (PLAY + waktu) | `teks`, `sub` |
+| `clay` | stop-motion 12 fps: awan, matahari berwajah, bukit, pohon, bunga tumbuh, tokoh bulat memantul, sidik jari | `teks`, `benda`, `warna` |
+| `kaca` | gumpalan warna, kartu kaca berlapis, bola & cincin kaca, notifikasi meluncur, chip, kursor mengklik | `teks`, `sub`, `ikon`/`benda`, `isi: [...]`, `notif` |
 
 **Templat baru (pustaka 13):**
 

@@ -13,17 +13,17 @@ const KH = {
   neon: { teks: 'BUKA 24 JAM', sub: 'otak butuh istirahat juga', ikon: 'lampu' },
   pixel: { teks: 'LEVEL UP!' },
   terminal: { isi: ['> cek fakta --topik tidur', 'memuat 1.024 data ... OK', '> bandingkan mitos', 'MITOS: tidur 4 jam cukup'], teks: 'STATUS: SALAH' },
-  blueprint: { benda: 'sepeda', teks: 'SEPEDA', lebar: '±170 cm', tinggi: '±100 cm' },
-  'pop-art': { teks: 'KRAAK!', sub: 'Ternyata begini…' },
+  blueprint: { benda: 'sepeda', teks: 'SEPEDA', lebar: '±170 cm', tinggi: '±100 cm', catatan: ['A. rangka', 'B. roda', 'C. setang'] },
+  'pop-art': { teks: 'KRAAK!', teks2: 'POW!', sub: 'Ternyata begini…', benda: 'apel' },
   noir: { teks: 'Kasus: siapa pencuri kuenya?' },
   hologram: { benda: 'otak', teks: 'Pindai otak', isi: ['AKTIVITAS: 87%', 'GELOMBANG: ALFA', 'STATUS: FOKUS'] },
-  'papan-kapur': { isi: ['air = H₂O', '2 hidrogen + 1 oksigen', 'H₂O = 18 g/mol'], teks: 'Rumus air' },
-  manga: { benda: 'kucing_belang', teks: 'DOKI!', sub: 'Kucingnya kabur!' },
+  'papan-kapur': { isi: ['air = H₂O', '2 hidrogen + 1 oksigen', 'H₂O = 18 g/mol'], teks: 'Rumus air', hari: 'Senin' },
+  manga: { benda: 'kucing_belang', teks: 'DOKI!', narasi: 'Sementara itu…', sub: 'Kucingnya kabur!' },
   wayang: { teks: 'Kisah dari masa lalu' },
   batik: { teks: 'Batik Kawung', sub: 'motif dari Jawa', ikon: 'bintang' },
   'retro-80an': { teks: 'TAHUN 1985', sub: 'walkman pertama' },
   clay: { teks: 'Belajar Sambil Main', benda: 'apel' },
-  kaca: { teks: 'Desain Modern', sub: 'tampilan kaca buram', ikon: 'hp', isi: ['ringan', 'jernih', 'modern'] },
+  kaca: { teks: 'Desain Modern', sub: 'tampilan kaca buram', ikon: 'hp', isi: ['ringan', 'jernih', 'modern'], notif: '1 pesan baru · baru saja' },
 };
 ADEGAN(Object.entries(KH).map(([j, o], i) => ({ pakai: 'khas', jenis: j, baris: 'k' + (i + 1), judul: 'gaya *' + j + '*', ...o })));
 </script></body></html>
