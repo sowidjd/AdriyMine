@@ -1,454 +1,5078 @@
 {
- "_catatan": "Resep video: format di atas alur §12 (h m d p a1 s r c z). 'adegan' = 14 adegan untuk kelompok kalimat: h1-h3, m1-m3, m4-m6, m7-m9, d1-d2, d3-d4, p1-p3, p4-p5, p6-p8, p9-p11, s1-s3, s4-s6, s7-s8, r1-r2. a1-a1b (nama-akun) & c1-c4 (pilihan) otomatis. 'pustaka' menimpa kategori kalimat siap rekam per id. Isi '…' sesuai topik.",
+ "_catatan": "Resep video: format di atas alur §12 (h m d p a1 s r c z). 'adegan' = 14 adegan untuk kelompok kalimat: h1-h3, m1-m3, m4-m6, m7-m9, d1-d2, d3-d4, p1-p3, p4-p5, p6-p8, p9-p11, s1-s3, s4-s6, s7-s8, r1-r2. a1-a1b (nama-akun) & c1-c4 (pilihan) otomatis. 'pustaka' menimpa kategori kalimat siap rekam per id. Isi '…' sesuai topik. 'poin' (resep 3 poin): {'p1 p4 p6': [[id1,id2,id3], …]} memilih satu keluarga kalimat penanda poin per video (Yang pertama/kedua/ketiga, Nomor satu/dua/tiga, dst.).",
  "resep": {
   "fakta-beruntun": {
    "nama": "5 fakta beruntun",
    "cocok": "fakta umum, hewan, tubuh, alam (ide 36-38, 46, 50)",
    "pola_judul": "<angka> fakta <topik> yang bikin <reaksi>",
-   "gaya": ["pop-art", "kartun", "flat-cerah", "stiker"],
+   "gaya": [
+    "pop-art",
+    "kartun",
+    "flat-cerah",
+    "stiker"
+   ],
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "kasur-malam"}],
-    ["dekat", {"adriy": "pikir"}],
-    ["kerumunan", {"muka": "bingung"}],
-    ["mitos-fakta", {"mitos": "…", "fakta": "…"}],
-    ["cap", {"jenis": "mitos"}],
-    ["peringkat", {"item": ["…", "…", "…", "…", "…"]}],
-    ["angka", {"angka": 100, "satuan": "…", "label": "…"}],
-    ["khas", {"teks": "…"}],
-    ["zoom", {"ikon": "kaca-pembesar", "label": "…"}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["langkah", {"no": 2, "teks": "…", "ikon": "lampu"}],
-    ["kartu-balik", {"depan": "…", "belakang": "…"}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "kasur-malam"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "peringkat",
+     {
+      "item": [
+       "…",
+       "…",
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "angka",
+     {
+      "angka": 100,
+      "satuan": "…",
+      "label": "…"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "zoom",
+     {
+      "ikon": "kaca-pembesar",
+      "label": "…"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "kartu-balik",
+     {
+      "depan": "…",
+      "belakang": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "mitos-atau-fakta": {
    "nama": "Mitos atau fakta?",
    "cocok": "kepercayaan populer, kesehatan, kebiasaan (ide 3, 40, 42, 44)",
    "pola_judul": "Katanya <mitos>. Beneran?",
-   "gaya": ["noir", "blueprint", "minimal-hitam", "papan-kapur"],
-   "pustaka": {"d1": "uf", "d3": "vf"},
+   "gaya": [
+    "noir",
+    "blueprint",
+    "minimal-hitam",
+    "papan-kapur"
+   ],
+   "pustaka": {
+    "d1": "uf",
+    "d3": "vf"
+   },
    "adegan": [
-    ["stop", {"teks": "STOP!", "sub": "…"}],
-    ["ngobrol", {"teman": {"jenis": "ibu", "muka": "senang"}, "bicara": [{"siapa": "teman", "teks": "…"}, {"siapa": "adriy", "teks": "…"}]}],
-    ["situasi", {"jenis": "makan"}],
-    ["kerumunan", {"muka": "kaget"}],
-    ["geser-kartu", {"kartu": [{"teks": "…", "benar": false}, {"teks": "…", "benar": true}]}],
-    ["cap", {"jenis": "mitos"}],
-    ["khas", {"teks": "…"}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["kutipan", {"teks": "…", "sumber": "…"}],
-    ["mitos-fakta", {"mitos": "…", "fakta": "…"}],
-    ["peringatan", {"teks": "…", "sub": "…"}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "centang"}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["cap", {"jenis": "fakta"}]
+    [
+     "stop",
+     {
+      "teks": "STOP!",
+      "sub": "…"
+     }
+    ],
+    [
+     "ngobrol",
+     {
+      "teman": {
+       "jenis": "ibu",
+       "muka": "senang"
+      },
+      "bicara": [
+       {
+        "siapa": "teman",
+        "teks": "…"
+       },
+       {
+        "siapa": "adriy",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "makan"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "kaget"
+     }
+    ],
+    [
+     "geser-kartu",
+     {
+      "kartu": [
+       {
+        "teks": "…",
+        "benar": false
+       },
+       {
+        "teks": "…",
+        "benar": true
+       }
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "fakta"
+     }
+    ]
    ]
   },
   "kenapa-bisa": {
    "nama": "Kenapa bisa begitu? (penjelasan ilmiah)",
    "cocok": "sains sehari-hari (ide 44, 46, 47)",
    "pola_judul": "Kenapa <momen>, padahal <harapan>?",
-   "gaya": ["blueprint", "papan-kapur", "line-art", "infografis-terang"],
+   "gaya": [
+    "blueprint",
+    "papan-kapur",
+    "line-art",
+    "infografis-terang"
+   ],
    "adegan": [
-    ["tanya", {"ikon": "tanya"}],
-    ["situasi", {"jenis": "masak-dapur"}],
-    ["dekat", {"adriy": "pikir"}],
-    ["sebelum-sesudah", {"sebelum": {"judul": "…", "ikon": "centang"}, "sesudah": {"judul": "…", "ikon": "silang"}}],
-    ["banding", {"kiri": {"judul": "…", "ikon": "tanya"}, "kanan": {"judul": "…", "ikon": "centang"}, "pemenang": "kanan"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["zoom", {"ikon": "mikroskop", "label": "…"}],
-    ["proses", {"langkah": ["…", "…", "…", "…"], "tengah": "…"}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "lampu"}],
-    ["termometer", {"nilai": 30, "min": 0, "maks": 60, "label": "…"}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "tanya",
+     {
+      "ikon": "tanya"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "masak-dapur"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "sebelum-sesudah",
+     {
+      "sebelum": {
+       "judul": "…",
+       "ikon": "centang"
+      },
+      "sesudah": {
+       "judul": "…",
+       "ikon": "silang"
+      }
+     }
+    ],
+    [
+     "banding",
+     {
+      "kiri": {
+       "judul": "…",
+       "ikon": "tanya"
+      },
+      "kanan": {
+       "judul": "…",
+       "ikon": "centang"
+      },
+      "pemenang": "kanan"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "zoom",
+     {
+      "ikon": "mikroskop",
+      "label": "…"
+     }
+    ],
+    [
+     "proses",
+     {
+      "langkah": [
+       "…",
+       "…",
+       "…",
+       "…"
+      ],
+      "tengah": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "termometer",
+     {
+      "nilai": 30,
+      "min": 0,
+      "maks": 60,
+      "label": "…"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "di-dalam-tubuh": {
    "nama": "Yang terjadi di dalam tubuh",
    "cocok": "tubuh & kesehatan (ide 23, 42, 43)",
    "pola_judul": "Pas kamu <momen>, ini yang terjadi di tubuhmu",
-   "gaya": ["studio-gelap", "hologram", "kaca", "flat-malam"],
-   "pustaka": {"m1": "vo", "p1": "vd"},
+   "gaya": [
+    "studio-gelap",
+    "hologram",
+    "kaca",
+    "flat-malam"
+   ],
+   "pustaka": {
+    "m1": "vo",
+    "p1": "vd"
+   },
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "sakit"}],
-    ["tubuh", {"sorot": ["otak"], "label": "…"}],
-    ["kerumunan", {"muka": "bingung"}],
-    ["mitos-fakta", {"mitos": "…", "fakta": "…"}],
-    ["cap", {"jenis": "mitos"}],
-    ["khas", {"teks": "…"}],
-    ["perjalanan", {"benda": "apel", "label": ["…", "…", "…", "…", "…"]}],
-    ["detak", {"bpm": 72, "label": "…"}],
-    ["sains", {"jenis": "peredaran-darah"}],
-    ["gelas", {"jumlah": 8, "isi": 5, "label": "…"}],
-    ["langkah", {"no": 2, "teks": "…", "ikon": "otot"}],
-    ["peringatan", {"teks": "…", "sub": "Kalau berlanjut, periksa ke dokter"}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "sakit"
+     }
+    ],
+    [
+     "tubuh",
+     {
+      "sorot": [
+       "otak"
+      ],
+      "label": "…"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "perjalanan",
+     {
+      "benda": "apel",
+      "label": [
+       "…",
+       "…",
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "detak",
+     {
+      "bpm": 72,
+      "label": "…"
+     }
+    ],
+    [
+     "sains",
+     {
+      "jenis": "peredaran-darah"
+     }
+    ],
+    [
+     "gelas",
+     {
+      "jumlah": 8,
+      "isi": 5,
+      "label": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "otot"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "Kalau berlanjut, periksa ke dokter"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "kisah-penemuan": {
    "nama": "Kisah penemuan / asal-usul",
    "cocok": "sejarah & asal-usul (ide 48, 49, 50)",
    "pola_judul": "Ternyata <benda> awalnya bukan untuk <fungsi sekarang>",
-   "gaya": ["dokumenter-arsip", "cukil-kayu", "noir", "wayang"],
-   "pustaka": {"m1": "vr", "p1": "vx", "p7": "vx"},
+   "gaya": [
+    "dokumenter-arsip",
+    "cukil-kayu",
+    "noir",
+    "wayang"
+   ],
+   "pustaka": {
+    "m1": "vr",
+    "p1": "vx",
+    "p7": "vx"
+   },
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "zaman-dulu"}],
-    ["arsip", {"tahun": "…", "tempat": "…", "ikon": "kamera", "label": "…"}],
-    ["belah", {"atas": {"ikon": "jam", "label": "DULU"}, "bawah": {"ikon": "hp", "label": "SEKARANG"}, "garis": "panah"}],
-    ["kerumunan", {"muka": "bingung"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["waktu", {"titik": ["…", "…", "…"]}],
-    ["surat", {"untuk": "…", "teks": "…", "dari": "…"}],
-    ["peta", {"wilayah": "dunia", "pin": ["Inggris", "Amerika"], "rute": true}],
-    ["jepret", {"benda": "kamera", "teks": "…"}],
-    ["sebelum-sesudah", {"sebelum": {"judul": "…", "ikon": "jam"}, "sesudah": {"judul": "…", "ikon": "hp"}}],
-    ["podium", {"item": [{"ikon": "piala", "label": "…"}, {"ikon": "medali", "label": "…"}, {"ikon": "bintang", "label": "…"}]}],
-    ["kutipan", {"teks": "…", "sumber": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "zaman-dulu"
+     }
+    ],
+    [
+     "arsip",
+     {
+      "tahun": "…",
+      "tempat": "…",
+      "ikon": "kamera",
+      "label": "…"
+     }
+    ],
+    [
+     "belah",
+     {
+      "atas": {
+       "ikon": "jam",
+       "label": "DULU"
+      },
+      "bawah": {
+       "ikon": "hp",
+       "label": "SEKARANG"
+      },
+      "garis": "panah"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "waktu",
+     {
+      "titik": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "surat",
+     {
+      "untuk": "…",
+      "teks": "…",
+      "dari": "…"
+     }
+    ],
+    [
+     "peta",
+     {
+      "wilayah": "dunia",
+      "pin": [
+       "Inggris",
+       "Amerika"
+      ],
+      "rute": true
+     }
+    ],
+    [
+     "jepret",
+     {
+      "benda": "kamera",
+      "teks": "…"
+     }
+    ],
+    [
+     "sebelum-sesudah",
+     {
+      "sebelum": {
+       "judul": "…",
+       "ikon": "jam"
+      },
+      "sesudah": {
+       "judul": "…",
+       "ikon": "hp"
+      }
+     }
+    ],
+    [
+     "podium",
+     {
+      "item": [
+       {
+        "ikon": "piala",
+        "label": "…"
+       },
+       {
+        "ikon": "medali",
+        "label": "…"
+       },
+       {
+        "ikon": "bintang",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ]
    ]
   },
   "dulu-vs-sekarang": {
    "nama": "Dulu vs sekarang",
    "cocok": "teknologi, kebiasaan, uang (ide 28, 48, 52)",
    "pola_judul": "Dulu <cara lama>, sekarang <cara baru>. Kok bisa?",
-   "gaya": ["retro-80an", "vaporwave", "pixel", "sketchbook"],
+   "gaya": [
+    "retro-80an",
+    "vaporwave",
+    "pixel",
+    "sketchbook"
+   ],
    "adegan": [
-    ["belah", {"atas": {"ikon": "jam", "label": "DULU"}, "bawah": {"ikon": "hp", "label": "SEKARANG"}, "garis": "vs"}],
-    ["situasi", {"jenis": "zaman-dulu"}],
-    ["ekspektasi", {"ekspektasi": {"teks": "…", "ikon": "bintang"}, "realita": {"teks": "…", "ikon": "api"}}],
-    ["kerumunan", {"muka": "ngakak"}],
-    ["banding", {"kiri": {"judul": "…", "ikon": "jam"}, "kanan": {"judul": "…", "ikon": "hp"}, "pemenang": "kanan"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["waktu", {"titik": ["…", "…", "…", "…"]}],
-    ["grafik-garis", {"data": [1, 2, 4, 9], "label": ["…", "…", "…", "…"]}],
-    ["transformasi", {"dari": "jam", "ke": "hp"}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "lampu"}],
-    ["pro-kontra", {"pro": ["…", "…"], "kontra": ["…", "…"]}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "belah",
+     {
+      "atas": {
+       "ikon": "jam",
+       "label": "DULU"
+      },
+      "bawah": {
+       "ikon": "hp",
+       "label": "SEKARANG"
+      },
+      "garis": "vs"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "zaman-dulu"
+     }
+    ],
+    [
+     "ekspektasi",
+     {
+      "ekspektasi": {
+       "teks": "…",
+       "ikon": "bintang"
+      },
+      "realita": {
+       "teks": "…",
+       "ikon": "api"
+      }
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "ngakak"
+     }
+    ],
+    [
+     "banding",
+     {
+      "kiri": {
+       "judul": "…",
+       "ikon": "jam"
+      },
+      "kanan": {
+       "judul": "…",
+       "ikon": "hp"
+      },
+      "pemenang": "kanan"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "waktu",
+     {
+      "titik": [
+       "…",
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "grafik-garis",
+     {
+      "data": [
+       1,
+       2,
+       4,
+       9
+      ],
+      "label": [
+       "…",
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "transformasi",
+     {
+      "dari": "jam",
+      "ke": "hp"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "pro-kontra",
+     {
+      "pro": [
+       "…",
+       "…"
+      ],
+      "kontra": [
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "jebakan-hp": {
    "nama": "Jebakan HP & internet",
    "cocok": "HP, scroll, fokus, teknologi (ide 8-11, 47, 51-53)",
    "pola_judul": "Niatnya cuma <x>, tau-tau <y>",
-   "gaya": ["terminal", "neon", "kaca", "hologram"],
+   "gaya": [
+    "terminal",
+    "neon",
+    "kaca",
+    "hologram"
+   ],
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "chat-malam"}],
-    ["notif", {"jam": "02:13", "notif": [{"app": "…", "teks": "…"}, {"app": "…", "teks": "…"}, {"app": "…", "teks": "…"}]}],
-    ["aplikasi", {"app": "medsos", "suka": 1200, "teks": "…"}],
-    ["cari", {"ketik": "…", "saran": ["…", "…", "…"]}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["memuat", {"tips": "…", "label": "Paham!"}],
-    ["baterai", {"dari": 100, "nilai": 12, "label": "…"}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "hp"}],
-    ["aplikasi", {"app": "timer", "detik": 1500}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "chat-malam"
+     }
+    ],
+    [
+     "notif",
+     {
+      "jam": "02:13",
+      "notif": [
+       {
+        "app": "…",
+        "teks": "…"
+       },
+       {
+        "app": "…",
+        "teks": "…"
+       },
+       {
+        "app": "…",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "aplikasi",
+     {
+      "app": "medsos",
+      "suka": 1200,
+      "teks": "…"
+     }
+    ],
+    [
+     "cari",
+     {
+      "ketik": "…",
+      "saran": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "memuat",
+     {
+      "tips": "…",
+      "label": "Paham!"
+     }
+    ],
+    [
+     "baterai",
+     {
+      "dari": 100,
+      "nilai": 12,
+      "label": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "hp"
+     }
+    ],
+    [
+     "aplikasi",
+     {
+      "app": "timer",
+      "detik": 1500
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "uang-bocor": {
    "nama": "Uang bocor halus",
    "cocok": "uang & belanja (ide 25-28)",
    "pola_judul": "Cuma <harga kecil> kok… tapi tiap hari",
-   "gaya": ["emas", "flat-cerah", "stiker", "pop-art"],
+   "gaya": [
+    "emas",
+    "flat-cerah",
+    "stiker",
+    "pop-art"
+   ],
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "boros-belanja"}],
-    ["aplikasi", {"app": "keranjang", "item": [{"teks": "…", "harga": 25000}, {"teks": "…", "harga": 40000}]}],
-    ["struk", {"item": [{"teks": "…", "harga": 20000}, {"teks": "…", "harga": 15000}, {"teks": "…", "harga": 30000}], "cap": "BOROS!"}],
-    ["timbangan", {"kiri": {"label": "…", "ikon": "koin", "berat": 1}, "kanan": {"label": "…", "ikon": "uang", "berat": 3}}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["grafik", {"data": [{"label": "…", "nilai": 3}, {"label": "…", "nilai": 7}, {"label": "…", "nilai": 12}], "satuan": "…"}],
-    ["kalender-sobek", {"dari": 1, "jumlah": 30, "label": "…"}],
-    ["hitung-objek", {"benda": "koin", "jumlah": 12, "label": "…"}],
-    ["celengan", {"jumlah": 8, "nilai": 20000, "label": "…"}],
-    ["langkah", {"no": 2, "teks": "…", "ikon": "kalender"}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "boros-belanja"
+     }
+    ],
+    [
+     "aplikasi",
+     {
+      "app": "keranjang",
+      "item": [
+       {
+        "teks": "…",
+        "harga": 25000
+       },
+       {
+        "teks": "…",
+        "harga": 40000
+       }
+      ]
+     }
+    ],
+    [
+     "struk",
+     {
+      "item": [
+       {
+        "teks": "…",
+        "harga": 20000
+       },
+       {
+        "teks": "…",
+        "harga": 15000
+       },
+       {
+        "teks": "…",
+        "harga": 30000
+       }
+      ],
+      "cap": "BOROS!"
+     }
+    ],
+    [
+     "timbangan",
+     {
+      "kiri": {
+       "label": "…",
+       "ikon": "koin",
+       "berat": 1
+      },
+      "kanan": {
+       "label": "…",
+       "ikon": "uang",
+       "berat": 3
+      }
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "grafik",
+     {
+      "data": [
+       {
+        "label": "…",
+        "nilai": 3
+       },
+       {
+        "label": "…",
+        "nilai": 7
+       },
+       {
+        "label": "…",
+        "nilai": 12
+       }
+      ],
+      "satuan": "…"
+     }
+    ],
+    [
+     "kalender-sobek",
+     {
+      "dari": 1,
+      "jumlah": 30,
+      "label": "…"
+     }
+    ],
+    [
+     "hitung-objek",
+     {
+      "benda": "koin",
+      "jumlah": 12,
+      "label": "…"
+     }
+    ],
+    [
+     "celengan",
+     {
+      "jumlah": 8,
+      "nilai": 20000,
+      "label": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "kalender"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "isi-kepala": {
    "nama": "Isi kepala & perasaan",
    "cocok": "perasaan, pikiran, sosial (ide 14-22)",
    "pola_judul": "Kamu juga suka <momen>? Ini alasannya",
-   "gaya": ["cat-air", "pastel", "krayon", "manga"],
+   "gaya": [
+    "cat-air",
+    "pastel",
+    "krayon",
+    "manga"
+   ],
    "adegan": [
-    ["dekat", {"adriy": "kaget"}],
-    ["situasi", {"jenis": "galau-hujan"}],
-    ["ngobrol", {"teman": {"jenis": "teman-a", "muka": "bingung"}, "bicara": [{"siapa": "teman", "teks": "…"}, {"siapa": "adriy", "teks": "…"}]}],
-    ["kerumunan", {"muka": "malu"}],
-    ["alur", {"tanya": "…?", "ya": "…", "tidak": "…", "pilih": "ya"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["peta-pikiran", {"pusat": "…", "cabang": ["…", "…", "…", "…"]}],
-    ["meteran", {"nilai": 80, "kiri": "tenang", "kanan": "panik", "label": "…"}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "hati"}],
-    ["surat", {"untuk": "kamu", "teks": "…", "dari": "ADRIY"}],
-    ["tangga", {"langkah": ["…", "…", "…"], "tujuan": "…"}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "dekat",
+     {
+      "adriy": "kaget"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "galau-hujan"
+     }
+    ],
+    [
+     "ngobrol",
+     {
+      "teman": {
+       "jenis": "teman-a",
+       "muka": "bingung"
+      },
+      "bicara": [
+       {
+        "siapa": "teman",
+        "teks": "…"
+       },
+       {
+        "siapa": "adriy",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "malu"
+     }
+    ],
+    [
+     "alur",
+     {
+      "tanya": "…?",
+      "ya": "…",
+      "tidak": "…",
+      "pilih": "ya"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "peta-pikiran",
+     {
+      "pusat": "…",
+      "cabang": [
+       "…",
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "meteran",
+     {
+      "nilai": 80,
+      "kiri": "tenang",
+      "kanan": "panik",
+      "label": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "hati"
+     }
+    ],
+    [
+     "surat",
+     {
+      "untuk": "kamu",
+      "teks": "…",
+      "dari": "ADRIY"
+     }
+    ],
+    [
+     "tangga",
+     {
+      "langkah": [
+       "…",
+       "…",
+       "…"
+      ],
+      "tujuan": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "bagaimana-jika": {
    "nama": "Bagaimana jika…?",
    "cocok": "sains spekulatif, luar angkasa, tubuh (ide 37, 39, 50)",
    "pola_judul": "Gimana kalau <hal mustahil>?",
-   "gaya": ["kosmik", "hologram", "retro-80an", "es"],
-   "pustaka": {"m1": "vq"},
+   "gaya": [
+    "kosmik",
+    "hologram",
+    "retro-80an",
+    "es"
+   ],
+   "pustaka": {
+    "m1": "vq"
+   },
    "adegan": [
-    ["bagaimana-jika", {"jika": "…?", "akibat": ["…", "…", "…"]}],
-    ["situasi", {"jenis": "lihat-bintang"}],
-    ["dekat", {"adriy": "pikir"}],
-    ["kerumunan", {"muka": "kaget"}],
-    ["kuis", {"tanya": "…?", "pilihan": ["…", "…", "…"], "jawab": 1}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["zoom-skala", {"tahap": [{"ikon": "semut", "label": "…"}, {"ikon": "kucing", "label": "…"}, {"ikon": "bumi", "label": "…"}]}],
-    ["sains", {"jenis": "gravitasi"}],
-    ["luncur", {"label": "…"}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "roket"}],
-    ["rekor", {"benda": "piala", "nilai": 100, "satuan": "…", "nama": "…"}],
-    ["peta-pikiran", {"pusat": "…", "cabang": ["…", "…", "…"]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "bagaimana-jika",
+     {
+      "jika": "…?",
+      "akibat": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "lihat-bintang"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "kaget"
+     }
+    ],
+    [
+     "kuis",
+     {
+      "tanya": "…?",
+      "pilihan": [
+       "…",
+       "…",
+       "…"
+      ],
+      "jawab": 1
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "zoom-skala",
+     {
+      "tahap": [
+       {
+        "ikon": "semut",
+        "label": "…"
+       },
+       {
+        "ikon": "kucing",
+        "label": "…"
+       },
+       {
+        "ikon": "bumi",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "sains",
+     {
+      "jenis": "gravitasi"
+     }
+    ],
+    [
+     "luncur",
+     {
+      "label": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "roket"
+     }
+    ],
+    [
+     "rekor",
+     {
+      "benda": "piala",
+      "nilai": 100,
+      "satuan": "…",
+      "nama": "…"
+     }
+    ],
+    [
+     "peta-pikiran",
+     {
+      "pusat": "…",
+      "cabang": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "seberapa-besar": {
    "nama": "Seberapa besar / cepat / kuat?",
    "cocok": "perbandingan skala, hewan, rekor (ide 37, 38)",
    "pola_judul": "Kalau <hewan> seukuran manusia, dia bisa <hal gila>",
-   "gaya": ["kartun", "tropis", "papercut-hutan", "stiker"],
-   "pustaka": {"p1": "ue"},
+   "gaya": [
+    "kartun",
+    "tropis",
+    "papercut-hutan",
+    "stiker"
+   ],
+   "pustaka": {
+    "p1": "ue"
+   },
    "adegan": [
-    ["rekor", {"benda": "piala", "nilai": 50, "satuan": "kali", "nama": "…"}],
-    ["situasi", {"jenis": "hewan-hutan"}],
-    ["tinggi", {"item": [{"ikon": "semut", "label": "…", "nilai": 1}, {"ikon": "kucing", "label": "…", "nilai": 3}, {"ikon": "pohon", "label": "…", "nilai": 8}]}],
-    ["kerumunan", {"muka": "kaget"}],
-    ["tebak-gambar", {"benda": "semut", "mode": "siluet", "jawab": "…"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["zoom-skala", {"tahap": [{"ikon": "semut", "label": "…"}, {"ikon": "kucing", "label": "…"}, {"ikon": "bumi", "label": "…"}]}],
-    ["skala", {"item": [{"label": "…", "nilai": 1, "ikon": "semut"}, {"label": "…", "nilai": 6, "ikon": "mobil"}]}],
-    ["balapan", {"peserta": [{"teks": "…", "nilai": 3, "ikon": "sepeda"}, {"teks": "…", "nilai": 8, "ikon": "mobil"}, {"teks": "…", "nilai": 5, "ikon": "burung"}]}],
-    ["profil", {"nama": "…", "benda": "semut", "data": [["…", "…"], ["…", "…"], ["…", "…"]]}],
-    ["podium", {"item": [{"ikon": "semut", "label": "…"}, {"ikon": "kucing", "label": "…"}, {"ikon": "burung", "label": "…"}]}],
-    ["stopwatch", {"detik": 9.58, "label": "…"}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "rekor",
+     {
+      "benda": "piala",
+      "nilai": 50,
+      "satuan": "kali",
+      "nama": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "hewan-hutan"
+     }
+    ],
+    [
+     "tinggi",
+     {
+      "item": [
+       {
+        "ikon": "semut",
+        "label": "…",
+        "nilai": 1
+       },
+       {
+        "ikon": "kucing",
+        "label": "…",
+        "nilai": 3
+       },
+       {
+        "ikon": "pohon",
+        "label": "…",
+        "nilai": 8
+       }
+      ]
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "kaget"
+     }
+    ],
+    [
+     "tebak-gambar",
+     {
+      "benda": "semut",
+      "mode": "siluet",
+      "jawab": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "zoom-skala",
+     {
+      "tahap": [
+       {
+        "ikon": "semut",
+        "label": "…"
+       },
+       {
+        "ikon": "kucing",
+        "label": "…"
+       },
+       {
+        "ikon": "bumi",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "skala",
+     {
+      "item": [
+       {
+        "label": "…",
+        "nilai": 1,
+        "ikon": "semut"
+       },
+       {
+        "label": "…",
+        "nilai": 6,
+        "ikon": "mobil"
+       }
+      ]
+     }
+    ],
+    [
+     "balapan",
+     {
+      "peserta": [
+       {
+        "teks": "…",
+        "nilai": 3,
+        "ikon": "sepeda"
+       },
+       {
+        "teks": "…",
+        "nilai": 8,
+        "ikon": "mobil"
+       },
+       {
+        "teks": "…",
+        "nilai": 5,
+        "ikon": "burung"
+       }
+      ]
+     }
+    ],
+    [
+     "profil",
+     {
+      "nama": "…",
+      "benda": "semut",
+      "data": [
+       [
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…"
+       ]
+      ]
+     }
+    ],
+    [
+     "podium",
+     {
+      "item": [
+       {
+        "ikon": "semut",
+        "label": "…"
+       },
+       {
+        "ikon": "kucing",
+        "label": "…"
+       },
+       {
+        "ikon": "burung",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "stopwatch",
+     {
+      "detik": 9.58,
+      "label": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "kuis-tebak": {
    "nama": "Kuis: coba tebak dulu",
    "cocok": "topik apa saja yang punya jawaban mengejutkan",
    "pola_judul": "Tebak: <pertanyaan>? 90% orang salah",
-   "gaya": ["microgame", "pixel", "pop-art", "flat-cerah"],
+   "gaya": [
+    "microgame",
+    "pixel",
+    "pop-art",
+    "flat-cerah"
+   ],
    "adegan": [
-    ["tebak-gambar", {"benda": "tanya", "mode": "kotak", "jawab": "…"}],
-    ["situasi", {"jenis": "kelas-ujian"}],
-    ["kuis", {"tanya": "…?", "pilihan": ["…", "…", "…"], "jawab": 2}],
-    ["polling", {"tanya": "…", "pilihan": [{"teks": "…", "nilai": 45}, {"teks": "…", "nilai": 35}, {"teks": "…", "nilai": 20}]}],
-    ["kotak-misteri", {"benda": "hadiah", "jawab": "…"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["kartu-balik", {"depan": "…", "belakang": "…"}],
-    ["dadu", {"hasil": 6}],
-    ["roda-putar", {"pilihan": ["…", "…", "…", "…"], "hasil": 2}],
-    ["kuis", {"tanya": "…?", "pilihan": ["…", "…"], "jawab": 0}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "lampu"}],
-    ["podium", {"item": [{"ikon": "piala", "label": "…"}, {"ikon": "medali", "label": "…"}, {"ikon": "bintang", "label": "…"}]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "tebak-gambar",
+     {
+      "benda": "tanya",
+      "mode": "kotak",
+      "jawab": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "kelas-ujian"
+     }
+    ],
+    [
+     "kuis",
+     {
+      "tanya": "…?",
+      "pilihan": [
+       "…",
+       "…",
+       "…"
+      ],
+      "jawab": 2
+     }
+    ],
+    [
+     "polling",
+     {
+      "tanya": "…",
+      "pilihan": [
+       {
+        "teks": "…",
+        "nilai": 45
+       },
+       {
+        "teks": "…",
+        "nilai": 35
+       },
+       {
+        "teks": "…",
+        "nilai": 20
+       }
+      ]
+     }
+    ],
+    [
+     "kotak-misteri",
+     {
+      "benda": "hadiah",
+      "jawab": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "kartu-balik",
+     {
+      "depan": "…",
+      "belakang": "…"
+     }
+    ],
+    [
+     "dadu",
+     {
+      "hasil": 6
+     }
+    ],
+    [
+     "roda-putar",
+     {
+      "pilihan": [
+       "…",
+       "…",
+       "…",
+       "…"
+      ],
+      "hasil": 2
+     }
+    ],
+    [
+     "kuis",
+     {
+      "tanya": "…?",
+      "pilihan": [
+       "…",
+       "…"
+      ],
+      "jawab": 0
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "podium",
+     {
+      "item": [
+       {
+        "ikon": "piala",
+        "label": "…"
+       },
+       {
+        "ikon": "medali",
+        "label": "…"
+       },
+       {
+        "ikon": "bintang",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "eksperimen-dapur": {
    "nama": "Eksperimen sederhana",
    "cocok": "sains sehari-hari, dapur, wujud zat (ide 44, 46)",
    "pola_judul": "Coba <aksi> di rumah, lihat yang terjadi",
-   "gaya": ["papan-kapur", "blueprint", "clay", "sketchbook"],
+   "gaya": [
+    "papan-kapur",
+    "blueprint",
+    "clay",
+    "sketchbook"
+   ],
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "ilmuwan-lab"}],
-    ["eksperimen", {"label": "…"}],
-    ["kerumunan", {"muka": "bingung"}],
-    ["mitos-fakta", {"mitos": "…", "fakta": "…"}],
-    ["cap", {"jenis": "mitos"}],
-    ["khas", {"teks": "…"}],
-    ["sains", {"jenis": "wujud-zat"}],
-    ["termometer", {"nilai": 4, "min": -10, "maks": 40, "satuan": "°C", "label": "…"}],
-    ["stopwatch", {"detik": 30, "label": "…"}],
-    ["resep", {"bahan": ["tetes", "api", "gelas"], "hasil": "bintang"}],
-    ["langkah", {"no": 2, "teks": "…", "ikon": "tabung"}],
-    ["peringatan", {"teks": "…", "sub": "…"}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "ilmuwan-lab"
+     }
+    ],
+    [
+     "eksperimen",
+     {
+      "label": "…"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "sains",
+     {
+      "jenis": "wujud-zat"
+     }
+    ],
+    [
+     "termometer",
+     {
+      "nilai": 4,
+      "min": -10,
+      "maks": 40,
+      "satuan": "°C",
+      "label": "…"
+     }
+    ],
+    [
+     "stopwatch",
+     {
+      "detik": 30,
+      "label": "…"
+     }
+    ],
+    [
+     "resep",
+     {
+      "bahan": [
+       "tetes",
+       "api",
+       "gelas"
+      ],
+      "hasil": "bintang"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "tabung"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "dunia-hewan": {
    "nama": "Kenalan sama hewan",
    "cocok": "alam & hewan (ide 36-38)",
    "pola_judul": "<Hewan> kamu sebenarnya lagi <perilaku>",
-   "gaya": ["papercut-hutan", "tropis", "cat-air", "kartun"],
+   "gaya": [
+    "papercut-hutan",
+    "tropis",
+    "cat-air",
+    "kartun"
+   ],
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "peliharaan"}],
-    ["profil", {"nama": "…", "benda": "kucing", "data": [["…", "…"], ["…", "…"], ["…", "…"]]}],
-    ["dialog", {"lawan": "kucing", "bicara": [{"siapa": "adriy", "teks": "…"}, {"siapa": "lawan", "teks": "…"}]}],
-    ["geser-kartu", {"kartu": [{"teks": "…", "benar": false}, {"teks": "…", "benar": true}]}],
-    ["cap", {"jenis": "mitos"}],
-    ["khas", {"teks": "…"}],
-    ["rantai-makanan", {"urutan": ["daun", "semut", "burung"], "melingkar": false}],
-    ["peta", {"wilayah": "indonesia", "pin": ["Jakarta", "Makassar"]}],
-    ["galeri", {"item": [{"ikon": "kucing", "label": "…"}, {"ikon": "anjing", "label": "…"}, {"ikon": "burung", "label": "…"}, {"ikon": "ikan", "label": "…"}]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "hati"}],
-    ["tumbuh", {}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "peliharaan"
+     }
+    ],
+    [
+     "profil",
+     {
+      "nama": "…",
+      "benda": "kucing",
+      "data": [
+       [
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…"
+       ]
+      ]
+     }
+    ],
+    [
+     "dialog",
+     {
+      "lawan": "kucing",
+      "bicara": [
+       {
+        "siapa": "adriy",
+        "teks": "…"
+       },
+       {
+        "siapa": "lawan",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "geser-kartu",
+     {
+      "kartu": [
+       {
+        "teks": "…",
+        "benar": false
+       },
+       {
+        "teks": "…",
+        "benar": true
+       }
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "rantai-makanan",
+     {
+      "urutan": [
+       "daun",
+       "semut",
+       "burung"
+      ],
+      "melingkar": false
+     }
+    ],
+    [
+     "peta",
+     {
+      "wilayah": "indonesia",
+      "pin": [
+       "Jakarta",
+       "Makassar"
+      ]
+     }
+    ],
+    [
+     "galeri",
+     {
+      "item": [
+       {
+        "ikon": "kucing",
+        "label": "…"
+       },
+       {
+        "ikon": "anjing",
+        "label": "…"
+       },
+       {
+        "ikon": "burung",
+        "label": "…"
+       },
+       {
+        "ikon": "ikan",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "hati"
+     }
+    ],
+    [
+     "tumbuh",
+     {}
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "luar-angkasa": {
    "nama": "Jelajah luar angkasa",
    "cocok": "astronomi, bumi, cuaca",
    "pola_judul": "Di <planet>, satu hari lebih lama dari <x>",
-   "gaya": ["kosmik", "peta-bintang", "hologram", "retro-80an"],
-   "pustaka": {"m1": "vq", "p1": "vq"},
+   "gaya": [
+    "kosmik",
+    "peta-bintang",
+    "hologram",
+    "retro-80an"
+   ],
+   "pustaka": {
+    "m1": "vq",
+    "p1": "vq"
+   },
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "lihat-bintang"}],
-    ["sains", {"jenis": "tata-surya"}],
-    ["kerumunan", {"muka": "kaget"}],
-    ["mitos-fakta", {"mitos": "…", "fakta": "…"}],
-    ["cap", {"jenis": "mitos"}],
-    ["khas", {"teks": "…"}],
-    ["sains", {"jenis": "siang-malam"}],
-    ["zoom-skala", {"tahap": [{"ikon": "bumi", "label": "Bumi"}, {"ikon": "matahari", "label": "Matahari"}, {"ikon": "bintang", "label": "…"}]}],
-    ["luncur", {"label": "…"}],
-    ["peta-harta", {"label": "…"}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "bintang"}],
-    ["skala", {"item": [{"label": "Bumi", "nilai": 1, "ikon": "bumi"}, {"label": "…", "nilai": 11, "ikon": "matahari"}]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "lihat-bintang"
+     }
+    ],
+    [
+     "sains",
+     {
+      "jenis": "tata-surya"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "kaget"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "sains",
+     {
+      "jenis": "siang-malam"
+     }
+    ],
+    [
+     "zoom-skala",
+     {
+      "tahap": [
+       {
+        "ikon": "bumi",
+        "label": "Bumi"
+       },
+       {
+        "ikon": "matahari",
+        "label": "Matahari"
+       },
+       {
+        "ikon": "bintang",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "luncur",
+     {
+      "label": "…"
+     }
+    ],
+    [
+     "peta-harta",
+     {
+      "label": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "bintang"
+     }
+    ],
+    [
+     "skala",
+     {
+      "item": [
+       {
+        "label": "Bumi",
+        "nilai": 1,
+        "ikon": "bumi"
+       },
+       {
+        "label": "…",
+        "nilai": 11,
+        "ikon": "matahari"
+       }
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "rutinitas-harian": {
    "nama": "Satu hari bersama kebiasaan",
    "cocok": "waktu, produktivitas, tidur (ide 29-32)",
    "pola_judul": "Jam <x> kamu <momen>? Itu bukan salahmu",
-   "gaya": ["flat-cerah", "flat-malam", "krayon", "sketchbook"],
+   "gaya": [
+    "flat-cerah",
+    "flat-malam",
+    "krayon",
+    "sketchbook"
+   ],
    "adegan": [
-    ["jam-maju", {"dari": "22:00", "ke": "02:00", "label": "…"}],
-    ["situasi", {"jenis": "alarm-pagi"}],
-    ["jam-24", {"segmen": [{"dari": 23, "sampai": 6, "label": "tidur"}, {"dari": 8, "sampai": 16, "label": "…"}], "jarum": 2}],
-    ["kalender-sobek", {"dari": 1, "jumlah": 7, "bulan": "HARI KE-", "label": "…"}],
-    ["banding", {"kiri": {"judul": "…", "ikon": "jam"}, "kanan": {"judul": "…", "ikon": "centang"}, "pemenang": "kanan"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["baterai", {"dari": 100, "nilai": 20, "label": "…"}],
-    ["grafik-garis", {"data": [8, 6, 4, 3, 5], "label": ["Sen", "Sel", "Rab", "Kam", "Jum"]}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "jam"}],
-    ["stopwatch", {"detik": 120, "lama": 2.5, "label": "aturan 2 menit"}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "jam-maju",
+     {
+      "dari": "22:00",
+      "ke": "02:00",
+      "label": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "alarm-pagi"
+     }
+    ],
+    [
+     "jam-24",
+     {
+      "segmen": [
+       {
+        "dari": 23,
+        "sampai": 6,
+        "label": "tidur"
+       },
+       {
+        "dari": 8,
+        "sampai": 16,
+        "label": "…"
+       }
+      ],
+      "jarum": 2
+     }
+    ],
+    [
+     "kalender-sobek",
+     {
+      "dari": 1,
+      "jumlah": 7,
+      "bulan": "HARI KE-",
+      "label": "…"
+     }
+    ],
+    [
+     "banding",
+     {
+      "kiri": {
+       "judul": "…",
+       "ikon": "jam"
+      },
+      "kanan": {
+       "judul": "…",
+       "ikon": "centang"
+      },
+      "pemenang": "kanan"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "baterai",
+     {
+      "dari": 100,
+      "nilai": 20,
+      "label": "…"
+     }
+    ],
+    [
+     "grafik-garis",
+     {
+      "data": [
+       8,
+       6,
+       4,
+       3,
+       5
+      ],
+      "label": [
+       "Sen",
+       "Sel",
+       "Rab",
+       "Kam",
+       "Jum"
+      ]
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "jam"
+     }
+    ],
+    [
+     "stopwatch",
+     {
+      "detik": 120,
+      "lama": 2.5,
+      "label": "aturan 2 menit"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "cerita-pendek": {
    "nama": "Cerita pendek dengan pelajaran",
    "cocok": "sosial, perasaan, sejarah (ide 15-18)",
    "pola_judul": "<Tokoh> cuma <aksi kecil>, hasilnya <besar>",
-   "gaya": ["papan-tulis", "kolase-kraft", "wayang", "krayon"],
-   "pustaka": {"m1": "vx", "p1": "vx"},
+   "gaya": [
+    "papan-tulis",
+    "kolase-kraft",
+    "wayang",
+    "krayon"
+   ],
+   "pustaka": {
+    "m1": "vx",
+    "p1": "vx"
+   },
    "adegan": [
-    ["dekat", {"adriy": "sapa"}],
-    ["ngobrol", {"teman": {"jenis": "teman-b", "muka": "senang"}, "bicara": [{"siapa": "teman", "teks": "…"}, {"siapa": "adriy", "teks": "…"}]}],
-    ["situasi", {"jenis": "senang-teman"}],
-    ["kerumunan", {"muka": "bingung"}],
-    ["alur", {"tanya": "…?", "ya": "…", "tidak": "…", "pilih": "tidak"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["papan", {"isi": ["…", {"gambar": "lampu"}]}],
-    ["surat", {"untuk": "…", "teks": "…", "dari": "…"}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "bicara"}],
-    ["chat", {"nama": "…", "pesan": [{"dari": "kiri", "teks": "…"}, {"dari": "kanan", "teks": "…"}]}],
-    ["tangga", {"langkah": ["…", "…", "…"], "tujuan": "…"}],
-    ["kutipan", {"teks": "…", "sumber": "…"}]
+    [
+     "dekat",
+     {
+      "adriy": "sapa"
+     }
+    ],
+    [
+     "ngobrol",
+     {
+      "teman": {
+       "jenis": "teman-b",
+       "muka": "senang"
+      },
+      "bicara": [
+       {
+        "siapa": "teman",
+        "teks": "…"
+       },
+       {
+        "siapa": "adriy",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "senang-teman"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "alur",
+     {
+      "tanya": "…?",
+      "ya": "…",
+      "tidak": "…",
+      "pilih": "tidak"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "papan",
+     {
+      "isi": [
+       "…",
+       {
+        "gambar": "lampu"
+       }
+      ]
+     }
+    ],
+    [
+     "surat",
+     {
+      "untuk": "…",
+      "teks": "…",
+      "dari": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "bicara"
+     }
+    ],
+    [
+     "chat",
+     {
+      "nama": "…",
+      "pesan": [
+       {
+        "dari": "kiri",
+        "teks": "…"
+       },
+       {
+        "dari": "kanan",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "tangga",
+     {
+      "langkah": [
+       "…",
+       "…",
+       "…"
+      ],
+      "tujuan": "…"
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ]
    ]
   },
   "kabar-viral": {
    "nama": "Lagi ramai: cek faktanya",
    "cocok": "hal yang sedang dibicarakan, pertanyaan penonton",
    "pola_judul": "Ramai soal <x>. Faktanya begini",
-   "gaya": ["terminal", "minimal-hitam", "gradien", "noir"],
-   "pustaka": {"d1": "uf"},
+   "gaya": [
+    "terminal",
+    "minimal-hitam",
+    "gradien",
+    "noir"
+   ],
+   "pustaka": {
+    "d1": "uf"
+   },
    "adegan": [
-    ["berita", {"headline": "…", "ticker": "…", "ikon": "megafon"}],
-    ["balas-komentar", {"nama": "…", "komentar": "…", "jawab": "…"}],
-    ["cari", {"ketik": "…", "saran": ["…", "…", "…"]}],
-    ["kerumunan", {"muka": "bingung"}],
-    ["polling", {"tanya": "…", "pilihan": [{"teks": "…", "nilai": 60}, {"teks": "…", "nilai": 40}]}],
-    ["cap", {"jenis": "mitos"}],
-    ["khas", {"teks": "…"}],
-    ["senter", {"benda": "kunci", "sekitar": ["buku", "jam", "gelas"], "jawab": "…"}],
-    ["kutipan", {"teks": "…", "sumber": "…"}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "kaca-pembesar"}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["peringatan", {"teks": "…", "sub": "…"}],
-    ["cap", {"jenis": "fakta"}]
+    [
+     "berita",
+     {
+      "headline": "…",
+      "ticker": "…",
+      "ikon": "megafon"
+     }
+    ],
+    [
+     "balas-komentar",
+     {
+      "nama": "…",
+      "komentar": "…",
+      "jawab": "…"
+     }
+    ],
+    [
+     "cari",
+     {
+      "ketik": "…",
+      "saran": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "polling",
+     {
+      "tanya": "…",
+      "pilihan": [
+       {
+        "teks": "…",
+        "nilai": 60
+       },
+       {
+        "teks": "…",
+        "nilai": 40
+       }
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "senter",
+     {
+      "benda": "kunci",
+      "sekitar": [
+       "buku",
+       "jam",
+       "gelas"
+      ],
+      "jawab": "…"
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "kaca-pembesar"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "fakta"
+     }
+    ]
    ]
   },
   "langkah-praktis": {
    "nama": "Resep langkah praktis",
    "cocok": "solusi kebiasaan, produktivitas, dapur (ide 2, 11, 30)",
    "pola_judul": "Trik <x> menit biar <hasil>",
-   "gaya": ["stiker", "flat-cerah", "pastel", "clay"],
-   "pustaka": {"s1": "vg", "s4": "vg"},
+   "gaya": [
+    "stiker",
+    "flat-cerah",
+    "pastel",
+    "clay"
+   ],
+   "pustaka": {
+    "s1": "vg",
+    "s4": "vg"
+   },
    "adegan": [
-    ["kejutan", {"teks": "…", "sub": "…"}],
-    ["situasi", {"jenis": "belajar"}],
-    ["ekspektasi", {"ekspektasi": {"teks": "…", "ikon": "bintang"}, "realita": {"teks": "…", "ikon": "tidur"}}],
-    ["kerumunan", {"muka": "ngantuk"}],
-    ["banding", {"kiri": {"judul": "…", "ikon": "silang"}, "kanan": {"judul": "…", "ikon": "centang"}, "pemenang": "kanan"}],
-    ["cap", {"jenis": "salah"}],
-    ["khas", {"teks": "…"}],
-    ["rumus", {"rumus": ["…", "+", "…", "=", "…"]}],
-    ["sebab", {"rantai": ["…", "…", "…"]}],
-    ["lampu-lalin", {"urutan": [{"warna": "merah", "teks": "…"}, {"warna": "kuning", "teks": "…"}, {"warna": "hijau", "teks": "…"}]}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "jam-pasir"}],
-    ["langkah", {"no": 2, "teks": "…", "ikon": "centang"}],
-    ["tangga", {"langkah": ["…", "…", "…"], "tujuan": "…"}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "belajar"
+     }
+    ],
+    [
+     "ekspektasi",
+     {
+      "ekspektasi": {
+       "teks": "…",
+       "ikon": "bintang"
+      },
+      "realita": {
+       "teks": "…",
+       "ikon": "tidur"
+      }
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "ngantuk"
+     }
+    ],
+    [
+     "banding",
+     {
+      "kiri": {
+       "judul": "…",
+       "ikon": "silang"
+      },
+      "kanan": {
+       "judul": "…",
+       "ikon": "centang"
+      },
+      "pemenang": "kanan"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "rumus",
+     {
+      "rumus": [
+       "…",
+       "+",
+       "…",
+       "=",
+       "…"
+      ]
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "lampu-lalin",
+     {
+      "urutan": [
+       {
+        "warna": "merah",
+        "teks": "…"
+       },
+       {
+        "warna": "kuning",
+        "teks": "…"
+       },
+       {
+        "warna": "hijau",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "jam-pasir"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "tangga",
+     {
+      "langkah": [
+       "…",
+       "…",
+       "…"
+      ],
+      "tujuan": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
    ]
   },
   "misteri": {
    "nama": "Misteri yang terpecahkan",
    "cocok": "fakta aneh, teknologi, sejarah (ide 51-53)",
    "pola_judul": "Ke mana perginya <x>? Jawabannya bikin merinding",
-   "gaya": ["noir", "flat-malam", "dokumenter-arsip", "minimal-hitam"],
-   "pustaka": {"m1": "va", "p1": "vx"},
+   "gaya": [
+    "noir",
+    "flat-malam",
+    "dokumenter-arsip",
+    "minimal-hitam"
+   ],
+   "pustaka": {
+    "m1": "va",
+    "p1": "vx"
+   },
    "adegan": [
-    ["khas", {"teks": "…"}],
-    ["situasi", {"jenis": "mati-lampu"}],
-    ["senter", {"benda": "kunci", "sekitar": ["buku", "jam", "gelas"], "jawab": "…"}],
-    ["kerumunan", {"muka": "takut"}],
-    ["kotak-misteri", {"benda": "tanya", "jawab": "…"}],
-    ["cap", {"jenis": "salah"}],
-    ["arsip", {"tahun": "…", "tempat": "…", "ikon": "kaca-pembesar", "label": "…"}],
-    ["peta-harta", {"label": "…"}],
-    ["perjalanan", {"benda": "buku", "label": ["…", "…", "…", "…", "…"]}],
-    ["tebak-gambar", {"benda": "tanya", "mode": "buram", "jawab": "…"}],
-    ["langkah", {"no": 1, "teks": "…", "ikon": "gembok"}],
-    ["checklist", {"item": ["…", "…", "…"]}],
-    ["peringatan", {"teks": "…", "sub": "…"}],
-    ["kata-kunci", {"teks": "…", "sub": "…"}]
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "mati-lampu"
+     }
+    ],
+    [
+     "senter",
+     {
+      "benda": "kunci",
+      "sekitar": [
+       "buku",
+       "jam",
+       "gelas"
+      ],
+      "jawab": "…"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "takut"
+     }
+    ],
+    [
+     "kotak-misteri",
+     {
+      "benda": "tanya",
+      "jawab": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "salah"
+     }
+    ],
+    [
+     "arsip",
+     {
+      "tahun": "…",
+      "tempat": "…",
+      "ikon": "kaca-pembesar",
+      "label": "…"
+     }
+    ],
+    [
+     "peta-harta",
+     {
+      "label": "…"
+     }
+    ],
+    [
+     "perjalanan",
+     {
+      "benda": "buku",
+      "label": [
+       "…",
+       "…",
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "tebak-gambar",
+     {
+      "benda": "tanya",
+      "mode": "buram",
+      "jawab": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "gembok"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-alasan": {
+   "nama": "3 alasan kenapa…",
+   "cocok": "kebiasaan aneh, otak (ide 3, 5, 9, 14)",
+   "pola_judul": "3 alasan kenapa kamu <kebiasaan>",
+   "gaya": [
+    "line-art",
+    "papan-gabus",
+    "kinetik",
+    "sketchbook"
+   ],
+   "pustaka": {
+    "d4": "#vu12",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ],
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "tanya",
+     {
+      "ikon": "tanya"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "kasur-malam"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "kartu-balik",
+     {
+      "depan": "…",
+      "belakang": "…"
+     }
+    ],
+    [
+     "peta-pikiran",
+     {
+      "pusat": "KENAPA?",
+      "cabang": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "tangga",
+     {
+      "langkah": [
+       "…",
+       "…",
+       "…"
+      ],
+      "tujuan": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-tanda": {
+   "nama": "3 tanda kamu…",
+   "cocok": "perasaan, sosial, kecanduan HP (ide 14, 16, 20, 22)",
+   "pola_judul": "3 tanda kamu ternyata <kondisi>",
+   "gaya": [
+    "cat-air",
+    "manga",
+    "pastel",
+    "kolase-kraft"
+   ],
+   "pustaka": {
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "langkah-1",
+      "langkah-2",
+      "langkah-3"
+     ],
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "chat-malam"
+     }
+    ],
+    [
+     "chat",
+     {
+      "nama": "…",
+      "pesan": [
+       {
+        "dari": "kiri",
+        "teks": "…"
+       },
+       {
+        "dari": "kanan",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "meteran",
+     {
+      "nilai": 70,
+      "kiri": "santai",
+      "kanan": "parah",
+      "label": "…"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…"
+      ]
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "alur",
+     {
+      "tanya": "…?",
+      "ya": "…",
+      "tidak": "…",
+      "pilih": "ya"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "surat",
+     {
+      "untuk": "…",
+      "teks": "…",
+      "dari": "…"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-kesalahan": {
+   "nama": "3 kesalahan saat…",
+   "cocok": "belajar, tidur, uang (ide 11, 27, 31)",
+   "pola_judul": "3 kesalahan saat <kegiatan> yang sering nggak disadari",
+   "gaya": [
+    "noir",
+    "studio-gelap",
+    "minimal-hitam",
+    "terminal"
+   ],
+   "pustaka": {
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ],
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "stop",
+     {
+      "teks": "STOP!",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "belajar"
+     }
+    ],
+    [
+     "ekspektasi",
+     {
+      "ekspektasi": {
+       "teks": "…",
+       "ikon": "bintang"
+      },
+      "realita": {
+       "teks": "…",
+       "ikon": "api"
+      }
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "kaget"
+     }
+    ],
+    [
+     "geser-kartu",
+     {
+      "kartu": [
+       {
+        "teks": "…",
+        "benar": false
+       },
+       {
+        "teks": "…",
+        "benar": true
+       }
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "Kesalahan 1"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "Kesalahan 2"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "Kesalahan 3"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "sebelum-sesudah",
+     {
+      "sebelum": {
+       "judul": "…",
+       "ikon": "silang"
+      },
+      "sesudah": {
+       "judul": "…",
+       "ikon": "centang"
+      }
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "fakta"
+     }
+    ]
+   ]
+  },
+  "tiga-fakta": {
+   "nama": "3 fakta jarang diketahui",
+   "cocok": "hewan, alam, sains (ide 36-38, 46)",
+   "pola_judul": "3 fakta <topik> yang jarang orang tahu",
+   "gaya": [
+    "tropis",
+    "papercut-hutan",
+    "kartun",
+    "cukil-kayu"
+   ],
+   "pustaka": {
+    "d4": "#vu14",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vu08",
+      "vu07",
+      "vu11"
+     ],
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "kotak-misteri",
+     {
+      "benda": "hadiah",
+      "jawab": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "hewan-hutan"
+     }
+    ],
+    [
+     "tebak-gambar",
+     {
+      "benda": "semut",
+      "mode": "siluet",
+      "jawab": "…"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "kuis",
+     {
+      "tanya": "…?",
+      "pilihan": [
+       "…",
+       "…",
+       "…"
+      ],
+      "jawab": 1
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "podium",
+     {
+      "item": [
+       {
+        "ikon": "bintang",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "zoom",
+     {
+      "ikon": "kaca-pembesar",
+      "label": "…"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "rekor",
+     {
+      "benda": "piala",
+      "nilai": 100,
+      "satuan": "…",
+      "nama": "…"
+     }
+    ],
+    [
+     "galeri",
+     {
+      "item": [
+       {
+        "ikon": "semut",
+        "label": "…"
+       },
+       {
+        "ikon": "kucing",
+        "label": "…"
+       },
+       {
+        "ikon": "pohon",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "kartu-balik",
+     {
+      "depan": "…",
+      "belakang": "…"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-cara": {
+   "nama": "3 cara gampang…",
+   "cocok": "solusi kebiasaan (ide 8, 11, 29, 30)",
+   "pola_judul": "3 cara gampang biar kamu <hasil>",
+   "gaya": [
+    "clay",
+    "pastel",
+    "microgame",
+    "gradien"
+   ],
+   "pustaka": {
+    "s1": "#alur-tigacara",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vb08",
+      "vb09",
+      "vb10"
+     ],
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ]
+    ],
+    "s2 s4 s7": [
+     [
+      "l-pertama",
+      "l-kedua",
+      "l-ketiga"
+     ],
+     [
+      "langkah-1",
+      "langkah-2",
+      "langkah-3"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "deadline"
+     }
+    ],
+    [
+     "jam-maju",
+     {
+      "dari": "19:00",
+      "ke": "23:00",
+      "label": "…"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "zoom",
+     {
+      "ikon": "kaca-pembesar",
+      "label": "…"
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ],
+    [
+     "proses",
+     {
+      "langkah": [
+       "…",
+       "…",
+       "…"
+      ],
+      "tengah": "…"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 3,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ]
+   ]
+  },
+  "tiga-mitos": {
+   "nama": "3 mitos yang masih dipercaya",
+   "cocok": "kesehatan, tubuh, kebiasaan (ide 23, 29, 42, 43)",
+   "pola_judul": "3 mitos soal <topik> yang ternyata salah",
+   "gaya": [
+    "blueprint",
+    "papan-kapur",
+    "infografis-terang",
+    "es"
+   ],
+   "pustaka": {
+    "d1": "uf",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ],
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "stop",
+     {
+      "teks": "MITOS?",
+      "sub": "…"
+     }
+    ],
+    [
+     "ngobrol",
+     {
+      "teman": {
+       "jenis": "ibu",
+       "muka": "senang"
+      },
+      "bicara": [
+       {
+        "siapa": "teman",
+        "teks": "…"
+       },
+       {
+        "siapa": "adriy",
+        "teks": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "cek-kesehatan"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "polling",
+     {
+      "tanya": "…",
+      "pilihan": [
+       {
+        "teks": "Mitos",
+        "nilai": 40
+       },
+       {
+        "teks": "Fakta",
+        "nilai": 60
+       }
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "geser-kartu",
+     {
+      "kartu": [
+       {
+        "teks": "…",
+        "benar": false
+       }
+      ]
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "geser-kartu",
+     {
+      "kartu": [
+       {
+        "teks": "…",
+        "benar": false
+       }
+      ]
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "fakta"
+     }
+    ]
+   ]
+  },
+  "tiga-tahap": {
+   "nama": "Yang terjadi dalam 3 tahap",
+   "cocok": "proses tubuh & sains (ide 31, 44, 46)",
+   "pola_judul": "Ini yang terjadi saat <proses>, tahap demi tahap",
+   "gaya": [
+    "hologram",
+    "kaca",
+    "line-art",
+    "studio-gelap"
+   ],
+   "pustaka": {
+    "d4": "#vb07",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vb08",
+      "vb09",
+      "vb10"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "masak-dapur"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "bagaimana-jika",
+     {
+      "jika": "…?",
+      "akibat": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "waktu",
+     {
+      "titik": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "termometer",
+     {
+      "nilai": 30,
+      "min": 0,
+      "maks": 60,
+      "label": "…"
+     }
+    ],
+    [
+     "zoom",
+     {
+      "ikon": "kaca-pembesar",
+      "label": "…"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "proses",
+     {
+      "langkah": [
+       "…",
+       "…",
+       "…"
+      ],
+      "tengah": "…"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-tipe": {
+   "nama": "3 tipe orang saat…",
+   "cocok": "sosial, chat, uang (ide 14, 15, 25)",
+   "pola_judul": "3 tipe orang saat <situasi>, kamu yang mana?",
+   "gaya": [
+    "pop-art",
+    "manga",
+    "stiker",
+    "vaporwave"
+   ],
+   "pustaka": {
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ],
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "tanya",
+     {
+      "ikon": "tanya"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "senang-teman"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "senang"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "polling",
+     {
+      "tanya": "…",
+      "pilihan": [
+       {
+        "teks": "Tipe 1",
+        "nilai": 40
+       },
+       {
+        "teks": "Tipe 2",
+        "nilai": 35
+       },
+       {
+        "teks": "Tipe 3",
+        "nilai": 25
+       }
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "profil",
+     {
+      "nama": "Tipe 1",
+      "benda": "kucing",
+      "data": [
+       [
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…"
+       ]
+      ]
+     }
+    ],
+    [
+     "profil",
+     {
+      "nama": "Tipe 2",
+      "benda": "semut",
+      "data": [
+       [
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…"
+       ]
+      ]
+     }
+    ],
+    [
+     "profil",
+     {
+      "nama": "Tipe 3",
+      "benda": "apel",
+      "data": [
+       [
+        "…",
+        "…"
+       ],
+       [
+        "…",
+        "…"
+       ]
+      ]
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "alur",
+     {
+      "tanya": "…?",
+      "ya": "…",
+      "tidak": "…",
+      "pilih": "ya"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "venn",
+     {
+      "kiri": {
+       "label": "…",
+       "item": [
+        "…"
+       ]
+      },
+      "kanan": {
+       "label": "…",
+       "item": [
+        "…"
+       ]
+      },
+      "tengah": [
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-kebiasaan": {
+   "nama": "3 kebiasaan kecil yang diam-diam…",
+   "cocok": "uang, fokus, HP (ide 8, 10, 25, 27)",
+   "pola_judul": "3 kebiasaan kecil yang diam-diam <akibat>",
+   "gaya": [
+    "emas",
+    "flat-malam",
+    "neon",
+    "batik"
+   ],
+   "pustaka": {
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "langkah-1",
+      "langkah-2",
+      "langkah-3"
+     ],
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "boros-belanja"
+     }
+    ],
+    [
+     "struk",
+     {
+      "item": [
+       {
+        "teks": "…",
+        "harga": 20000
+       },
+       {
+        "teks": "…",
+        "harga": 15000
+       },
+       {
+        "teks": "…",
+        "harga": 30000
+       }
+      ],
+      "cap": "BOROS!"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "baterai",
+     {
+      "dari": 100,
+      "nilai": 12,
+      "label": "…"
+     }
+    ],
+    [
+     "hitung-objek",
+     {
+      "benda": "koin",
+      "jumlah": 12,
+      "label": "…"
+     }
+    ],
+    [
+     "kalender-sobek",
+     {
+      "dari": 1,
+      "jumlah": 30,
+      "label": "…"
+     }
+    ],
+    [
+     "grafik-garis",
+     {
+      "data": [
+       1,
+       2,
+       4,
+       9
+      ],
+      "label": [
+       "…",
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "celengan",
+     {
+      "jumlah": 8,
+      "nilai": 20000,
+      "label": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "sebelum-sesudah",
+     {
+      "sebelum": {
+       "judul": "…",
+       "ikon": "silang"
+      },
+      "sesudah": {
+       "judul": "…",
+       "ikon": "centang"
+      }
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-pertanyaan": {
+   "nama": "3 pertanyaan kalian soal…",
+   "cocok": "teknologi, pertanyaan penonton (ide 51, 52, 53)",
+   "pola_judul": "Kalian tanya soal <topik>, ini 3 jawabannya",
+   "gaya": [
+    "terminal",
+    "gradien",
+    "kaca",
+    "hologram"
+   ],
+   "pustaka": {
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ],
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "balas-komentar",
+     {
+      "nama": "…",
+      "komentar": "…",
+      "jawab": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "notif-banyak"
+     }
+    ],
+    [
+     "cari",
+     {
+      "ketik": "…",
+      "saran": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "balas-komentar",
+     {
+      "nama": "…",
+      "komentar": "…",
+      "jawab": "…"
+     }
+    ],
+    [
+     "balas-komentar",
+     {
+      "nama": "…",
+      "komentar": "…",
+      "jawab": "…"
+     }
+    ],
+    [
+     "balas-komentar",
+     {
+      "nama": "…",
+      "komentar": "…",
+      "jawab": "…"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "peringatan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-zaman": {
+   "nama": "Dari 3 zaman",
+   "cocok": "sejarah & asal-usul (ide 48, 50)",
+   "pola_judul": "<benda> dari zaman ke zaman: 3 babak",
+   "gaya": [
+    "dokumenter-arsip",
+    "cukil-kayu",
+    "wayang",
+    "retro-80an"
+   ],
+   "pustaka": {
+    "m1": "vr",
+    "d4": "#vb07",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vb08",
+      "vb09",
+      "vb10"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "kotak-misteri",
+     {
+      "benda": "hadiah",
+      "jawab": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "zaman-dulu"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "tanya",
+     {
+      "ikon": "tanya"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "waktu",
+     {
+      "titik": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "arsip",
+     {
+      "tahun": "…",
+      "tempat": "…",
+      "ikon": "kamera",
+      "label": "…"
+     }
+    ],
+    [
+     "arsip",
+     {
+      "tahun": "…",
+      "tempat": "…",
+      "ikon": "jam",
+      "label": "…"
+     }
+    ],
+    [
+     "belah",
+     {
+      "atas": {
+       "ikon": "jam",
+       "label": "DULU"
+      },
+      "bawah": {
+       "ikon": "hp",
+       "label": "SEKARANG"
+      },
+      "garis": "panah"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "transformasi",
+     {
+      "dari": "jam",
+      "ke": "hp"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-ronde": {
+   "nama": "A vs B dalam 3 ronde",
+   "cocok": "perbandingan dua pilihan (ide 11, 31)",
+   "pola_judul": "<A> vs <B>: mana yang menang?",
+   "gaya": [
+    "microgame",
+    "pixel",
+    "neon",
+    "pop-art"
+   ],
+   "pustaka": {
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ],
+     [
+      "vb08",
+      "vb09",
+      "vb10"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "banding",
+     {
+      "kiri": {
+       "judul": "…",
+       "ikon": "tanya"
+      },
+      "kanan": {
+       "judul": "…",
+       "ikon": "tanya"
+      }
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "main-game"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "polling",
+     {
+      "tanya": "…",
+      "pilihan": [
+       {
+        "teks": "…",
+        "nilai": 55
+       },
+       {
+        "teks": "…",
+        "nilai": 45
+       }
+      ]
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "timbangan",
+     {
+      "kiri": {
+       "label": "…",
+       "ikon": "jam",
+       "berat": 2
+      },
+      "kanan": {
+       "label": "…",
+       "ikon": "hp",
+       "berat": 1
+      }
+     }
+    ],
+    [
+     "balapan",
+     {
+      "peserta": [
+       {
+        "teks": "…",
+        "nilai": 5,
+        "ikon": "sepeda"
+       },
+       {
+        "teks": "…",
+        "nilai": 7,
+        "ikon": "mobil"
+       }
+      ]
+     }
+    ],
+    [
+     "pro-kontra",
+     {
+      "pro": [
+       "…",
+       "…"
+      ],
+      "kontra": [
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "podium",
+     {
+      "item": [
+       {
+        "ikon": "piala",
+        "label": "…"
+       },
+       {
+        "ikon": "medali",
+        "label": "…"
+       },
+       {
+        "ikon": "bintang",
+        "label": "…"
+       }
+      ]
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "banding",
+     {
+      "kiri": {
+       "judul": "…",
+       "ikon": "silang"
+      },
+      "kanan": {
+       "judul": "…",
+       "ikon": "centang"
+      },
+      "pemenang": "kanan"
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-angka": {
+   "nama": "3 angka yang bikin kaget",
+   "cocok": "statistik kebiasaan (ide 10, 15, 29, 31)",
+   "pola_judul": "3 angka soal <topik> yang bikin kamu mikir",
+   "gaya": [
+    "infografis-terang",
+    "minimal-hitam",
+    "gradien",
+    "emas"
+   ],
+   "pustaka": {
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vu08",
+      "vu07",
+      "vu11"
+     ],
+     [
+      "vu06",
+      "vu07",
+      "vu08"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "angka",
+     {
+      "angka": 100,
+      "satuan": "…",
+      "label": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "kerja-laptop"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "kaget"
+     }
+    ],
+    [
+     "kuis",
+     {
+      "tanya": "…?",
+      "pilihan": [
+       "…",
+       "…",
+       "…"
+      ],
+      "jawab": 2
+     }
+    ],
+    [
+     "cap",
+     {
+      "jenis": "mitos"
+     }
+    ],
+    [
+     "angka",
+     {
+      "angka": 352,
+      "satuan": "…",
+      "label": "…"
+     }
+    ],
+    [
+     "persen",
+     {
+      "nilai": 30,
+      "label": "…"
+     }
+    ],
+    [
+     "stopwatch",
+     {
+      "detik": 26,
+      "label": "…"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "grafik",
+     {
+      "data": [
+       {
+        "label": "…",
+        "nilai": 3
+       },
+       {
+        "label": "…",
+        "nilai": 7
+       },
+       {
+        "label": "…",
+        "nilai": 12
+       }
+      ],
+      "satuan": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "centang"
+     }
+    ],
+    [
+     "piktogram",
+     {
+      "isi": 3,
+      "label": "…",
+      "total": 10
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-di-otak": {
+   "nama": "3 hal yang terjadi di otak",
+   "cocok": "otak & perasaan (ide 5, 7, 17, 20)",
+   "pola_judul": "Ini 3 hal yang terjadi di otakmu saat <situasi>",
+   "gaya": [
+    "studio-gelap",
+    "kosmik",
+    "neon",
+    "flat-malam"
+   ],
+   "pustaka": {
+    "m1": "vo",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ],
+     [
+      "vb08",
+      "vb09",
+      "vb10"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "kejutan",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "galau-hujan"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "kerumunan",
+     {
+      "muka": "bingung"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "tubuh",
+     {
+      "sorot": [
+       "otak"
+      ],
+      "label": "…"
+     }
+    ],
+    [
+     "sains",
+     {
+      "jenis": "saraf"
+     }
+    ],
+    [
+     "meteran",
+     {
+      "nilai": 80,
+      "kiri": "tenang",
+      "kanan": "panik",
+      "label": "…"
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "alur",
+     {
+      "tanya": "…?",
+      "ya": "…",
+      "tidak": "…",
+      "pilih": "ya"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "lampu"
+     }
+    ],
+    [
+     "checklist",
+     {
+      "item": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "kata-kunci",
+     {
+      "teks": "…",
+      "sub": "…"
+     }
+    ]
+   ]
+  },
+  "tiga-trik": {
+   "nama": "3 trik 1 menit",
+   "cocok": "trik praktis cepat (ide 11, 23, 30)",
+   "pola_judul": "3 trik 1 menit biar <hasil>",
+   "gaya": [
+    "krayon",
+    "stiker",
+    "papan-tulis",
+    "clay"
+   ],
+   "pustaka": {
+    "s1": "#ug03",
+    "r1": "#r-tiga-poin"
+   },
+   "poin": {
+    "p1 p4 p6": [
+     [
+      "vb11",
+      "vb12",
+      "vb13"
+     ]
+    ],
+    "s2 s4 s7": [
+     [
+      "langkah-1",
+      "langkah-2",
+      "langkah-3"
+     ],
+     [
+      "l-pertama",
+      "l-kedua",
+      "l-ketiga"
+     ]
+    ]
+   },
+   "adegan": [
+    [
+     "stopwatch",
+     {
+      "detik": 60,
+      "label": "…"
+     }
+    ],
+    [
+     "situasi",
+     {
+      "jenis": "jadwal-padat"
+     }
+    ],
+    [
+     "dekat",
+     {
+      "adriy": "pikir"
+     }
+    ],
+    [
+     "baterai",
+     {
+      "dari": 100,
+      "nilai": 12,
+      "label": "…"
+     }
+    ],
+    [
+     "mitos-fakta",
+     {
+      "mitos": "…",
+      "fakta": "…"
+     }
+    ],
+    [
+     "sebab",
+     {
+      "rantai": [
+       "…",
+       "…",
+       "…"
+      ]
+     }
+    ],
+    [
+     "zoom",
+     {
+      "ikon": "kaca-pembesar",
+      "label": "…"
+     }
+    ],
+    [
+     "kutipan",
+     {
+      "teks": "…",
+      "sumber": "…"
+     }
+    ],
+    [
+     "rumus",
+     {
+      "rumus": [
+       "…",
+       "+",
+       "…",
+       "=",
+       "…"
+      ]
+     }
+    ],
+    [
+     "khas",
+     {
+      "teks": "…"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 1,
+      "teks": "…",
+      "ikon": "jam"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 2,
+      "teks": "…",
+      "ikon": "jam"
+     }
+    ],
+    [
+     "langkah",
+     {
+      "no": 3,
+      "teks": "…",
+      "ikon": "jam"
+     }
+    ],
+    [
+     "memuat",
+     {
+      "tips": "…",
+      "label": "Paham!"
+     }
+    ]
    ]
   }
  }

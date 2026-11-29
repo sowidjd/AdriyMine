@@ -43,6 +43,39 @@ Opsi: `--gaya` (bawaan: gaya resep yang belum dipakai 3 video terakhir), `--toko
 | `langkah-praktis` | Langkah praktis | solusi kebiasaan | stiker, flat-cerah, pastel, clay |
 | `misteri` | Misteri terpecahkan | fakta aneh, teknologi | noir, flat-malam, dokumenter-arsip, minimal-hitam |
 
+## Resep 3 poin (15 resep)
+
+Isi utama video dibagi jadi **3 poin**: poin 1 di `p1–p3`, poin 2 di `p4–p5`, nama channel, lalu poin 3 di `p6–p8`. Kalimat penanda poin diambil otomatis dari pustaka suara, satu set per video supaya tidak campur:
+- "Yang pertama / Yang kedua / Yang ketiga";
+- "Nomor satu / dua / tiga";
+- "Nomor tiga / Nomor dua / Dan nomor satu yang paling mengejutkan" (hitung mundur);
+- "Bagian pertama / kedua / ketiga";
+- "Pertama, / Kedua, / Ketiga,".
+
+Rangkuman `r1` otomatis "Kita rangkum jadi tiga poin, ya." Beberapa resep juga mengisi kalimat pengantar ("Ada tiga alasan utama.", "Ini dia tiga fakta yang jarang diketahui.", "Ada tiga cara gampang.", "Kita bagi jadi tiga bagian."). Hasil uji: 36–43% kalimat dari pustaka.
+
+| Resep | Format | Cocok untuk | Gaya saran |
+|---|---|---|---|
+| `tiga-alasan` | 3 alasan kenapa… | kebiasaan aneh, otak | line-art, papan-gabus, kinetik, sketchbook |
+| `tiga-tanda` | 3 tanda kamu… | perasaan, sosial, HP | cat-air, manga, pastel, kolase-kraft |
+| `tiga-kesalahan` | 3 kesalahan saat… | belajar, tidur, uang | noir, studio-gelap, minimal-hitam, terminal |
+| `tiga-fakta` | 3 fakta jarang diketahui | hewan, alam, sains | tropis, papercut-hutan, kartun, cukil-kayu |
+| `tiga-cara` | 3 cara gampang… (3 langkah di solusi) | solusi kebiasaan | clay, pastel, microgame, gradien |
+| `tiga-mitos` | 3 mitos yang masih dipercaya | kesehatan, tubuh | blueprint, papan-kapur, infografis-terang, es |
+| `tiga-tahap` | Yang terjadi dalam 3 tahap | proses tubuh & sains | hologram, kaca, line-art, studio-gelap |
+| `tiga-tipe` | 3 tipe orang saat… | sosial, chat, uang | pop-art, manga, stiker, vaporwave |
+| `tiga-kebiasaan` | 3 kebiasaan kecil yang diam-diam… | uang, fokus, HP | emas, flat-malam, neon, batik |
+| `tiga-pertanyaan` | 3 pertanyaan kalian soal… | teknologi, komentar penonton | terminal, gradien, kaca, hologram |
+| `tiga-zaman` | Dari 3 zaman | sejarah & asal-usul | dokumenter-arsip, cukil-kayu, wayang, retro-80an |
+| `tiga-ronde` | A vs B dalam 3 ronde | perbandingan dua pilihan | microgame, pixel, neon, pop-art |
+| `tiga-angka` | 3 angka yang bikin kaget | statistik kebiasaan | infografis-terang, minimal-hitam, gradien, emas |
+| `tiga-di-otak` | 3 hal yang terjadi di otak | otak & perasaan | studio-gelap, kosmik, neon, flat-malam |
+| `tiga-trik` | 3 trik 1 menit (3 langkah di solusi) | trik praktis cepat | krayon, stiker, papan-tulis, clay |
+
+```bash
+python3 projects/_bersama/resep.py tiga-alasan kulkas "3 alasan kamu buka kulkas padahal nggak lapar" --nama N3
+```
+
 ## Yang diisi otomatis vs yang harus ditulis
 
 | Kalimat | Isi otomatis dari pustaka suara |
@@ -69,4 +102,5 @@ Kalimat otomatis boleh diganti dengan kalimat lain dari kategori yang sama (`pyt
 Tambah entri di `resep/resep.json`:
 - `adegan` berisi 14 pasangan `[templat, kolom]` untuk kelompok kalimat: `h1-h3`, `m1-m3`, `m4-m6`, `m7-m9`, `d1-d2`, `d3-d4`, `p1-p3`, `p4-p5`, `p6-p8`, `p9-p11`, `s1-s3`, `s4-s6`, `s7-s8`, `r1-r2`.
 - Adegan `nama-akun` (`a1-a1b`) dan `pilihan` (`c1-c4`) ditambahkan otomatis.
-- `pustaka` (opsional) menimpa kategori kalimat per id. Contoh: `{"p1": "vx"}` untuk pembuka cerita.
+- `pustaka` (opsional) menimpa kategori kalimat per id. Contoh: `{"p1": "vx"}` untuk pembuka cerita, `{"d4": "#vu12"}` untuk satu kalimat tertentu.
+- `poin` (opsional, resep 3 poin) memberi beberapa set penanda poin, misalnya `{"p1 p4 p6": [["vb11","vb12","vb13"], ["vu06","vu07","vu08"]]}`. Satu set dipilih per video.

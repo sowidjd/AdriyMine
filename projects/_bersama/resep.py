@@ -40,6 +40,10 @@ SLOT = {'m1': 'ua', 'd1': 'uf01|uf02|uf03|uf09|uf17|uf22|uf29', 'p1': 'ub01|ub03
         's5': 'ug04|ug05|ug06|ug07|ug08|ug11|ug14|ug18|ug19|ug21|ug23|ug26|ug29', 'r1': 'uh01|uh03|uh04|uh06|uh07|uh12|uh17|uh18|uh20|uh24|uh26|uh27',
         'c1': '#cta-giliran', 'c3': 'uj01|uj03|uj04|uj06|uj08|uj09|uj10|uj12|uj14|uj15', 'c4': 'uk01|uk02|uk03|uk05|uk06|uk09|uk11|uk12|uk14|uk15'}
 SLOT.update(rs.get('pustaka', {}))
+# resep 3 poin: satu keluarga penanda poin per video (mis. Yang pertama/kedua/ketiga), dipilih tetap dari nama folder
+for slots, kel in rs.get('poin', {}).items():
+    pilih = kel[int(hashlib.md5((nama + slots).encode()).hexdigest(), 16) % len(kel)]
+    SLOT.update({s: '#' + i for s, i in zip(slots.split(), pilih)})
 frasa = [e for e in json.load(open(os.path.join(R, 'projects/suara/pustaka/indeks.json')))['frasa'] if e['suara'] == suara]
 bersih = lambda t: re.sub(r'\[[^\]]*\]\s*', '', t).strip()
 terpakai = {l.get('pustaka') for n in lain for l in n.get('lines', [])} | {bersih(l.get('text', '')) for n in lain for l in n.get('lines', [])}
