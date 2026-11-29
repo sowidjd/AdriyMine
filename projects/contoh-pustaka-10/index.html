@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 10</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'kartun');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 10: tokoh pendamping (12 jenis × 8 muka), stiker reaksi (12), peta Indonesia & dunia.
+const MUKA = ['senang', 'kaget', 'sedih', 'marah', 'bingung', 'ngakak', 'netral', 'ngantuk'];
+ADEGAN([
+  { pakai: 'kerumunan', baris: 'o1', jumlah: 7, jenis: ['anak', 'remaja', 'guru', 'ibu', 'bapak', 'nenek', 'dokter'], muka: 'senang', judul: 'Tokoh *pendamping* 1', adriy: 'senang' },
+  { pakai: 'kerumunan', baris: 'o2', jumlah: 7, jenis: ['polisi', 'koki', 'pelajar', 'teman-a', 'teman-b', 'anak', 'remaja'], muka: { o2: 'netral', 'o2+1.6': 'kaget' }, sorot: 2, judul: 'Tokoh *pendamping* 2', adriy: 'kaget' },
+  { pakai: 'ngobrol', baris: 'o3', teman: { jenis: 'guru', muka: { o3: 'senang', 'o3+2.2': 'bingung' } }, bicara: [{ siapa: 'teman', teks: 'Siapa tahu kenapa langit biru?' }, { teks: 'Karena cahaya *terhambur*, Pak!' }] },
+  { pakai: 'ngobrol', baris: 'o4', teman: { jenis: 'ibu', muka: { o4: 'marah', 'o4+2.4': 'ngakak' }, lengan: 'tunjuk' }, bicara: [{ siapa: 'teman', teks: 'Main HP terus dari tadi!' }, { teks: 'Lagi belajar, Bu... beneran.' }] },
+  { pakai: 'kustom', baris: 'e1', judul: '8 *ekspresi*', gambar: (t, a) => MUKA.forEach((m, i) => { orangLain(170 + (i % 4) * 250, i < 4 ? 960 : 1480, 380, { jenis: 'teman-b', muka: m }); teks(m, 170 + (i % 4) * 250, (i < 4 ? 960 : 1480) + 30, 30, PAL.teks); }), adriy: false },
+  { pakai: 'tanya', baris: 'r1', judul: 'Stiker *reaksi* 1', reaksi: { r1: 'ngakak', 'r1+0.7': 'kaget', 'r1+1.4': 'nangis', 'r1+2.1': 'marah', 'r1+2.8': 'cinta', 'r1+3.5': 'mikir' }, adriy: 'senang' },
+  { pakai: 'tanya', baris: 'r2', judul: 'Stiker *reaksi* 2', reaksi: { r2: 'malu', 'r2+0.7': 'keren', 'r2+1.4': 'mual', 'r2+2.1': 'ngantuk', 'r2+2.8': 'takut', 'r2+3.5': 'bingung' }, adriy: 'pikir' },
+  { pakai: 'peta', baris: 'p1', wilayah: 'indonesia', pin: ['Jakarta', 'Surabaya', 'Makassar', 'Jayapura'], rute: true, judul: 'Keliling *Indonesia*' },
+  { pakai: 'peta', baris: 'p2', wilayah: 'dunia', pin: ['Indonesia', 'Jepang', 'Mesir', 'Brasil', 'Inggris'], rute: true, judul: 'Keliling *dunia*' },
+]);
+</script></body></html>

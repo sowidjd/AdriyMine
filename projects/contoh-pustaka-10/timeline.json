@@ -1,0 +1,65 @@
+{
+ "duration": 45.9,
+ "lines": [
+  {
+   "id": "o1",
+   "t0": 0.3,
+   "t1": 4.7,
+   "cap": "Contoh pustaka 10."
+  },
+  {
+   "id": "o2",
+   "t0": 4.95,
+   "t1": 9.35,
+   "cap": "Contoh pustaka 10."
+  },
+  {
+   "id": "o3",
+   "t0": 9.6,
+   "t1": 14.0,
+   "cap": "Pak guru menjelaskan."
+  },
+  {
+   "id": "o4",
+   "t0": 14.25,
+   "t1": 18.65,
+   "cap": "Ibu ikut ngobrol."
+  },
+  {
+   "id": "e1",
+   "t0": 18.9,
+   "t1": 23.3,
+   "cap": "Contoh pustaka 10."
+  },
+  {
+   "id": "r1",
+   "t0": 23.55,
+   "t1": 27.95,
+   "cap": "Contoh pustaka 10."
+  },
+  {
+   "id": "r2",
+   "t0": 28.2,
+   "t1": 32.6,
+   "cap": "Contoh pustaka 10."
+  },
+  {
+   "id": "p1",
+   "t0": 32.85,
+   "t1": 37.25,
+   "cap": "Contoh pustaka 10."
+  },
+  {
+   "id": "p2",
+   "t0": 37.5,
+   "t1": 41.9,
+   "cap": "Contoh pustaka 10."
+  },
+  {
+   "id": "z",
+   "t0": 42.15,
+   "t1": 45.15,
+   "cap": "Stay curious, World!"
+  }
+ ]
+}

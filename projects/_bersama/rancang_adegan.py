@@ -93,6 +93,10 @@ for g in grup:
     elif sit and sit not in [o_[2] for o_ in out]: sp.update(pakai='situasi', jenis=sit)
     elif b == 'c':
         sp['pakai'] = 'pilihan'; opsi = [x.strip().upper() for x in pil.groups()] if pil else ['A', 'B', 'C']; sp['pilihan'] = [o for o in opsi if o][:3]; sp['ajakan'] = '*' + (g[1]['text'] if len(g) > 1 else 'Tulis di komentar!').split('?')[-1].strip()[:28] + '*'
+    elif (kota := [k for k in ['banda aceh', 'medan', 'padang', 'palembang', 'jakarta', 'bandung', 'yogyakarta', 'surabaya', 'denpasar', 'pontianak', 'balikpapan', 'makassar', 'manado', 'kupang', 'ambon', 'jayapura'] if k in t]): sp.update(pakai='peta', wilayah='indonesia', pin=[k.title() for k in kota[:5]], rute=len(kota) > 1)
+    elif (neg := [k for k in ['jepang', 'cina', 'india', 'arab', 'rusia', 'inggris', 'mesir', 'afrika selatan', 'amerika', 'brasil', 'australia'] if re.search(r'\b' + k + r'\b', t)]): sp.update(pakai='peta', wilayah='dunia', pin=['Indonesia'] + [k.title() for k in neg[:4]], rute=True)
+    elif (pend := cari([('guru|pak guru|bu guru', 'guru'), ('ibu|mama|emak', 'ibu'), ('bapak|ayah|papa', 'bapak'), ('nenek|kakek', 'nenek'), ('dokter', 'dokter'), ('teman|temanmu|sahabat', 'teman-a')], t)) and b in 'hmc' and len(g) > 1:
+        sp.update(pakai='ngobrol', teman={'jenis': pend, 'muka': 'senang'}, bicara=[{'siapa': 'teman' if i % 2 else 'adriy', 'teks': pendek(l['cap'], l.get('kunci', []))} for i, l in enumerate(g)])
     elif re.search(r'\b(berubah jadi|berubah menjadi|menjadi)\b', t) and len(g) > 1 and obj: sp.update(pakai='transformasi', dari={'ikon': cari(IKON, g[0]['text'].lower()) or 'tanya'}, ke=obj, pada=ids[-1])
     elif re.search(r'\b(rantai makanan|dimakan oleh|memakan)\b', t): sp.update(pakai='peta-pikiran', pusat=pendek(g[0]['cap'], g[0].get('kunci', [])), cabang=[w for w in (g[0].get('kunci') or [])][:5] or ['…'])
     elif re.search(r'\b(naik terus|terus naik|meningkat|tren|tiap tahun)\b', t): sp.update(pakai='grafik-garis', data=[1, 2, 2.5, 4, 5.5, 8], label=None)
