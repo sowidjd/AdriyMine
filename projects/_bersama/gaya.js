@@ -486,6 +486,7 @@ let PAL = PAL_PUSTAKA['line-art'], GAYA_ISI = {};
 // Gaya skill (papercut-*, kolase-*, papan-tulis, dokumenter-*, infografis-*, kinetik) memuat file pustakanya sendiri;
 // fungsi pustakanya (PC, MM, WB, DOK, IG, KT) bisa dipakai di adegan 'kustom' setelah window.ready.
 function pakaiGaya(nama, o = {}) {
+  window.GAYA_AKTIF = nama;
   if (GAYA_SKILL[nama]) {
     const [file, buat, pal] = GAYA_SKILL[nama]; PAL = { ...pal, ...o.pal };
     const wadah = { ink: '#222222', hi: pal.aksen3, card: '#FFFFFF', shape() {}, line() {}, bg() {}, post() {}, trans(k, lama) { lama(); } };

@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 16</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 16: adegan khas 14 gaya (`pakai: 'khas'`). Tiap adegan digambar dengan ciri gayanya sendiri (data contoh, bukan fakta).
+// Paling bagus dipakai bersama gaya yang sama: pakaiGaya('neon') + { pakai: 'khas' } (jenis otomatis ikut gaya).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'neon');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+const KH = {
+  neon: { teks: 'BUKA 24 JAM', sub: 'otak butuh istirahat juga', ikon: 'lampu' },
+  pixel: { teks: 'LEVEL UP!' },
+  terminal: { isi: ['> cek fakta --topik tidur', 'memuat 1.024 data ... OK', '> bandingkan mitos', 'MITOS: tidur 4 jam cukup'], teks: 'STATUS: SALAH' },
+  blueprint: { benda: 'sepeda', teks: 'SEPEDA', lebar: '±170 cm', tinggi: '±100 cm' },
+  'pop-art': { teks: 'KRAAK!', sub: 'Ternyata begini…' },
+  noir: { teks: 'Kasus: siapa pencuri kuenya?' },
+  hologram: { benda: 'otak', teks: 'Pindai otak', isi: ['AKTIVITAS: 87%', 'GELOMBANG: ALFA', 'STATUS: FOKUS'] },
+  'papan-kapur': { isi: ['air = H₂O', '2 hidrogen + 1 oksigen', 'H₂O = 18 g/mol'], teks: 'Rumus air' },
+  manga: { benda: 'kucing_belang', teks: 'DOKI!', sub: 'Kucingnya kabur!' },
+  wayang: { teks: 'Kisah dari masa lalu' },
+  batik: { teks: 'Batik Kawung', sub: 'motif dari Jawa', ikon: 'bintang' },
+  'retro-80an': { teks: 'TAHUN 1985', sub: 'walkman pertama' },
+  clay: { teks: 'Belajar Sambil Main', benda: 'apel' },
+  kaca: { teks: 'Desain Modern', sub: 'tampilan kaca buram', ikon: 'hp', isi: ['ringan', 'jernih', 'modern'] },
+};
+ADEGAN(Object.entries(KH).map(([j, o], i) => ({ pakai: 'khas', jenis: j, baris: 'k' + (i + 1), judul: 'gaya *' + j + '*', ...o })));
+</script></body></html>
