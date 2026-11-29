@@ -17693,6 +17693,186 @@
    "generation_id": "DiumMGH86Smm06yTmPtU",
    "file": "amy/vn02.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vn03",
+   "suara": "amy",
+   "teks": "[calmly] Santai saja, semua orang pernah mengalaminya.",
+   "session_id": "aS7Oq7p9TU0Cmsms2mrD",
+   "generation_id": "Tuoe2GUfu9FVjqLvU60w",
+   "file": "amy/vn03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn04",
+   "suara": "amy",
+   "teks": "[calmly] Ini bisa diatasi dengan mudah.",
+   "session_id": "lp1lqW2PM5Yq1gp0OHHn",
+   "generation_id": "nYLlBHutxTDHKIuNJF4d",
+   "file": "amy/vn04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn05",
+   "suara": "amy",
+   "teks": "[warmly] Pelan-pelan, semua bisa dipelajari.",
+   "session_id": "QkrOmJu55KKSSd2SYkKS",
+   "generation_id": "eVUKo6RuBTrPHU7rMKhh",
+   "file": "amy/vn05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn06",
+   "suara": "amy",
+   "teks": "[excited] Aku semangat banget bahas ini.",
+   "session_id": "AspbcSuHzogOEF77mjWN",
+   "generation_id": "I7KXPF4Ir8qxXpGtcD6H",
+   "file": "amy/vn06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn07",
+   "suara": "amy",
+   "teks": "[excited] Ini topik yang seru banget.",
+   "session_id": "mUyJaXiIsmryChd8GidE",
+   "generation_id": "eZfMfeDf5Ot9NLop8EsE",
+   "file": "amy/vn07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn08",
+   "suara": "amy",
+   "teks": "[calmly] Tarik napas, lalu kita mulai.",
+   "session_id": "wkiSQ3IiaIwBrezfmhxA",
+   "generation_id": "XB58KNxL5Ve6PYOKoe9C",
+   "file": "amy/vn08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn09",
+   "suara": "amy",
+   "teks": "[warmly] Terima kasih sudah penasaran.",
+   "session_id": "iP25S8VBayePoU7auSsW",
+   "generation_id": "O8smQSXWC8b58BcRFe6o",
+   "file": "amy/vn09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn10",
+   "suara": "amy",
+   "teks": "[excited] Siap? Ayo kita mulai.",
+   "session_id": "lqqRSmILjv4xwn8Ip3E0",
+   "generation_id": "dbZ2Kel9Pj6nRIJe80jd",
+   "file": "amy/vn10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn11",
+   "suara": "amy",
+   "teks": "[calmly] Kita bahas dengan santai saja.",
+   "session_id": "7kyux4QNBkaRbZxIWOhq",
+   "generation_id": "IntO05wVfgjhKJ7oOqi4",
+   "file": "amy/vn11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo01",
+   "suara": "amy",
+   "teks": "[curious] Pagi-pagi, ini hal pertama yang terjadi di tubuhmu.",
+   "session_id": "2tiIGsXFId92HsJdv1ME",
+   "generation_id": "RhkJP9JD1EQmQL7nRsLB",
+   "file": "amy/vo01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo02",
+   "suara": "amy",
+   "teks": "[thoughtful] Saat kamu sedang tidur, ada yang tetap bekerja.",
+   "session_id": "O1SdJjHmf1A1xcx79Bfl",
+   "generation_id": "QHiw4stQlRfve6TPPCIH",
+   "file": "amy/vo02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo03",
+   "suara": "amy",
+   "teks": "[curious] Setiap kali kamu makan, ini yang terjadi.",
+   "session_id": "pPS5g64kr6uIzOR3uX3f",
+   "generation_id": "8nnU1Ps0F58dpe3u7qtW",
+   "file": "amy/vo03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo04",
+   "suara": "amy",
+   "teks": "[playful] Waktu kamu menguap, ternyata ada alasannya.",
+   "session_id": "lN7Ms049XfEoa2ww5UpQ",
+   "generation_id": "ahYKaFTgxOvh2sXlbW3J",
+   "file": "amy/vo04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo05",
+   "suara": "amy",
+   "teks": "[curious] Saat cuaca panas, tubuhmu melakukan ini.",
+   "session_id": "alkzqTttdxKpsSo4yw0V",
+   "generation_id": "bqCS9rONk4saMmF0dQVf",
+   "file": "amy/vo05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo06",
+   "suara": "amy",
+   "teks": "[thoughtful] Ketika kamu sedih, otak bereaksi seperti ini.",
+   "session_id": "ahe99ZJ9BJTkhQfnFrer",
+   "generation_id": "saHzHyoDjyWWqg54fGfp",
+   "file": "amy/vo06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo07",
+   "suara": "amy",
+   "teks": "[curious] Begitu kamu bangun tidur, semuanya mulai bergerak.",
+   "session_id": "SHDC10td1oLWvxX560ac",
+   "generation_id": "lrnT4X2jT8DxISJh3CBV",
+   "file": "amy/vo07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo08",
+   "suara": "amy",
+   "teks": "[playful] Lagi asyik main HP, tiba-tiba ini terjadi.",
+   "session_id": "jNqLJvL0eOTqeqTMZ0cy",
+   "generation_id": "JZ0tSxJ6jrv4TLwQCtzG",
+   "file": "amy/vo08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo09",
+   "suara": "amy",
+   "teks": "[curious] Saat kamu kaget, tubuhmu langsung bersiap.",
+   "session_id": "fU4raiWmfvGk4SBZVis1",
+   "generation_id": "VF3kXYGTQ8v9Bo5vsweT",
+   "file": "amy/vo09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo10",
+   "suara": "amy",
+   "teks": "[thoughtful] Saat kamu tertawa, banyak hal berubah di dalam.",
+   "session_id": "aL1WqZ7k7j251QKF4BMB",
+   "generation_id": "Fry8YTUhQjishGmZ853b",
+   "file": "amy/vo10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vo11",
+   "suara": "amy",
+   "teks": "[curious] Ketika kamu lapar, ada pesan yang dikirim ke otak.",
+   "session_id": "Bl1GrC4OV1OmsuMg064c",
+   "generation_id": "kfp2PG4NUuIyrvGmiOqT",
+   "file": "amy/vo11.mp3",
+   "tahap": 10
   }
  ]
 }
