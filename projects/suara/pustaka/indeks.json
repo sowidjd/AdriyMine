@@ -18233,6 +18233,186 @@
    "generation_id": "qwPfVhl1MTaTxncUZKz6",
    "file": "amy/vp27.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vp28",
+   "suara": "amy",
+   "teks": "[thoughtful] Perhatikan baik-baik.",
+   "session_id": "BwDdcMHYbEtzY0lHXT3H",
+   "generation_id": "4bm333wNKfy3xU5fmy5U",
+   "file": "amy/vp28.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp29",
+   "suara": "amy",
+   "teks": "[confidently] Ini dia.",
+   "session_id": "ACqieI4CZ4vhSWiIEPy1",
+   "generation_id": "ikjvAS4JXYpwqVazb5ko",
+   "file": "amy/vp29.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp30",
+   "suara": "amy",
+   "teks": "[curious] Lihat bedanya?",
+   "session_id": "ZZyzY7I4M9BS530Nt58l",
+   "generation_id": "h4lbDxE7CxfA9KYDI4rg",
+   "file": "amy/vp30.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp31",
+   "suara": "amy",
+   "teks": "[thoughtful] Paham, kan?",
+   "session_id": "EIbD3T7jHka4Qsoj04V9",
+   "generation_id": "UwIsSmXZHNeWGyNrt7GJ",
+   "file": "amy/vp31.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp32",
+   "suara": "amy",
+   "teks": "[confidently] Jelas, kan?",
+   "session_id": "UzHC95QnEvVxva5LBow2",
+   "generation_id": "jAphqFJIkjFn5GOisA1Z",
+   "file": "amy/vp32.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp33",
+   "suara": "amy",
+   "teks": "[curious] Terus?",
+   "session_id": "PVaGeZPPPsG8wRAoImlc",
+   "generation_id": "2rjx2vrC9HbMhEOZswQE",
+   "file": "amy/vp33.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vp34",
+   "suara": "amy",
+   "teks": "[playful] Nah, kan.",
+   "session_id": "dPGNcXPQTkmhDXaKa0wj",
+   "generation_id": "gDoIJjFNl9rEIRgzBDKr",
+   "file": "amy/vp34.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq01",
+   "suara": "amy",
+   "teks": "[confidently] Alam semesta penuh dengan keajaiban.",
+   "session_id": "6D0SCODUzzXNcL9EVGRX",
+   "generation_id": "ORxMGbt67okheTaO3bdI",
+   "file": "amy/vq01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq02",
+   "suara": "amy",
+   "teks": "[thoughtful] Bumi terus berputar tanpa kita rasakan.",
+   "session_id": "JbSqrYeJZnvUuaZRsVLg",
+   "generation_id": "hMmkaLR0MWnK6KbIMm60",
+   "file": "amy/vq02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq03",
+   "suara": "amy",
+   "teks": "[amazed] Langit malam menyimpan banyak cerita.",
+   "session_id": "OPgTTYkPooOJVjsyt5U4",
+   "generation_id": "EUa3rqi4paeSYdMBJvHy",
+   "file": "amy/vq03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq04",
+   "suara": "amy",
+   "teks": "[confidently] Matahari memberi energi untuk semua kehidupan.",
+   "session_id": "fvvd2q6F0ae0RNIyJr2c",
+   "generation_id": "EChUyKzXiqMbB7ex663X",
+   "file": "amy/vq04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq05",
+   "suara": "amy",
+   "teks": "[thoughtful] Laut menyimpan banyak misteri.",
+   "session_id": "k1510EqAHLMCRrKzFidC",
+   "generation_id": "1KSpIhykoE5LXwQuipsr",
+   "file": "amy/vq05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq06",
+   "suara": "amy",
+   "teks": "[amazed] Hutan adalah rumah bagi jutaan makhluk.",
+   "session_id": "ou23vmy9l2e7DoCUfFGI",
+   "generation_id": "8PJQE5UyOL3gPyEvuwFv",
+   "file": "amy/vq06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq07",
+   "suara": "amy",
+   "teks": "[confidently] Hewan punya cara unik untuk bertahan hidup.",
+   "session_id": "KXdVBQLLrEfeSaXYLLSh",
+   "generation_id": "31HhoRa7Ne1Aw3R9QeUe",
+   "file": "amy/vq07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq08",
+   "suara": "amy",
+   "teks": "[thoughtful] Tumbuhan juga bisa merasakan lingkungannya.",
+   "session_id": "4vFdsSk3b33Zq6WUXiUa",
+   "generation_id": "w1eVQ55UqADmDwBLIjBF",
+   "file": "amy/vq08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq09",
+   "suara": "amy",
+   "teks": "[amazed] Serangga kecil punya kekuatan besar.",
+   "session_id": "y9g0biAlE28TUlNNMalP",
+   "generation_id": "Z9cQ4cBoXHfVPuZiwc7O",
+   "file": "amy/vq09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq10",
+   "suara": "amy",
+   "teks": "[confidently] Setiap makhluk punya perannya sendiri.",
+   "session_id": "TCvumbK6JyCnaHTzmKU5",
+   "generation_id": "ex0nDzzw1b8Y2pSShDuG",
+   "file": "amy/vq10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq11",
+   "suara": "amy",
+   "teks": "[thoughtful] Cuaca bisa berubah dalam sekejap.",
+   "session_id": "gyDKixSNr9O0vkXNusQx",
+   "generation_id": "F6cnwzRjSg66eevkg9om",
+   "file": "amy/vq11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq12",
+   "suara": "amy",
+   "teks": "[amazed] Gunung terbentuk selama jutaan tahun.",
+   "session_id": "F8rnC1f7M1lWntTV0v2G",
+   "generation_id": "yl687tJJOIpPOu1YLJTd",
+   "file": "amy/vq12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq13",
+   "suara": "amy",
+   "teks": "[confidently] Air selalu mencari tempat yang lebih rendah.",
+   "session_id": "rv8WGOqnDYAiZ2Qx5z55",
+   "generation_id": "Phgy8cseP2YB2rAZCJW2",
+   "file": "amy/vq13.mp3",
+   "tahap": 10
   }
  ]
 }
