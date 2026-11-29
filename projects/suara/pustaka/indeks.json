@@ -18818,6 +18818,186 @@
    "generation_id": "6vEdtB3Mm7nqcSltiBTl",
    "file": "amy/vt11.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vt12",
+   "suara": "amy",
+   "teks": "[curious] Angkanya terus naik.",
+   "session_id": "ckylhQ6C7BiWPCjXVPPv",
+   "generation_id": "XrRWCibX8zBnhl63uTQS",
+   "file": "amy/vt12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt13",
+   "suara": "amy",
+   "teks": "[confidently] Angkanya turun drastis.",
+   "session_id": "nrdRreJrBDJ32yTqX8oD",
+   "generation_id": "qsVvK5pDUfJGoFbWl7aD",
+   "file": "amy/vt13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt14",
+   "suara": "amy",
+   "teks": "[curious] Lihat bagaimana ini bergerak.",
+   "session_id": "QS29RLZP9S4kqLh5X4pP",
+   "generation_id": "qkl2XOMN60SIF7IQMPuv",
+   "file": "amy/vt14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt15",
+   "suara": "amy",
+   "teks": "[confidently] Perhatikan urutannya.",
+   "session_id": "mfUIzGDiF4qMfvHQRk5w",
+   "generation_id": "5TVM6vxv3LxmbDxwG55Z",
+   "file": "amy/vt15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu01",
+   "suara": "amy",
+   "teks": "[confidently] Satu.",
+   "session_id": "KDIsnPmcrkK0rrhETrkr",
+   "generation_id": "xoGiN7NFnwpd0ndpPMBa",
+   "file": "amy/vu01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu02",
+   "suara": "amy",
+   "teks": "[confidently] Dua.",
+   "session_id": "2kluxy2uSlwKo8cp6zjs",
+   "generation_id": "CYEudJbbOxrzkcPKbBR2",
+   "file": "amy/vu02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu03",
+   "suara": "amy",
+   "teks": "[confidently] Tiga.",
+   "session_id": "I9fy4OUtdc6lBKqIWPsu",
+   "generation_id": "ZFzurnHJaNy0DZDLSCxH",
+   "file": "amy/vu03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu04",
+   "suara": "amy",
+   "teks": "[confidently] Empat.",
+   "session_id": "JlmVyDoHaoD1RigewCT5",
+   "generation_id": "njsdtvxCQdt7nZsfy589",
+   "file": "amy/vu04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu05",
+   "suara": "amy",
+   "teks": "[confidently] Lima.",
+   "session_id": "ifci8VxQqUxrqlGTPwJA",
+   "generation_id": "TzGGcHc08GJDaXn6TxDw",
+   "file": "amy/vu05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu06",
+   "suara": "amy",
+   "teks": "[confidently] Nomor satu.",
+   "session_id": "e2s7MjnZf29T3l6p0D0R",
+   "generation_id": "B3u11tRlSA9TDW8xYVgC",
+   "file": "amy/vu06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu07",
+   "suara": "amy",
+   "teks": "[confidently] Nomor dua.",
+   "session_id": "XM1JuuA2riEwVoxnH6PJ",
+   "generation_id": "YtvA7Yc55T8JuG3oKBQ0",
+   "file": "amy/vu07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu08",
+   "suara": "amy",
+   "teks": "[confidently] Nomor tiga.",
+   "session_id": "cCAhLzimNoNuG1LetEC4",
+   "generation_id": "y4e9oP16es6eDhi3AbUS",
+   "file": "amy/vu08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu09",
+   "suara": "amy",
+   "teks": "[confidently] Nomor empat.",
+   "session_id": "NsKqy3D7A5YOyGruEjYs",
+   "generation_id": "BfAxtFOJ93iyWWwxOFKv",
+   "file": "amy/vu09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu10",
+   "suara": "amy",
+   "teks": "[confidently] Nomor lima.",
+   "session_id": "1dPyH3AcxDHhG4vLB7lF",
+   "generation_id": "tnwmqoUQuLi6Od5oV5fs",
+   "file": "amy/vu10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu11",
+   "suara": "amy",
+   "teks": "[amazed] Dan nomor satu yang paling mengejutkan.",
+   "session_id": "ZQrBLGxTQ6PKKPypWmgg",
+   "generation_id": "d38ug2hom3SwLEQHQnL7",
+   "file": "amy/vu11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu12",
+   "suara": "amy",
+   "teks": "[curious] Ada tiga alasan utama.",
+   "session_id": "TmAfWOukbK5l0TwhDdZo",
+   "generation_id": "KfTaQKxK88zWNIcSmeY1",
+   "file": "amy/vu12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu13",
+   "suara": "amy",
+   "teks": "[curious] Ada lima fakta menarik.",
+   "session_id": "YLGX5c4oNu815F5c4sRE",
+   "generation_id": "fc8GygYhitoN7aohb5sL",
+   "file": "amy/vu13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu14",
+   "suara": "amy",
+   "teks": "[curious] Ini dia tiga fakta yang jarang diketahui.",
+   "session_id": "LPf3R59IaluaalyK0lc8",
+   "generation_id": "RnrOtnlbli1VWaLHRRPm",
+   "file": "amy/vu14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu15",
+   "suara": "amy",
+   "teks": "[curious] Ada dua jenis.",
+   "session_id": "Lme37PmNNIIO6qOvyCpw",
+   "generation_id": "iI1XRBrLinq13CZSX5EG",
+   "file": "amy/vu15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw01",
+   "suara": "amy",
+   "teks": "[calmly] Kalau gejalanya terus berlanjut, periksakan ke dokter.",
+   "session_id": "SI48mnBJfVpzceoWpnHa",
+   "generation_id": "qker964ooIQNA7iRmbhh",
+   "file": "amy/vw01.mp3",
+   "tahap": 10
   }
  ]
 }
