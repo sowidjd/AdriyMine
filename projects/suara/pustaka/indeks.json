@@ -15434,6 +15434,186 @@
    "generation_id": "uPlwealYKHi9PRAPuS1g",
    "file": "amy/vb07.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vb08",
+   "suara": "amy",
+   "teks": "[confidently] Bagian pertama.",
+   "session_id": "JNrCemkXv2MhxoWWJZIi",
+   "generation_id": "120D5CdNwGZhvrMHEQwn",
+   "file": "amy/vb08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb09",
+   "suara": "amy",
+   "teks": "[confidently] Bagian kedua.",
+   "session_id": "FkAVZgHjIdfb7Q2PESUX",
+   "generation_id": "CAIXe2d6fXwpAe0G62Dw",
+   "file": "amy/vb09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb10",
+   "suara": "amy",
+   "teks": "[confidently] Bagian ketiga.",
+   "session_id": "WT1G4RljXxzc70I2kBb4",
+   "generation_id": "iBl4TmrjQz3L9AZJpIES",
+   "file": "amy/vb10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb11",
+   "suara": "amy",
+   "teks": "[confidently] Yang pertama.",
+   "session_id": "85vZ271C5HG9d3uFSs0W",
+   "generation_id": "bsMk6bvovwq1ynIZEe5l",
+   "file": "amy/vb11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb12",
+   "suara": "amy",
+   "teks": "[confidently] Yang kedua.",
+   "session_id": "vy2lAbGIXV0Zmc47Iv40",
+   "generation_id": "7G84e8N5NWyozd4lHfpm",
+   "file": "amy/vb12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb13",
+   "suara": "amy",
+   "teks": "[confidently] Yang ketiga.",
+   "session_id": "bh5BeTESim7uR4IBPoWx",
+   "generation_id": "vl2mvcB06A4VlGtHOl3d",
+   "file": "amy/vb13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb14",
+   "suara": "amy",
+   "teks": "[confidently] Dan yang terakhir.",
+   "session_id": "e7pXIfjVIW2KWkswdbLz",
+   "generation_id": "khllr1ec3NEO3k9HlZMD",
+   "file": "amy/vb14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb15",
+   "suara": "amy",
+   "teks": "[thoughtful] Tapi tunggu dulu, ada satu hal lagi.",
+   "session_id": "8dtxaaEtTGPh6olLPLPa",
+   "generation_id": "mVw28ZZYcWI3SJGvzcoB",
+   "file": "amy/vb15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb16",
+   "suara": "amy",
+   "teks": "[curious] Terus, apa bedanya?",
+   "session_id": "xhrka9MpucvPJznlYd06",
+   "generation_id": "Utd8MDQvAQxtdD56vpA9",
+   "file": "amy/vb16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb17",
+   "suara": "amy",
+   "teks": "[confidently] Begini cara kerjanya.",
+   "session_id": "LdGzS8GZgxmxyMLBLp87",
+   "generation_id": "iuYNb79cPautEdKY0Abh",
+   "file": "amy/vb17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb18",
+   "suara": "amy",
+   "teks": "[thoughtful] Kalau dilihat lebih teliti, ternyata ada polanya.",
+   "session_id": "b7Esuebv7PBal63pBKVH",
+   "generation_id": "fbXZc2sOsB03Qvc80Lk8",
+   "file": "amy/vb18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb19",
+   "suara": "amy",
+   "teks": "[confidently] Dari sini kita bisa ambil satu kesimpulan.",
+   "session_id": "mELg4ygo771HABNXAEdl",
+   "generation_id": "PIYDjLUrQCwMuo7Hmcje",
+   "file": "amy/vb19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb20",
+   "suara": "amy",
+   "teks": "[curious] Kenapa begitu? Ini jawabannya.",
+   "session_id": "v4UvYz5Ah6i35DBBQL7Q",
+   "generation_id": "smeZ76qrRxRQmxoOAvsd",
+   "file": "amy/vb20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb21",
+   "suara": "amy",
+   "teks": "[thoughtful] Mari kita urutkan dari awal.",
+   "session_id": "1HaT78CyIhYufF8gEOUm",
+   "generation_id": "Jm1piP0Yb3kDZYOQGDYt",
+   "file": "amy/vb21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb22",
+   "suara": "amy",
+   "teks": "[confidently] Langsung saja kita masuk ke intinya.",
+   "session_id": "bfs2tCb4Auz2efIchNvW",
+   "generation_id": "v4qxRJWnLScnwOsvMvSM",
+   "file": "amy/vb22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb23",
+   "suara": "amy",
+   "teks": "[thoughtful] Sebelum itu, kita perlu tahu dasarnya dulu.",
+   "session_id": "8N3VMdvclKcDVPSsG7uB",
+   "generation_id": "sxg6xWVzWC2QAlPAUsCd",
+   "file": "amy/vb23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb24",
+   "suara": "amy",
+   "teks": "[curious] Lalu, apa yang sebenarnya terjadi di dalam?",
+   "session_id": "WGB7G3p62JsOihRPpEzg",
+   "generation_id": "8SURCmaTGIgMaRumsHSz",
+   "file": "amy/vb24.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb25",
+   "suara": "amy",
+   "teks": "[confidently] Prosesnya seperti ini.",
+   "session_id": "VydUGc4WZcTXzRo5pk7O",
+   "generation_id": "ona7JIa0DT5TuhHiVwJ9",
+   "file": "amy/vb25.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb26",
+   "suara": "amy",
+   "teks": "[thoughtful] Di titik inilah semuanya berubah.",
+   "session_id": "hrsgUoL2zbj9k3ZIPzQG",
+   "generation_id": "q5t4VAzdWcOom2AD4RPo",
+   "file": "amy/vb26.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb27",
+   "suara": "amy",
+   "teks": "[curious] Tapi kenapa nggak semua orang begitu?",
+   "session_id": "hmvZSkdjD4qA3pNqKNfg",
+   "generation_id": "3fPHOtXQwdSjehpWOHjE",
+   "file": "amy/vb27.mp3",
+   "tahap": 10
   }
  ]
 }
