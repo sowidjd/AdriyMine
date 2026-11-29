@@ -43,3 +43,17 @@
 - **Sumber:**
   - https://en.wikipedia.org/wiki/Next-in-line_effect
   - https://gizmodo.com/the-psychological-effect-that-explains-why-you-suck-at-1550972798
+
+## Ide 4: Cari HP padahal lagi dipegang ("melihat tapi tidak melihat")
+
+- ✅ **Kebutaan karena tidak memperhatikan (inattentional blindness).** Dalam studi terkenal Simons & Chabris (1999), banyak orang yang sibuk menghitung operan bola tidak melihat orang berkostum gorila lewat di tengah video.
+- ✅ **Dalam percobaan Mack & Rock**, lebih dari separuh peserta yang sibuk dengan tugas sulit tidak melihat bentuk yang muncul tepat di depan mata mereka.
+- 🟡 **Istilah "looked but failed to see"** (sudah melihat tapi tidak sadar) berasal dari riset keselamatan jalan: pengemudi bilang sudah melihat ke arah itu tapi tidak menyadari motornya.
+  - Sumber: tinjauan Wolfe dkk., 2022.
+- ⚠️ **Belum ada studi khusus soal "mencari HP yang sedang dipegang".** Kaitkan sebagai contoh sehari-hari dari fenomena ini, bukan hasil penelitian langsung.
+- **Kalimat siap pakai:**
+  - "Matamu melihat, tapi otakmu nggak mencatat."
+  - "Sama seperti orang yang nggak lihat gorila lewat."
+- **Sumber:**
+  - https://en.wikipedia.org/wiki/Inattentional_blindness
+  - https://search.bwh.harvard.edu/new/pubs/WolfeJM&B_TICS_2022.pdf
