@@ -16334,6 +16334,186 @@
    "generation_id": "7C52Tigkf4ctAcpqU93t",
    "file": "amy/ve04.mp3",
    "tahap": 10
+  },
+  {
+   "id": "ve05",
+   "suara": "amy",
+   "teks": "[amazed] Itu sama dengan setinggi gedung pencakar langit.",
+   "session_id": "KHwN0BZHdumu9KPgYJ5R",
+   "generation_id": "uxAKA36VHpWBLVyRe7N4",
+   "file": "amy/ve05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve06",
+   "suara": "amy",
+   "teks": "[thoughtful] Hanya butuh sepersekian detik.",
+   "session_id": "1FBMnAsKJ9E64VBRvoyM",
+   "generation_id": "rwUwKj9OfwxeV2MmUtCe",
+   "file": "amy/ve06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve07",
+   "suara": "amy",
+   "teks": "[amazed] Prosesnya bisa memakan waktu bertahun-tahun.",
+   "session_id": "d56gRjxC0jYeA12Ededh",
+   "generation_id": "mBjzpQVxJkiFpbpbI2HZ",
+   "file": "amy/ve07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve08",
+   "suara": "amy",
+   "teks": "[curious] Dalam satu menit saja, ini terjadi berkali-kali.",
+   "session_id": "kaQtIUeWr4nD0FW4D8gk",
+   "generation_id": "nVHZLCDQc4nGGxuoV4Ka",
+   "file": "amy/ve08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve09",
+   "suara": "amy",
+   "teks": "[amazed] Seumur hidup, jumlahnya bisa jutaan kali.",
+   "session_id": "iFaD4jARhqYhYQ8z2De5",
+   "generation_id": "QLEbBgecXC1b3MjhA7Ir",
+   "file": "amy/ve09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve10",
+   "suara": "amy",
+   "teks": "[thoughtful] Itu kira-kira sepanjang perjalanan keliling kota.",
+   "session_id": "D2qZC1eOSsRwdWG9dICM",
+   "generation_id": "S5bizdFHv7tQ1Oh89whn",
+   "file": "amy/ve10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve11",
+   "suara": "amy",
+   "teks": "[amazed] Beratnya setara dengan seekor gajah.",
+   "session_id": "uOBAwiDMrRLG2FWQikpo",
+   "generation_id": "KBRciFFBrIDHBZEbje6w",
+   "file": "amy/ve11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve12",
+   "suara": "amy",
+   "teks": "[curious] Kalau dijejerkan, panjangnya luar biasa.",
+   "session_id": "DlxnKLCjyYSCMnrUvZJY",
+   "generation_id": "wGOKq7ysr4DSQioQjqnu",
+   "file": "amy/ve12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve13",
+   "suara": "amy",
+   "teks": "[amazed] Lebih cepat dari mobil balap.",
+   "session_id": "AlV7RL48o598sgIzpMgg",
+   "generation_id": "YhRfkNHcjVdW8Qcp8oU9",
+   "file": "amy/ve13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve14",
+   "suara": "amy",
+   "teks": "[thoughtful] Lebih lambat dari siput.",
+   "session_id": "4bBVSAKv4s1JYtXZZJNK",
+   "generation_id": "ISGF3HwDiSsn9JXFe9x7",
+   "file": "amy/ve14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve15",
+   "suara": "amy",
+   "teks": "[amazed] Hampir dua kali lipat.",
+   "session_id": "GxK6DGZdUgHbrvEVXlZA",
+   "generation_id": "3KmLTVGrUEycq0caIxct",
+   "file": "amy/ve15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve16",
+   "suara": "amy",
+   "teks": "[curious] Setengahnya saja sudah banyak.",
+   "session_id": "q56TOB292EgxRrB5YBUr",
+   "generation_id": "zhYmVSVMUmfUxMDMkWF5",
+   "file": "amy/ve16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve17",
+   "suara": "amy",
+   "teks": "[amazed] Ratusan kali lebih kuat.",
+   "session_id": "w2o6r7nxPncJaT0eO2y4",
+   "generation_id": "VxNHpzEqRKloX83prPIh",
+   "file": "amy/ve17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve18",
+   "suara": "amy",
+   "teks": "[thoughtful] Sepuluh kali lebih kecil.",
+   "session_id": "OMHB4PZR9STVeeR6JKT4",
+   "generation_id": "tN9aML8MKcA3BVT92VLh",
+   "file": "amy/ve18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve19",
+   "suara": "amy",
+   "teks": "[amazed] Jutaan tahun yang lalu.",
+   "session_id": "M9j8wT75lvbeoKzbj0Bl",
+   "generation_id": "xHhsKBpT6LRCQXLBuB9P",
+   "file": "amy/ve19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve20",
+   "suara": "amy",
+   "teks": "[curious] Ribuan tahun sebelum kita lahir.",
+   "session_id": "syBh9KHETFK5rTNdApwF",
+   "generation_id": "ed5ZrIuHH9akmsXgEauD",
+   "file": "amy/ve20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve21",
+   "suara": "amy",
+   "teks": "[amazed] Sejak zaman purba.",
+   "session_id": "yioF5p5DVdttF8irZhUL",
+   "generation_id": "YMgqburGXi3suVuuz4xo",
+   "file": "amy/ve21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve22",
+   "suara": "amy",
+   "teks": "[thoughtful] Dalam sehari semalam.",
+   "session_id": "To6o7sPNoeZdjeycL1QG",
+   "generation_id": "mZW2xplDOtNpRKtfxoIf",
+   "file": "amy/ve22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve23",
+   "suara": "amy",
+   "teks": "[amazed] Setiap detiknya.",
+   "session_id": "pw3D9FHDPtbw3thvC0pg",
+   "generation_id": "9Jc0SwITsk1hkOF3Dsav",
+   "file": "amy/ve23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve24",
+   "suara": "amy",
+   "teks": "[curious] Seminggu sekali.",
+   "session_id": "yXb6SuR4yeVNIg1vbQzT",
+   "generation_id": "S76q2F37rerslUmgrhX6",
+   "file": "amy/ve24.mp3",
+   "tahap": 10
   }
  ]
 }
