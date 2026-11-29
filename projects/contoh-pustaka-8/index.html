@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 8</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'stiker');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 8: 10 templat gerak cerita + 24 situasi tambahan (data contoh, bukan fakta).
+const JENIS = ['kerja-kelompok', 'presentasi', 'piket-kelas', 'lomba-lari', 'kebanjiran', 'pagi-sarapan', 'masak-mie', 'begadang-tugas', 'nonton-konser', 'belanja-pasar', 'perpus-tenang', 'cek-kesehatan',
+  'ilmuwan-lab', 'gempa', 'nelayan', 'akuarium', 'kebun-binatang', 'langit-malam', 'peluncuran', 'macet-mudik', 'sepeda-sore', 'surat-lama', 'tabungan-naik', 'utang-numpuk'];
+ADEGAN([
+  { pakai: 'transformasi', baris: 't1', dari: { objek: 'telur', label: 'telur' }, ke: { objek: 'ayam_goreng', label: '*ayam goreng*' }, pada: 1.6, judul: 'Berubah jadi...' },
+  { pakai: 'perjalanan', baris: 't2', benda: 'apel', titik: [[180, 520], [540, 600], [320, 880], [700, 980], [860, 760]], label: ['mulut', 'kerongkongan', 'lambung', 'usus', 'selesai'], judul: 'Perjalanan *makanan*' },
+  { pakai: 'hitung-objek', baris: 't3', benda: 'gelas_air', jumlah: 8, label: '*8 gelas* sehari?', judul: 'Hitung bareng' },
+  { pakai: 'tumpukan', baris: 't4', benda: 'koin', jumlah: 10, labelAtas: '*Rp100.000*', label: 'tiap hari ditabung', judul: 'Tabungan *menumpuk*' },
+  { pakai: 'peta-pikiran', baris: 't5', pusat: 'Tidur nyenyak', cabang: [{ teks: 'jam tetap', ikon: 'jam' }, { teks: 'tanpa HP', ikon: 'hp' }, { teks: 'kamar gelap', ikon: 'bulan' }, { teks: 'olahraga', ikon: 'sepeda' }, { teks: 'tanpa kopi', ikon: 'kopi' }] },
+  { pakai: 'kartu-balik', baris: 't6', depan: 'Hewan paling lama tidur?', belakang: '*Koala*: sampai 20 jam!', ikonBelakang: 'tidur', pada: 1.8 },
+  { pakai: 'roda-putar', baris: 't7', pilihan: ['Mie', 'Bakso', 'Sate', 'Nasi', 'Soto', 'Pizza'], hasil: 2, judul: 'Makan *apa* malam ini?' },
+  { pakai: 'balapan', baris: 't8', peserta: [{ teks: 'Kura-kura', nilai: .3, objek: 'kura_kura_darat' }, { teks: 'Manusia', nilai: 28, ikon: 'sepeda' }, { teks: 'Cheetah', nilai: 110, objek: 'cheetah_berlari' }], satuan: ' km/jam', judul: 'Siapa *paling cepat?*' },
+  { pakai: 'grafik-garis', baris: 't9', data: [2, 3, 3.5, 5, 6.5, 9], label: ['2019', '2020', '2021', '2022', '2023', '2024'], satuan: ' jam', judul: 'Waktu layar *naik terus*' },
+  { pakai: 'rantai-makanan', baris: 't10', urutan: [{ objek: 'daun', label: 'daun' }, { objek: 'tikus_belanda_wortel', label: 'tikus' }, { objek: 'ular_piton', label: 'ular' }, { objek: 'musang', label: 'musang' }], judul: 'Rantai *makanan*' },
+  ...JENIS.map((j, i) => ({ pakai: 'situasi', jenis: j, baris: 's' + (i + 1), judul: '*' + j + '*', sfx: false })),
+]);
+</script></body></html>

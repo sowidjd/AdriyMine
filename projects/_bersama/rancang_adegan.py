@@ -38,7 +38,12 @@ SITUASI = [('kasur|rebahan|scroll|begadang', 'kasur-malam'), ('alarm|weker|bangu
   ('atap|rooftop', 'malam-atap'), ('ulang tahun|kado', 'ulang-tahun'), ('kelas online|zoom|daring', 'kelas-online'), ('mati lampu|listrik padam', 'mati-lampu'), ('gosok gigi|sikat gigi', 'gosok-gigi'),
   ('minum air|haus|dehidrasi', 'minum-air'), ('berat badan|timbang|gemuk|diet', 'timbang-badan'), ('gajian|gaji', 'gajian'), ('boros|checkout|keranjang', 'boros-belanja'), ('kemah|camping|tenda', 'kemah'),
   ('petir|badai|geledek', 'hujan-petir'), ('panas|gerah|kepanasan', 'kepanasan'), ('mudik|pulang kampung', 'mudik'), ('taksi', 'naik-taksi'), ('rekam|podcast|mikrofon', 'rekam-suara'),
-  ('jadwal|sibuk|agenda', 'jadwal-padat'), ('cuci tangan|kuman', 'cuci-tangan'), ('kelapa|liburan pantai', 'santai-kelapa'), ('paket|kurir|kiriman', 'buka-paket')]
+  ('jadwal|sibuk|agenda', 'jadwal-padat'), ('cuci tangan|kuman', 'cuci-tangan'), ('kelapa|liburan pantai', 'santai-kelapa'), ('paket|kurir|kiriman', 'buka-paket'),
+  ('kelompok|diskusi', 'kerja-kelompok'), ('presentasi', 'presentasi'), ('piket|menyapu', 'piket-kelas'), ('lomba|juara', 'lomba-lari'), ('banjir', 'kebanjiran'), ('sarapan', 'pagi-sarapan'),
+  ('mie instan|masak mie', 'masak-mie'), ('begadang|tugas numpuk', 'begadang-tugas'), ('konser', 'nonton-konser'), ('pasar', 'belanja-pasar'), ('perpustakaan|hening', 'perpus-tenang'),
+  ('cek kesehatan|tensi', 'cek-kesehatan'), ('ilmuwan|eksperimen|percobaan', 'ilmuwan-lab'), ('gempa', 'gempa'), ('nelayan|melaut', 'nelayan'), ('akuarium|ikan hias', 'akuarium'),
+  ('kebun binatang|jerapah', 'kebun-binatang'), ('bulan purnama|langit malam', 'langit-malam'), ('peluncuran|meluncur', 'peluncuran'), ('arus mudik', 'macet-mudik'), ('bersepeda|sepeda', 'sepeda-sore'),
+  ('surat|zaman kakek', 'surat-lama'), ('tabungan naik|menabung', 'tabungan-naik'), ('utang|cicilan|pinjol', 'utang-numpuk')]
 TRANS = ['geser-kiri', 'zoom', 'lingkaran', 'tirai', 'geser-atas', 'putar', 'larut']
 TUBUH = ['otak', 'mata', 'telinga', 'mulut', 'leher', 'jantung', 'paru', 'perut', 'usus', 'hati', 'ginjal', 'tangan', 'kaki', 'lutut', 'tulang', 'kulit']
 ANGKA_KATA = {'satu': 1, 'dua': 2, 'tiga': 3, 'empat': 4, 'lima': 5, 'enam': 6, 'tujuh': 7, 'delapan': 8, 'sembilan': 9, 'sepuluh': 10, 'sebelas': 11, 'dua belas': 12, 'dua puluh': 20, 'tiga puluh': 30, 'lima puluh': 50, 'seratus': 100, 'seribu': 1000}
@@ -88,6 +93,11 @@ for g in grup:
     elif sit and sit not in [o_[2] for o_ in out]: sp.update(pakai='situasi', jenis=sit)
     elif b == 'c':
         sp['pakai'] = 'pilihan'; opsi = [x.strip().upper() for x in pil.groups()] if pil else ['A', 'B', 'C']; sp['pilihan'] = [o for o in opsi if o][:3]; sp['ajakan'] = '*' + (g[1]['text'] if len(g) > 1 else 'Tulis di komentar!').split('?')[-1].strip()[:28] + '*'
+    elif re.search(r'\b(berubah jadi|berubah menjadi|menjadi)\b', t) and len(g) > 1 and obj: sp.update(pakai='transformasi', dari={'ikon': cari(IKON, g[0]['text'].lower()) or 'tanya'}, ke=obj, pada=ids[-1])
+    elif re.search(r'\b(rantai makanan|dimakan oleh|memakan)\b', t): sp.update(pakai='peta-pikiran', pusat=pendek(g[0]['cap'], g[0].get('kunci', [])), cabang=[w for w in (g[0].get('kunci') or [])][:5] or ['…'])
+    elif re.search(r'\b(naik terus|terus naik|meningkat|tren|tiap tahun)\b', t): sp.update(pakai='grafik-garis', data=[1, 2, 2.5, 4, 5.5, 8], label=None)
+    elif re.search(r'\b(menumpuk|numpuk|bertumpuk|sendok gula)\b', t): sp.update(pakai='tumpukan', benda=obj or 'koin', jumlah=int(ang[0]) if ang and ang[0] <= 14 else 8)
+    elif re.search(r'\b(tebak|coba tebak)\b', t) and len(g) > 1: sp.update(pakai='kartu-balik', depan=g[0]['text'][:60], belakang=g[-1]['text'][:60], pada=ids[-1])
     elif re.search(r'\b(mitos|katanya|kata orang|banyak yang (kira|percaya))\b', t) and len(g) > 1: sp.update(pakai='mitos-fakta', mitos=g[0]['text'][:70], fakta=g[-1]['text'][:70], pada=ids[-1])
     elif ang and re.search(r'%|persen', t): sp.update(pakai='persen', nilai=min(100, ang[0]), label=pendek(g[0]['cap'], g[0].get('kunci', [])))
     elif ang and b in 'hmdp': sp.update(pakai='angka', angka=ang[0], satuan=ang[1] if ang[1] not in ('kali', 'dan') else ang[1], label=pendek(g[-1]['cap'], g[-1].get('kunci', [])))

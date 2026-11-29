@@ -15,12 +15,15 @@ const _ADG = { sc: null };
 function ADEGAN(list, umum = {}) {
   _SPEK.length = 0; list.forEach(s => _SPEK.push(s));
   for (const s of list) if (s.pakai === 'situasi') _siapkanSituasi(s);
+  for (const s of list) { const sb = x => { if (x == null) return x; const b = typeof x === 'string' ? _benda(x) : { ...x }; if (b.objek && !b.src) { b._src = objekSrc(b.objek); if (!b._src) b.teks = b.label || b.objek.replace(/_/g, ' '); } else if (b.src) b._src = b.src; return b; };
+    if (s.benda) s._bendaS = sb(s.benda); if (s.dari && typeof s.dari === 'object' || typeof s.dari === 'string' && s.pakai === 'transformasi') s.dari = sb(s.dari); if (s.pakai === 'transformasi') s.ke = sb(s.ke);
+    if (s.peserta) s.peserta = s.peserta.map(p => p.objek ? sb(p) : p); if (s.urutan) s._urutan = s.urutan.map(sb); }
   for (const s of list) { if (umum.latar && s.latar === undefined && s.pakai !== 'akhir') s.latar = umum.latar;
     if (s.objek && !s.src) s.src = objekSrc(s.objek);
     for (const it of [...(s.item || []), ...(typeof s.lawan === 'object' ? [s.lawan] : []), s.kiri, s.kanan]) if (it && typeof it === 'object' && it.objek && !it.src) it.src = objekSrc(it.objek);
     if (typeof s.lawan === 'string') s.lawan = { objek: s.lawan, src: objekSrc(s.lawan) };
     for (const it of [...(s.item || []), s.lawan, s.kiri, s.kanan].filter(x => x && typeof x === 'object')) it._src = it.src; }
-  for (const s of list) for (const src of [s.src, s.lawan && s.lawan.src, s.kiri && s.kiri.src, s.kanan && s.kanan.src, ...(s.item || []).map(i => i && i.src), ...(s._elem || []).map(e => e._src)].filter(Boolean)) if (!_GBR[src]) {
+  for (const s of list) for (const src of [s.src, s.lawan && s.lawan.src, s.kiri && s.kiri.src, s.kanan && s.kanan.src, ...(s.item || []).map(i => i && i.src), ...(s._elem || []).map(e => e._src), s._bendaS?._src, s.dari?._src, s.ke?._src, ...(s.peserta || []).map(p => p._src), ...(s._urutan || []).map(u => u._src)].filter(Boolean)) if (!_GBR[src]) {
     const im = new Image(); _GBR[src] = im; _IMG_JANJI.push(new Promise(r => { im.onload = r; im.onerror = () => { console.log('gambar tidak ada: ' + src); r(); }; }));
     im.src = /^(\.|\/|https?:|data:)/.test(src) ? src : window.HF_MODE && src.startsWith('projects/karakter/aset/') ? src.replace('projects/karakter/aset/', 'aset/') : '../../' + src; }
   const libs = [...new Set(list.map(s => _BUTUH[s.pakai]).filter(Boolean))];
@@ -421,6 +424,60 @@ TEMPLAT.aplikasi = { posisi: 'kiri', pose: 'pegang', gambar(sp, t) { const a = u
       ikon('hati', -w / 2 + 70, h / 2 - 220, 70, { goyang: 0, warna: '#E5484D' }); T0(Math.round((sp.suka ?? 12500) * easeOut(k)).toLocaleString('id-ID') + ' suka', -w / 2 + 120, h / 2 - 218, 34, '#22232B', 'left'); T0(sp.teks || 'Liburan kemarin!', -w / 2 + 40, h / 2 - 140, 30, '#4B5563', 'left'); }
   }, a); } };
 
+// ======== TEMPLAT GERAK CERITA (benda/ikon bisa 'objek' dari katalog atau 'ikon') ========
+const _benda = it => typeof it === 'string' ? { ikon: IKON[it] ? it : undefined, objek: IKON[it] ? undefined : it, teks: it } : it;
+function gambarBenda(it, x, y, uk, a = 1, o = {}) { if (!it) return; if (it._src) gambarObjek(it._src, x, y, uk, a, { ayun: 0 }); else if (it.ikon) ikon(it.ikon, x, y, uk * .9, { age: a, goyang: 0, warna: it.warna }); else if (it.teks) tag(it.teks, x, y, Math.min(60, uk / 3), { age: a }); }
+// transformasi: A berubah jadi B (kilau di tengah). dari/ke: {objek|ikon, label}; pada = saat berubah
+TEMPLAT.transformasi = { posisi: 'kanan', pose: 'tunjukkan', gambar(sp, t) { const a = umur(sp.pada ?? 1.2, t), A = sp.dari, B = sp.ke, k = seg(a, -.25, .25);
+  if (k < 1) { ctx.save(); ctx.translate(540, 780); const s = 1 - easeIn(clamp(k * 2 - .0)); ctx.scale(Math.max(.01, 1 - k), Math.max(.01, 1 - k)); ctx.rotate(k * 2); ctx.translate(-540, -780); gambarBenda(A, 540, 780, 380, umur(.1, t)); ctx.restore(); if (A?.label && k <= 0) tag(A.label, 540, 1060, 48, { age: umur(.3, t) }); }
+  if (a > -.05) { EFEK.bintang(a + .1); const kb = backOut(seg(a, 0, .4)); ctx.save(); ctx.translate(540, 780); ctx.scale(kb, kb); ctx.translate(-540, -780); gambarBenda(B, 540, 780, 380); ctx.restore(); if (B?.label) tag(B.label, 540, 1060, 48, { age: a - .3 }); } } };
+// perjalanan: benda bergerak menempuh rute bertitik (makanan lewat tubuh, paket dari gudang ke rumah). benda, titik: [[x,y],...], label: ['awal', ..., 'akhir']
+TEMPLAT.perjalanan = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const P = sp.titik || [[160, 560], [540, 640], [300, 900], [700, 1000], [880, 760]], k = ease(seg(t, wkt(sp.pada ?? .4, sp), sp._b - .4)), n = P.length - 1, L = sp.label || [];
+  ctx.save(); ctx.setLineDash([16, 14]); GAYA.line(P, 6, PAL.teks, 1600, .5); ctx.restore(); P.forEach(([x, y], i) => { GAYA.shape(ell(x, y, 18, 18, 16), i / n <= k + .001 ? PAL.aksen : GAYA.card || '#FFF', 1601 + i, {}); if (L[i]) tag(L[i], x, y - 60, 36, { age: (k * n - i) + .5, maxW: 260 }); });
+  const j = Math.min(n - 1, Math.floor(k * n)), f = k * n - j, x = lerp(P[j][0], P[j + 1][0], f), y = lerp(P[j][1], P[j + 1][1], f); gambarBenda(sp._bendaS || { ikon: 'hadiah' }, x, y - 10 + Math.sin(T * 8) * 4, 140); } };
+// hitung-objek: benda muncul satu per satu sampai jumlah (≤ 20), angka ikut menghitung. benda, jumlah, label
+TEMPLAT['hitung-objek'] = { posisi: 'kanan', pose: 'tunjuk', gambar(sp, t) { const N = Math.min(20, sp.jumlah ?? 10), kol = N <= 6 ? 3 : N <= 12 ? 4 : 5, uk = kol === 3 ? 200 : kol === 4 ? 160 : 130, a = umur(sp.pada ?? .3, t), jeda = Math.min(.35, (sp._b - sp._a - 1.5) / N);
+  let ada = 0; for (let i = 0; i < N; i++) { const ai = a - i * jeda; if (ai <= 0) continue; ada++; const x = 540 + ((i % kol) - (kol - 1) / 2) * (uk + 20), y = 560 + Math.floor(i / kol) * (uk + 20); gambarBenda(sp._bendaS || { ikon: 'koin' }, x, y, uk, ai); }
+  teks(String(ada), 900, 400, 110, PAL.aksen, { garis: GAYA.ink }); if (sp.label) tag(sp.label, 540, 1120, 48, { age: a - N * jeda }); } };
+// tumpukan: benda bertumpuk makin tinggi (gula dalam soda, uang tabungan). benda, jumlah, label, labelAtas
+TEMPLAT.tumpukan = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const N = Math.min(14, sp.jumlah ?? 8), a = umur(sp.pada ?? .3, t), jeda = Math.min(.4, (sp._b - sp._a - 1.5) / N), uk = 150;
+  let top = 1250; for (let i = 0; i < N; i++) { const ai = a - i * jeda; if (ai <= 0) break; const yy = 1250 - i * uk * .62, jat = 1 - easeOut(seg(ai, 0, .35)); top = yy; ctx.save(); ctx.translate((hash(i) - .5) * 30, -jat * 600); gambarBenda(sp._bendaS || { ikon: 'koin' }, 440, yy, uk, 1); ctx.restore(); }
+  if (sp.labelAtas && a > N * jeda) tag(sp.labelAtas, 440, top - 140, 50, { age: a - N * jeda }); if (sp.label) tag(sp.label, 440, 1320, 44, { age: a - .3 }); } };
+// peta-pikiran: pusat + cabang yang tumbuh. pusat, cabang: ['a', {teks, ikon}] (≤ 6)
+TEMPLAT['peta-pikiran'] = { posisi: 'kanan', pose: 'pikir', gambar(sp, t) { const C = (sp.cabang || []).map(_item), n = C.length, cx = 450, cy = 780, a = umur(sp.pada ?? .3, t);
+  C.forEach((c, i) => { const an = -Math.PI / 2 + i / n * TAU, ai = a - .4 - i * .45, k = easeOut(seg(ai, 0, .4)), x = cx + Math.cos(an) * 300, y = cy + Math.sin(an) * 290; if (ai <= 0) return;
+    const P = []; for (let j = 0; j <= 12; j++) { const u = j / 12 * k; P.push([lerp(cx, x, u) + Math.sin(u * Math.PI) * 30 * (i % 2 ? 1 : -1), lerp(cy, y, u)]); } GAYA.line(P, 7, _warna(i), 1620 + i);
+    if (k >= 1) { if (c.ikon) ikon(c.ikon, x, y - 60, 90, { age: ai - .4, goyang: 0 }); tag(c.teks, x, c.ikon ? y + 20 : y, 40, { age: ai - .4, bg: mixh(_warna(i), '#FFFFFF', .6), maxW: 280 }); } });
+  if (a > 0) { const k = backOut(seg(a, 0, .4)); ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); GAYA.shape(ell(0, 0, 130, 100, 40), PAL.aksen3, 1640, {}); tag(sp.pusat || '?', 0, 0, 46, { bare: true, maxW: 220 }); ctx.restore(); } } };
+// kartu-balik: kartu dibalik membuka jawaban. depan, belakang (teks), ikonDepan/ikonBelakang, pada = saat dibalik
+TEMPLAT['kartu-balik'] = { posisi: 'kanan', pose: 'tunjuk', gambar(sp, t) { const a = umur(sp.pada ?? 1.5, t), k = seg(a, 0, .5), sx = Math.abs(Math.cos(k * Math.PI)), depan = k < .5;
+  ctx.save(); ctx.translate(460, 790); ctx.scale(Math.max(.02, sx), 1); GAYA.shape(rr(-280, -360, 560, 720, 40), depan ? PAL.aksen2 : GAYA.card || '#FFFFFF', 1650, {});
+  if (depan) { ikon(sp.ikonDepan || 'tanya', 0, -80, 260, { goyang: 0 }); tag(sp.depan || 'Tebak dulu!', 0, 220, 48, { bare: true, maxW: 520, col: '#FFFFFF' }); } else { if (sp.ikonBelakang) ikon(sp.ikonBelakang, 0, -140, 220, { goyang: 0 }); tag(sp.belakang || '', 0, sp.ikonBelakang ? 160 : 0, 56, { bare: true, maxW: 520 }); }
+  ctx.restore(); if (!depan && k >= 1) EFEK.bintang(a - .5); } };
+// roda-putar: roda keberuntungan berputar lalu berhenti di pilihan. pilihan: ['a','b',...] (3–8), hasil: indeks, pada
+TEMPLAT['roda-putar'] = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const P = sp.pilihan || ['A', 'B', 'C', 'D'], n = P.length, a = umur(sp.pada ?? .3, t), dur = sp.lama ?? 2.6, h = sp.hasil ?? 0, cx = 500, cy = 820, r = 330;
+  const akhir = -Math.PI / 2 - (h + .5) / n * TAU + 6 * TAU, rot = akhir * easeOut(seg(a, 0, dur));
+  P.forEach((s, i) => { const a0 = rot + i / n * TAU, a1 = a0 + TAU / n; ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath(); ctx.fillStyle = _warna(i); ctx.fill(); ctx.strokeStyle = GAYA.ink; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+    const am = (a0 + a1) / 2; ctx.save(); ctx.translate(cx + Math.cos(am) * r * .62, cy + Math.sin(am) * r * .62); ctx.rotate(am); teks(s, 0, 0, n > 6 ? 30 : 38, '#FFFFFF', { garis: GAYA.ink }); ctx.restore(); });
+  GAYA.shape(ell(cx, cy, 40, 40, 20), GAYA.card || '#FFF', 1660, {}); GAYA.shape([[cx - 30, cy - r - 60], [cx + 30, cy - r - 60], [cx, cy - r + 10]], PAL.aksen, 1661, {});
+  if (a > dur) { tag(P[h], cx, cy + r + 90, 60, { age: a - dur, bg: mixh(PAL.aksen3, '#FFFFFF', .4) }); EFEK.bintang(a - dur); } } };
+// balapan: batang berlomba, pemenang di depan. peserta: [{teks, nilai, ikon|objek}] (≤ 5), satuan
+TEMPLAT.balapan = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const R = (sp.peserta || []).map(_item), maks = Math.max(...R.map(r => r.nilai || 1)), a = umur(sp.pada ?? .3, t), k = easeOut(seg(a, 0, sp.lama ?? 2.4)), y0 = 560;
+  R.forEach((r, i) => { const y = y0 + i * 150, w = 640 * (r.nilai || 1) / maks * k; GAYA.line([[120, y + 40], [860, y + 40]], 3, PAL.teks, 1670 + i, .3); GAYA.shape(rr(120, y - 30, Math.max(12, w), 60, 30), _warna(i), 1680 + i, {});
+    gambarBenda(r._src ? r : { ikon: r.ikon || 'roket' }, 120 + w + 60, y, 110); tag(r.teks, 210, y - 70, 34, { bare: true, maxW: 400 }); if (k > .98) teks((r.nilai).toLocaleString('id-ID') + (sp.satuan || ''), 120 + w + 150, y, 34, PAL.teks, { ax: 'left' }); });
+  if (k > .98) { const iw = R.reduce((b, r, i) => r.nilai > R[b].nilai ? i : b, 0); ikon('piala', 940, y0 + iw * 150, 100, { age: a - (sp.lama ?? 2.4), goyang: 0 }); } } };
+// grafik-garis: garis tergambar dari kiri ke kanan. data: [nilai...], label: ['2010', ...] (opsional), satuan, sorot: indeks titik
+TEMPLAT['grafik-garis'] = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const D = sp.data || [1, 3, 2, 5, 4, 8], n = D.length, mn = Math.min(0, ...D), mx = Math.max(...D), x0 = 130, x1 = 900, y0 = 1100, y1 = 560, a = umur(sp.pada ?? .3, t), k = ease(seg(a, 0, sp.lama ?? 2));
+  GAYA.line([[x0, y1 - 20], [x0, y0], [x1 + 20, y0]], 5, PAL.teks, 1690); const Pt = D.map((v, i) => [lerp(x0, x1, i / (n - 1)), lerp(y0, y1, (v - mn) / (mx - mn || 1))]);
+  const m = k * (n - 1), j = Math.floor(m), P = Pt.slice(0, j + 1); if (j < n - 1) P.push([lerp(Pt[j][0], Pt[j + 1][0], m - j), lerp(Pt[j][1], Pt[j + 1][1], m - j)]); if (P.length > 1) GAYA.line(P, 10, PAL.aksen, 1691);
+  Pt.forEach(([x, y], i) => { if (i > m + .01) return; GAYA.shape(ell(x, y, 14, 14, 12), sp.sorot === i ? PAL.aksen3 : PAL.aksen, 1692 + i, {}); if (sp.label?.[i]) teks(sp.label[i], x, y0 + 45, 30, PAL.teks); });
+  if (k >= 1) { const [x, y] = Pt[sp.sorot ?? n - 1]; tag(D[sp.sorot ?? n - 1].toLocaleString('id-ID') + (sp.satuan || ''), x, y - 70, 44, { age: a - (sp.lama ?? 2) }); } } };
+// rantai-makanan: siklus/rantai gambar objek dengan panah (rumput → belalang → katak → ular). urutan: ['objek'/{objek, label}], melingkar: true|false
+TEMPLAT['rantai-makanan'] = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const U = sp._urutan || [], n = U.length, ling = sp.melingkar, a = umur(sp.pada ?? .3, t);
+  const pos = U.map((_, i) => ling ? [500 + Math.cos(-Math.PI / 2 + i / n * TAU) * 300, 800 + Math.sin(-Math.PI / 2 + i / n * TAU) * 300] : [500, 520 + i * (680 / Math.max(1, n - 1))]);
+  U.forEach((u, i) => { const ai = a - i * .7; if (ai <= 0) return; const [x, y] = pos[i]; gambarBenda(u, x, y, ling ? 190 : Math.min(200, 600 / n), ai); if (u.label) tag(u.label, x + (ling ? 0 : 230), y + (ling ? 110 : 0), 36, { age: ai - .2 });
+    if (i < n - 1 || ling) { const [x2, y2] = pos[(i + 1) % n], k = seg(ai, .3, .7); if (k > 0) { const sx = lerp(x, x2, .3), sy = lerp(y, y2, .3), ex = lerp(x, x2, .3 + .4 * k), ey = lerp(y, y2, .3 + .4 * k); GAYA.line([[sx, sy], [ex, ey]], 7, PAL.aksen, 1700 + i); if (k >= 1) { const d = Math.atan2(y2 - y, x2 - x); GAYA.shape([[ex + Math.cos(d) * 22, ey + Math.sin(d) * 22], [ex + Math.cos(d + 2.4) * 22, ey + Math.sin(d + 2.4) * 22], [ex + Math.cos(d - 2.4) * 22, ey + Math.sin(d - 2.4) * 22]], PAL.aksen, 1710 + i, {}); } } } }); } };
+
 // ======== PUSTAKA ANIMASI (kolom data di adegan mana pun; hemat token: tidak perlu menulis kode gerak) ========
 // gerak:     'mantul'|'putar'|'goyang'|'melayang'|'jatuh'|'masuk-kiri'|'masuk-kanan'|'zoom-in'|'denyut'|'getar'|'timbul'   (isi adegan bergerak)
 // kamera:    'dorong'|'tarik'|'geser-kiri'|'geser-kanan'|'naik'|'turun'|'tangan'|'fokus' (fokus: ke titik sp.fokus)
@@ -559,6 +616,31 @@ const SITUASI = {
   'cuci-tangan':   { latar: 'kamar-mandi', posisi: 'kiri', adriy: 'jelaskan', partikel: 'gelembung', el: [{ objek: 'sabun', x: 760, y: 1100, w: 200, gerak: 'mantul' }] },
   'santai-kelapa': { latar: 'pantai', cahaya: 'siang', posisi: 'kiri', adriy: 'senang', el: [{ objek: 'kelapa', x: 720, y: 1250, w: 200, gerak: 'goyang' }, { objek: 'topi', x: 880, y: 1420, w: 180 }, { objek: 'sandal', x: 560, y: 1480, w: 150 }] },
   'buka-paket':    { latar: 'rumah', posisi: 'kiri', adriy: 'senang', efek: { 1.0: 'bintang' }, el: [{ objek: 'kardus', x: 740, y: 1250, w: 320, gerak: 'mantul' }] },
+  // ---- tambahan 4 ----
+  'kerja-kelompok':{ latar: 'kelas', posisi: 'kanan', adriy: 'jelaskan', el: [{ objek: 'meja', x: 420, y: 1280, w: 560 }, { objek: 'laptop', x: 330, y: 1060, w: 260 }, { objek: 'buku', x: 560, y: 1080, w: 180 }, { ikon: 'bicara', x: 420, y: 700, w: 160, gerak: 'mantul' }] },
+  'presentasi':    { latar: 'kantor', posisi: 'kanan', adriy: 'tunjuk', el: [{ ikon: 'laptop', x: 420, y: 700, w: 360, gerak: 'denyut' }, { objek: 'mikrofon', x: 600, y: 1150, w: 160 }] },
+  'piket-kelas':   { latar: 'kelas', posisi: 'kanan', adriy: 'senang', partikel: 'debu', el: [{ objek: 'sapu', x: 420, y: 1200, w: 300, gerak: 'goyang' }] },
+  'lomba-lari':    { latar: 'lapangan', cahaya: 'siang', posisi: 'kiri', adriy: 'jalan', kamera: 'geser-kanan', efek: { 2.0: 'konfeti' }, el: [{ objek: 'medali', x: 800, y: 800, w: 200, gerak: 'denyut' }, { objek: 'sepatu', x: 700, y: 1450, w: 200, gerak: 'masuk-kanan' }] },
+  'kebanjiran':    { latar: 'gang', cuaca: 'hujan', cahaya: 'malam', posisi: 'kiri', adriy: 'kaget', partikel: 'gelembung', el: [{ objek: 'perahu', x: 720, y: 1300, w: 300, gerak: 'melayang' }, { objek: 'payung', x: 900, y: 1000, w: 220, gerak: 'goyang' }] },
+  'pagi-sarapan':  { latar: 'dapur', cahaya: 'pagi', posisi: 'kanan', adriy: 'senang', partikel: 'asap', el: [{ objek: 'meja', x: 420, y: 1280, w: 560 }, { objek: 'kopi', x: 320, y: 1080, w: 140 }, { objek: 'apel', x: 520, y: 1100, w: 140 }] },
+  'masak-mie':     { latar: 'kos', posisi: 'kanan', adriy: 'senang', partikel: 'asap', el: [{ objek: 'kompor', x: 400, y: 1250, w: 280 }, { objek: 'mi', x: 400, y: 1020, w: 220, gerak: 'mantul' }] },
+  'begadang-tugas':{ latar: 'kos', cahaya: 'lampu', posisi: 'kanan', adriy: 'pikir', partikel: 'zzz', el: [{ objek: 'laptop', x: 400, y: 1050, w: 340 }, { objek: 'kopi', x: 600, y: 1120, w: 120 }, { objek: 'jam_dinding', x: 380, y: 520, w: 160, gerak: 'getar' }] },
+  'nonton-konser': { latar: 'panggung', posisi: 'kiri', adriy: 'rayakan', partikel: 'not', kamera: 'tangan', el: [{ objek: 'mikrofon', x: 720, y: 860, w: 220, gerak: 'denyut' }, { objek: 'gitar', x: 900, y: 1200, w: 240, gerak: 'goyang' }] },
+  'belanja-pasar': { latar: 'pasar', posisi: 'kiri', adriy: 'senang', el: [{ objek: 'keranjang', x: 700, y: 1300, w: 260, gerak: 'goyang' }, { objek: 'sayuran', x: 880, y: 1100, w: 200 }, { objek: 'uang_kertas', x: 640, y: 900, w: 160, gerak: 'melayang' }] },
+  'perpus-tenang': { latar: 'perpustakaan', posisi: 'kiri', adriy: 'netral', partikel: 'debu', el: [{ objek: 'buku', x: 720, y: 1150, w: 240 }, { ikon: 'seru', x: 860, y: 700, w: 120, gerak: 'denyut' }] },
+  'cek-kesehatan': { latar: 'rumah-sakit', posisi: 'kiri', adriy: 'tanya', el: [{ objek: 'termometer', x: 700, y: 900, w: 160, gerak: 'denyut' }, { ikon: 'hati', x: 880, y: 700, w: 160, gerak: 'denyut' }, { objek: 'stetoskop', x: 820, y: 1250, w: 220 }] },
+  'ilmuwan-lab':   { latar: 'lab', cahaya: 'lampu', posisi: 'kiri', adriy: 'jelaskan', partikel: 'gelembung', el: [{ ikon: 'kaca-pembesar', x: 720, y: 900, w: 220, gerak: 'goyang' }, { ikon: 'virus', x: 880, y: 1200, w: 160, gerak: 'putar' }] },
+  'gempa':         { latar: 'rumah', posisi: 'kiri', adriy: 'kaget', kamera: 'tangan', efek: { 0.4: 'getar', 1.2: 'getar', 2.0: 'getar' }, el: [{ objek: 'lampu', x: 760, y: 700, w: 180, gerak: 'goyang' }, { objek: 'kardus', x: 820, y: 1300, w: 240, gerak: 'getar' }] },
+  'nelayan':       { latar: 'pantai', cahaya: 'pagi', posisi: 'kiri', adriy: 'senang', el: [{ objek: 'perahu', x: 720, y: 980, w: 360, gerak: 'goyang' }, { objek: 'ikan_kerapu', x: 860, y: 1380, w: 220, gerak: 'mantul' }] },
+  'akuarium':      { latar: 'rumah', posisi: 'kiri', adriy: 'lihat', partikel: 'gelembung', el: [{ objek: 'ikan_badut_a', x: 700, y: 900, w: 180, gerak: 'melayang' }, { objek: 'ikan_tang_biru', x: 880, y: 1050, w: 200, gerak: 'masuk-kanan' }, { objek: 'kuda_laut_a', x: 640, y: 1180, w: 120, gerak: 'melayang' }] },
+  'kebun-binatang':{ latar: 'taman', cahaya: 'siang', posisi: 'kiri', adriy: 'kaget', el: [{ objek: 'jerapah', x: 760, y: 1050, w: 340 }, { objek: 'gajah', x: 640, y: 1350, w: 320, gerak: 'melayang' }] },
+  'langit-malam':  { latar: 'malam', posisi: 'kiri', adriy: 'lihat', partikel: ['bintang', 'kunang'], el: [{ objek: 'bulan', x: 780, y: 540, w: 220, gerak: 'melayang' }, { objek: 'teropong', x: 760, y: 1250, w: 260 }] },
+  'peluncuran':    { latar: 'angkasa', posisi: 'kiri', adriy: 'kaget', efek: { 1.4: 'getar' }, partikel: 'asap', el: [{ objek: 'roket', x: 720, y: 1000, w: 300, gerak: 'getar' }] },
+  'macet-mudik':   { latar: 'kota', cahaya: 'senja', posisi: 'kanan', adriy: 'tanya', el: [{ objek: 'mobil', x: 260, y: 1350, w: 320, gerak: 'getar' }, { objek: 'bus', x: 500, y: 1200, w: 360 }, { objek: 'koper', x: 640, y: 1420, w: 160 }] },
+  'sepeda-sore':   { latar: 'taman', cahaya: 'senja', posisi: 'kanan', adriy: 'senang', partikel: 'daun', el: [{ objek: 'sepeda', x: 400, y: 1300, w: 380, gerak: 'masuk-kiri' }] },
+  'surat-lama':    { latar: 'museum', cahaya: 'sorot-atas', posisi: 'kanan', adriy: 'pikir', partikel: 'debu', el: [{ objek: 'amplop', x: 400, y: 900, w: 260, gerak: 'melayang' }, { objek: 'lilin', x: 600, y: 1150, w: 120, gerak: 'denyut' }] },
+  'tabungan-naik': { latar: 'rumah', posisi: 'kiri', adriy: 'rayakan', efek: { 1.6: 'konfeti' }, el: [{ objek: 'celengan', x: 740, y: 1250, w: 280, gerak: 'mantul' }, { ikon: 'panah', x: 760, y: 820, w: 220, gerak: 'denyut' }] },
+  'utang-numpuk':  { latar: 'kos', cahaya: 'gelap', posisi: 'kiri', adriy: 'tanya', partikel: 'uang', el: [{ objek: 'dompet', x: 760, y: 1100, w: 220, gerak: 'getar' }, { objek: 'kalkulator', x: 900, y: 1300, w: 160 }] },
 };
 TEMPLAT.situasi = { posisi: 'kiri', gambar(sp, t) { const a0 = t - sp._a;
   (sp._elem || []).forEach((e, i) => { const a = a0 - .1 - i * .25; if (a <= 0) return; const dr = () => e._src ? gambarObjek(e._src, e.x, e.y, e.w ?? 260, a, { ayun: 0 }) : e.ikon ? ikon(e.ikon, e.x, e.y, e.w ?? 200, { age: a, goyang: 0 }) : null;
