@@ -16973,6 +16973,186 @@
    "generation_id": "J8ydbBUrhOpnPuFKrVie",
    "file": "amy/vg22.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vg23",
+   "suara": "amy",
+   "teks": "[friendly] Mulai sekarang, coba perhatikan.",
+   "session_id": "MLPGkVPjmTjH5HgQH1yX",
+   "generation_id": "eLdlfnROePl7OxxTrnIo",
+   "file": "amy/vg23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg24",
+   "suara": "amy",
+   "teks": "[confidently] Jangan tunggu sampai terlambat.",
+   "session_id": "G3LqE0U3TRlWmK5Ko6kc",
+   "generation_id": "Iow01pIwRbNZLIqdSXjo",
+   "file": "amy/vg24.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg25",
+   "suara": "amy",
+   "teks": "[friendly] Kalau ragu, tanya ahlinya.",
+   "session_id": "G3A11O7MB9SaZCzchHno",
+   "generation_id": "IuA2I7hbgLBbZhR0nXo4",
+   "file": "amy/vg25.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh01",
+   "suara": "amy",
+   "teks": "[warmly] Jadi, begitulah ceritanya.",
+   "session_id": "38at7dCsgP3EhesNN5m9",
+   "generation_id": "UPz3DLsyeCKfub3iiLu9",
+   "file": "amy/vh01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh02",
+   "suara": "amy",
+   "teks": "[thoughtful] Sekarang semuanya jadi lebih jelas.",
+   "session_id": "5VdlUxXzc91PVqXVO3hK",
+   "generation_id": "grkE6B7CeR8LpqzfHgcp",
+   "file": "amy/vh02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh03",
+   "suara": "amy",
+   "teks": "[confidently] Kesimpulannya sederhana.",
+   "session_id": "pjIxzwGQiVIHc6n3lJ1d",
+   "generation_id": "GqTIAm3V1OqcGzC9Yrrf",
+   "file": "amy/vh03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh04",
+   "suara": "amy",
+   "teks": "[warmly] Ternyata, ada alasan di balik semuanya.",
+   "session_id": "44vIeFUKNOOV3HU5K1Nq",
+   "generation_id": "ifbtiQ4suakVLgg22FF5",
+   "file": "amy/vh04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh05",
+   "suara": "amy",
+   "teks": "[thoughtful] Hal kecil memang bisa berdampak besar.",
+   "session_id": "A8io2bwuopmC03CSNf3t",
+   "generation_id": "LHGsiUm1OdpVYnbZRJiE",
+   "file": "amy/vh05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh06",
+   "suara": "amy",
+   "teks": "[confidently] Jadi, jangan heran lagi kalau ini terjadi.",
+   "session_id": "uonZ7pMdd7EGkbP4Ckuw",
+   "generation_id": "vCJtGaBBEbh0KaeBGDw4",
+   "file": "amy/vh06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh07",
+   "suara": "amy",
+   "teks": "[warmly] Semoga sekarang kamu lebih paham.",
+   "session_id": "989WektlLdOfdfk2YHGd",
+   "generation_id": "oICeL3Phbj6rCRGBL6UB",
+   "file": "amy/vh07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh08",
+   "suara": "amy",
+   "teks": "[thoughtful] Tubuh kita memang luar biasa.",
+   "session_id": "y1Q411I7gmGay47EUA1Z",
+   "generation_id": "A3NLDzxDMeIzWfzjYFDm",
+   "file": "amy/vh08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh09",
+   "suara": "amy",
+   "teks": "[confidently] Itulah jawabannya.",
+   "session_id": "kjH9Tv2ud7xAsPobs4SJ",
+   "generation_id": "pxLC50PAeKgPVzM764mN",
+   "file": "amy/vh09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh10",
+   "suara": "amy",
+   "teks": "[warmly] Seru, kan, belajar hal baru?",
+   "session_id": "M2JXoNwjNoMISCPikOFG",
+   "generation_id": "g4ey5mO5TLCdRmVVe4J1",
+   "file": "amy/vh10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh11",
+   "suara": "amy",
+   "teks": "[thoughtful] Kadang jawaban ada di depan mata.",
+   "session_id": "bQyxhimpSysoTmbqvJZt",
+   "generation_id": "gaeRms0ZhdOXKI9IgMwE",
+   "file": "amy/vh11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh12",
+   "suara": "amy",
+   "teks": "[confidently] Intinya, jaga dirimu baik-baik.",
+   "session_id": "se6300nE2shAFYa8K4KK",
+   "generation_id": "WtIgiptnvroHqrw6mrl7",
+   "file": "amy/vh12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh13",
+   "suara": "amy",
+   "teks": "[warmly] Kamu sekarang tahu lebih banyak dari kemarin.",
+   "session_id": "i8u1q6Dd9SeeTgQpCsYt",
+   "generation_id": "JcktM2EZGVuqLUIYTFxY",
+   "file": "amy/vh13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh14",
+   "suara": "amy",
+   "teks": "[thoughtful] Semuanya ternyata saling berhubungan.",
+   "session_id": "bsi2kmlum38OtvRgZpcL",
+   "generation_id": "gNUJJWspIarJ1T5LxBIk",
+   "file": "amy/vh14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh15",
+   "suara": "amy",
+   "teks": "[confidently] Jadi, mulai sekarang coba lebih peka.",
+   "session_id": "HK5OEh1lqQehYqWO9AE7",
+   "generation_id": "HgHwInU9AAeguis1vUdb",
+   "file": "amy/vh15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh16",
+   "suara": "amy",
+   "teks": "[warmly] Pengetahuan kecil ini bisa berguna suatu hari nanti.",
+   "session_id": "FDQWDaqpQMEuEiZ3Mc00",
+   "generation_id": "lg1RaaFyeCVjHIKc7SlS",
+   "file": "amy/vh16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh17",
+   "suara": "amy",
+   "teks": "[thoughtful] Dunia ini penuh hal yang belum kita pahami.",
+   "session_id": "HmJzeHFS7Y7QxtRMVrAc",
+   "generation_id": "b66OAikV3ZrWJDIfQKGq",
+   "file": "amy/vh17.mp3",
+   "tahap": 10
   }
  ]
 }
