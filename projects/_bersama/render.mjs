@@ -4,6 +4,7 @@
 //   node projects/_bersama/render.mjs projects/<nama> --still=12.5        1 frame penuh
 //   node projects/_bersama/render.mjs projects/<nama>                     video-tanpa-suara.mp4 + cues.json (paralel, --kerja=3)
 //   opsi: --gaya=manga / --tokoh=lab (coba gaya/outfit lain tanpa mengubah file) · --cepat (480p untuk uji, x264 ultrafast) · --dari=10 --sampai=30 (potongan) · --fps=24
+//         --preset=fast (x264, bawaan veryfast) · --batch=6 (frame per panggilan; JPEG di-encode paralel)
 import { createRequire } from 'node:module';
 import { execSync, spawn } from 'node:child_process';
 import { writeFileSync, existsSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -40,13 +41,16 @@ if (args.lembar) {
   const K = Math.max(1, Math.min(+(args.kerja || Math.max(1, cpus().length - 1)), Math.ceil(n / 48)));
   const tmp = join(dir, '.render'); rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp);
   const pages = [page, ...await Promise.all(Array.from({ length: K - 1 }, buka))], t0 = Date.now(); let selesai = 0;
-  const vf = [], enc = cepat ? ['-preset', 'ultrafast', '-crf', '26'] : ['-preset', 'fast', '-crf', '19'];
+  const vf = [], enc = cepat ? ['-preset', 'ultrafast', '-crf', '26'] : ['-preset', args.preset || 'veryfast', '-crf', '19'];
   await Promise.all(pages.map(async (p, w) => {
     const a = f0 + Math.floor(n * w / K), b = f0 + Math.floor(n * (w + 1) / K), out = join(tmp, `bagian${w}.mp4`);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', ...vf, '-c:v', 'libx264', ...enc, '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
-    for (let i = a; i < b; i++) { const u = await p.evaluate(([t, kecil]) => { if (!kecil) return renderAt(t); window.HF_MODE = true; renderAt(t); window.HF_MODE = false;
-        const k = window._kecil || (window._kecil = Object.assign(document.createElement('canvas'), { width: 540, height: 960 })); k.getContext('2d').drawImage(document.getElementById('c'), 0, 0, 540, 960); return k.toDataURL('image/jpeg', .8); }, [i / fps, cepat]); if (!ff.stdin.write(Buffer.from(u.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
-      if (++selesai % 480 === 0) console.log(`frame ${selesai}/${n}  (${((Date.now() - t0) / 1000).toFixed(0)} s)`); }
+    const B = +(args.batch || 6);   // beberapa frame per panggilan: JPEG di-encode di thread lain (toBlob) sambil frame berikutnya digambar
+    for (let i = a; i < b; i += B) { const ts = Array.from({ length: Math.min(B, b - i) }, (_, j) => (i + j) / fps);
+      const us = await p.evaluate(async ([ts, kecil]) => { const c = document.getElementById('c'), k = window._kecil || (window._kecil = Object.assign(document.createElement('canvas'), { width: 540, height: 960 }));
+        const janji = ts.map(t => { window.HF_MODE = true; renderAt(t); window.HF_MODE = false; const src = kecil ? (k.getContext('2d').drawImage(c, 0, 0, 540, 960), k) : c; return new Promise(r => src.toBlob(r, 'image/jpeg', .9)); });
+        const bl = await Promise.all(janji); return Promise.all(bl.map(x => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(x); }))); }, [ts, cepat]);
+      for (const u of us) { ff.stdin.write(Buffer.from(u.split(',')[1], 'base64')); if (++selesai % 480 === 0) console.log(`frame ${selesai}/${n}  (${((Date.now() - t0) / 1000).toFixed(0)} s)`); } }
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); }));
   writeFileSync(join(tmp, 'daftar.txt'), pages.map((_, w) => `file 'bagian${w}.mp4'`).join('\n'));
   const out = resolve(dir, args.out || (cepat || args.dari || args.sampai ? 'uji.mp4' : 'video-tanpa-suara.mp4'));
