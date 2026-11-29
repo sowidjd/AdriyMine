@@ -18458,6 +18458,186 @@
    "generation_id": "72ORBdpKNkPaNYjl6mEv",
    "file": "amy/vq18.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vq19",
+   "suara": "amy",
+   "teks": "[confidently] Semua yang hidup butuh air.",
+   "session_id": "QoZalgy5msRi7q2Ij4L5",
+   "generation_id": "6IKgfzPc3CRqAfDzq4TU",
+   "file": "amy/vq19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vq20",
+   "suara": "amy",
+   "teks": "[thoughtful] Alam selalu mencari keseimbangan.",
+   "session_id": "IHKVD1xHeObTRbZuNxJO",
+   "generation_id": "9qyP9nvSdli36iNdbQRy",
+   "file": "amy/vq20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr01",
+   "suara": "amy",
+   "teks": "[confidently] Penemuan ini mengubah cara kita hidup.",
+   "session_id": "lf9NOQYk92jkPMCGEOdq",
+   "generation_id": "aSnvF5L7IMnKS9cyhDpH",
+   "file": "amy/vr01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr02",
+   "suara": "amy",
+   "teks": "[thoughtful] Dulu, orang belum mengenal hal ini.",
+   "session_id": "CZb35QWDhvqzgljTwE83",
+   "generation_id": "1IiXIHHd0j5r1baHnf9c",
+   "file": "amy/vr02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr03",
+   "suara": "amy",
+   "teks": "[amazed] Semuanya berawal dari ide sederhana.",
+   "session_id": "v1xws23pqkAGP8727eIV",
+   "generation_id": "PC6z8ThrwDIAP0nhrGkv",
+   "file": "amy/vr03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr04",
+   "suara": "amy",
+   "teks": "[confidently] Butuh waktu lama sampai berhasil.",
+   "session_id": "1Ege7AqCrSKy4IZNDzG7",
+   "generation_id": "mpfQLPZLgiT2fxtkitL9",
+   "file": "amy/vr04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr05",
+   "suara": "amy",
+   "teks": "[thoughtful] Banyak percobaan gagal sebelum akhirnya berhasil.",
+   "session_id": "SEsbtKVfch6aUpXBxILj",
+   "generation_id": "uI52cPPJqPN5jDIra4UX",
+   "file": "amy/vr05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr06",
+   "suara": "amy",
+   "teks": "[amazed] Penemunya awalnya dianggap aneh.",
+   "session_id": "CLwrA3S4xjcgmB3anm4s",
+   "generation_id": "dMyPh98YHf6WvJ9EE4UQ",
+   "file": "amy/vr06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr07",
+   "suara": "amy",
+   "teks": "[confidently] Sekarang, hampir semua orang memakainya.",
+   "session_id": "9P2bKEADRfVYvTCCMCnh",
+   "generation_id": "xelkPiPPuZCDiCaq4hS9",
+   "file": "amy/vr07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr08",
+   "suara": "amy",
+   "teks": "[thoughtful] Teknologi terus berkembang setiap tahun.",
+   "session_id": "6fDs2zCjRSP9q8nQYN9e",
+   "generation_id": "5VAh1hm0hBeUQDMjOhzA",
+   "file": "amy/vr08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr09",
+   "suara": "amy",
+   "teks": "[amazed] Siapa sangka benda sekecil ini begitu penting.",
+   "session_id": "l9nHuicPwmy9NM20hpNs",
+   "generation_id": "mCL4ultbuyFGPtFvfnaF",
+   "file": "amy/vr09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr10",
+   "suara": "amy",
+   "teks": "[confidently] Ini terjadi ratusan tahun yang lalu.",
+   "session_id": "kUkX7RbTEGxdA3MTgFBp",
+   "generation_id": "YOr9CLFNdxiuJpT6gd7l",
+   "file": "amy/vr10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr11",
+   "suara": "amy",
+   "teks": "[thoughtful] Sejarahnya ternyata cukup panjang.",
+   "session_id": "RgPdNAJXJs2xGdbumy0N",
+   "generation_id": "PwJwNHNMVR3UI2KrEHgq",
+   "file": "amy/vr11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr12",
+   "suara": "amy",
+   "teks": "[amazed] Ternyata asal-usulnya tidak terduga.",
+   "session_id": "gvqqOmVAqEmIdZwHBPCP",
+   "generation_id": "C21V9vdnzv9qYnp96AfM",
+   "file": "amy/vr12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr13",
+   "suara": "amy",
+   "teks": "[confidently] Namanya berasal dari bahasa lain.",
+   "session_id": "4lHRv1u7oiL12KUu07sI",
+   "generation_id": "WTqGm8Pm3T5qNXmXKKjY",
+   "file": "amy/vr13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr14",
+   "suara": "amy",
+   "teks": "[thoughtful] Dulu fungsinya berbeda dengan sekarang.",
+   "session_id": "8qM1DMkAyVm1QhNpWfoU",
+   "generation_id": "w7T78BO0t6Pm5ETTsPwC",
+   "file": "amy/vr14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vr15",
+   "suara": "amy",
+   "teks": "[amazed] Ini salah satu penemuan paling penting.",
+   "session_id": "gRc7vMq2u0PcaooEfWwp",
+   "generation_id": "mzci6sqKEWqwP1PmIb95",
+   "file": "amy/vr15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs01",
+   "suara": "amy",
+   "teks": "[warmly] Kamu hebat sudah mau belajar.",
+   "session_id": "4LqQSuvIVKqMRCGKPok8",
+   "generation_id": "DI0dpY6LNP75OT4lcLLF",
+   "file": "amy/vs01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs02",
+   "suara": "amy",
+   "teks": "[upbeat] Ayo, kamu pasti bisa.",
+   "session_id": "2RaxMkbRFsWyybjn1kCr",
+   "generation_id": "r1okR4W83nyBZX3CQB12",
+   "file": "amy/vs02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs03",
+   "suara": "amy",
+   "teks": "[warmly] Setiap langkah kecil itu berarti.",
+   "session_id": "silSjOLoUKVRsNcIDdAd",
+   "generation_id": "76HmpbDt0dOyevx0kmFg",
+   "file": "amy/vs03.mp3",
+   "tahap": 10
   }
  ]
 }
