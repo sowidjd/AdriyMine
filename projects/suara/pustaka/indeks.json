@@ -16154,6 +16154,186 @@
    "generation_id": "kW2jPzIFzPPGoPIYGaIZ",
    "file": "amy/vd24.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vd25",
+   "suara": "amy",
+   "teks": "[confidently] Penjelasannya ternyata cukup sederhana.",
+   "session_id": "JCtODiXUU0frSXW5H0rg",
+   "generation_id": "iTqXGx53IaWD5c5QiIz4",
+   "file": "amy/vd25.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd26",
+   "suara": "amy",
+   "teks": "[thoughtful] Semua ini terjadi dalam hitungan detik.",
+   "session_id": "vmeCR7qlGoBsBLhFth9n",
+   "generation_id": "RIWbFPmdk34dK5r0GZKr",
+   "file": "amy/vd26.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd27",
+   "suara": "amy",
+   "teks": "[confidently] Tubuh menyimpan energi untuk keadaan darurat.",
+   "session_id": "7SppuFo4WLyoet03ERPk",
+   "generation_id": "mkZPbvySSiykLNvkARn7",
+   "file": "amy/vd27.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd28",
+   "suara": "amy",
+   "teks": "[thoughtful] Otak juga butuh istirahat.",
+   "session_id": "Rwpo7IiIc7j0CJqFM8pN",
+   "generation_id": "EFU6dXtaGrqkdUT7D4Mw",
+   "file": "amy/vd28.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd29",
+   "suara": "amy",
+   "teks": "[confidently] Ini sebabnya kita merasa begitu.",
+   "session_id": "h9b5Z16NKgSCi6yP4uMY",
+   "generation_id": "O4jOs1wxibsVPHG5JdOQ",
+   "file": "amy/vd29.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd30",
+   "suara": "amy",
+   "teks": "[thoughtful] Kadang, tubuh memberi tanda yang salah.",
+   "session_id": "tsc2U9QItQUP5ioNt0Uq",
+   "generation_id": "ijR96uvqQ0Z8jUxM5vAY",
+   "file": "amy/vd30.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd31",
+   "suara": "amy",
+   "teks": "[confidently] Setiap orang bisa berbeda.",
+   "session_id": "4mwphXSN5JCQPcEUvEAt",
+   "generation_id": "ICpeeteofyF5Yzkp88FQ",
+   "file": "amy/vd31.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd32",
+   "suara": "amy",
+   "teks": "[thoughtful] Umur juga ikut berpengaruh.",
+   "session_id": "S3kiZE04SbTF9f1qDtEl",
+   "generation_id": "VJPeCnz1KQY7x1tLCs0Y",
+   "file": "amy/vd32.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd33",
+   "suara": "amy",
+   "teks": "[confidently] Cuaca pun bisa memengaruhi ini.",
+   "session_id": "poUR7m6PEmBqbg3OPHIi",
+   "generation_id": "MAFmlgiB9TVQMH04lavH",
+   "file": "amy/vd33.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd34",
+   "suara": "amy",
+   "teks": "[thoughtful] Makanan yang kita makan juga berperan.",
+   "session_id": "xufcsDEkIWXV359R4x2g",
+   "generation_id": "5oyGl9pUcllg5378MdZF",
+   "file": "amy/vd34.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd35",
+   "suara": "amy",
+   "teks": "[confidently] Tidur yang cukup sangat membantu.",
+   "session_id": "osqkPYZEB1d9M77T4Quh",
+   "generation_id": "D8wnT9T2Y6cJ0bPJaSNC",
+   "file": "amy/vd35.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd36",
+   "suara": "amy",
+   "teks": "[thoughtful] Stres bisa membuat semuanya lebih parah.",
+   "session_id": "oogKXf1I3DSU4fwHNZus",
+   "generation_id": "NnmLInqLrSsITP28b7oU",
+   "file": "amy/vd36.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd37",
+   "suara": "amy",
+   "teks": "[confidently] Air punya peran yang sangat penting.",
+   "session_id": "0oJrBQ4pgT9J4r6F2w2i",
+   "generation_id": "7xj39dUbDDEUFgenJMrC",
+   "file": "amy/vd37.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd38",
+   "suara": "amy",
+   "teks": "[thoughtful] Gerak tubuh membantu prosesnya lancar.",
+   "session_id": "Pillt06FZ5JTC0Gv9DnF",
+   "generation_id": "MnYlPdXhAs8fx8YAClHe",
+   "file": "amy/vd38.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd39",
+   "suara": "amy",
+   "teks": "[confidently] Ini mekanisme bertahan hidup.",
+   "session_id": "899UYm7E59gSIRxL5Oxh",
+   "generation_id": "1mIQ3x9u1EFdS1sXphfO",
+   "file": "amy/vd39.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd40",
+   "suara": "amy",
+   "teks": "[thoughtful] Kita sering meremehkan hal ini.",
+   "session_id": "cqTwiBFTkprtEZo45LSI",
+   "generation_id": "u3EqXVeIyXGYMtds37HD",
+   "file": "amy/vd40.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve01",
+   "suara": "amy",
+   "teks": "[amazed] Jumlahnya lebih banyak dari bintang yang bisa kamu lihat.",
+   "session_id": "G7gP1MqA2AXcKxwPLDCl",
+   "generation_id": "fizELFwz7miks04vrOEn",
+   "file": "amy/ve01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve02",
+   "suara": "amy",
+   "teks": "[thoughtful] Kira-kira sebesar butiran pasir.",
+   "session_id": "J3BGn58uGPgJwOiX01XI",
+   "generation_id": "SbdwflmZj1ACl3kN0k0G",
+   "file": "amy/ve02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve03",
+   "suara": "amy",
+   "teks": "[amazed] Lebih kecil dari ujung jarum.",
+   "session_id": "QUh092ItS8881sv4mcIR",
+   "generation_id": "AFP1WBn5siEXUmn9rdwB",
+   "file": "amy/ve03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve04",
+   "suara": "amy",
+   "teks": "[curious] Bayangkan sebesar lapangan bola.",
+   "session_id": "mEBXiHrIEXT1b5HcbUvx",
+   "generation_id": "7C52Tigkf4ctAcpqU93t",
+   "file": "amy/ve04.mp3",
+   "tahap": 10
   }
  ]
 }
