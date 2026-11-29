@@ -237,8 +237,9 @@ Flow: Hasan dan 99 kalimat pertama Amy di `F8praD25GHM8k5DMcT7m`; sisa Amy di fl
 
 Daftar: `tahap10.tsv` (479 kalimat: hook, transisi, reaksi, penjelasan, skala, mitos, tips, kesimpulan, komentar, ajakan, penutup, Adriy, emosi, situasi, sambungan, alam, teknologi, semangat, menunjuk visual, angka, kesehatan, cerita, retoris).
 
-- 28–29 Nov 2026: **413 kalimat Hasan** selesai (flow `EncQT9vDhgRS1MBDIyp9`). Dua kali berhenti karena *daily_generation_limit_reached* (batas jumlah rekaman per hari, bukan kredit; sekitar 360 rekaman per sesi).
-- Sisa: 66 Hasan + 479 Amy (±29.000 kredit). Lanjutkan dengan `python3 sesi_dari_transkrip.py <transkrip> tahap10.tsv` (baris yang belum dibuat); Amy memakai flow baru.
+- 28–29 Nov 2026: **479 kalimat Hasan selesai semua** (flow `EncQT9vDhgRS1MBDIyp9`). Dua kali berhenti karena *daily_generation_limit_reached* (batas jumlah rekaman per hari, bukan kredit; sekitar 360 rekaman per sesi).
+- 29 Nov 2026: Amy mulai direkam (flow `16apqligPP0SvkTHmtkW`). Jumlah terbaru: lihat `indeks.json` (`tahap: 10`, `suara: amy`).
+- Lanjutkan dengan `python3 sesi_dari_transkrip.py <transkrip> tahap10.tsv` (baris yang belum dibuat).
 
 ## Alur narasi cepat untuk video baru
 
