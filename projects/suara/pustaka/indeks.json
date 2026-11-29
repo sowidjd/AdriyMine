@@ -14489,6 +14489,186 @@
    "generation_id": "49iOqzqMmcrGNuEimt4a",
    "file": "hasan/vt08.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vt09",
+   "suara": "hasan",
+   "teks": "[confidently] Ini kalau diperbesar.",
+   "session_id": "lBX9Mj98BzL8jihGmOPN",
+   "generation_id": "5ummQ4MpDELn6Tc2iErt",
+   "file": "hasan/vt09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt10",
+   "suara": "hasan",
+   "teks": "[curious] Bandingkan keduanya.",
+   "session_id": "FWXzvo7LKBsdzVKLlSUw",
+   "generation_id": "hwcXbXCETtNjFzXKdr4A",
+   "file": "hasan/vt10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt11",
+   "suara": "hasan",
+   "teks": "[confidently] Garis ini menunjukkan perubahannya.",
+   "session_id": "QCGuYCJ8jPcQw36nd3ti",
+   "generation_id": "4UKrqqQzsufp7cPphMmu",
+   "file": "hasan/vt11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt12",
+   "suara": "hasan",
+   "teks": "[curious] Angkanya terus naik.",
+   "session_id": "2dTE9sDa9CiuCRk1rp6T",
+   "generation_id": "pxUYBLx88L5wW1GvKFCC",
+   "file": "hasan/vt12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt13",
+   "suara": "hasan",
+   "teks": "[confidently] Angkanya turun drastis.",
+   "session_id": "lszocus3JaUiGbxsKdAd",
+   "generation_id": "mH5ujZeGFkA3PlfXULvj",
+   "file": "hasan/vt13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt14",
+   "suara": "hasan",
+   "teks": "[curious] Lihat bagaimana ini bergerak.",
+   "session_id": "Ny7dfvw69fvtKukngolJ",
+   "generation_id": "ODGKuNkmHldGL4KwriWj",
+   "file": "hasan/vt14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt15",
+   "suara": "hasan",
+   "teks": "[confidently] Perhatikan urutannya.",
+   "session_id": "3TPE8t6HvOTFYWCa81nB",
+   "generation_id": "WsMUA6oYdbyYeYOzjDc4",
+   "file": "hasan/vt15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu01",
+   "suara": "hasan",
+   "teks": "[confidently] Satu.",
+   "session_id": "miorcIwCbEBDhVreWNm6",
+   "generation_id": "IRKrKYJamoQWLnlWbIbW",
+   "file": "hasan/vu01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu02",
+   "suara": "hasan",
+   "teks": "[confidently] Dua.",
+   "session_id": "TYGyj1EtKCQ9iacdwRI8",
+   "generation_id": "QSt0vpTEhtd4HqXE1Zt0",
+   "file": "hasan/vu02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu03",
+   "suara": "hasan",
+   "teks": "[confidently] Tiga.",
+   "session_id": "h9EJP5AjjIfPyrqZ22pd",
+   "generation_id": "gsREIjyYDG6KstMiU3pu",
+   "file": "hasan/vu03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu04",
+   "suara": "hasan",
+   "teks": "[confidently] Empat.",
+   "session_id": "QKGLvb6CZu0O8exBOCUd",
+   "generation_id": "JoYVZn0QR5GbkHDCATHj",
+   "file": "hasan/vu04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu05",
+   "suara": "hasan",
+   "teks": "[confidently] Lima.",
+   "session_id": "FWSGfBM69QyWqQXttIeR",
+   "generation_id": "aNv5QAexANxYzzOGp2in",
+   "file": "hasan/vu05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu06",
+   "suara": "hasan",
+   "teks": "[confidently] Nomor satu.",
+   "session_id": "fzQuZ5vPhfzRxjeCnWcr",
+   "generation_id": "BK63Es92Eoza4MOlnLQ9",
+   "file": "hasan/vu06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu07",
+   "suara": "hasan",
+   "teks": "[confidently] Nomor dua.",
+   "session_id": "MqebaceWfYyK82ipFSM1",
+   "generation_id": "KtrxcsEKjSRaVOCMGaZX",
+   "file": "hasan/vu07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu08",
+   "suara": "hasan",
+   "teks": "[confidently] Nomor tiga.",
+   "session_id": "vaZ58kzKa0rlLEO9esRB",
+   "generation_id": "sFFeuTkW15tn5kgytyR2",
+   "file": "hasan/vu08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu09",
+   "suara": "hasan",
+   "teks": "[confidently] Nomor empat.",
+   "session_id": "eFUEudH8MJ0G0suDooqd",
+   "generation_id": "2refACq4Mn8ybkWMYCEY",
+   "file": "hasan/vu09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu10",
+   "suara": "hasan",
+   "teks": "[confidently] Nomor lima.",
+   "session_id": "lUhpW2rsqk6fZHZL94QM",
+   "generation_id": "NhMoWy5GeZfdtzgxnSsb",
+   "file": "hasan/vu10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu11",
+   "suara": "hasan",
+   "teks": "[amazed] Dan nomor satu yang paling mengejutkan.",
+   "session_id": "FEG6oB35uvqKpkPL30np",
+   "generation_id": "2n3LAMLhKYFdid32OYLW",
+   "file": "hasan/vu11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu12",
+   "suara": "hasan",
+   "teks": "[curious] Ada tiga alasan utama.",
+   "session_id": "echr14JeBEH90BIy076t",
+   "generation_id": "8pQSO1pcyykfdTeSQMjy",
+   "file": "hasan/vu12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vu13",
+   "suara": "hasan",
+   "teks": "[curious] Ada lima fakta menarik.",
+   "session_id": "BlNRcIYNvUNryr2tWLAz",
+   "generation_id": "4tUhdj1Qyvcm0CXbLZoL",
+   "file": "hasan/vu13.mp3",
+   "tahap": 10
   }
  ]
 }
