@@ -18998,6 +18998,186 @@
    "generation_id": "qker964ooIQNA7iRmbhh",
    "file": "amy/vw01.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vw02",
+   "suara": "amy",
+   "teks": "[confidently] Video ini untuk edukasi, bukan pengganti saran dokter.",
+   "session_id": "m0r9tOcSFDZyFRwV5Q5c",
+   "generation_id": "oAYa7W8v11eRvhXou95A",
+   "file": "amy/vw02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw03",
+   "suara": "amy",
+   "teks": "[friendly] Setiap tubuh berbeda, jadi sesuaikan dengan kondisimu.",
+   "session_id": "Gra5uiu33yDGsiCTDTaT",
+   "generation_id": "XSNimcHsXhaKNbw48RGo",
+   "file": "amy/vw03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw04",
+   "suara": "amy",
+   "teks": "[calmly] Jangan mengobati diri sendiri tanpa tahu penyebabnya.",
+   "session_id": "4UeGdWRnyQjVi5U9Nh3h",
+   "generation_id": "PggZPmLiWaFYMX3yTFLA",
+   "file": "amy/vw04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw05",
+   "suara": "amy",
+   "teks": "[confidently] Pola makan seimbang itu kuncinya.",
+   "session_id": "RWvdaGYv12moY8XiNsaE",
+   "generation_id": "cTLLtjWVbOYv3iv4NJtD",
+   "file": "amy/vw05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw06",
+   "suara": "amy",
+   "teks": "[friendly] Cukup tidur tujuh sampai delapan jam.",
+   "session_id": "Uu4Ik5qZtWnMKWP0Lwgj",
+   "generation_id": "BagmDWMbRPM58sdAZHc6",
+   "file": "amy/vw06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw07",
+   "suara": "amy",
+   "teks": "[calmly] Istirahat sejenak kalau matamu mulai lelah.",
+   "session_id": "cZb9MkasJdhpI6q8cWyb",
+   "generation_id": "K3EGSjSrkYDQp21WbQcC",
+   "file": "amy/vw07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw08",
+   "suara": "amy",
+   "teks": "[confidently] Cuci tangan sebelum makan.",
+   "session_id": "MBxazwTgs1U6rp9Xkhy3",
+   "generation_id": "0Y6GdUfN6r8SMdvvjkjC",
+   "file": "amy/vw08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw09",
+   "suara": "amy",
+   "teks": "[friendly] Jangan lupa sarapan.",
+   "session_id": "AuCS8C6JuaemEHcQy2UL",
+   "generation_id": "f37oiiwhPmm7z5qsasGX",
+   "file": "amy/vw09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw10",
+   "suara": "amy",
+   "teks": "[calmly] Kurangi gula dan makanan berminyak.",
+   "session_id": "jtwB08TPJZGADxC6D1q9",
+   "generation_id": "BBPCwU5yrYBrfyOf85UX",
+   "file": "amy/vw10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw11",
+   "suara": "amy",
+   "teks": "[confidently] Sinar matahari pagi baik untuk tubuh.",
+   "session_id": "CHyIhdwVVqmqG1RdvnVk",
+   "generation_id": "NGi8uzHo4dJxFJ96Vyea",
+   "file": "amy/vw11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw12",
+   "suara": "amy",
+   "teks": "[friendly] Perbanyak makan sayur dan buah.",
+   "session_id": "c5KiCKsVi1oXreG3oZQg",
+   "generation_id": "Rj5jn556JQDxMNDoOFi9",
+   "file": "amy/vw12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw13",
+   "suara": "amy",
+   "teks": "[calmly] Kalau terasa sakit, jangan dipaksakan.",
+   "session_id": "jWZXfX16wVlg3sAzZfMv",
+   "generation_id": "sRTyG6SeydWGHmAoFrTl",
+   "file": "amy/vw13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw14",
+   "suara": "amy",
+   "teks": "[confidently] Olahraga ringan saja sudah cukup.",
+   "session_id": "65BDLriRBik3bCYbcaIN",
+   "generation_id": "agn1yFDSrY6WGvi7I5CP",
+   "file": "amy/vw14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vw15",
+   "suara": "amy",
+   "teks": "[friendly] Jalan kaki sepuluh menit pun ada manfaatnya.",
+   "session_id": "PAcXiXU9h7Us9DIVb7SM",
+   "generation_id": "psLWZ1gdeDnEKgzLUmN4",
+   "file": "amy/vw15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx01",
+   "suara": "amy",
+   "teks": "[thoughtful] Suatu hari, ada seseorang yang penasaran.",
+   "session_id": "vVFd4iO4YpHK2rQrDJII",
+   "generation_id": "u06ItsIKmSpWoRFjvueX",
+   "file": "amy/vx01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx02",
+   "suara": "amy",
+   "teks": "[curious] Dia bertanya, kenapa hal ini terjadi?",
+   "session_id": "zxDp3XJIHmDIkKvYlR2d",
+   "generation_id": "uRT0yP6gfyrXVg75HPJN",
+   "file": "amy/vx02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx03",
+   "suara": "amy",
+   "teks": "[thoughtful] Jawabannya ternyata mengubah segalanya.",
+   "session_id": "pJXbRc2GzKXwX90PZbNA",
+   "generation_id": "HXc5VgjwKkQJTI25gOc5",
+   "file": "amy/vx03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx04",
+   "suara": "amy",
+   "teks": "[curious] Awalnya tidak ada yang percaya.",
+   "session_id": "qblG6ImC7rPM7Vwu8ZPp",
+   "generation_id": "aYuW3ncApBTQkf0Y2wDn",
+   "file": "amy/vx04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx05",
+   "suara": "amy",
+   "teks": "[thoughtful] Tapi lama-lama, bukti mulai bermunculan.",
+   "session_id": "9CRgoaNqa3JM03NH6evj",
+   "generation_id": "7F1saS1YZ80JLra7lUJA",
+   "file": "amy/vx05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx06",
+   "suara": "amy",
+   "teks": "[amazed] Dan akhirnya, misteri itu terpecahkan.",
+   "session_id": "RFJHaIuL1AoU8VAsTSA4",
+   "generation_id": "rBigBkhaMNZlNUQpHhGx",
+   "file": "amy/vx06.mp3",
+   "tahap": 10
   }
  ]
 }
