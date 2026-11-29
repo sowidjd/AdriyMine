@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 15</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 15: 10 templat baru (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'cat-air');
+pakaiTokoh(Q.get('tokoh') || 'lab');
+ADEGAN([
+  { pakai: 'dekat', baris: 'd1', adriy: { d1: 'sapa', 'd1+1.5': 'jelaskan' }, ikon: 'tabung', judul: 'Pustaka *15*' },
+  { pakai: 'eksperimen', baris: 'y1', judul: 'Dicampur, *jadi apa*?', warnaA: '#4FA9D8', warnaB: '#F2C94C', hasil: '#6FBF73', reaksiPada: 'y1+3', label: 'Contoh: biru + kuning = hijau' },
+  { pakai: 'tumbuh', baris: 'y2', judul: 'Dari *biji kecil*…' },
+  { pakai: 'lampu-lalin', baris: 'y3', judul: 'Ingat *warnanya*' },
+  { pakai: 'peta-harta', baris: 'y4', judul: 'Ikuti *petanya*', label: 'Contoh: hartanya ketemu!' },
+  { pakai: 'luncur', baris: 'y5', judul: 'Siap *meluncur*', luncurPada: 'y5+3.2', label: 'Meluncur!' },
+  { pakai: 'ekspektasi', baris: 'y6', judul: 'Masak sendiri', ekspektasi: { objek: 'pizza', teks: 'Pizza ala restoran' }, realita: { ikon: 'api', teks: 'Gosong total' }, realitaPada: 'y6+2.4' },
+  { pakai: 'surat', baris: 'y7', judul: 'Ada *surat*', untuk: 'kamu', teks: 'Contoh isi surat: terima kasih sudah menonton!', dari: 'ADRIY' },
+  { pakai: 'podium', baris: 'y8', judul: 'Juara *favorit*', item: [{ objek: 'es_krim', label: 'es krim' }, { objek: 'pizza' }, { ikon: 'kue', label: 'kue' }] },
+  { pakai: 'jepret', baris: 'y9', judul: 'Cekrek!', benda: 'jerapah', jepretPada: 'y9+1.5', teks: 'Contoh foto' },
+  { pakai: 'stopwatch', baris: 'y10', judul: 'Berapa *cepat*?', detik: 9.58, label: 'Contoh catatan waktu' },
+  { pakai: 'lampu-lalin', baris: 'y11', judul: 'Lampu *kuning*', urutan: [{ warna: 'hijau', teks: 'Jalan' }, { warna: 'kuning', teks: 'Pelan-pelan' }] },
+]);
+</script></body></html>
