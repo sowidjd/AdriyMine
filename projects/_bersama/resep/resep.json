@@ -5789,22 +5789,15 @@
      }
     ],
     [
-     "podium",
+     "jadwal-hari",
      {
-      "item": [
-       {
-        "ikon": "matahari",
-        "label": "…"
-       },
-       {
-        "ikon": "awan",
-        "label": "…"
-       },
-       {
-        "ikon": "bulan",
-        "label": "…"
-       }
-      ]
+      "isi": [
+       "…",
+       "…",
+       "…"
+      ],
+      "sorot": 0,
+      "label": "…"
      }
     ],
     [
@@ -5910,14 +5903,15 @@
      }
     ],
     [
-     "tangga",
+     "level",
      {
-      "langkah": [
-       "Level 1",
-       "Level 2",
-       "Level 3"
+      "level": [
+       "…",
+       "…",
+       "…"
       ],
-      "tujuan": "…"
+      "aktif": 3,
+      "label": "Kamu level berapa?"
      }
     ],
     [
@@ -6407,14 +6401,25 @@
      }
     ],
     [
-     "rumus",
+     "kantong",
      {
-      "rumus": [
-       "uang_kertas",
-       "→",
-       "celengan",
-       "+",
-       "dompet"
+      "total": "…",
+      "kantong": [
+       {
+        "label": "…",
+        "persen": 50,
+        "ikon": "rumah"
+       },
+       {
+        "label": "…",
+        "persen": 30,
+        "ikon": "peti"
+       },
+       {
+        "label": "…",
+        "persen": 20,
+        "ikon": "es-krim"
+       }
       ]
      }
     ],
@@ -6534,10 +6539,13 @@
      }
     ],
     [
-     "kartu-balik",
+     "kamus",
      {
-      "depan": "…",
-      "belakang": "…"
+      "entri": "…",
+      "ejaan": "…",
+      "jenis": "…",
+      "arti": "…",
+      "asal": "…"
      }
     ],
     [
@@ -7492,9 +7500,10 @@
    },
    "adegan": [
     [
-     "kejutan",
+     "pov",
      {
-      "teks": "POV:",
+      "teks": "…",
+      "benda": "mangkuk",
       "sub": "…"
      }
     ],
@@ -7628,19 +7637,13 @@
    },
    "adegan": [
     [
-     "dialog",
+     "wawancara",
      {
-      "lawan": "kucing",
-      "bicara": [
-       {
-        "siapa": "adriy",
-        "teks": "…"
-       },
-       {
-        "siapa": "lawan",
-        "teks": "…"
-       }
-      ]
+      "benda": "kucing",
+      "nama": "…",
+      "peran": "…",
+      "tanya": "…?",
+      "jawab": "…"
      }
     ],
     [
@@ -7791,16 +7794,24 @@
    },
    "adegan": [
     [
-     "banding",
+     "skor",
      {
-      "kiri": {
-       "judul": "TIM …",
-       "ikon": "tanya"
-      },
-      "kanan": {
-       "judul": "TIM …",
-       "ikon": "tanya"
-      }
+      "kiri": "TIM …",
+      "kanan": "TIM …",
+      "ronde": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ]
      }
     ],
     [
@@ -8097,10 +8108,10 @@
    },
    "adegan": [
     [
-     "kalender-sobek",
+     "tantangan",
      {
-      "dari": 1,
-      "jumlah": 7,
+      "hari": 7,
+      "selesai": 7,
       "label": "…"
      }
     ],
@@ -8769,14 +8780,11 @@
      }
     ],
     [
-     "geser-kartu",
+     "benar-salah",
      {
-      "kartu": [
-       {
-        "teks": "…",
-        "benar": true
-       }
-      ]
+      "teks": "…",
+      "benar": true,
+      "sub": "…"
      }
     ],
     [
@@ -9292,22 +9300,14 @@
    "pustaka": {},
    "adegan": [
     [
-     "ngobrol",
+     "kenapa",
      {
-      "teman": {
-       "jenis": "anak",
-       "muka": "bingung"
-      },
-      "bicara": [
-       {
-        "siapa": "teman",
-        "teks": "…?"
-       },
-       {
-        "siapa": "adriy",
-        "teks": "…"
-       }
-      ]
+      "tanya": [
+       "Kenapa …?",
+       "Kenapa …?",
+       "Kenapa …?"
+      ],
+      "jawab": "…"
      }
     ],
     [

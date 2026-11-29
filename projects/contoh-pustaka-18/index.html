@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka 18</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// Contoh pustaka 18: video dari data adegan (projects/_bersama/ADEGAN.md). Isi ADEGAN: python3 projects/_bersama/rancang_adegan.py projects/contoh-pustaka-18
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'flat-cerah');
+pakaiTokoh(Q.get('tokoh') || 'lab');
+ADEGAN([
+  // ADEGAN-MULAI (contoh pustaka 18)
+  {"pakai": "skor", "baris": "h1-h3", "kiri": "TIM PAGI", "kanan": "TIM MALAM", "ronde": [[1, 0], [0, 1], [1, 0]]},
+  {"pakai": "tantangan", "baris": "m1-m3", "hari": 7, "selesai": 5, "label": "5 dari 7 hari berhasil!"},
+  {"pakai": "pov", "baris": "m4-m6", "teks": "kamu jadi nasi di rice cooker", "benda": "mangkuk", "sub": "Hari ke-2 di mode warm…"},
+  {"pakai": "wawancara", "baris": "m7-m9", "benda": "kucing", "nama": "Si Belang", "peran": "Kucing rumah, 3 tahun", "tanya": "Kenapa kamu kedip pelan?", "jawab": "Itu tandanya aku nyaman."},
+  {"pakai": "jadwal-hari", "baris": "d1-d2", "isi": ["Fokus tinggi", "Ngantuk", "Kreatif"], "sorot": 0, "label": "Belajar paling enak pagi"},
+  {"pakai": "level", "baris": "d3-d4", "level": ["Cek HP pagi", "Scroll di kasur", "Lupa waktu"], "aktif": 3, "label": "Kamu level berapa?"},
+  {"pakai": "benar-salah", "baris": "p1-p3", "teks": "Kebiasaan terbentuk dalam 21 hari.", "benar": false, "sub": "Rata-ratanya 66 hari."},
+  {"pakai": "kantong", "baris": "p4-p5", "total": "Gaji Rp3 juta", "kantong": [{"label": "Kebutuhan", "persen": 50, "ikon": "rumah"}, {"label": "Tabungan", "persen": 30, "ikon": "peti"}, {"label": "Jajan", "persen": 20, "ikon": "es-krim"}]},
+  {"pakai": "nama-akun", "baris": "a1-a1b"},
+  {"pakai": "kamus", "baris": "p6-p8", "entri": "galau", "ejaan": "ga·lau", "jenis": "adj.", "arti": "sibuk beramai-ramai; kacau tidak keruan (pikiran)", "asal": "contoh saja, cek KBBI dulu", "contoh": "Hatiku galau tiap hujan."},
+  {"pakai": "kenapa", "baris": "p9-p11", "tanya": ["Kenapa langit biru?", "Kenapa cahayanya tersebar?", "Kenapa yang biru paling banyak?"], "jawab": "Karena cahaya biru paling mudah dihamburkan udara."},
+  {"pakai": "skor", "baris": "s1-s3", "kiri": "KOPI", "kanan": "TIDUR SIANG", "ronde": [[0, 1], [1, 0], [0, 1], [1, 1]]},
+  {"pakai": "tantangan", "baris": "s4-s6", "hari": 14, "selesai": 10, "judul": "MINUM AIR"},
+  {"pakai": "benar-salah", "baris": "s7-s8", "teks": "Kesemutan terjadi karena saraf tertekan.", "benar": true},
+  {"pakai": "jadwal-hari", "baris": "r1-r2", "isi": ["Olahraga", "Tidur siang 26 menit", "Tidur cukup"], "sorot": 1},
+  {"pakai": "pilihan", "baris": "c1-c4", "judul": "Kamu tim yang mana?", "pilihan": ["Tim pagi", "Tim malam", "Tim bebas"], "ajakan": "*Tulis di komentar!*"},
+  // ADEGAN-SELESAI
+]);
+</script></body></html>

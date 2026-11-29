@@ -9,7 +9,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `ikon.js` | 108 ikon (+ `peti` harta) yang ikut gaya aktif |
 | `latar.js` | 38 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi, warung, stasiun, museum, bioskop, kebun, lapangan, kantin, minimarket, halte, angkot, kos, gang, sungai, air-terjun, gurun, kutub, gua, atap |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |
-| `adegan.js` | 106 templat adegan (termasuk **adegan khas semua 50 gaya** `pakai: 'khas'`, eksperimen, tumbuh, lampu lalu lintas, peta harta, roket meluncur, ekspektasi vs realita, surat, podium, foto polaroid, stopwatch, baterai, jam berputar, kalender sobek, celengan, gelas air, dadu/koin, senter, jejak langkah, detak jantung, layar memuat, balas komentar, kartu profil, geser kartu, rumus bergambar, alur keputusan, kotak misteri, struk, barisan tinggi, peringatan, resep, ADRIY close-up berbicara, 24 diagram sains, pencarian, berita, tebak gambar, bagaimana-jika, rekor, zoom skala, polling, termometer, tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
+| `adegan.js` | 116 templat adegan (termasuk **adegan khas semua 50 gaya** `pakai: 'khas'`, eksperimen, tumbuh, lampu lalu lintas, peta harta, roket meluncur, ekspektasi vs realita, surat, podium, foto polaroid, stopwatch, baterai, jam berputar, kalender sobek, celengan, gelas air, dadu/koin, senter, jejak langkah, detak jantung, layar memuat, balas komentar, kartu profil, geser kartu, rumus bergambar, alur keputusan, kotak misteri, struk, barisan tinggi, peringatan, resep, ADRIY close-up berbicara, 24 diagram sains, pencarian, berita, tebak gambar, bagaimana-jika, rekor, zoom skala, polling, termometer, tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -288,6 +288,23 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `podium` | juara 1-2-3 naik podium + tepuk tangan | `item: [juara1, juara2, juara3]` (`{objek/ikon, label}`), `label` |
 | `jepret` | bidikan kamera, kilat, foto polaroid jadi | `benda`, `jepretPada`, `teks` |
 | `stopwatch` | stopwatch menghitung sampai waktu tertentu | `detik` (mis. 9.58), `lama`, `label` |
+
+**Templat baru (pustaka 18)**, contoh di `projects/contoh-pustaka-18/`, dipakai juga oleh resep debat, tantangan-7-hari, pov-benda, wawancara, tiga-waktu, tiga-level, benar-salah-kilat, tiga-kantong, tiga-kata, pertanyaan-anak:
+
+| Templat | Isi | Kolom |
+|---|---|---|
+| `skor` | papan skor debat, skor naik per ronde, piala & stempel MENANG/SERI | `kiri`, `kanan` (nama tim), `ronde: [[1,0],[0,1],…]`, `namaRonde` |
+| `tantangan` | kalender tantangan N hari dicentang satu per satu + bar progres | `hari` (7), `selesai`, `judul`, `label` |
+| `pov` | teks "POV:" ala video pendek + bingkai kamera merekam (REC) | `teks`, `benda`, `sub` |
+| `wawancara` | studio wawancara: tamu (hewan/benda), mikrofon, lower third + LIVE, tanya-jawab | `benda`, `nama`, `peran`, `tanya`, `jawab`, `jawabPada` |
+| `jadwal-hari` | kartu pagi / siang / malam, satu disorot TERBAIK | `isi: [pagi, siang, malam]`, `sorot` (0–2), `sorotPada`, `cap`, `label` |
+| `level` | jalur level ala game, bintang, gembok terbuka, penanda naik | `level: [...]`, `aktif`, `label` |
+| `benar-salah` | pernyataan + tombol BENAR/SALAH + hitung mundur 3 detik, lalu jawaban | `teks`, `benar` (true/false), `jawabPada`, `sub` |
+| `kantong` | uang dibagi ke toples, isi & koin naik sesuai persen | `kantong: [{label, persen, ikon}]`, `total` |
+| `kamus` | halaman kamus: kata distabilo, ejaan, arti diketik, asal, contoh | `entri`, `ejaan`, `jenis`, `arti`, `asal`, `contoh` |
+| `kenapa` | anak terus bertanya "kenapa?" (gelembung menumpuk), lalu jawaban | `tanya: [...]`, `jawab`, `jawabPada`, `anak: {jenis, muka}` |
+
+Catatan: kolom `kata` di adegan mana pun dipakai fitur sorot kata, jadi templat kamus memakai `entri`.
 
 **Tokoh pendamping** (aturan §15: boleh ada, tidak memakai baju bertulisan ADRIY). Digambar dengan gaya aktif.
 - Fungsi: `orangLain(x, y, tinggi, { jenis, muka, lengan, hadap, tanda })`.
