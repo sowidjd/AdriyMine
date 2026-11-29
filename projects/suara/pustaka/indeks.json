@@ -14840,6 +14840,195 @@
    "generation_id": "BxBTEudRKrjbjTv3NUOJ",
    "file": "hasan/vx03.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vw02",
+   "suara": "hasan",
+   "teks": "[confidently] Video ini untuk edukasi, bukan pengganti saran dokter.",
+   "session_id": "2asLDW5PkKeLlaWy58Hh",
+   "generation_id": "jRm9gGT16zrACjm1GXLK",
+   "file": "hasan/vw02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx04",
+   "suara": "hasan",
+   "teks": "[curious] Awalnya tidak ada yang percaya.",
+   "session_id": "liltqVTgNs7tc0RVWO2C",
+   "generation_id": "JXCVYkuudczilYa52e5Z",
+   "file": "hasan/vx04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx05",
+   "suara": "hasan",
+   "teks": "[thoughtful] Tapi lama-lama, bukti mulai bermunculan.",
+   "session_id": "xwPDxaFl1jvXOVThKRfm",
+   "generation_id": "9iuEtOkFpwuCuwoJ8rN6",
+   "file": "hasan/vx05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx06",
+   "suara": "hasan",
+   "teks": "[amazed] Dan akhirnya, misteri itu terpecahkan.",
+   "session_id": "TwIV909nwXKsDLacIPCq",
+   "generation_id": "k5UYsvDPBMALPgk1VmJp",
+   "file": "hasan/vx06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx07",
+   "suara": "hasan",
+   "teks": "[thoughtful] Sejak saat itu, semuanya berbeda.",
+   "session_id": "tLFSo0aFM4MBgP3a7wbw",
+   "generation_id": "P4HNPUyXrbVwPbHPd4xS",
+   "file": "hasan/vx07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx08",
+   "suara": "hasan",
+   "teks": "[curious] Bayangkan kamu ada di sana saat itu.",
+   "session_id": "lYtwBjmzs6le8iVuzPRq",
+   "generation_id": "3NnznyzGl7y71nCA55FZ",
+   "file": "hasan/vx08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx09",
+   "suara": "hasan",
+   "teks": "[thoughtful] Cerita ini dimulai dari hal yang sangat sederhana.",
+   "session_id": "oxMvaAGr4sVq3WwucFeG",
+   "generation_id": "HbF7TeBy96PFTaLAOAi5",
+   "file": "hasan/vx09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx10",
+   "suara": "hasan",
+   "teks": "[amazed] Tidak ada yang menyangka akhirnya akan begini.",
+   "session_id": "vNjJCzRYD2k37uv3VXSi",
+   "generation_id": "c59JxyzTsjIyQeQRTcq9",
+   "file": "hasan/vx10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx11",
+   "suara": "hasan",
+   "teks": "[thoughtful] Dulu, keadaannya sangat berbeda.",
+   "session_id": "uKwYHjlj4pxwGWQUHEcE",
+   "generation_id": "tRtdighGGG9gj5876hO7",
+   "file": "hasan/vx11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx12",
+   "suara": "hasan",
+   "teks": "[curious] Apa yang akan kamu lakukan di posisinya?",
+   "session_id": "Tkr5WUWvzpIVRm5M7H69",
+   "generation_id": "dsS8LRBv6kFHco1X3QYP",
+   "file": "hasan/vx12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx13",
+   "suara": "hasan",
+   "teks": "[thoughtful] Kisah ini masih diceritakan sampai sekarang.",
+   "session_id": "Pf9GO8riCr6P93MDYgp9",
+   "generation_id": "CcxNr0p1xxX269fHu3dN",
+   "file": "hasan/vx13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx14",
+   "suara": "hasan",
+   "teks": "[amazed] Dan itulah awal dari semuanya.",
+   "session_id": "b9UAMM3USkgA48kkQKBx",
+   "generation_id": "dsG1yBg8ExpRslVR33P6",
+   "file": "hasan/vx14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx15",
+   "suara": "hasan",
+   "teks": "[thoughtful] Dari kejadian kecil, lahirlah pengetahuan besar.",
+   "session_id": "i8iV7XQUah9cVkbX1Wk9",
+   "generation_id": "t8gIaMnNMD47IF08DYz9",
+   "file": "hasan/vx15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy01",
+   "suara": "hasan",
+   "teks": "[curious] Masuk akal, kan?",
+   "session_id": "fWgc3wMRGvLR9VEvww9v",
+   "generation_id": "hDCc1ylEEUqkdWzbYBq6",
+   "file": "hasan/vy01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy02",
+   "suara": "hasan",
+   "teks": "[curious] Aneh, ya?",
+   "session_id": "ET8erzdFAH2J279VhaxS",
+   "generation_id": "M5fa3vJJsigdNkJs8Ork",
+   "file": "hasan/vy02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy03",
+   "suara": "hasan",
+   "teks": "[curious] Siapa sangka?",
+   "session_id": "oFpL1l2BYFkyLvT9rAOh",
+   "generation_id": "Js4WKVybS2kr74TjSc2Y",
+   "file": "hasan/vy03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy04",
+   "suara": "hasan",
+   "teks": "[curious] Benar, kan?",
+   "session_id": "fyAN7lO53Z6TVFTCc11E",
+   "generation_id": "kqFo0bF0IT2QPDI4JdWg",
+   "file": "hasan/vy04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy05",
+   "suara": "hasan",
+   "teks": "[curious] Lalu, salah siapa?",
+   "session_id": "b2GSBS3yFKrXxrtXYhwz",
+   "generation_id": "7e75TeQOLavFYKOSR4kk",
+   "file": "hasan/vy05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy06",
+   "suara": "hasan",
+   "teks": "[curious] Apa yang salah?",
+   "session_id": "l9mVUmuxBE0ftpnrTXPq",
+   "generation_id": "RQX2UBZKGRxiJJPzGv6B",
+   "file": "hasan/vy06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy07",
+   "suara": "hasan",
+   "teks": "[curious] Siapa yang mau begitu?",
+   "session_id": "COlKN28Mi99JMxdWKigy",
+   "generation_id": "Zpp07YCaZJQplDcxTJKZ",
+   "file": "hasan/vy07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy08",
+   "suara": "hasan",
+   "teks": "[curious] Kenapa nggak dari dulu?",
+   "session_id": "Fj5HywtSZ1CX5YW5XnVu",
+   "generation_id": "4MMmo4VGqllXIDvNOkap",
+   "file": "hasan/vy08.mp3",
+   "tahap": 10
   }
  ]
 }
