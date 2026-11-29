@@ -18638,6 +18638,186 @@
    "generation_id": "76HmpbDt0dOyevx0kmFg",
    "file": "amy/vs03.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vs04",
+   "suara": "amy",
+   "teks": "[upbeat] Jangan menyerah, ya.",
+   "session_id": "WE5BFTwf70x3cnTX5RpK",
+   "generation_id": "0WzAEi9XU3CBOpBuLJlq",
+   "file": "amy/vs04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs05",
+   "suara": "amy",
+   "teks": "[warmly] Rasa penasaranmu itu bagus.",
+   "session_id": "xsMbpfKkH583JFnJa0Mt",
+   "generation_id": "rpD8K0T4EQvVfDzihXyf",
+   "file": "amy/vs05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs06",
+   "suara": "amy",
+   "teks": "[upbeat] Terus belajar, terus tumbuh.",
+   "session_id": "jr9y0isFXFsT25CM62Td",
+   "generation_id": "YOaBM7XiHM7seetFsleS",
+   "file": "amy/vs06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs07",
+   "suara": "amy",
+   "teks": "[warmly] Nggak ada kata terlambat untuk mulai.",
+   "session_id": "J8DbOahxGQa6MuJa9qJ4",
+   "generation_id": "tzCwHHXuKZO8aFk2xOcc",
+   "file": "amy/vs07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs08",
+   "suara": "amy",
+   "teks": "[upbeat] Hari ini kesempatan baru.",
+   "session_id": "jbyXoTIBI0sfVVJoDoOA",
+   "generation_id": "fqMjfh1uwHfJZ1FIAE0L",
+   "file": "amy/vs08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs09",
+   "suara": "amy",
+   "teks": "[warmly] Bangga sama kamu.",
+   "session_id": "IvTTEZikOSiyJyLfS2HF",
+   "generation_id": "wmb4IjfJoYpX2iEZQhaW",
+   "file": "amy/vs09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs10",
+   "suara": "amy",
+   "teks": "[upbeat] Yuk, mulai dari sekarang.",
+   "session_id": "4VjmmRMP1CELuj79FvJo",
+   "generation_id": "VegvH78tIfJwqFi6SD5j",
+   "file": "amy/vs10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs11",
+   "suara": "amy",
+   "teks": "[warmly] Kamu lebih kuat dari yang kamu kira.",
+   "session_id": "mGRDahE5n8M7teATS7Ls",
+   "generation_id": "nFZRcYacCP1jv7XaLlPR",
+   "file": "amy/vs11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vs12",
+   "suara": "amy",
+   "teks": "[upbeat] Semangat belajarnya, ya.",
+   "session_id": "Cdc5kAB6CBkSzdEgWIMn",
+   "generation_id": "PfU3hlibIQV4zrTjmzia",
+   "file": "amy/vs12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt01",
+   "suara": "amy",
+   "teks": "[confidently] Lihat gambar ini.",
+   "session_id": "t6jMwZ9LMEfNBB6TaEi6",
+   "generation_id": "vY02Gk4dJTHGPSSkhBKY",
+   "file": "amy/vt01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt02",
+   "suara": "amy",
+   "teks": "[curious] Perhatikan bagian ini.",
+   "session_id": "mstuFUvzBufRKsMfmB1B",
+   "generation_id": "Pz6unJvCH48qynxGQrFT",
+   "file": "amy/vt02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt03",
+   "suara": "amy",
+   "teks": "[confidently] Yang warnanya merah ini.",
+   "session_id": "1QZrPEY4rHrRsixU4PIl",
+   "generation_id": "XWzoa16kVvCnMTGwtBm0",
+   "file": "amy/vt03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt04",
+   "suara": "amy",
+   "teks": "[curious] Lihat yang di sebelah kiri.",
+   "session_id": "mA3rdtEGkyMOTXH31Mnq",
+   "generation_id": "FAynFgnFqzW9qz4YHr22",
+   "file": "amy/vt04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt05",
+   "suara": "amy",
+   "teks": "[confidently] Sekarang lihat yang di sebelah kanan.",
+   "session_id": "qbJ3itAcVbDabBeao3kW",
+   "generation_id": "AwbW94i61De6AkzT5549",
+   "file": "amy/vt05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt06",
+   "suara": "amy",
+   "teks": "[curious] Coba lihat lebih dekat.",
+   "session_id": "GCHIb9zBS9HZAufhWR3u",
+   "generation_id": "AeF5HKEjuJhxQk4Q0ksr",
+   "file": "amy/vt06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt07",
+   "suara": "amy",
+   "teks": "[confidently] Ini bentuk aslinya.",
+   "session_id": "upqJAJWuqGVkEhjVoGwc",
+   "generation_id": "kBRkdEQ4YeRTLVfE1qED",
+   "file": "amy/vt07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt08",
+   "suara": "amy",
+   "teks": "[curious] Ini kalau dilihat dari dalam.",
+   "session_id": "lltbMqsq7dLzkHcR0JQr",
+   "generation_id": "em4lbndBOgZHTXY7rOz6",
+   "file": "amy/vt08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt09",
+   "suara": "amy",
+   "teks": "[confidently] Ini kalau diperbesar.",
+   "session_id": "eFXLdoQH4iC8jWfEYCgD",
+   "generation_id": "O10LgDdrgrb79QpkPADj",
+   "file": "amy/vt09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt10",
+   "suara": "amy",
+   "teks": "[curious] Bandingkan keduanya.",
+   "session_id": "qjL0LkyaoB09KSeDB9la",
+   "generation_id": "DKEEpvUEp3ksZM9IAEMQ",
+   "file": "amy/vt10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vt11",
+   "suara": "amy",
+   "teks": "[confidently] Garis ini menunjukkan perubahannya.",
+   "session_id": "Ad4Tv8e3A6K8SqIIF1GN",
+   "generation_id": "6vEdtB3Mm7nqcSltiBTl",
+   "file": "amy/vt11.mp3",
+   "tahap": 10
   }
  ]
 }
