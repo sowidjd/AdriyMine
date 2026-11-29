@@ -17153,6 +17153,195 @@
    "generation_id": "b66OAikV3ZrWJDIfQKGq",
    "file": "amy/vh17.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vh18",
+   "suara": "amy",
+   "teks": "[confidently] Sekarang kamu punya jawabannya.",
+   "session_id": "TiDgovrCeGyPO6d8Mwoz",
+   "generation_id": "d9hJyl6QfkxmObVob6N6",
+   "file": "amy/vh18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh19",
+   "suara": "amy",
+   "teks": "[warmly] Jangan lupa, kamu juga bagian dari keajaiban ini.",
+   "session_id": "q0xAaqEVpDRDB3f84GHM",
+   "generation_id": "xCpOjQLtqtBdD3VFGBFs",
+   "file": "amy/vh19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh20",
+   "suara": "amy",
+   "teks": "[thoughtful] Mungkin ini saatnya kita lebih menghargainya.",
+   "session_id": "XZiaeNKJ1qim1QQ5bL4d",
+   "generation_id": "2kDrPchiNQW6e9LfuAeX",
+   "file": "amy/vh20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh21",
+   "suara": "amy",
+   "teks": "[confidently] Jadi, bukan cuma kebetulan.",
+   "session_id": "B95piUp8vDGB7nOshgQI",
+   "generation_id": "fglde7Lf74FwbvAV8zx4",
+   "file": "amy/vh21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh22",
+   "suara": "amy",
+   "teks": "[warmly] Semoga bermanfaat buat kamu dan keluarga.",
+   "session_id": "pBilOg8Yy47v2zHSpwXx",
+   "generation_id": "oS1StI5wL7HZcvvV9ulz",
+   "file": "amy/vh22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh23",
+   "suara": "amy",
+   "teks": "[thoughtful] Pelajaran hari ini cukup sampai di sini.",
+   "session_id": "YJB7l12OmPOx7XX6nart",
+   "generation_id": "TUXW3GeBWL5ddty52Z2z",
+   "file": "amy/vh23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vh24",
+   "suara": "amy",
+   "teks": "[confidently] Sekarang, kamu nggak akan lupa lagi.",
+   "session_id": "ADA8Ba9Kqwdsad8HpTEU",
+   "generation_id": "ANRLZYRgRaIi2BuSNU2P",
+   "file": "amy/vh24.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi01",
+   "suara": "amy",
+   "teks": "[curious] Kamu pernah ngalamin ini? Cerita di komentar.",
+   "session_id": "nU5XJF1P8mrBFRi8sUiH",
+   "generation_id": "KbiBJ32a8lMRdNJihriT",
+   "file": "amy/vi01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi02",
+   "suara": "amy",
+   "teks": "[playful] Siapa yang baru tahu? Angkat tangan.",
+   "session_id": "xpTQiGLWRUe3WgdTrAPw",
+   "generation_id": "W6zZvPk5WoeCv143O2n9",
+   "file": "amy/vi02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi03",
+   "suara": "amy",
+   "teks": "[curious] Menurutmu, mana yang paling aneh?",
+   "session_id": "ruk9MpSAWsw23s8382Vw",
+   "generation_id": "R0ajtFGqbrnW6B9PABHs",
+   "file": "amy/vi03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi04",
+   "suara": "amy",
+   "teks": "[playful] Tulis satu kata di komentar.",
+   "session_id": "u0wuREIY5yTddK9i4Ufv",
+   "generation_id": "m5YXHnPcoUyY9YVzA20F",
+   "file": "amy/vi04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi05",
+   "suara": "amy",
+   "teks": "[curious] Kamu lebih suka yang mana?",
+   "session_id": "pvx2LfuDEq9bVDvEueBv",
+   "generation_id": "tCxGlZj35SagxbRb8R1F",
+   "file": "amy/vi05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi06",
+   "suara": "amy",
+   "teks": "[playful] Ketik satu kalau kamu setuju.",
+   "session_id": "gyNlLKmLSzXEvPnORj0n",
+   "generation_id": "noWGiuKyJ9dXURGTlHjB",
+   "file": "amy/vi06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi07",
+   "suara": "amy",
+   "teks": "[curious] Ada yang punya cerita lucu soal ini?",
+   "session_id": "wGQtz7GCORtqGuW0TUW2",
+   "generation_id": "LcKaA4tXzGcnxwGXIaOc",
+   "file": "amy/vi07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi08",
+   "suara": "amy",
+   "teks": "[playful] Tag teman yang begini banget.",
+   "session_id": "X9t4dmLMSsEelxJr95dv",
+   "generation_id": "o9Iy1WVvbVoqx177LnFD",
+   "file": "amy/vi08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi09",
+   "suara": "amy",
+   "teks": "[curious] Kamu mau tahu lebih banyak soal apa?",
+   "session_id": "SP9Y6f3oFoix3FAM2E5E",
+   "generation_id": "XBHoSnHCguJGHLVqtdsr",
+   "file": "amy/vi09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi10",
+   "suara": "amy",
+   "teks": "[playful] Berapa nilai video ini dari satu sampai sepuluh?",
+   "session_id": "h1kLtTB5gdetJBscDVpj",
+   "generation_id": "PcEvVQRokIFGVurTYAnY",
+   "file": "amy/vi10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi11",
+   "suara": "amy",
+   "teks": "[curious] Kamu tim yang mana?",
+   "session_id": "MqyFGFkMD54bfPmKkmef",
+   "generation_id": "LSZUiRGaozi0K9NSyzFg",
+   "file": "amy/vi11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi12",
+   "suara": "amy",
+   "teks": "[playful] Coba jawab tanpa nyontek.",
+   "session_id": "JB1diLpCLXdnUi1YAde3",
+   "generation_id": "9nTCmFvbPLKUeqCeMlTz",
+   "file": "amy/vi12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi13",
+   "suara": "amy",
+   "teks": "[curious] Kalau kamu, pilih yang mana?",
+   "session_id": "YYbrVR1SDjuqPQg2cvNe",
+   "generation_id": "p9nlgknf9ACPKafs6p91",
+   "file": "amy/vi13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi14",
+   "suara": "amy",
+   "teks": "[playful] Siapa yang pernah begini waktu kecil?",
+   "session_id": "Yeh2c7wazqFuk050Mtsf",
+   "generation_id": "ZblD9UzIt94FNfXLajid",
+   "file": "amy/vi14.mp3",
+   "tahap": 10
   }
  ]
 }
