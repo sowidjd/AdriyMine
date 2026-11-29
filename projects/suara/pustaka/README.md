@@ -233,13 +233,13 @@ Daftar lengkap ada di `tahap9.tsv` (`id<TAB>[tag] teks`). Kelompoknya:
 Catatan janji (§16): "Besok kita bongkar rahasia lainnya.", "Ikuti, biar besok dapat fakta baru lagi.", "Besok pagi, langsung praktikkan.", dan "Simpan dulu, siapa tahu besok kamu butuh." hanya dipakai bila memang ada video besok (dua yang terakhir aman, karena "besok" di situ untuk penonton).
 Flow: Hasan dan 99 kalimat pertama Amy di `F8praD25GHM8k5DMcT7m`; sisa Amy di flow baru `KFmtWWSgJmmXGahLRIbU` (flow lama penuh, maks 1.000 node). Biaya sekitar 30.800 kredit.
 
-## Isi tahap 10 (sedang berjalan)
+## Isi tahap 10 (selesai)
 
 Daftar: `tahap10.tsv` (479 kalimat: hook, transisi, reaksi, penjelasan, skala, mitos, tips, kesimpulan, komentar, ajakan, penutup, Adriy, emosi, situasi, sambungan, alam, teknologi, semangat, menunjuk visual, angka, kesehatan, cerita, retoris).
 
 - 28–29 Nov 2026: **479 kalimat Hasan selesai semua** (flow `EncQT9vDhgRS1MBDIyp9`). Dua kali berhenti karena *daily_generation_limit_reached* (batas jumlah rekaman per hari, bukan kredit; sekitar 360 rekaman per sesi).
-- 29 Nov 2026: Amy mulai direkam (flow `16apqligPP0SvkTHmtkW`). Jumlah terbaru: lihat `indeks.json` (`tahap: 10`, `suara: amy`).
-- Lanjutkan dengan `python3 sesi_dari_transkrip.py <transkrip> tahap10.tsv` (baris yang belum dibuat).
+- 29 Nov 2026: **478 kalimat Amy selesai** (flow `16apqligPP0SvkTHmtkW`). Satu kalimat sengaja tidak direkam untuk Amy: "[playful] Bahkan Adriy si burung hantu pun kaget." (tokoh ADRIY sekarang orang, aturan §15). Jangan pakai versi Hasan kalimat itu untuk video baru.
+- Total tahap 10: 957 rekaman (Hasan 479 + Amy 478). Sisa kredit setelah selesai: sekitar 51.000.
 
 ## Alur narasi cepat untuk video baru
 
