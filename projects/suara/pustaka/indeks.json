@@ -17522,6 +17522,177 @@
    "generation_id": "HaLDJaDOUPer22MIym3i",
    "file": "amy/vk03.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vk04",
+   "suara": "amy",
+   "teks": "[upbeat] Tetap penasaran, ya.",
+   "session_id": "8VVl4tM7b78M3KXaTjjg",
+   "generation_id": "AMGBrP6a1wLj7dizKnSb",
+   "file": "amy/vk04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk05",
+   "suara": "amy",
+   "teks": "[upbeat] Selamat beraktivitas.",
+   "session_id": "ya7l3qWJ3KuourFtjimh",
+   "generation_id": "OOE74zKWmtMRJQNihLiJ",
+   "file": "amy/vk05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk06",
+   "suara": "amy",
+   "teks": "[warmly] Selamat istirahat.",
+   "session_id": "F8tM8SHtiYD9kkauYbQ7",
+   "generation_id": "f1TWTWSgdYGv8zmNhhvX",
+   "file": "amy/vk06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk07",
+   "suara": "amy",
+   "teks": "[upbeat] Semangat terus, ya.",
+   "session_id": "dm8wH9yCb6EyenYg5we2",
+   "generation_id": "FeTmlkuJ3PEDcJ5I06LN",
+   "file": "amy/vk07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk08",
+   "suara": "amy",
+   "teks": "[warmly] Dadah.",
+   "session_id": "tzXrhtxBA9002xhMVuVa",
+   "generation_id": "y1p8Vj391EUlqJ0A3QvN",
+   "file": "amy/vk08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk09",
+   "suara": "amy",
+   "teks": "[upbeat] Sampai ketemu di fakta berikutnya.",
+   "session_id": "yIF0hrxFaWqKuPGuuVFI",
+   "generation_id": "wCDkUtrHBldGWPe1cjw3",
+   "file": "amy/vk09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk10",
+   "suara": "amy",
+   "teks": "[warmly] Makasih sudah mampir.",
+   "session_id": "LI1ral72UrJGcnaDEXoH",
+   "generation_id": "UjXVYSjx9mBZcCg7jI1Z",
+   "file": "amy/vk10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk11",
+   "suara": "amy",
+   "teks": "[upbeat] Bye-bye.",
+   "session_id": "Pu0uDfmRmh9QK8KjXqGz",
+   "generation_id": "ZhtdxhGtjZzA7L687GNI",
+   "file": "amy/vk11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm01",
+   "suara": "amy",
+   "teks": "[playful] Kata Adriy, ini fakta favoritnya.",
+   "session_id": "9rcSMR7izTqCFkjiprgM",
+   "generation_id": "g7mTNW7nH5jQGkDObwRe",
+   "file": "amy/vm01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm02",
+   "suara": "amy",
+   "teks": "[curious] Adriy juga penasaran soal ini.",
+   "session_id": "vJJYu3er5C39m27sRPuj",
+   "generation_id": "euem3NtmsWVhYP4maTRr",
+   "file": "amy/vm02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm03",
+   "suara": "amy",
+   "teks": "[playful] Adriy sampai melotot pas tahu ini.",
+   "session_id": "gUOtnUCxP94UhpEhM0W7",
+   "generation_id": "MAdALMCFZEODCTewtvuG",
+   "file": "amy/vm03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm04",
+   "suara": "amy",
+   "teks": "[warmly] Adriy menemanimu belajar hari ini.",
+   "session_id": "HSAHts0XFMO3yLAwn0zI",
+   "generation_id": "kl7DaRF2BYqvx08sUH08",
+   "file": "amy/vm04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm06",
+   "suara": "amy",
+   "teks": "[curious] Coba tanya Adriy, dia pasti tahu.",
+   "session_id": "ZAIoEmKe67jDDCTwznYG",
+   "generation_id": "gbUn6NStjzkzj9kOt9Sn",
+   "file": "amy/vm06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm07",
+   "suara": "amy",
+   "teks": "[playful] Adriy bilang, ini wajib kamu tahu.",
+   "session_id": "mybHcjG8oSzKZVOQWJER",
+   "generation_id": "w7hJfScMPSdeTg314tKu",
+   "file": "amy/vm07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm08",
+   "suara": "amy",
+   "teks": "[warmly] Adriy siap menjawab rasa penasaranmu.",
+   "session_id": "W9wmbpHUv6wQz1XJLbeX",
+   "generation_id": "8JI7AERpiGCOgUpnz01i",
+   "file": "amy/vm08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm09",
+   "suara": "amy",
+   "teks": "[playful] Adriy lagi mikir keras, nih.",
+   "session_id": "8jow5nIiYNjQRy9WiFcK",
+   "generation_id": "VfFdXbYP0uCvEemrHlka",
+   "file": "amy/vm09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vm10",
+   "suara": "amy",
+   "teks": "[curious] Kira-kira, Adriy bakal jawab apa?",
+   "session_id": "BK6exz2bgj1LHjDsbwfD",
+   "generation_id": "2wAWl6tWK0JnscQA05Y4",
+   "file": "amy/vm10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn01",
+   "suara": "amy",
+   "teks": "[calmly] Tenang, ini bukan hal yang berbahaya.",
+   "session_id": "pTh8DLDVTToJK9lqkdBK",
+   "generation_id": "pEImJGHJHGdXc9lJzgYX",
+   "file": "amy/vn01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vn02",
+   "suara": "amy",
+   "teks": "[warmly] Nggak apa-apa, itu normal.",
+   "session_id": "MsawEIjz5WSI5G4Kt1Iq",
+   "generation_id": "DiumMGH86Smm06yTmPtU",
+   "file": "amy/vn02.mp3",
+   "tahap": 10
   }
  ]
 }
