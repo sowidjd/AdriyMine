@@ -61,9 +61,9 @@ if H:
     akhir = riw[-1].split('|')[5].strip().lower() if riw else ''
     cek(g.split('-')[0] not in akhir, f'Gaya "{g}" beda dari video sebelumnya ("{akhir}")', 'pilih gaya lain (rencana.py)')
     cek('tokoh.js' in H, 'Tokoh ADRIY versi orang dimuat (tokoh.js, §15)')
-    latar = set(re.findall(r"latar:\s*['\"]([\w-]+)['\"]", H)); cek(len(latar) >= 3, f'Latar berbeda: {len(latar)} ({", ".join(sorted(latar)) or "-"}) (≥ 3, §6)', 'tambah kolom latar di adegan')
+    latar = set(re.findall(r"['\"]?latar['\"]?:\s*['\"]([\w-]+)['\"]", H)); cek(len(latar) >= 3, f'Latar berbeda: {len(latar)} ({", ".join(sorted(latar)) or "-"}) (≥ 3, §6)', 'tambah kolom latar di adegan')
     MUKA = 'neutral curious happy laugh worried sad surprised shock sleepy squint star netral sapa jelaskan tunjuk angkat jalan kaget pikir pegang sentuh lihat ajak senang tanya banding rayakan simpulkan tunjukkan'.split()
-    ad = ' '.join(re.findall(r'adriy:\s*(\{[^}]*\}|[\'"][^\'"]+[\'"])', H)); emosi = {m for m in re.findall(r"['\"]([a-z]+)[!?*~;]*['\"]", ad) if m in MUKA}
+    ad = ' '.join(re.findall(r'[\'"]?adriy[\'"]?:\s*(\{[^}]*\}|[\'"][^\'"]+[\'"])', H)); emosi = {m for m in re.findall(r"['\"]([a-z]+)[!?*~;]*['\"]", ad) if m in MUKA}
     cek(len(emosi) >= 5, f'Emosi/pose ADRIY berbeda: {len(emosi)} (≥ 5, §4)', 'variasikan kolom adriy')
     cek('ADEGAN-MULAI (draf otomatis' not in H, 'Draf adegan sudah diperiksa (tanda "draf otomatis" dihapus)', 'periksa lembar, lalu hapus tulisan "draf otomatis"')
 if ada('cues.json'):

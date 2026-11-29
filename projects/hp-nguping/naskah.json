@@ -1,0 +1,405 @@
+{
+ "judul": "HP kamu nguping obrolan buat iklan?",
+ "lead": 0.3,
+ "gaya": "terminal",
+ "tokoh": "santai",
+ "suara": "hasan",
+ "lines": [
+  {
+   "id": "h1",
+   "gap": 0.3,
+   "style": "surprised, fast",
+   "text": "Barusan ngobrolin sepatu, eh iklan sepatu langsung muncul.",
+   "cap": "Barusan ngobrolin sepatu, eh iklan sepatu langsung muncul.",
+   "kunci": [],
+   "_bagian": "Hook ±5% (0–8 s, §3)",
+   "_petunjuk": "Rumus hook dari rencana.py. Detik 0 sudah bergerak & bersuara; twist di detik 2–3. Kalimat ≤ 12 kata (§14)."
+  },
+  {
+   "id": "h2",
+   "gap": 0.3,
+   "style": "curious, suspicious",
+   "text": "Jadi, HP kita beneran nguping?",
+   "cap": "Jadi, HP kita beneran nguping?",
+   "kunci": []
+  },
+  {
+   "id": "h3",
+   "gap": 0.3,
+   "style": "mysterious",
+   "text": "Jawabannya nggak sesederhana yang kamu kira.",
+   "cap": "Jawabannya nggak sesederhana yang kamu kira.",
+   "kunci": []
+  },
+  {
+   "id": "m1",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "Mungkin sekarang pun kamu lagi pegang HP sambil ngalamin ini.",
+   "cap": "Mungkin sekarang pun kamu lagi pegang HP sambil ngalamin ini.",
+   "kunci": [],
+   "_bagian": "Masalah ±25%",
+   "_petunjuk": "Contoh nyata sehari-hari (min. 2 situasi berbeda), rasa \"kok gini ya?\", kenapa mengganggu. Penonton mengangguk \"gue banget\".",
+   "pustaka": "w-hp-tangan",
+   "_resep": "pustaka kategori ua (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "m2",
+   "gap": 0.3,
+   "style": "casual",
+   "text": "Kamu cerita ke teman soal mau beli helm.",
+   "cap": "Kamu cerita ke teman soal mau beli helm.",
+   "kunci": []
+  },
+  {
+   "id": "m3",
+   "gap": 0.3,
+   "style": "surprised",
+   "text": "Besoknya, iklan helm muncul di mana-mana.",
+   "cap": "Besoknya, iklan helm muncul di mana-mana.",
+   "kunci": []
+  },
+  {
+   "id": "m4",
+   "gap": 0.3,
+   "style": "playful",
+   "text": "Atau kamu cuma mikir pengin makan bakso.",
+   "cap": "Atau kamu cuma mikir pengin makan bakso.",
+   "kunci": []
+  },
+  {
+   "id": "m5",
+   "gap": 0.3,
+   "style": "surprised",
+   "text": "Eh, promo bakso nongol di layar.",
+   "cap": "Eh, promo bakso nongol di layar.",
+   "kunci": []
+  },
+  {
+   "id": "m6",
+   "gap": 0.3,
+   "style": "suspicious, whisper",
+   "text": "Rasanya kayak ada yang dengerin, kan?",
+   "cap": "Rasanya kayak ada yang dengerin, kan?",
+   "kunci": []
+  },
+  {
+   "id": "m7",
+   "gap": 0.3,
+   "style": "curious",
+   "text": "Serem, tapi juga bikin penasaran.",
+   "cap": "Serem, tapi juga bikin penasaran.",
+   "kunci": []
+  },
+  {
+   "id": "m8",
+   "gap": 0.3,
+   "style": "thoughtful",
+   "text": "Banyak orang langsung curiga ke mikrofon HP.",
+   "cap": "Banyak orang langsung curiga ke mikrofon HP.",
+   "kunci": []
+  },
+  {
+   "id": "m9",
+   "gap": 0.3,
+   "style": "playful",
+   "text": "Sampai ada yang nutup mikrofon pakai selotip.",
+   "cap": "Sampai ada yang nutup mikrofon pakai selotip.",
+   "kunci": []
+  },
+  {
+   "id": "d1",
+   "gap": 0.3,
+   "style": "curious, slightly skeptical",
+   "text": "Mitos ini perlu kita luruskan.",
+   "cap": "Mitos ini perlu kita luruskan.",
+   "kunci": [],
+   "_bagian": "Dugaan umum ±10%",
+   "_petunjuk": "Yang biasanya orang kira/lakukan, dan kenapa itu tidak berhasil.",
+   "pustaka": "uf08",
+   "_resep": "pustaka kategori uf (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "d2",
+   "gap": 0.3,
+   "style": "suspicious",
+   "text": "Katanya, aplikasi diam-diam merekam semua obrolan kita.",
+   "cap": "Katanya, aplikasi diam-diam merekam semua obrolan kita.",
+   "kunci": []
+  },
+  {
+   "id": "d3",
+   "gap": 0.3,
+   "style": "confident",
+   "text": "Tapi ada peneliti yang benar-benar mengujinya.",
+   "cap": "Tapi ada peneliti yang benar-benar mengujinya.",
+   "kunci": []
+  },
+  {
+   "id": "d4",
+   "gap": 0.3,
+   "style": "curious, slightly skeptical",
+   "text": "Hasil penelitiannya ternyata cukup mengejutkan.",
+   "cap": "Hasil penelitiannya ternyata cukup mengejutkan.",
+   "kunci": [],
+   "pustaka": "ud10"
+  },
+  {
+   "id": "p1",
+   "gap": 0.3,
+   "style": "clear explainer",
+   "text": "Tahun 2018, peneliti di Amerika menguji aplikasi Android.",
+   "cap": "Tahun 2018, peneliti di Amerika menguji aplikasi Android.",
+   "kunci": [],
+   "_bagian": "Penyebab ±30%",
+   "_petunjuk": "Penjelasan ilmiah langkah demi langkah, 1 ide per kalimat, perumpamaan sehari-hari, sebut bukti/penelitian. a1 (nama channel) di tengah bagian ini."
+  },
+  {
+   "id": "p2",
+   "gap": 0.3,
+   "style": "amazed",
+   "text": "Jumlahnya lebih dari tujuh belas ribu aplikasi.",
+   "cap": "Jumlahnya lebih dari tujuh belas ribu aplikasi.",
+   "kunci": []
+  },
+  {
+   "id": "p3",
+   "gap": 0.3,
+   "style": "curious",
+   "text": "Mereka cek, apakah ada yang diam-diam menyalakan mikrofon.",
+   "cap": "Mereka cek, apakah ada yang diam-diam menyalakan mikrofon.",
+   "kunci": []
+  },
+  {
+   "id": "p4",
+   "gap": 0.3,
+   "style": "confident",
+   "text": "Hasilnya, tidak satu pun ketahuan mengirim suara kita.",
+   "cap": "Hasilnya, tidak satu pun ketahuan mengirim suara kita.",
+   "kunci": []
+  },
+  {
+   "id": "p5",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "Hah, kok bisa?",
+   "cap": "Hah, kok bisa?",
+   "kunci": [],
+   "pustaka": "uc03",
+   "_resep": "pustaka kategori uc01|uc03|uc06|uc07|uc09|uc10|uc12|uc13|uc17|uc26|uc27 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "a1",
+   "gap": 0.7,
+   "style": "warm, proud",
+   "text": "Kami di Arfiy World...",
+   "cap": "",
+   "kunci": [],
+   "pustaka": "nama-n4",
+   "_bagian": "Nama channel §10 (N4)",
+   "_petunjuk": "Jeda 0,5–0,9 s sesudah nama (gap). Kalimat sesudahnya (a1b) menyambung sesuai tema; kata kerja beda dari 3 video terakhir."
+  },
+  {
+   "id": "a1b",
+   "gap": 0.4,
+   "style": "excited",
+   "text": "cek sumbernya langsung, dan ada temuan lain.",
+   "cap": "cek sumbernya langsung, dan ada temuan lain.",
+   "kunci": []
+  },
+  {
+   "id": "p6",
+   "gap": 0.3,
+   "style": "surprised",
+   "text": "Ternyata, ada aplikasi yang merekam layar, bukan suara.",
+   "cap": "Ternyata, ada aplikasi yang merekam layar, bukan suara.",
+   "kunci": []
+  },
+  {
+   "id": "p7",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "Mari kita lihat dari sisi lain.",
+   "cap": "Mari kita lihat dari sisi lain.",
+   "kunci": [],
+   "pustaka": "ub13",
+   "_resep": "pustaka kategori ub05|ub13|ub15|ub17|ub19|ub21|ub25|ub27 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "p8",
+   "gap": 0.3,
+   "style": "thoughtful",
+   "text": "Iklan tidak butuh telingamu. Cukup jejak digitalmu.",
+   "cap": "Iklan tidak butuh telingamu. Cukup jejak digitalmu.",
+   "kunci": []
+  },
+  {
+   "id": "p9",
+   "gap": 0.3,
+   "style": "clear explainer",
+   "text": "Lokasimu, pencarianmu, sampai apa yang dibeli temanmu.",
+   "cap": "Lokasimu, pencarianmu, sampai apa yang dibeli temanmu.",
+   "kunci": []
+  },
+  {
+   "id": "p10",
+   "gap": 0.3,
+   "style": "thoughtful",
+   "text": "Dari situ, tebakannya bisa terasa seperti nguping.",
+   "cap": "Dari situ, tebakannya bisa terasa seperti nguping.",
+   "kunci": []
+  },
+  {
+   "id": "p11",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "Jelas, kan?",
+   "cap": "Jelas, kan?",
+   "kunci": [],
+   "pustaka": "vp32",
+   "_resep": "pustaka kategori vy01|vy03|vy04|vp31|vp32|ub28 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "s1",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "Mulai dari yang paling gampang dulu.",
+   "cap": "Mulai dari yang paling gampang dulu.",
+   "kunci": [],
+   "_bagian": "Solusi ±20% (mulai ≥ 55% durasi)",
+   "_petunjuk": "Cara melakukannya (langkah 1-2-3) + contoh penerapan.",
+   "pustaka": "ug03",
+   "_resep": "pustaka kategori ug01|ug02|ug03|ug09|ug10|ug28 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "s2",
+   "gap": 0.3,
+   "style": "confident",
+   "text": "Buka pengaturan, lalu cek izin mikrofon.",
+   "cap": "Buka pengaturan, lalu cek izin mikrofon.",
+   "kunci": []
+  },
+  {
+   "id": "s3",
+   "gap": 0.3,
+   "style": "confident",
+   "text": "Matikan untuk aplikasi yang tidak butuh suara.",
+   "cap": "Matikan untuk aplikasi yang tidak butuh suara.",
+   "kunci": []
+  },
+  {
+   "id": "s4",
+   "gap": 0.3,
+   "style": "confident",
+   "text": "Cek juga izin lokasi dan rekam layar.",
+   "cap": "Cek juga izin lokasi dan rekam layar.",
+   "kunci": []
+  },
+  {
+   "id": "s5",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "Bukan cuma itu.",
+   "cap": "Bukan cuma itu.",
+   "kunci": [],
+   "pustaka": "t-bukancuma",
+   "_resep": "pustaka kategori ug04|ug05|ug06|ug07|ug08|ug11|ug14|ug18|ug19|ug21|ug23|ug26|ug29 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "s6",
+   "gap": 0.3,
+   "style": "confident",
+   "text": "Batasi pelacakan iklan di pengaturan privasi.",
+   "cap": "Batasi pelacakan iklan di pengaturan privasi.",
+   "kunci": []
+  },
+  {
+   "id": "s7",
+   "gap": 0.3,
+   "style": "friendly",
+   "text": "Iklannya tetap ada, tapi tebakannya jadi kurang pas.",
+   "cap": "Iklannya tetap ada, tapi tebakannya jadi kurang pas.",
+   "kunci": []
+  },
+  {
+   "id": "s8",
+   "gap": 0.3,
+   "style": "honest, thoughtful",
+   "text": "Penelitian ini memang belum menutup semua kemungkinan.",
+   "cap": "Penelitian ini memang belum menutup semua kemungkinan.",
+   "kunci": []
+  },
+  {
+   "id": "r1",
+   "gap": 0.3,
+   "style": "warm, reflective",
+   "text": "Fakta kecil, tapi bisa mengubah cara pandangmu.",
+   "cap": "Fakta kecil, tapi bisa mengubah cara pandangmu.",
+   "kunci": [],
+   "_bagian": "Rangkuman",
+   "_petunjuk": "Inti dalam 1 kalimat, kaitkan ke hidup penonton.",
+   "pustaka": "uh26",
+   "_resep": "pustaka kategori uh01|uh03|uh04|uh06|uh07|uh12|uh17|uh18|uh20|uh24|uh26|uh27 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "r2",
+   "gap": 0.3,
+   "style": "warm, playful",
+   "text": "HP-mu bukan penguping. Dia cuma pengamat yang rajin.",
+   "cap": "HP-mu bukan penguping. Dia cuma pengamat yang rajin.",
+   "kunci": []
+  },
+  {
+   "id": "c1",
+   "gap": 0.3,
+   "style": "curious, playful",
+   "text": "Nah, sekarang giliran kamu.",
+   "cap": "Nah, sekarang giliran kamu.",
+   "kunci": [],
+   "_bagian": "CTA §11/§13",
+   "_petunjuk": "c1 jembatan (\"Nah, sekarang giliran kamu.\") · c2 pertanyaan gampang + contoh jawaban (kode Q dari rencana.py) · c3 alasan menjawab (kode R) · c4 CTA kedua tanpa nama akun (kode C)",
+   "pustaka": "cta-giliran",
+   "_resep": "pustaka kategori #cta-giliran (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "c2",
+   "gap": 0.3,
+   "style": "friendly",
+   "text": "Jujur, kamu pernah ngalamin ini? Ketik pernah.",
+   "cap": "Jujur, kamu pernah ngalamin ini? Ketik pernah.",
+   "kunci": [],
+   "pustaka": "ui02"
+  },
+  {
+   "id": "c3",
+   "gap": 0.3,
+   "style": "warm",
+   "text": "Aku suka baca cerita-cerita kalian.",
+   "cap": "Aku suka baca cerita-cerita kalian.",
+   "kunci": [],
+   "pustaka": "uj08",
+   "_resep": "pustaka kategori uj01|uj03|uj04|uj06|uj08|uj09|uj10|uj12|uj14|uj15 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "c4",
+   "gap": 0.5,
+   "style": "friendly",
+   "text": "Simpan video ini sebelum kamu lupa.",
+   "cap": "Simpan video ini sebelum kamu lupa.",
+   "kunci": [],
+   "pustaka": "uk14",
+   "_resep": "pustaka kategori uk01|uk02|uk03|uk05|uk06|uk09|uk11|uk12|uk14|uk15 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "z",
+   "gap": 0,
+   "style": "warm, confident, gentle smile in the voice, medium tempo",
+   "text": "Stay Curious, World!",
+   "cap": "",
+   "kunci": [],
+   "pustaka": "penutup",
+   "_bagian": "Penutup §11 (jangan diubah)"
+  }
+ ],
+ "resep": "mitos-atau-fakta"
+}

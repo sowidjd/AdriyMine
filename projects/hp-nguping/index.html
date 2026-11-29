@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>HP kamu nguping obrolan buat iklan?</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// HP kamu nguping obrolan buat iklan?: video dari data adegan (projects/_bersama/ADEGAN.md). Isi ADEGAN: python3 projects/_bersama/rancang_adegan.py projects/hp-nguping
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'terminal');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+ADEGAN([
+  // ADEGAN-MULAI (resep: mitos-atau-fakta)
+  {"pakai": "notif", "baris": "h1-h3", "jam": "21:47", "notif": [{"app": "Toko Online", "teks": "Sepatu lari diskon 50%!"}, {"app": "Video", "teks": "Rekomendasi: sepatu murah"}, {"app": "Iklan", "teks": "Sepatu yang kamu cari?"}], "judul": "HP-mu *nguping*?", "cahaya": "malam", "latar": "kamar", "adriy": "kaget"},
+  {"pakai": "chat", "baris": "m1-m3", "nama": "Dimas", "pesan": [{"dari": "kanan", "teks": "Mau beli helm baru nih"}, {"dari": "kiri", "teks": "Wah, yang mana?"}, {"dari": "kanan", "teks": "Masih lihat-lihat"}], "judul": "Cuma ngobrol…", "cahaya": "malam", "latar": "kamar", "adriy": "pegang"},
+  {"pakai": "aplikasi", "baris": "m4-m6", "app": "medsos", "suka": 1200, "teks": "Promo bakso 2 porsi!", "judul": "…eh, iklannya muncul", "cahaya": "malam", "latar": "kamar", "adriy": "senang"},
+  {"pakai": "kerumunan", "baris": "m7-m9", "muka": "kaget", "judul": "Kok bisa *pas banget*?", "latar": "kota", "adriy": "tanya"},
+  {"pakai": "geser-kartu", "baris": "d1-d2", "kartu": [{"teks": "Aplikasi diam-diam merekam obrolan", "benar": false}], "judul": "Mitos atau fakta?", "latar": "kantor", "adriy": "pikir"},
+  {"pakai": "cari", "baris": "d3-d4", "ketik": "apakah hp merekam obrolan", "saran": ["penelitian 2018", "17.000 aplikasi", "hasilnya…"], "judul": "Ada yang mengujinya", "latar": "kantor", "adriy": "lihat"},
+  {"pakai": "khas", "baris": "p1-p3", "versi": 1, "isi": ["> uji 17.000 aplikasi Android", "> pantau mikrofon", "> pantau data terkirim"], "teks": "0 kirim suara diam-diam", "latar": "kantor", "adriy": "jelaskan"},
+  {"pakai": "kata-kunci", "baris": "p4-p5", "teks": "0 aplikasi", "sub": "ketahuan mengirim rekaman suara", "judul": "Hasil uji 2018", "latar": "kantor", "adriy": "kaget"},
+  {"pakai": "nama-akun", "baris": "a1-a1b"},
+  {"pakai": "peringatan", "baris": "p6-p8", "teks": "Ada yang merekam LAYAR", "sub": "lalu dikirim ke pihak lain", "judul": "Temuan lain", "latar": "kantor", "adriy": "tunjuk"},
+  {"pakai": "peta-pikiran", "baris": "p9-p11", "pusat": "Iklan", "cabang": ["Lokasi", "Pencarian", "Teman", "Belanja"], "judul": "Jejak *digitalmu*", "latar": "kota", "adriy": "jelaskan"},
+  {"pakai": "langkah", "baris": "s1-s3", "no": 1, "teks": "Cek izin mikrofon", "ikon": "mikrofon", "judul": "Coba sekarang", "cahaya": "pagi", "latar": "kamar", "adriy": "senang"},
+  {"pakai": "checklist", "baris": "s4-s6", "item": ["Izin lokasi", "Izin rekam layar", "Batasi pelacakan iklan"], "judul": "Cek juga", "cahaya": "pagi", "latar": "kamar", "adriy": "tunjuk"},
+  {"pakai": "kutipan", "baris": "s7-s8", "teks": "Tidak ditemukan bukti, bukan berarti pasti tidak pernah.", "sumber": "Northeastern University, 2018", "judul": "Tetap waspada", "latar": "kamar", "adriy": "pikir"},
+  {"pakai": "kata-kunci", "baris": "r1-r2", "teks": "Bukan penguping", "sub": "tapi pengamat yang *rajin*", "latar": "kota", "adriy": "senang"},
+  {"pakai": "pilihan", "baris": "c1-c4", "judul": "Pernah ngalamin?", "pilihan": ["Pernah", "Belum", "Sering banget"], "ajakan": "*Ketik jawabanmu!*", "latar": "kota", "adriy": "tanya"},
+  // ADEGAN-SELESAI
+]);
+</script></body></html>

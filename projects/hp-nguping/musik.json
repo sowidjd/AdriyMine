@@ -1,0 +1,35 @@
+{
+ "nama": "hp-nguping-tiktok",
+ "musik": [
+  {
+   "file": "ludum-dare-32-05.ogg",
+   "dari": "h1",
+   "sampai": "d4",
+   "gain": 0.75
+  },
+  {
+   "file": "three-red-hearts-penguin-town.ogg",
+   "dari": "p1",
+   "sampai": "p11",
+   "gain": 0.85
+  },
+  {
+   "file": "week-38---shimmer-sparkle.ogg",
+   "dari": "s1",
+   "sampai": "s8",
+   "gain": 0.85
+  },
+  {
+   "file": "three-red-hearts-sanctuary.ogg",
+   "dari": "r1",
+   "sampai": "z",
+   "gain": 0.85
+  }
+ ],
+ "_sumber_musik": {
+  "ludum-dare-32-05.ogg": "LD 05 (CC0-1.0, tallbeard)",
+  "three-red-hearts-penguin-town.ogg": "Three Red Hearts Penguin Town (CC0-1.0, tallbeard)",
+  "week-38---shimmer-sparkle.ogg": "Shimmer SPARKLE (CC0-1.0, tallbeard)",
+  "three-red-hearts-sanctuary.ogg": "Three Red Hearts Sanctuary (CC0-1.0, tallbeard)"
+ }
+}

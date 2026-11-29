@@ -19376,6 +19376,267 @@
    "generation_id": "vPMpMAMQDCNtuSoH4c5z",
    "file": "amy/vy13.mp3",
    "tahap": 10
+  },
+  {
+   "id": "v-hp-nguping-h1",
+   "suara": "hasan",
+   "teks": "Barusan ngobrolin sepatu, eh iklan sepatu langsung muncul.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-h1.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-h2",
+   "suara": "hasan",
+   "teks": "Jadi, HP kita beneran nguping?",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-h2.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-h3",
+   "suara": "hasan",
+   "teks": "Jawabannya nggak sesederhana yang kamu kira.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-h3.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m2",
+   "suara": "hasan",
+   "teks": "Kamu cerita ke teman soal mau beli helm.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m2.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m3",
+   "suara": "hasan",
+   "teks": "Besoknya, iklan helm muncul di mana-mana.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m3.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m4",
+   "suara": "hasan",
+   "teks": "Atau kamu cuma mikir pengin makan bakso.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m4.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m5",
+   "suara": "hasan",
+   "teks": "Eh, promo bakso nongol di layar.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m5.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m6",
+   "suara": "hasan",
+   "teks": "Rasanya kayak ada yang dengerin, kan?",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m6.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m7",
+   "suara": "hasan",
+   "teks": "Serem, tapi juga bikin penasaran.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m7.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m8",
+   "suara": "hasan",
+   "teks": "Banyak orang langsung curiga ke mikrofon HP.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m8.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m9",
+   "suara": "hasan",
+   "teks": "Sampai ada yang nutup mikrofon pakai selotip.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m9.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-d2",
+   "suara": "hasan",
+   "teks": "Katanya, aplikasi diam-diam merekam semua obrolan kita.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-d2.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-d3",
+   "suara": "hasan",
+   "teks": "Tapi ada peneliti yang benar-benar mengujinya.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-d3.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p1",
+   "suara": "hasan",
+   "teks": "Tahun 2018, peneliti di Amerika menguji aplikasi Android.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p1.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p2",
+   "suara": "hasan",
+   "teks": "Jumlahnya lebih dari tujuh belas ribu aplikasi.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p2.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p3",
+   "suara": "hasan",
+   "teks": "Mereka cek, apakah ada yang diam-diam menyalakan mikrofon.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p3.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p4",
+   "suara": "hasan",
+   "teks": "Hasilnya, tidak satu pun ketahuan mengirim suara kita.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p4.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-a1b",
+   "suara": "hasan",
+   "teks": "cek sumbernya langsung, dan ada temuan lain.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-a1b.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p6",
+   "suara": "hasan",
+   "teks": "Ternyata, ada aplikasi yang merekam layar, bukan suara.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p6.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p8",
+   "suara": "hasan",
+   "teks": "Iklan tidak butuh telingamu. Cukup jejak digitalmu.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p8.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p9",
+   "suara": "hasan",
+   "teks": "Lokasimu, pencarianmu, sampai apa yang dibeli temanmu.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p9.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-p10",
+   "suara": "hasan",
+   "teks": "Dari situ, tebakannya bisa terasa seperti nguping.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-p10.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-s2",
+   "suara": "hasan",
+   "teks": "Buka pengaturan, lalu cek izin mikrofon.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-s2.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-s3",
+   "suara": "hasan",
+   "teks": "Matikan untuk aplikasi yang tidak butuh suara.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-s3.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-s4",
+   "suara": "hasan",
+   "teks": "Cek juga izin lokasi dan rekam layar.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-s4.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-s6",
+   "suara": "hasan",
+   "teks": "Batasi pelacakan iklan di pengaturan privasi.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-s6.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-s7",
+   "suara": "hasan",
+   "teks": "Iklannya tetap ada, tapi tebakannya jadi kurang pas.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-s7.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-s8",
+   "suara": "hasan",
+   "teks": "Penelitian ini memang belum menutup semua kemungkinan.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-s8.mp3",
+   "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-r2",
+   "suara": "hasan",
+   "teks": "HP-mu bukan penguping. Dia cuma pengamat yang rajin.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-r2.mp3",
+   "tahap": "video:hp-nguping"
   }
  ]
 }
