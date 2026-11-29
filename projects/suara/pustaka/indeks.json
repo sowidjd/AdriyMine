@@ -16874,6 +16874,105 @@
    "generation_id": "lyDVlb8eDYA9XzMNh3JD",
    "file": "amy/vg11.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vg12",
+   "suara": "amy",
+   "teks": "[confidently] Catat kebiasaanmu selama seminggu.",
+   "session_id": "LBf4aJ9NRYERHtS5P20I",
+   "generation_id": "dm9EWujpAhxWWkNr4ftQ",
+   "file": "amy/vg12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg13",
+   "suara": "amy",
+   "teks": "[friendly] Ajak keluarga untuk mencobanya.",
+   "session_id": "0Gvit1LFqIefoMztQadC",
+   "generation_id": "ZFssUb1tnwmis0GflhK4",
+   "file": "amy/vg13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg14",
+   "suara": "amy",
+   "teks": "[calmly] Jangan dipaksakan, lakukan sesuai kemampuan.",
+   "session_id": "Goi2HX0gZC4kkk15xn0b",
+   "generation_id": "r1MDIrbLFeEsavQgvyjt",
+   "file": "amy/vg14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg15",
+   "suara": "amy",
+   "teks": "[friendly] Coba selama tujuh hari, lalu lihat hasilnya.",
+   "session_id": "9qYiugmNxcxWsUE83joZ",
+   "generation_id": "CbDJRortCfFoCEkYqdmV",
+   "file": "amy/vg15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg16",
+   "suara": "amy",
+   "teks": "[confidently] Hindari kebiasaan ini mulai sekarang.",
+   "session_id": "dCxBZfVbL1FLzy32eXpK",
+   "generation_id": "djS7Y4NI1CBX5UyS0YFP",
+   "file": "amy/vg16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg17",
+   "suara": "amy",
+   "teks": "[friendly] Ganti dengan kebiasaan yang lebih baik.",
+   "session_id": "hQjluxuobAfJ1PkG9QJh",
+   "generation_id": "n4EyhCqTHmsSqOb7likj",
+   "file": "amy/vg17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg18",
+   "suara": "amy",
+   "teks": "[calmly] Beri jeda kalau mulai lelah.",
+   "session_id": "TUbITAAsaLc26tL2wNPu",
+   "generation_id": "uqqSlje6SO4nAW7HTyvH",
+   "file": "amy/vg18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg19",
+   "suara": "amy",
+   "teks": "[friendly] Kalau bisa, lakukan di pagi hari.",
+   "session_id": "4jAx7i3sRlVl2nk212jN",
+   "generation_id": "1EPPFAnUZ8hFxvrLXNLa",
+   "file": "amy/vg19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg20",
+   "suara": "amy",
+   "teks": "[confidently] Konsisten lebih penting dari sempurna.",
+   "session_id": "gxUz18WYfwHIqwIQrRKX",
+   "generation_id": "q72Feps03prEvvytLg48",
+   "file": "amy/vg20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg21",
+   "suara": "amy",
+   "teks": "[friendly] Kamu nggak perlu melakukannya sendirian.",
+   "session_id": "JNCPXxXCFG2ivtqjFpcJ",
+   "generation_id": "7Yu3fHFHc6ymsTWwanMx",
+   "file": "amy/vg21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg22",
+   "suara": "amy",
+   "teks": "[calmly] Dengarkan apa kata tubuhmu.",
+   "session_id": "bESAiyL5QgslRIpGujEC",
+   "generation_id": "J8ydbBUrhOpnPuFKrVie",
+   "file": "amy/vg22.mp3",
+   "tahap": 10
   }
  ]
 }
