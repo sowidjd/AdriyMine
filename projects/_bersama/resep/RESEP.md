@@ -43,7 +43,7 @@ Opsi: `--gaya` (bawaan: gaya resep yang belum dipakai 3 video terakhir), `--toko
 | `langkah-praktis` | Langkah praktis | solusi kebiasaan | stiker, flat-cerah, pastel, clay |
 | `misteri` | Misteri terpecahkan | fakta aneh, teknologi | noir, flat-malam, dokumenter-arsip, minimal-hitam |
 
-## Resep 3 poin (15 resep)
+## Resep 3 poin (30 resep)
 
 Isi utama video dibagi jadi **3 poin**: poin 1 di `p1–p3`, poin 2 di `p4–p5`, nama channel, lalu poin 3 di `p6–p8`. Kalimat penanda poin diambil otomatis dari pustaka suara, satu set per video supaya tidak campur:
 - "Yang pertama / Yang kedua / Yang ketiga";
@@ -71,6 +71,21 @@ Rangkuman `r1` otomatis "Kita rangkum jadi tiga poin, ya." Beberapa resep juga m
 | `tiga-angka` | 3 angka yang bikin kaget | statistik kebiasaan | infografis-terang, minimal-hitam, gradien, emas |
 | `tiga-di-otak` | 3 hal yang terjadi di otak | otak & perasaan | studio-gelap, kosmik, neon, flat-malam |
 | `tiga-trik` | 3 trik 1 menit (3 langkah di solusi) | trik praktis cepat | krayon, stiker, papan-tulis, clay |
+| `tiga-hewan` | 3 hewan dengan kemampuan… | hewan & alam | papercut-laut, tropis, cat-air, kartun |
+| `tiga-benda` | 3 benda di rumah yang ternyata… | sains sehari-hari | flat-cerah, clay, sketchbook, kolase-kraft |
+| `tiga-sinyal` | 3 sinyal tubuh yang sering diabaikan | tubuh & kesehatan ringan | kaca, studio-gelap, pastel, line-art |
+| `tiga-skenario` | Kalau terjadi, 3 kemungkinan | sains spekulatif | kosmik, vaporwave, es, hologram |
+| `tiga-waktu` | Pagi, siang, malam | waktu, tidur, makan | flat-malam, gradien, krayon, papan-gabus |
+| `tiga-level` | 3 level, kamu di mana? | kebiasaan, HP, uang | microgame, pixel, neon, manga |
+| `tiga-kebetulan` | 3 penemuan karena kebetulan | sejarah penemuan | dokumenter-arsip, cukil-kayu, kolase-koran, noir |
+| `tiga-tempat` | 3 tempat paling… | geografi, rekor dunia | peta-bintang, papercut-hutan, tropis, es |
+| `tiga-kantong` | Bagi uang ke 3 kantong | uang & menabung | emas, stiker, flat-cerah, batik |
+| `tiga-kata` | 3 kata yang ternyata… | bahasa & asal-usul kata | kinetik, papan-tulis, line-art, wayang |
+| `tiga-ilusi` | 3 trik otak yang menipumu | otak & persepsi | vaporwave, pop-art, hologram, kolase-koran |
+| `tiga-fitur` | 3 fitur HP yang jarang dipakai | teknologi & HP | terminal, kaca, gradien, neon |
+| `tiga-eksperimen` | 3 eksperimen di rumah (3 langkah di solusi) | sains dapur | papan-kapur, blueprint, clay, krayon |
+| `tiga-tanda-alam` | 3 tanda dari alam | cuaca & alam | cat-air, papercut-hutan, batik, sketchbook |
+| `tiga-kalimat` | 3 kalimat kecil yang sering kita ucapkan | sosial & perasaan | manga, pastel, kolase-kraft, pop-art |
 
 ```bash
 python3 projects/_bersama/resep.py tiga-alasan kulkas "3 alasan kamu buka kulkas padahal nggak lapar" --nama N3
