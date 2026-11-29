@@ -70,7 +70,7 @@ for (pakai, f), b in zip(rs['adegan'], KEL):
     if not ada(b): continue
     sp = {'pakai': pakai, 'baris': b}; sp.update(f)
     if pakai not in ('khas', 'situasi', 'nama-akun') and 'judul' not in sp: sp['judul'] = '…'
-    if pakai == 'khas' and 'versi' not in sp: sp['versi'] = 1 + int(hashlib.md5((nama + 'khas').encode()).hexdigest(), 16) % 2   # adegan khas versi 1 / 2 bergantian antar-video
+    if pakai == 'khas' and 'versi' not in sp: sp['versi'] = 1 + int(hashlib.md5((nama + 'khas').encode()).hexdigest(), 16) % 3   # adegan khas versi 1 / 2 / 3 bergantian antar-video
     ADG.append(sp)
     if b == 'p4-p5': ADG.append({'pakai': 'nama-akun', 'baris': 'a1-a1b'})
 ADG.append({'pakai': 'pilihan', 'baris': 'c1-c4', 'judul': '…', 'pilihan': ['…', '…', '…'], 'ajakan': '*Tulis di komentar!*'})

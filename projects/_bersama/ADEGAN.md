@@ -290,7 +290,7 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `jepret` | bidikan kamera, kilat, foto polaroid jadi | `benda`, `jepretPada`, `teks` |
 | `stopwatch` | stopwatch menghitung sampai waktu tertentu | `detik` (mis. 9.58), `lama`, `label` |
 
-**Adegan khas versi 2 (pustaka 19)**: semua 50 gaya punya adegan khas kedua dengan suasana lain, supaya dua video bergaya sama tidak kembar. Pakai `{ pakai: 'khas', versi: 2 }`. Tanpa `versi` = versi 1. `resep.py` memilih versi 1 atau 2 otomatis per video. Contoh di `projects/contoh-pustaka-19/`.
+**Adegan khas versi 2 (pustaka 19)**: semua 50 gaya punya adegan khas kedua dengan suasana lain, supaya dua video bergaya sama tidak kembar. Pakai `{ pakai: 'khas', versi: 2 }`. Tanpa `versi` = versi 1. `resep.py` memilih versi otomatis per video (sekarang 1–3). Contoh di `projects/contoh-pustaka-19/`.
 
 | `jenis` | Versi 2 | Kolom |
 |---|---|---|
@@ -330,6 +330,47 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `es` | danau beku di bawah aurora: retakan menjalar, penguin meluncur, cemara bersalju | `teks`, `sub` |
 | `tropis` | hutan tropis: daun monstera, air terjun berkabut, burung beo, kupu-kupu, papan kayu | `teks` |
 | gaya skill | papercut → diorama kota/gunung/ombak; kolase → huruf guntingan 2 baris + cap TERBUKTI; papan-tulis → grafik + panah + centang; dokumenter → arsip dengan kompas & tempat; infografis → piktogram; kinetik → mode tumpuk | sama seperti versi 1 (`isiAngka` untuk piktogram) |
+
+**Adegan khas versi 3 (pustaka 22)**: suasana ketiga untuk semua 50 gaya, `{ pakai: 'khas', versi: 3 }`. `resep.py` memilih versi 1, 2, atau 3 otomatis per video. Contoh di `projects/contoh-pustaka-22/`.
+
+| `jenis` | Versi 3 | Kolom |
+|---|---|---|
+| `neon` | terowongan neon: cincin cahaya melaju ke kamera, teks bersinar di ujung | `teks`, `sub`, `warna` |
+| `pixel` | papan skor tertinggi 8-bit, skor baru berkedip, koin berputar, INSERT COIN | `isi: [[nama, skor], …]`, `skor`, `judul`, `teks` |
+| `terminal` | obrolan dengan bot: wajah robot ASCII, pesan diketik bergantian | `isi: [['kamu'/'bot', pesan], …]`, `teks` |
+| `blueprint` | roda gigi bertautan berputar, panah gaya, label bagian, rasio | `teks`, `sub` |
+| `pop-art` | iklan retro: benda besar, ledakan "BARU!", sinar, pita slogan | `benda`, `harga`, `teks` |
+| `noir` | ruang interogasi: lampu berayun, laporan diketik, kopi mengepul | `teks` |
+| `hologram` | dinding panel data, panel ditarik ke tengah oleh tangan cahaya | `teks`, `sub`, `warna` |
+| `papan-kapur` | peta konsep kapur: lingkaran tengah + 4 cabang bergambar | `teks`, `isi: [4]`, `ikon: [4]` |
+| `manga` | komik 4 panel (yonkoma) dengan balon bicara | `benda`, `isi: [4 balon]`, `teks` |
+| `wayang` | bayangan tangan di kelir: burung mengepak lalu anjing | `teks` |
+| `batik` | proses membatik: canting menggambar lilin, lalu kain dicelup warna | `teks`, `warna` |
+| `retro-80an` | konsol genggam retro rancangan sendiri + permainan penangkap | `teks`, `sub` |
+| `clay` | huruf plastisin jatuh & memantul membentuk judul, alat clay | `teks` (≤ 10 huruf), `sub` |
+| `kaca` | jam tangan pintar kaca: cincin aktivitas, detak, notifikasi | `jam`, `teks` |
+| `cukil-kayu` | potret benda/hewan cukilan berbingkai ornamen + cap | `benda`, `teks`, `cap` |
+| `microgame` | PILIH PINTU! satu dari tiga pintu terbuka berisi hadiah | `teks`, `sub`, `benda`, `jawab` (0–2) |
+| `flat-malam` | desa malam: bulan purnama, rumah panggung, kunang-kunang | `teks`, `sub` |
+| `peta-bintang` | planisfer: piringan langit berputar di balik jendela oval | `teks`, `sub` |
+| `sketchbook` | halaman jurnal: judul, daftar dicoret, kotak PENTING, doodle | `teks`, `isi: [...]`, `sub` |
+| `cat-air` | bunga cat air mekar kelopak demi kelopak, warna menetes | `teks`, `warna` |
+| `line-art` | garis kontur topografi bergerak + penanda puncak | `teks`, `sub`, `puncak`, `warna` |
+| `papan-gabus` | papan inspirasi: palet warna, polaroid, kain, kutipan, daun | `teks`, `sub`, `benda`, `warna2: [5 warna]` |
+| `studio-gelap` | foto produk: benda di meja putar, softbox, kilat kamera, label | `benda`/`ikon`, `teks`, `sub` |
+| `kosmik` | permukaan bulan berkawah, Bumi terbit, jejak kaki | `teks`, `sub` |
+| `flat-cerah` | pantai cerah: payung, istana pasir, kepiting, camar | `teks` |
+| `minimal-hitam` | kata raksasa terbelah, celah berwarna memperlihatkan kata kedua | `teks`, `sub`, `label`, `warna` |
+| `kartun` | rumah kartun berwajah: jendela berkedip, benda mengintip | `teks`, `benda` |
+| `emas` | peti harta terbuka bercahaya, koin berhamburan, permata | `teks`, `sub` |
+| `gradien` | bola 3D mengilap berganti warna + cincin + judul gradien | `teks`, `sub` |
+| `stiker` | album stiker: stiker ditempel tepat di kotak, satu kotak "?" | `teks`, `isi: ['ikon', …]`, `sub` |
+| `krayon` | luar angkasa versi anak: roket meluncur, planet, alien | `teks` |
+| `pastel` | kamar pastel: jendela awan, rak, lampu bulan, kucing tidur | `teks` |
+| `vaporwave` | kolam renang retro: matahari berpotong, pelampung, palem, teks krom | `teks` |
+| `es` | gua es: stalaktit menetes, kristal berkilau | `teks`, `sub` |
+| `tropis` | terumbu karang: karang bercabang, anemon, ikan berenang | `teks`, `sub` |
+| gaya skill | papercut → diorama ombak/kota/gunung (bergantian); kolase → judul + kliping + cap CATAT; papan-tulis → orang & bintang; dokumenter → arsip dengan buku; infografis → grafik batang; kinetik → gaya ketik/tumbuk | sama seperti versi 1 |
 
 **Templat baru (pustaka 20)**, contoh di `projects/contoh-pustaka-20/`:
 
