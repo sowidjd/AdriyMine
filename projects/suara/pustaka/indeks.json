@@ -16514,6 +16514,186 @@
    "generation_id": "S76q2F37rerslUmgrhX6",
    "file": "amy/ve24.mp3",
    "tahap": 10
+  },
+  {
+   "id": "ve25",
+   "suara": "amy",
+   "teks": "[thoughtful] Hampir setiap orang di dunia.",
+   "session_id": "2Yz0cTUuBVFIGvQlLOop",
+   "generation_id": "tDZMNseE5niFFm7hm9G1",
+   "file": "amy/ve25.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve26",
+   "suara": "amy",
+   "teks": "[amazed] Satu dari sepuluh orang.",
+   "session_id": "uPEi9Hwb0voiWUOE7xE9",
+   "generation_id": "ID4pqWuIUayabrTOFIbQ",
+   "file": "amy/ve26.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve27",
+   "suara": "amy",
+   "teks": "[curious] Lebih dari setengah penduduk bumi.",
+   "session_id": "llgK8iMl8pYfi2M7D1Hw",
+   "generation_id": "UHPfLazXh7dnYfnmx6n1",
+   "file": "amy/ve27.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve28",
+   "suara": "amy",
+   "teks": "[thoughtful] Hanya sedikit orang yang tahu.",
+   "session_id": "Hfw7LjhbGmcdEVxiEFTv",
+   "generation_id": "Yd8JZnBqSYXjgopzIyk0",
+   "file": "amy/ve28.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve29",
+   "suara": "amy",
+   "teks": "[amazed] Ukurannya bisa berubah-ubah.",
+   "session_id": "jJoZUtgOCn6Z4n0H8LBA",
+   "generation_id": "DdEmp8GTq4k58uHP6f4V",
+   "file": "amy/ve29.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve30",
+   "suara": "amy",
+   "teks": "[curious] Semakin besar, semakin berat.",
+   "session_id": "LCdQUIrtH9VYtnO1Kccb",
+   "generation_id": "1RvY3gF8N0mesLb1d070",
+   "file": "amy/ve30.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve31",
+   "suara": "amy",
+   "teks": "[thoughtful] Semakin kecil, semakin cepat.",
+   "session_id": "ZhnmFbnQTWnVL70GYjm0",
+   "generation_id": "G7ClkDeWAc0rmz2W4owc",
+   "file": "amy/ve31.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve32",
+   "suara": "amy",
+   "teks": "[amazed] Bayangkan kalau itu ukuran manusia.",
+   "session_id": "Uqke94r2kaNpvi9c01GE",
+   "generation_id": "5GbwX9dLXEkiiw2ZTbEw",
+   "file": "amy/ve32.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "ve33",
+   "suara": "amy",
+   "teks": "[curious] Kalau kita sebesar itu, apa yang terjadi?",
+   "session_id": "PTNz8bYL78rAdCYUDT8b",
+   "generation_id": "jncTgYMlMapdmSWON0GH",
+   "file": "amy/ve33.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf01",
+   "suara": "amy",
+   "teks": "[confidently] Ini mitos.",
+   "session_id": "rfvMVMY9FY9Tq8TjS1OV",
+   "generation_id": "uRKsqbEbNLj3PelfOsUa",
+   "file": "amy/vf01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf02",
+   "suara": "amy",
+   "teks": "[confidently] Ini fakta.",
+   "session_id": "YqFxSg62dht0x2maHprF",
+   "generation_id": "ad8zr4kkowrAeguOZroD",
+   "file": "amy/vf02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf03",
+   "suara": "amy",
+   "teks": "[surprised] Ternyata itu cuma mitos.",
+   "session_id": "FKBoYBdWcxaFHfo1WGGt",
+   "generation_id": "kzzxlliCWOu1gMUykXqW",
+   "file": "amy/vf03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf04",
+   "suara": "amy",
+   "teks": "[confidently] Faktanya berbeda.",
+   "session_id": "kp6vFDpiwlN0AGavbIdI",
+   "generation_id": "gMPnYT7yLQo5YI81p65R",
+   "file": "amy/vf04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf05",
+   "suara": "amy",
+   "teks": "[thoughtful] Mitos ini sudah turun-temurun.",
+   "session_id": "GG4v9TwaYn73TatoFaVm",
+   "generation_id": "wKzx70fkc7VgIvb5Bv8l",
+   "file": "amy/vf05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf06",
+   "suara": "amy",
+   "teks": "[confidently] Penelitian membuktikan sebaliknya.",
+   "session_id": "hEth5FI3uOUYwpIUNk3x",
+   "generation_id": "G5qWKjy1admsyuEPOidH",
+   "file": "amy/vf06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf07",
+   "suara": "amy",
+   "teks": "[surprised] Yang ini ternyata benar.",
+   "session_id": "JvWXgTB13FIZydzfr25z",
+   "generation_id": "G7yVROyMAjZNzK646xY1",
+   "file": "amy/vf07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf08",
+   "suara": "amy",
+   "teks": "[thoughtful] Ada benarnya, tapi tidak sepenuhnya.",
+   "session_id": "9cEQe1e1wbepj2qqlyzq",
+   "generation_id": "dp8zXr3QB4CAJbxs1vn8",
+   "file": "amy/vf08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf09",
+   "suara": "amy",
+   "teks": "[confidently] Jangan langsung percaya, cek dulu faktanya.",
+   "session_id": "xVmhtvGvcpzVMQqEk2iJ",
+   "generation_id": "IHdBwokWhm4XKQaTL5mg",
+   "file": "amy/vf09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf10",
+   "suara": "amy",
+   "teks": "[surprised] Banyak orang tertipu oleh mitos ini.",
+   "session_id": "YYM0B8X5Ab9lpWejo4Kt",
+   "generation_id": "lUdSpiQTXKN4gQK3vErw",
+   "file": "amy/vf10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf11",
+   "suara": "amy",
+   "teks": "[thoughtful] Mitos ini muncul karena salah paham.",
+   "session_id": "jeTty8l7nSnW2Vs8GozP",
+   "generation_id": "OS5Ec9DT60VpXcsQMQNS",
+   "file": "amy/vf11.mp3",
+   "tahap": 10
   }
  ]
 }
