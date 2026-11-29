@@ -112,6 +112,7 @@ Ini yang wajib berganti antarvideo, dengan jarak tidak boleh sama sebagai beriku
 
 - **Kalimat ≤ 12 kata.**
 - **Hindari kata dengan "c" yang rawan salah ucap** (pakai "pesan", bukan "chat").
+- **"HP" ditulis "hape"** di kolom `text` (yang dibacakan); kolom `cap` (tulisan layar) tetap "HP". Kalau tidak, ElevenLabs membacanya per huruf berlogat Inggris. 10 kalimat lama di pustaka yang memuat "HP" (k-hp1, k-hp2, k-waktu1, j-ibarat, w-hp-tangan, o-scroll, l-jauhkan, ug18, vg07, vo08) jangan dipakai sebelum direkam ulang; `cek_video.py` menandainya.
 - **Singkatan/bahasa ketik** (wkwk, otw, btw) tulis dalam bentuk ucapannya, atau tampilkan hanya sebagai teks di layar.
 - **Hindari kata yang bikin lidah belibet.**
 - **Cara baca:** "Arfiy World" → "Arfi Werld" (otomatis). Ucapan dicek dengan `cek_ucapan.py`.

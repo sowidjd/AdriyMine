@@ -45,6 +45,10 @@ if cs: cek(any('?' in l['text'] for l in cs), 'Pertanyaan CTA memakai "?" (meman
 # ---- ejaan suara §14 ----
 panjang = [l['id'] for l in L if len(bersih(l['text']).split()) > 12 and l['id'] != 'z']
 cek(not panjang, 'Kalimat ≤ 12 kata (§14)', 'pecah: ' + ', '.join(panjang[:8]) + (' …' if len(panjang) > 8 else ''))
+# "HP" dibaca per huruf berlogat Inggris oleh ElevenLabs (terdengar "eks-ge-pe"): kolom text (ucapan) harus "hape", kolom cap boleh "HP"
+_ind = {e['id']: e['teks'] for e in json.load(open(os.path.join(R, 'projects/suara/pustaka/indeks.json')))['frasa']}
+hp = [l['id'] for l in L if re.search(r'\bHP\b', l.get('text', '')) or re.search(r'\bHP\b', _ind.get(l.get('pustaka') or '', ''))]
+cek(not hp, 'Ucapan "HP" ditulis "hape" (§14)', 'ganti text jadi "hape" (cap tetap HP) & rekam ulang: ' + ', '.join(hp))
 gaul = [l['id'] for l in L if re.search(r'\b(wkwk\w*|otw|btw|gpp|bgt|yg|dgn)\b', l['text'].lower())]
 cek(not gaul, 'Tanpa singkatan/bahasa ketik di narasi (§14)', 'tulis bentuk ucapannya: ' + ', '.join(gaul))
 # ---- pustaka suara §17 ----

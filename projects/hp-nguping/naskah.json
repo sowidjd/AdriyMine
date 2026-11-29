@@ -19,7 +19,7 @@
    "id": "h2",
    "gap": 0.3,
    "style": "curious, suspicious",
-   "text": "Jadi, HP kita beneran nguping?",
+   "text": "Jadi, hape kita beneran nguping?",
    "cap": "Jadi, HP kita beneran nguping?",
    "kunci": []
   },
@@ -35,12 +35,11 @@
    "id": "m1",
    "gap": 0.3,
    "style": "clear storyteller, friendly",
-   "text": "Mungkin sekarang pun kamu lagi pegang HP sambil ngalamin ini.",
+   "text": "Mungkin sekarang pun kamu lagi pegang hape sambil ngalamin ini.",
    "cap": "Mungkin sekarang pun kamu lagi pegang HP sambil ngalamin ini.",
    "kunci": [],
    "_bagian": "Masalah ±25%",
    "_petunjuk": "Contoh nyata sehari-hari (min. 2 situasi berbeda), rasa \"kok gini ya?\", kenapa mengganggu. Penonton mengangguk \"gue banget\".",
-   "pustaka": "w-hp-tangan",
    "_resep": "pustaka kategori ua (boleh diganti kalimat lain dari kategori sama: cari.py)"
   },
   {
@@ -95,7 +94,7 @@
    "id": "m8",
    "gap": 0.3,
    "style": "thoughtful",
-   "text": "Banyak orang langsung curiga ke mikrofon HP.",
+   "text": "Banyak orang langsung curiga ke mikrofon hape.",
    "cap": "Banyak orang langsung curiga ke mikrofon HP.",
    "kunci": []
   },
@@ -345,7 +344,7 @@
    "id": "r2",
    "gap": 0.3,
    "style": "warm, playful",
-   "text": "HP-mu bukan penguping. Dia cuma pengamat yang rajin.",
+   "text": "Hape-mu bukan penguping. Dia cuma pengamat yang rajin.",
    "cap": "HP-mu bukan penguping. Dia cuma pengamat yang rajin.",
    "kunci": []
   },
