@@ -1,0 +1,407 @@
+{
+ "judul": "Contoh pustaka 18",
+ "lead": 0.3,
+ "gaya": "flat-cerah",
+ "tokoh": "lab",
+ "suara": "hasan",
+ "lines": [
+  {
+   "id": "h1",
+   "gap": 0.3,
+   "style": "intriguing, punchy",
+   "text": "…",
+   "cap": "…",
+   "kunci": [],
+   "_bagian": "Hook ±5% (0–8 s, §3)",
+   "_petunjuk": "Rumus hook dari rencana.py. Detik 0 sudah bergerak & bersuara; twist di detik 2–3. Kalimat ≤ 12 kata (§14)."
+  },
+  {
+   "id": "h2",
+   "gap": 0.3,
+   "style": "intriguing, punchy",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "h3",
+   "gap": 0.3,
+   "style": "intriguing, punchy",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m1",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "Sekilas kelihatan nggak penting. Padahal penting banget.",
+   "cap": "Sekilas kelihatan nggak penting. Padahal penting banget.",
+   "kunci": [],
+   "_bagian": "Masalah ±25%",
+   "_petunjuk": "Contoh nyata sehari-hari (min. 2 situasi berbeda), rasa \"kok gini ya?\", kenapa mengganggu. Penonton mengangguk \"gue banget\".",
+   "pustaka": "ua13",
+   "_resep": "pustaka kategori ua (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "m2",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m3",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m4",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m5",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m6",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m7",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m8",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "m9",
+   "gap": 0.3,
+   "style": "clear storyteller, friendly",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "d1",
+   "gap": 0.3,
+   "style": "curious, slightly skeptical",
+   "text": "Kedengarannya logis, tapi ternyata keliru.",
+   "cap": "Kedengarannya logis, tapi ternyata keliru.",
+   "kunci": [],
+   "_bagian": "Dugaan umum ±10%",
+   "_petunjuk": "Yang biasanya orang kira/lakukan, dan kenapa itu tidak berhasil.",
+   "pustaka": "uf17",
+   "_resep": "pustaka kategori uf01|uf02|uf03|uf09|uf17|uf22|uf29 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "d2",
+   "gap": 0.3,
+   "style": "curious, slightly skeptical",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "d3",
+   "gap": 0.3,
+   "style": "curious, slightly skeptical",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "d4",
+   "gap": 0.3,
+   "style": "curious, slightly skeptical",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p1",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "Oke, sekarang kita masuk ke intinya.",
+   "cap": "Oke, sekarang kita masuk ke intinya.",
+   "kunci": [],
+   "_bagian": "Penyebab ±30%",
+   "_petunjuk": "Penjelasan ilmiah langkah demi langkah, 1 ide per kalimat, perumpamaan sehari-hari, sebut bukti/penelitian. a1 (nama channel) di tengah bagian ini.",
+   "pustaka": "ub01",
+   "_resep": "pustaka kategori ub01|ub03|ub06|ub07|ub12|ub16|ub23 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "p2",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p3",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p4",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p5",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "Aku juga baru tahu, lho.",
+   "cap": "Aku juga baru tahu, lho.",
+   "kunci": [],
+   "pustaka": "uc17",
+   "_resep": "pustaka kategori uc01|uc03|uc06|uc07|uc09|uc10|uc12|uc13|uc17|uc26|uc27 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "a1",
+   "gap": 0.7,
+   "style": "warm, proud",
+   "text": "Kami di Arfiy World...",
+   "cap": "",
+   "kunci": [],
+   "pustaka": "nama-n4",
+   "_bagian": "Nama channel §10 (N4)",
+   "_petunjuk": "Jeda 0,5–0,9 s sesudah nama (gap). Kalimat sesudahnya (a1b) menyambung sesuai tema; kata kerja beda dari 3 video terakhir."
+  },
+  {
+   "id": "a1b",
+   "gap": 0.4,
+   "style": "excited",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p6",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p7",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "Ini bagian yang sering dilewatkan orang.",
+   "cap": "Ini bagian yang sering dilewatkan orang.",
+   "kunci": [],
+   "pustaka": "ub27",
+   "_resep": "pustaka kategori ub05|ub13|ub15|ub17|ub19|ub21|ub25|ub27 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "p8",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p9",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p10",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "p11",
+   "gap": 0.3,
+   "style": "clear explainer, curious",
+   "text": "Sekarang kamu sudah tahu dasarnya.",
+   "cap": "Sekarang kamu sudah tahu dasarnya.",
+   "kunci": [],
+   "pustaka": "ub28",
+   "_resep": "pustaka kategori vy01|vy03|vy04|vp31|vp32|ub28 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "s1",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "Kabar baiknya, ini bisa diatasi.",
+   "cap": "Kabar baiknya, ini bisa diatasi.",
+   "kunci": [],
+   "_bagian": "Solusi ±20% (mulai ≥ 55% durasi)",
+   "_petunjuk": "Cara melakukannya (langkah 1-2-3) + contoh penerapan.",
+   "pustaka": "ug01",
+   "_resep": "pustaka kategori ug01|ug02|ug03|ug09|ug10|ug28 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "s2",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "s3",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "s4",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "s5",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "Nggak perlu alat apa-apa. Cukup kamu sendiri.",
+   "cap": "Nggak perlu alat apa-apa. Cukup kamu sendiri.",
+   "kunci": [],
+   "pustaka": "ug04",
+   "_resep": "pustaka kategori ug04|ug05|ug06|ug07|ug08|ug11|ug14|ug18|ug19|ug21|ug23|ug26|ug29 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "s6",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "s7",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "s8",
+   "gap": 0.3,
+   "style": "warm, encouraging",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "r1",
+   "gap": 0.3,
+   "style": "warm, reflective",
+   "text": "Kadang, jawaban terbaik justru yang paling sederhana.",
+   "cap": "Kadang, jawaban terbaik justru yang paling sederhana.",
+   "kunci": [],
+   "_bagian": "Rangkuman",
+   "_petunjuk": "Inti dalam 1 kalimat, kaitkan ke hidup penonton.",
+   "pustaka": "uh12",
+   "_resep": "pustaka kategori uh01|uh03|uh04|uh06|uh07|uh12|uh17|uh18|uh20|uh24|uh26|uh27 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "r2",
+   "gap": 0.3,
+   "style": "warm, reflective",
+   "text": "…",
+   "cap": "…",
+   "kunci": []
+  },
+  {
+   "id": "c1",
+   "gap": 0.3,
+   "style": "curious, playful",
+   "text": "Nah, sekarang giliran kamu.",
+   "cap": "Nah, sekarang giliran kamu.",
+   "kunci": [],
+   "_bagian": "CTA §11/§13",
+   "_petunjuk": "c1 jembatan (\"Nah, sekarang giliran kamu.\") · c2 pertanyaan gampang + contoh jawaban (kode Q dari rencana.py) · c3 alasan menjawab (kode R) · c4 CTA kedua tanpa nama akun (kode C)",
+   "pustaka": "cta-giliran",
+   "_resep": "pustaka kategori #cta-giliran (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "c2",
+   "gap": 0.3,
+   "style": "playful, inviting",
+   "text": "Kamu tim yang mana?",
+   "cap": "Kamu tim yang mana?",
+   "kunci": [],
+   "pustaka": "vi11",
+   "_resep": "pustaka kategori #vi11 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "c3",
+   "gap": 0.3,
+   "style": "warm",
+   "text": "Siapa tahu jawabanmu bikin orang lain ketawa.",
+   "cap": "Siapa tahu jawabanmu bikin orang lain ketawa.",
+   "kunci": [],
+   "pustaka": "uj03",
+   "_resep": "pustaka kategori uj01|uj03|uj04|uj06|uj08|uj09|uj10|uj12|uj14|uj15 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "c4",
+   "gap": 0.5,
+   "style": "friendly",
+   "text": "Kirim ke orang yang selalu bilang ini mitos.",
+   "cap": "Kirim ke orang yang selalu bilang ini mitos.",
+   "kunci": [],
+   "pustaka": "uk11",
+   "_resep": "pustaka kategori uk01|uk02|uk03|uk05|uk06|uk09|uk11|uk12|uk14|uk15 (boleh diganti kalimat lain dari kategori sama: cari.py)"
+  },
+  {
+   "id": "z",
+   "gap": 0,
+   "style": "warm, confident, gentle smile in the voice, medium tempo",
+   "text": "Stay Curious, World!",
+   "cap": "",
+   "kunci": [],
+   "pustaka": "penutup",
+   "_bagian": "Penutup §11 (jangan diubah)"
+  }
+ ],
+ "resep": "debat"
+}
