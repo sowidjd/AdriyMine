@@ -15974,6 +15974,186 @@
    "generation_id": "yETbBMe40vOdvDRkJ9Y3",
    "file": "amy/vd04.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vd05",
+   "suara": "amy",
+   "teks": "[confidently] Semuanya saling terhubung seperti jaringan.",
+   "session_id": "uRkuWyq5nKSUWMUSMRdk",
+   "generation_id": "ZGqIX8GMYrY2pyTkpyzx",
+   "file": "amy/vd05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd06",
+   "suara": "amy",
+   "teks": "[thoughtful] Kalau satu terganggu, yang lain ikut terpengaruh.",
+   "session_id": "fMtmiJQ8VZTCtrjEVSnK",
+   "generation_id": "r1TXYHOrKBQOew2uWhIZ",
+   "file": "amy/vd06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd07",
+   "suara": "amy",
+   "teks": "[confidently] Ini terjadi secara alami.",
+   "session_id": "pdCQ26IZKJ2eAk6ZK963",
+   "generation_id": "UZvnEjzzQpvRkp8QCukI",
+   "file": "amy/vd07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd08",
+   "suara": "amy",
+   "teks": "[thoughtful] Kita mewarisinya dari nenek moyang.",
+   "session_id": "jAYfKbUKwt64tYFTsvJs",
+   "generation_id": "iEWinFIpAyRSxfFQCV6D",
+   "file": "amy/vd08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd09",
+   "suara": "amy",
+   "teks": "[confidently] Ini bentuk perlindungan diri.",
+   "session_id": "RHsids4MTuAiOsZyEXEQ",
+   "generation_id": "DaT2F2FbxTqO9LXVs0BL",
+   "file": "amy/vd09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd10",
+   "suara": "amy",
+   "teks": "[thoughtful] Tubuh lebih pintar dari yang kita kira.",
+   "session_id": "GrKqTV4geZbbRpZZ2cFD",
+   "generation_id": "7MVUrgoCADNT2US0EtH8",
+   "file": "amy/vd10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd11",
+   "suara": "amy",
+   "teks": "[confidently] Prosesnya terjadi sangat cepat.",
+   "session_id": "rVGbuLOjptNB5Y1ikfSN",
+   "generation_id": "skBC1qpELQdGqhSHiAVZ",
+   "file": "amy/vd11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd12",
+   "suara": "amy",
+   "teks": "[thoughtful] Sebagian besar terjadi tanpa kita sadari.",
+   "session_id": "BcqAT7NhcGRN5aiT5jrg",
+   "generation_id": "8wmyT7R5HGy4r1WWvKzq",
+   "file": "amy/vd12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd13",
+   "suara": "amy",
+   "teks": "[confidently] Kebiasaan kecil bisa mengubah banyak hal.",
+   "session_id": "JBgd2gHWz35a5Yzic2aw",
+   "generation_id": "BXR2ltF4AspzS1LrcU0o",
+   "file": "amy/vd13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd14",
+   "suara": "amy",
+   "teks": "[thoughtful] Lingkungan sangat memengaruhi kita.",
+   "session_id": "lmB1pn58oHoKbGZqaBC2",
+   "generation_id": "JodF46DyRiUXtZ14mJlK",
+   "file": "amy/vd14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd15",
+   "suara": "amy",
+   "teks": "[confidently] Ini juga ada hubungannya dengan perasaan.",
+   "session_id": "w2MZNc4k14Hnl3yiQqQO",
+   "generation_id": "ZGO5Gr4cGuKxZHbcBbKz",
+   "file": "amy/vd15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd16",
+   "suara": "amy",
+   "teks": "[thoughtful] Hormon punya peran besar di sini.",
+   "session_id": "iGVoKfBU4wQfe7zyK3Bl",
+   "generation_id": "WLrT5ynzHdWswRGbZOYZ",
+   "file": "amy/vd16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd17",
+   "suara": "amy",
+   "teks": "[confidently] Sinyalnya dikirim lewat saraf.",
+   "session_id": "ZDcVfKIQufv7mBWBdetZ",
+   "generation_id": "wtKP5AaJI3vonNy3ORSb",
+   "file": "amy/vd17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd18",
+   "suara": "amy",
+   "teks": "[thoughtful] Pada dasarnya, tubuh ingin seimbang.",
+   "session_id": "TExV2obJT3aaO7AG08a3",
+   "generation_id": "KqqgeUrLLMBk55MLwvT6",
+   "file": "amy/vd18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd19",
+   "suara": "amy",
+   "teks": "[confidently] Itulah fungsi utamanya.",
+   "session_id": "Mhio7buBBvHB8OBYCllz",
+   "generation_id": "XrJ5lqPiuqlylh1niNZb",
+   "file": "amy/vd19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd20",
+   "suara": "amy",
+   "teks": "[thoughtful] Semakin sering dilatih, semakin kuat.",
+   "session_id": "c8iJJGl8FBiPsstqmDa4",
+   "generation_id": "HZl7KbwBZotO6EomAGQS",
+   "file": "amy/vd20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd21",
+   "suara": "amy",
+   "teks": "[confidently] Alam punya caranya sendiri.",
+   "session_id": "LgXiiRar0MK4x0OEcqSQ",
+   "generation_id": "HOCqSKMtGvtrvGGELyzd",
+   "file": "amy/vd21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd22",
+   "suara": "amy",
+   "teks": "[thoughtful] Hewan pun mengalami hal yang mirip.",
+   "session_id": "CBPIFUiNVGvN5VriDRyi",
+   "generation_id": "zOLc5eUgrQylCFBtaF29",
+   "file": "amy/vd22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd23",
+   "suara": "amy",
+   "teks": "[confidently] Ini sudah diteliti sejak lama.",
+   "session_id": "ZUP65xkZAcur12gTBBpI",
+   "generation_id": "vOgO5rS7repKZsyG88UJ",
+   "file": "amy/vd23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vd24",
+   "suara": "amy",
+   "teks": "[thoughtful] Para ahli masih terus mempelajarinya.",
+   "session_id": "fTrDI7vfdoRsEn6nttPV",
+   "generation_id": "kW2jPzIFzPPGoPIYGaIZ",
+   "file": "amy/vd24.mp3",
+   "tahap": 10
   }
  ]
 }
