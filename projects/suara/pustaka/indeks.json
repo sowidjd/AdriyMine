@@ -16694,6 +16694,186 @@
    "generation_id": "OS5Ec9DT60VpXcsQMQNS",
    "file": "amy/vf11.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vf12",
+   "suara": "amy",
+   "teks": "[confidently] Sains punya jawaban yang berbeda.",
+   "session_id": "ExnRepplGd66JOlxdBen",
+   "generation_id": "xvpBMAX0YxHLuwpmOZOt",
+   "file": "amy/vf12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf13",
+   "suara": "amy",
+   "teks": "[surprised] Ternyata orang tua kita juga keliru.",
+   "session_id": "g1SY6L69mKqo19DV6v04",
+   "generation_id": "Shpj90l0YUcNRfuEzho9",
+   "file": "amy/vf13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf14",
+   "suara": "amy",
+   "teks": "[thoughtful] Dulu dianggap benar, sekarang terbukti salah.",
+   "session_id": "1bpcdlf5iPj8LJPqmcH3",
+   "generation_id": "hjy3CbHnIA3d3Wp3eflq",
+   "file": "amy/vf14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf15",
+   "suara": "amy",
+   "teks": "[confidently] Mitos atau fakta? Jawabannya fakta.",
+   "session_id": "4nEOcfajVfugSNGpG3uC",
+   "generation_id": "sTOWwLNAjlVSo3McvwkY",
+   "file": "amy/vf15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf16",
+   "suara": "amy",
+   "teks": "[confidently] Mitos atau fakta? Jawabannya mitos.",
+   "session_id": "PtCcohkj4dxG5bmZerxc",
+   "generation_id": "dYDB5iYEpuxKicxgoli6",
+   "file": "amy/vf16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf17",
+   "suara": "amy",
+   "teks": "[surprised] Kebalikannya justru yang benar.",
+   "session_id": "WPuXsDpBS5tGnM0jWmbY",
+   "generation_id": "3hGc9dyKw9QEyoA2xYlx",
+   "file": "amy/vf17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf18",
+   "suara": "amy",
+   "teks": "[thoughtful] Asal-usul mitos ini cukup menarik.",
+   "session_id": "V7gwTj9V0GDJRrli0kBn",
+   "generation_id": "wan6X4MQsdPVMZJb7pCo",
+   "file": "amy/vf18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf19",
+   "suara": "amy",
+   "teks": "[confidently] Mari kita luruskan bareng-bareng.",
+   "session_id": "7YHfDZ9m0TRZYUc5z2A0",
+   "generation_id": "ytUUC0azW27MXB0LMKBh",
+   "file": "amy/vf19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vf20",
+   "suara": "amy",
+   "teks": "[surprised] Yang sering kita dengar ternyata salah.",
+   "session_id": "ufgObOJfN83n2ljtfFNN",
+   "generation_id": "woIVjORevslwxiBfltW9",
+   "file": "amy/vf20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg01",
+   "suara": "amy",
+   "teks": "[friendly] Ini tips sederhana yang bisa kamu coba.",
+   "session_id": "5GsgoKs1XVKZqIV2rBgl",
+   "generation_id": "dIkSjU8lFfjTu3Pm0AhD",
+   "file": "amy/vg01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg02",
+   "suara": "amy",
+   "teks": "[confidently] Pertama, mulai dari yang kecil.",
+   "session_id": "ea4qfaHXL33iPTAgLSbc",
+   "generation_id": "TCeKrMaHlbkzhKTMnNUw",
+   "file": "amy/vg02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg03",
+   "suara": "amy",
+   "teks": "[friendly] Kedua, lakukan secara rutin.",
+   "session_id": "KHMNQ9r2D1SaE0sDIjMp",
+   "generation_id": "YhxSdzp1Zv0jpVrxIsPj",
+   "file": "amy/vg03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg04",
+   "suara": "amy",
+   "teks": "[confidently] Ketiga, jangan lupa istirahat.",
+   "session_id": "SXDsMRBhopyTR2DuFvS6",
+   "generation_id": "551wDbdSPJSiIjnifZZ7",
+   "file": "amy/vg04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg05",
+   "suara": "amy",
+   "teks": "[friendly] Minum air putih yang cukup.",
+   "session_id": "ASQMWvjCyPcUgZwIij8k",
+   "generation_id": "XMug6RkFNgE4L9GQ0aun",
+   "file": "amy/vg05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg06",
+   "suara": "amy",
+   "teks": "[calmly] Atur napas pelan-pelan.",
+   "session_id": "P0cV4CTSkRRJ4glIVgIc",
+   "generation_id": "fsXAVMuylcmaASvpm3Ra",
+   "file": "amy/vg06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg07",
+   "suara": "amy",
+   "teks": "[friendly] Kurangi main HP sebelum tidur.",
+   "session_id": "rkHzb6V81Ckihq8xBfTA",
+   "generation_id": "hNV8lAwxK39v4fausNHL",
+   "file": "amy/vg07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg08",
+   "suara": "amy",
+   "teks": "[confidently] Tidur dan bangun di jam yang sama.",
+   "session_id": "taqV36zBgwWZCieclnPh",
+   "generation_id": "mCoacSb3ZtBMckPaY1Ks",
+   "file": "amy/vg08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg09",
+   "suara": "amy",
+   "teks": "[friendly] Gerakkan badan setiap hari.",
+   "session_id": "V5kCewoBhBqVfpyGY5gI",
+   "generation_id": "T1G2dxnfWcGnFOjwxEUM",
+   "file": "amy/vg09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg10",
+   "suara": "amy",
+   "teks": "[calmly] Luangkan waktu untuk diri sendiri.",
+   "session_id": "EsGrXHEhMB6aKXGUXC9b",
+   "generation_id": "qjLbj4u5e4TJoZQFgq6T",
+   "file": "amy/vg10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vg11",
+   "suara": "amy",
+   "teks": "[friendly] Makan dengan pelan, jangan terburu-buru.",
+   "session_id": "V7fj7GFA3FQRuYtHEGRh",
+   "generation_id": "lyDVlb8eDYA9XzMNh3JD",
+   "file": "amy/vg11.mp3",
+   "tahap": 10
   }
  ]
 }
