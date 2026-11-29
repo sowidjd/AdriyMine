@@ -10,6 +10,8 @@ Ringkasan `aturan.md` untuk membuat video. Isinya ±1/5 panjang aturan lengkap, 
    Mengecek judul tidak mirip dengan yang sudah dibuat.
 3. `python3 projects/_bersama/naskah_baru.py <nama> "<judul>" --gaya <g> --tokoh <outfit> --nama N<k>`
    Membuat kerangka 44 kalimat sesuai §12. Kalimat `a1` dan `z` sudah tertaut ke pustaka.
+3b. **Lebih cepat:** `python3 projects/_bersama/resep.py <resep> <nama> "<judul>" --nama N<k>`
+   Sama seperti langkah 3, ditambah 14 kalimat pustaka suara yang sudah terisi dan 16 adegan siap pakai. Daftar resep ada di `projects/_bersama/resep/RESEP.md`. Kalau pakai resep, langkah 5 dilewati.
 4. Isi naskah. Utamakan kalimat yang sudah direkam: `python3 projects/suara/pustaka/cari.py <kata>`.
    Rapikan dengan `/skrip-manusiawi`.
 5. `python3 projects/_bersama/rancang_adegan.py projects/<nama>`
