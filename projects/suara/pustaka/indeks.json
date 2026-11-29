@@ -15029,6 +15029,51 @@
    "generation_id": "4MMmo4VGqllXIDvNOkap",
    "file": "hasan/vy08.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vy09",
+   "suara": "hasan",
+   "teks": "[curious] Mana yang lebih baik?",
+   "session_id": "jE6SXKe3cVcqfYFZZUbE",
+   "generation_id": "6vCIBWBaE9MksInOrQLP",
+   "file": "hasan/vy09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy10",
+   "suara": "hasan",
+   "teks": "[curious] Pernah terpikir sebelumnya?",
+   "session_id": "mJiQlad8lGJTVrGKIU6u",
+   "generation_id": "njkmhtDogmWpSGcC2ds4",
+   "file": "hasan/vy10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy11",
+   "suara": "hasan",
+   "teks": "[curious] Sudah siap?",
+   "session_id": "qqqCq4IsTd1gMWmKxIVo",
+   "generation_id": "yoXXKPgu8u6fcYrL7q28",
+   "file": "hasan/vy11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy12",
+   "suara": "hasan",
+   "teks": "[curious] Penasaran, kan?",
+   "session_id": "x8QGavjMlS3cPD7o8Ca7",
+   "generation_id": "WLJww6Sc6h5DtshUFqWl",
+   "file": "hasan/vy12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy13",
+   "suara": "hasan",
+   "teks": "[curious] Mau tahu jawabannya?",
+   "session_id": "O4fAhkQB0Icbg4wdQo7O",
+   "generation_id": "YN9nathzoPQ5ikZsOVNd",
+   "file": "hasan/vy13.mp3",
+   "tahap": 10
   }
  ]
 }
