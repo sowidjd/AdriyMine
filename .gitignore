@@ -7,3 +7,8 @@ projects/*/lembar*.jpg
 projects/*/still_*.jpg
 projects/*/*.mp4
 projects/*/.render/
+
+# narasi per video (suara tiruan pemilik, aturan §8): hanya pustaka hasan/amy yang diunggah
+projects/*/narasi/
+projects/*/narasi.wav
+projects/*/audio.wav
