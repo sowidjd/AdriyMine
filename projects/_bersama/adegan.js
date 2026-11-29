@@ -914,6 +914,83 @@ TEMPLAT.resep = { posisi: 'kanan', pose: 'senang', gambar(sp, t) { const B = sp.
   if (ah > 0 && sp._hasil) { gambarBenda(sp._hasil, cx, cy - 120 - 200 * easeOut(seg(ah, 0, .5)), 260, ah); tag(_nm(sp._hasil), 540, 520, 50, { age: ah, bg: mixh(PAL.baik, '#FFFFFF', .5) }); }
   else if (lbl) tag('+ ' + _nm(lbl[0]), 540, 520, 46, { age: lbl[1] }); } };
 
+// ---- 10 templat tambahan (pustaka 14): baterai jam-maju kalender-sobek celengan gelas dadu senter langkah-kaki detak memuat ----
+const _durA = (sp, v) => Math.max(.8, sp._b - wkt(v, sp) - .5);
+// baterai: baterai terkuras / terisi. dari, nilai (0–100), mengisi (petir), label
+TEMPLAT.baterai = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const a = umur(sp.pada ?? .3, t); if (a <= 0) return; const v = lerp(sp.dari ?? 100, sp.nilai ?? 20, easeOut(seg(a, .3, 2.2))), f = clamp(v / 100, 0, 1), c = f > .5 ? PAL.baik : f > .2 ? '#F2A93B' : '#E0533B', x0 = 140, y0 = 650, w = 600, h = 280, k = backOut(seg(a, 0, .35));
+  ctx.save(); ctx.translate(450, 790); ctx.scale(k, k); ctx.translate(-450, -790); GAYA.shape(rr(x0, y0, w, h, 36), GAYA.card || '#FFF', 3600, {}); GAYA.shape(rr(x0 + w, y0 + 90, 40, 100, 12), GAYA.ink || '#333', 3601, {});
+  if (f > .01 && !(f < .2 && Math.floor(t * 3) % 2)) GAYA.shape(rr(x0 + 20, y0 + 20, (w - 40) * f, h - 40, 22), c, 3602, {});
+  teks(Math.round(v) + '%', x0 + w / 2, y0 + h / 2 + 4, 96, PAL.teks, { garis: GAYA.card || '#FFFFFF' });
+  if (sp.mengisi) { const bx = x0 + w - 90, by = y0 + h / 2, s = 1 + .08 * Math.sin(t * 6); GAYA.shape([[0, -75], [-42, 10], [-6, 10], [-22, 75], [42, -14], [6, -14], [22, -75]].map(([x, y]) => [bx + x * s, by + y * s]), '#FFE066', 3603, {}); } ctx.restore();
+  if (sp.label) tag(sp.label, 450, 1060, 44, { age: a - 1, maxW: 760 }); } };
+// jam-maju: jarum jam berputar cepat dari jam A ke jam B. dari: '22:00', ke: '06:00', label
+const _menit = s => { const [h, m] = String(s).split(/[:.]/).map(Number); return h * 60 + (m || 0); }, _jamStr = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+TEMPLAT['jam-maju'] = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const a = umur(sp.pada ?? .2, t); if (a <= 0) return; const m0 = _menit(sp.dari ?? '07:00'); let m1 = _menit(sp.ke ?? '12:00'); if (m1 <= m0) m1 += 1440; const m = lerp(m0, m1, ease(seg(a, .4, Math.min(3, _durA(sp, sp.pada ?? .2) - .6)))), cx = 440, cy = 820, r = 250, k = backOut(seg(a, 0, .35));
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); GAYA.shape(ell(0, 0, r, r, 48), GAYA.card || '#FFF', 3610, {}); GAYA.line(ell(0, 0, r, r, 48).concat([[r, 0]]), 10, GAYA.ink, 3611);
+  for (let i = 0; i < 12; i++) { const u = i / 12 * TAU; GAYA.line([[Math.cos(u) * (r - 20), Math.sin(u) * (r - 20)], [Math.cos(u) * (r - (i % 3 ? 40 : 60)), Math.sin(u) * (r - (i % 3 ? 40 : 60))]], i % 3 ? 4 : 8, GAYA.ink, 3612 + i); }
+  const uh = ((m / 60) % 12) / 12 * TAU - Math.PI / 2, um = (m % 60) / 60 * TAU - Math.PI / 2; GAYA.line([[0, 0], [Math.cos(uh) * 130, Math.sin(uh) * 130]], 16, GAYA.ink, 3625); GAYA.line([[0, 0], [Math.cos(um) * 200, Math.sin(um) * 200]], 9, PAL.aksen, 3626);
+  GAYA.shape(ell(0, 0, 16, 16, 16), PAL.aksen, 3627, {}); ctx.restore(); const jam = Math.floor((m % 1440) / 60); ikon(jam >= 6 && jam < 18 ? 'matahari' : 'bulan', 800, 570, 140);
+  tag(_jamStr(m), cx, 1125, 64, { age: a, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); if (sp.label) tag(sp.label, cx, 1220, 38, { age: a - 1, maxW: 700 }); } };
+// kalender-sobek: lembar kalender disobek satu per satu. dari (1), jumlah (hari), bulan ('HARI KE-'), label
+TEMPLAT['kalender-sobek'] = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const a = umur(sp.pada ?? .3, t); if (a <= 0) return; const N = Math.max(1, sp.jumlah ?? 7), d0 = sp.dari ?? 1, p = seg(a, .4, Math.min(_durA(sp, sp.pada ?? .3) - .4, .4 + N * .5)) * (N - 1), i = Math.min(N - 1, Math.floor(p)), fp = p - Math.floor(p), cx = 440, cy = 820, w = 460, h = 500;
+  const halaman = (n, warna) => { GAYA.shape(rr(-w / 2, -h / 2 + 60, w, h - 60, 16), warna, 3630 + (n % 3), { fill: .98 }); teks(String(n), 0, 50, 220, PAL.teks); };
+  GAYA.shape(rr(cx - w / 2 + 6, cy - h / 2 + 70, w, h - 60, 16), mixh(GAYA.card || '#FFFFFF', '#000000', .1), 3634, {});
+  ctx.save(); ctx.translate(cx, cy); halaman(d0 + i, GAYA.card || '#FFF'); GAYA.shape(rr(-w / 2, -h / 2, w, 100, 16), PAL.aksen, 3635, {}); teks(sp.bulan || 'HARI KE-', 0, -h / 2 + 50, 44, '#FFFFFF');
+  for (const s of [-1, 1]) GAYA.shape(ell(s * 120, -h / 2, 16, 26, 14), GAYA.ink, 3636 + (s > 0), {}); ctx.restore();
+  if (p >= 1 && fp > .001 && fp < .9) { ctx.save(); ctx.translate(cx + fp * 320, cy + fp * fp * 700); ctx.rotate(fp * 1.1); ctx.globalAlpha *= 1 - fp; halaman(d0 + i - 1, GAYA.card || '#FFF'); ctx.restore(); }
+  if (sp.label) tag(sp.label, cx, 1180, 42, { age: a - .8, maxW: 700 }); } };
+// celengan: koin jatuh ke celengan, jumlah uang menghitung. jumlah (koin, ≤12), nilai (per koin), label
+TEMPLAT.celengan = { posisi: 'kanan', pose: 'senang', gambar(sp, t) { const a = umur(sp.pada ?? .3, t); if (a <= 0) return; const N = Math.min(12, sp.jumlah ?? 6), per = Math.min(.6, (_durA(sp, sp.pada ?? .3) - 1) / N), cx = 440, cy = 960; let masuk = 0;
+  for (let i = 0; i < N; i++) { const ai = a - .4 - i * per, k = seg(ai, 0, .45); if (ai <= 0) continue; if (k >= 1) { masuk++; continue; } ikon('koin', cx + 20, lerp(480, cy - 170, easeIn(k)), 90, { goyang: 0 }); }
+  const sq = masuk > 0 ? 1 + .04 * Math.exp(-((a - .4 - (masuk - 1) * per - .45) * 8)) : 1; ctx.save(); ctx.translate(cx, cy); ctx.scale(sq, 1 / sq); const pink = '#F4A6B8';
+  for (const x of [-110, -50, 60, 120]) GAYA.shape(rr(x - 22, 70, 44, 80, 10), mixh(pink, '#000000', .15), 3640 + x, {}); GAYA.shape(ell(0, 0, 230, 160, 40), pink, 3645, {}); GAYA.shape([[-120, -120], [-80, -190], [-40, -140]], pink, 3646, {});
+  GAYA.shape(ell(225, 10, 42, 52, 24), mixh(pink, '#000000', .1), 3647, {}); for (const s of [-1, 1]) GAYA.shape(ell(225, 10 + s * 16, 7, 9, 10), '#9B4A5C', 3648 + (s > 0), {}); GAYA.shape(ell(120, -50, 12, 12, 12), GAYA.ink, 3650, {});
+  GAYA.shape(rr(-30, -168, 90, 18, 8), '#9B4A5C', 3651, {}); ctx.restore();
+  tag(_rp(masuk * (sp.nilai ?? 1000)), cx, 1200, 60, { age: a - .2, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); if (sp.label) tag(sp.label, cx, 560, 40, { age: a - 1, maxW: 700 }); } };
+// gelas: gelas terisi air satu per satu. jumlah (≤8), isi (gelas terisi), label
+TEMPLAT.gelas = { posisi: 'kanan', pose: 'senang', gambar(sp, t) { const a = umur(sp.pada ?? .3, t); if (a <= 0) return; const N = Math.min(8, sp.jumlah ?? 8), isi = Math.min(N, sp.isi ?? N), per = Math.min(.5, (_durA(sp, sp.pada ?? .3) - 1) / Math.max(1, isi)), kol = N > 4 ? Math.ceil(N / 2) : N, gw = 140, gh = 200; let penuh = 0;
+  for (let i = 0; i < N; i++) { const r = Math.floor(i / kol), c = i % kol, x = 440 + (c - (kol - 1) / 2) * 175, y = N > 4 ? (r ? 1000 : 740) : 840, k0 = backOut(seg(a - i * .08, 0, .3)); if (k0 <= 0) continue;
+    const f = i < isi ? ease(seg(a, .4 + i * per, .4 + i * per + per * .9)) : 0; if (f >= 1) penuh++; const P = [[x - gw / 2, y - gh / 2], [x + gw / 2, y - gh / 2], [x + gw * .38, y + gh / 2], [x - gw * .38, y + gh / 2]];
+    ctx.save(); ctx.translate(x, y); ctx.scale(k0, k0); ctx.translate(-x, -y); if (f > 0) { ctx.save(); ctx.beginPath(); P.forEach(([px, py], j) => j ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.clip(); const yt = y + gh / 2 - (gh - 20) * f, wv = []; for (let xx = x - gw / 2; xx <= x + gw / 2; xx += 10) wv.push([xx, yt + Math.sin(xx * .1 + t * 6) * 5 * (f < 1 ? 1 : .4)]); wv.push([x + gw / 2, y + gh / 2], [x - gw / 2, y + gh / 2]); GAYA.shape(wv, '#4FA9D8', 3660 + i, {}); ctx.restore(); }
+    GAYA.line(P.concat([P[0]]), 6, GAYA.ink, 3670 + i); ctx.restore(); }
+  tag(penuh + ' / ' + N + ' gelas', 440, 1220, 52, { age: a - .3, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); if (sp.label) tag(sp.label, 440, 560, 40, { age: a - 1, maxW: 760 }); } };
+// dadu: dadu dikocok (atau koin dilempar) lalu berhenti. hasil (1–6, atau 'angka'/'gambar'), mode: 'dadu'|'koin', berhentiPada, label
+const _PIP = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+TEMPLAT.dadu = { posisi: 'kanan', pose: 'kaget', gambar(sp, t) { const a = umur(sp.pada ?? .2, t), ab = umur(sp.berhentiPada ?? 2.2, t); if (a <= 0) return; const cx = 440, cy = 830, koin = sp.mode === 'koin';
+  if (koin) { const sx = ab > 0 ? 1 : Math.abs(Math.cos(t * 16)), y = ab > 0 ? cy - 30 * Math.exp(-ab * 6) * Math.abs(Math.sin(ab * 20)) : cy - 200 * Math.abs(Math.sin(a * 3.2)), depan = ab > 0 ? sp.hasil !== 'gambar' : Math.cos(t * 16) > 0;
+    ctx.save(); ctx.translate(cx, y); ctx.scale(sx, 1); GAYA.shape(ell(0, 0, 200, 200, 40), '#E8B83B', 3680, {}); GAYA.line(ell(0, 0, 165, 165, 40).concat([[165, 0]]), 6, '#B8862B', 3681); if (depan) teks(sp.angka || '1000', 0, 6, 90, '#8A5A10'); else ikon('bintang', 0, 0, 200, { warna: '#B8862B', goyang: 0 }); ctx.restore(); }
+  else { const muka = ab > 0 ? clamp(Math.round(+sp.hasil || 6), 1, 6) : 1 + Math.floor(t * 12) % 6, rot = ab > 0 ? .08 * Math.exp(-ab * 4) * Math.sin(ab * 20) : Math.sin(t * 9) * .5, y = ab > 0 ? cy : cy - 120 * Math.abs(Math.sin(a * 4));
+    ctx.save(); ctx.translate(cx, y); ctx.rotate(rot); GAYA.shape(rr(-150, -150, 300, 300, 40), GAYA.card || '#FFF', 3685, {}); GAYA.line(rr(-150, -150, 300, 300, 40).concat([[-110, -150]]), 6, GAYA.ink, 3686);
+    _PIP[muka].forEach(([px, py], i) => GAYA.shape(ell(px * 80, py * 80, 28, 28, 18), muka === 1 ? PAL.aksen : GAYA.ink || '#222', 3687 + i, {})); ctx.restore(); }
+  if (ab > 0) tag(sp.label || (koin ? (sp.hasil === 'gambar' ? 'Gambar!' : 'Angka!') : 'Dapat ' + sp.hasil + '!'), cx, 1130, 56, { age: ab, bg: mixh(PAL.baik, '#FFFFFF', .5) }); } };
+// senter: layar gelap, sorot senter mencari lalu menemukan benda. benda, sekitar: [ikon/objek pengecoh], ketemuPada, jawab
+TEMPLAT.senter = { posisi: 'kanan', pose: 'lihat', gambar(sp, t) { const a = umur(sp.pada ?? .1, t), ak = umur(sp.ketemuPada ?? 3, t); if (a <= 0) return; const tx = 380, ty = 820;
+  (sp.sekitar || ['awan', 'buku', 'jam']).forEach((n, i) => { const u = i / 3 * TAU + .6; gambarBenda(_benda(n), 440 + Math.cos(u) * 300, 840 + Math.sin(u) * 260, 150, 1); });
+  gambarBenda(sp._bendaS, tx, ty, 240, 1); const x = ak > 0 ? lerp(440 + Math.sin(t * 1.3) * 300, tx, ease(seg(ak, 0, .4))) : 440 + Math.sin(t * 1.3) * 300, y = ak > 0 ? lerp(820 + Math.sin(t * 2.1) * 220, ty, ease(seg(ak, 0, .4))) : 820 + Math.sin(t * 2.1) * 220, r = 170 + 80 * ease(seg(ak, .3, .8));
+  ctx.save(); ctx.fillStyle = 'rgba(8,10,20,0.9)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(x, y, r, 0, TAU, true); ctx.fill('evenodd'); const g = ctx.createRadialGradient(x, y, r * .7, x, y, r); g.addColorStop(0, 'rgba(8,10,20,0)'); g.addColorStop(1, 'rgba(8,10,20,0.9)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r + 1, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,240,180,0.10)'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
+  if (ak > .4) tag(sp.jawab || 'Ketemu!', tx, 1130, 56, { age: ak - .4, bg: mixh(PAL.baik, '#FFFFFF', .5) }); } };
+// langkah-kaki: jejak kaki berjalan, angka menghitung. jumlah (angka akhir), satuan ('langkah'), label
+TEMPLAT['langkah-kaki'] = { posisi: 'kanan', pose: 'senang', gambar(sp, t) { const a = umur(sp.pada ?? .2, t); if (a <= 0) return; const P = u => [lerp(130, 780, u) + Math.sin(u * 7) * 70, lerp(1180, 620, u)], N = 16, k = seg(a, .2, Math.min(_durA(sp, sp.pada ?? .2) - .3, 3.5));
+  for (let i = 0; i < N; i++) { const u = i / (N - 1); if (u > k) break; const [x, y] = P(u), [x2, y2] = P(Math.min(1, u + .01)), d = Math.atan2(y2 - y, x2 - x), s = i % 2 ? 1 : -1, fx = x + Math.cos(d + Math.PI / 2) * 28 * s, fy = y + Math.sin(d + Math.PI / 2) * 28 * s;
+    ctx.save(); ctx.globalAlpha *= lerp(.35, 1, u); ctx.translate(fx, fy); ctx.rotate(d + Math.PI / 2); GAYA.shape(ell(0, 6, 18, 30, 16), GAYA.ink || '#333', 3700 + i, {}); for (let j = 0; j < 3; j++) GAYA.shape(ell(-10 + j * 10, -30 - (j === 1 ? 4 : 0), 6, 6, 10), GAYA.ink || '#333', 3720 + i * 3 + j, {}); ctx.restore(); }
+  const v = Math.round((sp.jumlah ?? 10000) * easeOut(k)); tag(v.toLocaleString('id-ID') + ' ' + (sp.satuan ?? 'langkah'), 330, 600, 54, { age: a, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); if (sp.label) tag(sp.label, 400, 1240, 38, { age: a - 1, maxW: 700 }); } };
+// detak: monitor detak jantung (EKG) + angka BPM. bpm (72), label
+const _ekg = f => f < .1 ? .1 * Math.sin(f / .1 * Math.PI) : f < .18 ? 0 : f < .2 ? -(f - .18) / .02 * .15 : f < .23 ? lerp(-.15, 1, (f - .2) / .03) : f < .26 ? lerp(1, -.3, (f - .23) / .03) : f < .29 ? lerp(-.3, 0, (f - .26) / .03) : f > .4 && f < .55 ? .22 * Math.sin((f - .4) / .15 * Math.PI) : 0;
+TEMPLAT.detak = { posisi: 'kanan', pose: 'jelaskan', gambar(sp, t) { const a = umur(sp.pada ?? .1, t); if (a <= 0) return; const bpm = sp.bpm ?? 72, x0 = 80, y0 = 600, w = 920, h = 400, k = backOut(seg(a, 0, .35)), c = sp.warna || '#3BE07A';
+  ctx.save(); ctx.translate(540, 800); ctx.scale(k, k); ctx.translate(-540, -800); GAYA.shape(rr(x0, y0, w, h, 26), '#11161F', 3740, { fill: .98 }); ctx.strokeStyle = 'rgba(59,224,122,0.12)'; ctx.lineWidth = 2;
+  for (let x = x0 + 40; x < x0 + w; x += 60) { ctx.beginPath(); ctx.moveTo(x, y0 + 10); ctx.lineTo(x, y0 + h - 10); ctx.stroke(); } for (let y = y0 + 40; y < y0 + h; y += 60) { ctx.beginPath(); ctx.moveTo(x0 + 10, y); ctx.lineTo(x0 + w - 10, y); ctx.stroke(); }
+  const per = 320, sp2 = bpm / 60 * per; ctx.save(); ctx.beginPath(); ctx.rect(x0 + 10, y0, w - 20, h); ctx.clip(); ctx.strokeStyle = c; ctx.lineWidth = 6; ctx.shadowColor = c; ctx.shadowBlur = 14; ctx.beginPath();
+  for (let x = x0 + 20; x < x0 + w - 20; x += 4) { const f = ((((x - x0) + a * sp2) / per) % 1 + 1) % 1, y = y0 + h * .62 - _ekg(1 - f) * h * .45; if (x === x0 + 20) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.stroke(); ctx.restore();
+  const beat = ((a * bpm / 60) % 1), dn = 1 + .18 * Math.exp(-beat * 8); ikon('hati', x0 + 90, y0 + 70, 80 * dn, { warna: '#E0533B', goyang: 0 }); teks(String(bpm), x0 + 220, y0 + 72, 64, c); teks('BPM', x0 + 320, y0 + 80, 30, c, { ax: 'left' }); ctx.restore();
+  if (sp.label) tag(sp.label, 440, 1110, 44, { age: a - 1, maxW: 760 }); } };
+// memuat: layar loading lucu. teks ('Memuat'), nilai (100), tips, label (setelah selesai)
+TEMPLAT.memuat = { posisi: 'kanan', pose: 'pikir', gambar(sp, t) { const a = umur(sp.pada ?? .2, t); if (a <= 0) return; const dur = Math.min(_durA(sp, sp.pada ?? .2) - .8, 3.2), tot = sp.nilai ?? 100, k = seg(a, .3, dur), v = Math.round(tot * (k < .7 ? k / .7 * .86 : k < .85 ? .86 + (k - .7) * .2 : .89 + (k - .85) / .15 * .11)), selesai = a > dur + .1;
+  for (let i = 0; i < 8; i++) { const u = i / 8 * TAU + t * 5; ctx.save(); ctx.globalAlpha *= selesai ? 0 : (i + 1) / 8; ctx.fillStyle = PAL.aksen2; ctx.beginPath(); ctx.arc(440 + Math.cos(u) * 70, 640 + Math.sin(u) * 70, 14, 0, TAU); ctx.fill(); ctx.restore(); }
+  if (selesai) ikon('centang', 440, 640, 160, { age: a - dur - .1, goyang: 0 }); teks((sp.teks || 'Memuat') + (selesai ? '' : '.'.repeat(1 + Math.floor(t * 3) % 3)), 440, 790, 56, PAL.teks);
+  GAYA.shape(rr(100, 850, 700, 70, 35), GAYA.card || '#FFF', 3750, {}); if (v > 0) GAYA.shape(rr(110, 860, Math.max(50, 680 * v / tot), 50, 25), selesai ? PAL.baik : PAL.aksen2, 3751, {}); teks(v + '%', 450, 960, 40, PAL.teks);
+  if (sp.tips && !selesai) tag('Tips: ' + sp.tips, 440, 1080, 34, { age: a - .8, maxW: 700, bg: mixh(PAL.aksen3, '#FFFFFF', .5) }); if (selesai && sp.label) tag(sp.label, 440, 1080, 52, { age: a - dur - .2, bg: mixh(PAL.baik, '#FFFFFF', .5) }); } };
+
 // ======== PUSTAKA ANIMASI (kolom data di adegan mana pun; hemat token: tidak perlu menulis kode gerak) ========
 // gerak:     'mantul'|'putar'|'goyang'|'melayang'|'jatuh'|'masuk-kiri'|'masuk-kanan'|'zoom-in'|'denyut'|'getar'|'timbul'   (isi adegan bergerak)
 // kamera:    'dorong'|'tarik'|'geser-kiri'|'geser-kanan'|'naik'|'turun'|'tangan'|'fokus' (fokus: ke titik sp.fokus)
@@ -1141,6 +1218,16 @@ window.cues = () => {
     if (tp === 'tinggi') (sp.item || []).slice(0, 4).forEach((_, j) => cc(wkt(sp.pada ?? .3, sp) + j * .5, B.muncul));
     if (tp === 'peringatan') cc(wkt(sp.pada ?? .1, sp) + .15, B.salah);
     if (tp === 'resep') { (sp._bahan || []).forEach((_, j) => cc(wkt(sp.pada ?? .3, sp) + j * (sp.jeda ?? .9) + .8, B.muncul)); if (sp._hasil) cc(wkt(sp.hasilPada ?? .3 + (sp._bahan || []).length * (sp.jeda ?? .9) + .5, sp), B.benar); }
+    if (tp === 'baterai') cc(wkt(sp.pada ?? .3, sp) + .3, B.angka);
+    if (tp === 'jam-maju') c(wkt(sp.pada ?? .2, sp) + .4, 'saya:alat_jam_tik_tok.wav', .5);
+    if (tp === 'kalender-sobek') { const N = Math.max(1, sp.jumlah ?? 7), t0 = wkt(sp.pada ?? .3, sp), d = Math.min(sp._b - t0 - .9, N * .5) / Math.max(1, N - 1); for (let j = 1; j < Math.min(N, 8); j++) c(t0 + .4 + j * d, 'bersama:kertas-sobek.wav', .35); }
+    if (tp === 'celengan') { const N = Math.min(12, sp.jumlah ?? 6), t0 = wkt(sp.pada ?? .3, sp), per = Math.min(.6, (sp._b - t0 - 1.5) / N); for (let j = 0; j < N; j++) c(t0 + .4 + j * per + .45, 'kit:money/money-coin-drop.wav', .4); }
+    if (tp === 'gelas') { const N = Math.min(8, sp.jumlah ?? 8), isi = Math.min(N, sp.isi ?? N), t0 = wkt(sp.pada ?? .3, sp), per = Math.min(.5, (sp._b - t0 - 1.5) / Math.max(1, isi)); for (let j = 0; j < isi; j++) cc(t0 + .4 + j * per + per * .9, B.muncul); }
+    if (tp === 'dadu') { c(wkt(sp.pada ?? .2, sp), 'bebas:54-casino-sound-effects-cards-dice-chips/' + (sp.mode === 'koin' ? 'chip-lay-1.mp3' : 'dice-shake-1.mp3'), .5); cc(wkt(sp.berhentiPada ?? 2.2, sp), B.benar); }
+    if (tp === 'senter') cc(wkt(sp.ketemuPada ?? 3, sp), B.benar);
+    if (tp === 'langkah-kaki') cc(wkt(sp.pada ?? .2, sp) + .2, B.angka);
+    if (tp === 'detak') c(wkt(sp.pada ?? .1, sp) + .2, 'saya:tubuh_detak_jantung.wav', .5);
+    if (tp === 'memuat') { const t0 = wkt(sp.pada ?? .2, sp), dur = Math.min(sp._b - t0 - 1.3, 3.2); c(t0 + .3, 'kit:digital/digital-process-subtle.wav', .35); cc(t0 + dur + .1, B.benar); }
     for (const [w, n] of _efekDaftar(sp)) if (SFX_EFEK[n]) cc(w, SFX_EFEK[n]);
     if (Array.isArray(sp.sfx)) sp.sfx.forEach(([w, f, g = .5]) => c(wkt(w, sp), f, g)); });
   if (window.cuesTambahan) window.cuesTambahan();

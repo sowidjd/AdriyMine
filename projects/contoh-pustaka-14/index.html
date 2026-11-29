@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 14</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 14: 10 templat baru (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'retro-80an');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+ADEGAN([
+  { pakai: 'dekat', baris: 'd1', adriy: { d1: 'sapa', 'd1+1.5': 'jelaskan' }, ikon: 'baterai', judul: 'Pustaka *14*' },
+  { pakai: 'baterai', baris: 'y1', judul: 'Energi kamu *habis*?', dari: 100, nilai: 12, label: 'Contoh: energi sore hari' },
+  { pakai: 'baterai', baris: 'y2', judul: 'Isi *ulang*', dari: 10, nilai: 95, mengisi: true, label: 'Contoh: setelah tidur siang' },
+  { pakai: 'jam-maju', baris: 'y3', judul: '*8 jam* kemudian…', dari: '22:00', ke: '06:00', label: 'Contoh: lama tidur' },
+  { pakai: 'kalender-sobek', baris: 'y4', judul: 'Hari demi *hari*', dari: 1, jumlah: 7, label: 'Contoh: seminggu' },
+  { pakai: 'celengan', baris: 'y5', judul: 'Nabung *receh*', jumlah: 8, nilai: 1000, label: 'Contoh: seribu per hari' },
+  { pakai: 'gelas', baris: 'y6', judul: 'Minum air', jumlah: 8, isi: 5, label: 'Contoh: target sehari' },
+  { pakai: 'dadu', baris: 'y7', judul: 'Lempar *dadu*', hasil: 6, berhentiPada: 'y7+2.4' },
+  { pakai: 'dadu', baris: 'y8', judul: 'Lempar *koin*', mode: 'koin', hasil: 'gambar', berhentiPada: 'y8+2.4' },
+  { pakai: 'senter', baris: 'y9', judul: 'Di mana *kuncinya*?', benda: 'kunci', sekitar: ['buku', 'jam', 'gelas'], ketemuPada: 'y9+3', jawab: 'Ketemu!' },
+  { pakai: 'langkah-kaki', baris: 'y10', judul: 'Jalan kaki', jumlah: 10000, label: 'Contoh target langkah' },
+  { pakai: 'detak', baris: 'y11', judul: 'Detak *jantung*', bpm: 72, label: 'Contoh angka saat santai' },
+  { pakai: 'memuat', baris: 'y12', judul: 'Otak *memuat*…', tips: 'contoh teks tips', label: 'Paham!' },
+]);
+</script></body></html>

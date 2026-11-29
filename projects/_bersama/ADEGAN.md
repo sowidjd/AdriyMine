@@ -9,7 +9,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `ikon.js` | 107 ikon yang ikut gaya aktif |
 | `latar.js` | 38 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi, warung, stasiun, museum, bioskop, kebun, lapangan, kantin, minimarket, halte, angkot, kos, gang, sungai, air-terjun, gurun, kutub, gua, atap |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |
-| `adegan.js` | 85 templat adegan (termasuk balas komentar, kartu profil, geser kartu, rumus bergambar, alur keputusan, kotak misteri, struk, barisan tinggi, peringatan, resep, ADRIY close-up berbicara, 24 diagram sains, pencarian, berita, tebak gambar, bagaimana-jika, rekor, zoom skala, polling, termometer, tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
+| `adegan.js` | 95 templat adegan (termasuk baterai, jam berputar, kalender sobek, celengan, gelas air, dadu/koin, senter, jejak langkah, detak jantung, layar memuat, balas komentar, kartu profil, geser kartu, rumus bergambar, alur keputusan, kotak misteri, struk, barisan tinggi, peringatan, resep, ADRIY close-up berbicara, 24 diagram sains, pencarian, berita, tebak gambar, bagaimana-jika, rekor, zoom skala, polling, termometer, tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -214,6 +214,21 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `peringatan` | pita bahaya + segitiga "!" | `teks`, `sub` |
 | `resep` | bahan masuk panci, lalu hasil muncul | `bahan: ['telur', …]`, `hasil`, `jeda`, `hasilPada` |
 
+**Templat baru (pustaka 14):**
+
+| `pakai` | Untuk | Kolom |
+|---|---|---|
+| `baterai` | baterai terkuras / terisi (energi tubuh, HP) | `dari`, `nilai` (0–100), `mengisi` (petir), `label` |
+| `jam-maju` | jarum jam berputar cepat dari jam A ke B; ikon matahari/bulan ikut berganti | `dari: '22:00'`, `ke: '06:00'`, `label` |
+| `kalender-sobek` | lembar kalender disobek satu per satu (bunyi kertas) | `dari` (1), `jumlah` (hari), `bulan` ('HARI KE-'), `label` |
+| `celengan` | koin jatuh ke celengan, uang menghitung (bunyi koin) | `jumlah` (≤ 12), `nilai` (per koin), `label` |
+| `gelas` | gelas terisi air satu per satu ("5 / 8 gelas") | `jumlah` (≤ 8), `isi`, `label` |
+| `dadu` | dadu dikocok atau koin dilempar, lalu berhenti | `mode: 'dadu'/'koin'`, `hasil` (1–6 / 'angka' / 'gambar'), `berhentiPada`, `label` |
+| `senter` | layar gelap, sorot senter mencari lalu menemukan benda | `benda`, `sekitar: ['buku', 'jam']` (ikon pengecoh), `ketemuPada`, `jawab` |
+| `langkah-kaki` | jejak kaki berjalan, angka menghitung | `jumlah`, `satuan` ('langkah'), `label` |
+| `detak` | monitor detak jantung (EKG) + BPM (bunyi detak) | `bpm`, `warna`, `label` |
+| `memuat` | layar loading lucu lalu centang | `teks` ('Memuat'), `nilai`, `tips`, `label` |
+
 **Tokoh pendamping** (aturan §15: boleh ada, tidak memakai baju bertulisan ADRIY). Digambar dengan gaya aktif.
 - Fungsi: `orangLain(x, y, tinggi, { jenis, muka, lengan, hadap, tanda })`.
 - `jenis`: anak, remaja, guru, ibu (berhijab), bapak, nenek, dokter, polisi, koki, pelajar, teman-a, teman-b.
@@ -265,7 +280,7 @@ Negara di peta dunia: Indonesia, Jepang, Cina, India, Arab, Rusia, Inggris, Mesi
 
 **Ikon** (`ikon.js`, 107; 40 terbaru: sendok, kue, roti, telur, susu, es-krim, permen, wortel, kucing, anjing, burung, kupu, semut, payung, sepatu, kaos, topi, kacamata, gunting, penggaris, kardus, troli, struk, kartu, mikroskop, magnet, tabung, atom, dna, otot, paru, colokan, stik-game, headphone, mikrofon, play, jempol, bagikan, simpan, lonceng): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah, mobil, pesawat, sepeda, sekolah, tas, pensil, laptop, jam-pasir, kunci, hadiah, piala, medali, bendera, lokasi, kompas, telinga, gigi, tulang, virus, pil, apel, mangkuk, kopi, hujan, gunung, daun, bunga, ikan, wifi, musik, tidur. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
 
-Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), `-4/` (diagram, efek, latar baru), `-5/` (16 situasi + pustaka animasi), `-6/` (30 situasi tambahan + 6 latar), `-7/` (30 situasi, 12 latar, 10 layar aplikasi), `-8/` (10 templat gerak cerita + 24 situasi), `-9/` (caption, bab, stop, kejutan, belah, 40 ikon), `-10/` (tokoh pendamping, stiker reaksi, peta), dan `-11/` (ADRIY close-up, pip, 12 diagram sains), `-12/` (12 diagram sains tambahan + 8 templat baru), `-13/` (10 templat baru). Data contoh, bukan fakta.
+Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), `-4/` (diagram, efek, latar baru), `-5/` (16 situasi + pustaka animasi), `-6/` (30 situasi tambahan + 6 latar), `-7/` (30 situasi, 12 latar, 10 layar aplikasi), `-8/` (10 templat gerak cerita + 24 situasi), `-9/` (caption, bab, stop, kejutan, belah, 40 ikon), `-10/` (tokoh pendamping, stiker reaksi, peta), dan `-11/` (ADRIY close-up, pip, 12 diagram sains), `-12/` (12 diagram sains tambahan + 8 templat baru), `-13/` (10 templat baru), `-14/` (10 templat baru lagi). Data contoh, bukan fakta.
 
 **Ciri khas gaya skill** (bukit kertas papercut, tangan menggambar whiteboard, Ken Burns dokumenter, grafik infografis, kata bergerak kinetik) dipakai lewat adegan `kustom` dengan fungsi pustakanya (`PC`, `MM`, `WB`, `DOK`, `IG`, `KT`, lihat SKILL.md masing-masing). Templat biasa memberi latar, tekstur, garis, dan transisi gaya itu.
 
