@@ -9,7 +9,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `ikon.js` | 108 ikon (+ `peti` harta) yang ikut gaya aktif |
 | `latar.js` | 38 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi, warung, stasiun, museum, bioskop, kebun, lapangan, kantin, minimarket, halte, angkot, kos, gang, sungai, air-terjun, gurun, kutub, gua, atap |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |
-| `adegan.js` | 116 templat adegan (termasuk **adegan khas semua 50 gaya** `pakai: 'khas'`, eksperimen, tumbuh, lampu lalu lintas, peta harta, roket meluncur, ekspektasi vs realita, surat, podium, foto polaroid, stopwatch, baterai, jam berputar, kalender sobek, celengan, gelas air, dadu/koin, senter, jejak langkah, detak jantung, layar memuat, balas komentar, kartu profil, geser kartu, rumus bergambar, alur keputusan, kotak misteri, struk, barisan tinggi, peringatan, resep, ADRIY close-up berbicara, 24 diagram sains, pencarian, berita, tebak gambar, bagaimana-jika, rekor, zoom skala, polling, termometer, tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
+| `adegan.js` | 126 templat adegan (termasuk **adegan khas semua 50 gaya** `pakai: 'khas'`, eksperimen, tumbuh, lampu lalu lintas, peta harta, roket meluncur, ekspektasi vs realita, surat, podium, foto polaroid, stopwatch, baterai, jam berputar, kalender sobek, celengan, gelas air, dadu/koin, senter, jejak langkah, detak jantung, layar memuat, balas komentar, kartu profil, geser kartu, rumus bergambar, alur keputusan, kotak misteri, struk, barisan tinggi, peringatan, resep, ADRIY close-up berbicara, 24 diagram sains, pencarian, berita, tebak gambar, bagaimana-jika, rekor, zoom skala, polling, termometer, tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -329,6 +329,21 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 | `es` | danau beku di bawah aurora: retakan menjalar, penguin meluncur, cemara bersalju | `teks`, `sub` |
 | `tropis` | hutan tropis: daun monstera, air terjun berkabut, burung beo, kupu-kupu, papan kayu | `teks` |
 | gaya skill | papercut → diorama kota/gunung/ombak; kolase → huruf guntingan 2 baris + cap TERBUKTI; papan-tulis → grafik + panah + centang; dokumenter → arsip dengan kompas & tempat; infografis → piktogram; kinetik → mode tumpuk | sama seperti versi 1 (`isiAngka` untuk piktogram) |
+
+**Templat baru (pustaka 20)**, contoh di `projects/contoh-pustaka-20/`:
+
+| Templat | Isi | Kolom |
+|---|---|---|
+| `antrean` | barisan orang maju ke loket, layar nomor antrean berganti | `jumlah` (5), `nomor`, `loket`, `label` |
+| `venn3` | diagram Venn tiga lingkaran + irisan tengah | `a`, `b`, `c` (`'teks'` atau `{label}`), `tengah`, `label` |
+| `kartu-ucapan` | kartu terlipat terbuka, ucapan muncul per baris, hati & bintang melayang | `depan`, `isi`, `dari`, `ikon` |
+| `jam-sehari` | jadwal sehari vertikal (jam, kegiatan, ikon), penanda waktu turun, satu baris disorot | `jadwal: [['06:00', 'Bangun', 'matahari'], …]`, `sorot` |
+| `pengumuman` | papan pengumuman berbingkai kayu, kertas ditempel, toa, stempel | `kepala`, `isi: [...]` (≤ 3), `cap` |
+| `petunjuk` | tiang papan petunjuk jalan, panah kiri/kanan bergoyang | `arah: [{teks, ke: 'kiri'/'kanan', ikon}]`, `label` |
+| `rapor` | kartu rapor, nilai naik, coretan merah di bawah batas, catatan, stempel | `mapel: [['Matematika', 85], …]`, `kepala`, `batas` (75), `catatan`, `cap` |
+| `pesan-suara` | gelembung pesan suara diputar (gelombang, durasi), lalu transkrip diketik | `nama`, `durasi`, `teks` |
+| `cuaca` | prakiraan cuaca: suhu hari ini besar + 3–5 hari, hujan turun bila ada hari hujan | `kota`, `hari: [['Sen', 'matahari', 31], …]`, `label` |
+| `tiket` | tiket konser/kereta, barcode, bagian kanan disobek | `acara`, `tanggal`, `kursi`, `jenis`, `sobekPada`, `label` |
 
 **Templat baru (pustaka 18)**, contoh di `projects/contoh-pustaka-18/`, dipakai juga oleh resep debat, tantangan-7-hari, pov-benda, wawancara, tiga-waktu, tiga-level, benar-salah-kilat, tiga-kantong, tiga-kata, pertanyaan-anak:
 

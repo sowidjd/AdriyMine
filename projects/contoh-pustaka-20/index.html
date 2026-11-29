@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka 20</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// Contoh pustaka 20: video dari data adegan (projects/_bersama/ADEGAN.md). Isi ADEGAN: python3 projects/_bersama/rancang_adegan.py projects/contoh-pustaka-20
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'flat-cerah');
+pakaiTokoh(Q.get('tokoh') || 'lab');
+ADEGAN([
+  // ADEGAN-MULAI (contoh pustaka 20)
+  {"pakai": "antrean", "baris": "h1-h3", "jumlah": 5, "nomor": 12, "label": "Antre itu melatih sabar"},
+  {"pakai": "venn3", "baris": "m1-m3", "a": {"label": "Suka"}, "b": {"label": "Bisa"}, "c": {"label": "Dibutuhkan"}, "tengah": "IKIGAI", "label": "Titik temunya?"},
+  {"pakai": "kartu-ucapan", "baris": "m4-m6", "depan": "Untukmu", "isi": "Terima kasih sudah belajar bareng hari ini!", "dari": "Adriy", "ikon": "hati"},
+  {"pakai": "jam-sehari", "baris": "m7-m9", "sorot": 3},
+  {"pakai": "pengumuman", "baris": "d1-d2", "kepala": "PENGUMUMAN", "isi": ["Besok libur!", "Bawa botol minum", "Lomba sains Jumat"], "cap": "PENTING"},
+  {"pakai": "petunjuk", "baris": "d3-d4", "arah": [{"teks": "Perpustakaan", "ke": "kanan", "ikon": "buku"}, {"teks": "Kantin", "ke": "kiri"}, {"teks": "Lapangan", "ke": "kanan"}]},
+  {"pakai": "rapor", "baris": "p1-p3", "mapel": [["Matematika", 85], ["Bahasa", 90], ["IPA", 72], ["Olahraga", 95]], "catatan": "tingkatkan IPA", "cap": "NAIK KELAS"},
+  {"pakai": "pesan-suara", "baris": "p4-p5", "nama": "Ibu", "durasi": 7, "teks": "Nak, jangan lupa makan siang ya."},
+  {"pakai": "nama-akun", "baris": "a1-a1b"},
+  {"pakai": "cuaca", "baris": "p6-p8", "kota": "Bandung", "label": "Bawa payung hari Rabu"},
+  {"pakai": "tiket", "baris": "p9-p11", "acara": "Konser Sains", "tanggal": "Sabtu, 12 Des", "kursi": "B12", "label": "Sobek di garis putus-putus"},
+  {"pakai": "antrean", "baris": "s1-s3", "jumlah": 4, "nomor": 5, "loket": "KASIR"},
+  {"pakai": "venn3", "baris": "s4-s6", "a": "Tidur", "b": "Makan", "c": "Gerak", "tengah": "SEHAT"},
+  {"pakai": "tiket", "baris": "s7-s8", "jenis": "KERETA", "acara": "Jakarta → Yogyakarta", "tanggal": "Senin 07.00", "kursi": "3A"},
+  {"pakai": "cuaca", "baris": "r1-r2", "kota": "Kupang", "hari": [["Sen", "matahari", 34], ["Sel", "matahari", 35], ["Rab", "awan", 33]]},
+  {"pakai": "pilihan", "baris": "c1-c4", "judul": "Pilih satu", "pilihan": ["A", "B", "C"], "ajakan": "*Tulis di komentar!*"},
+  // ADEGAN-SELESAI
+]);
+</script></body></html>
