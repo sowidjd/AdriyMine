@@ -38,7 +38,7 @@ Panduan isi adegan: `projects/_bersama/ADEGAN.md` · SFX: `projects/sfx/ANDALAN.
   2. membantah dugaan umum;
   3. menjawab pertanyaan yang diam-diam ada di kepala penonton ("ini gue banget").
 - **Laporan menyebut** tips mana yang dipenuhi dan emosi inti video.
-- **Tidak mengarang fakta.** Fakta untuk tema umum harus dicek ke sumber. Cek dulu bank fakta `projects/_bersama/fakta/` (33 ide sudah bersumber).
+- **Tidak mengarang fakta.** Fakta untuk tema umum harus dicek ke sumber. Cek dulu bank fakta `projects/_bersama/fakta/` (36 ide sudah bersumber).
 - **Judul:**
   - momen spesifik ("kok tau sih"), maksimal 10 kata, bahasa santai;
   - tidak boleh diawali "Tips / Cara / Pentingnya / Manfaat";
