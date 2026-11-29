@@ -1,0 +1,125 @@
+{
+ "duration": 81.3,
+ "lines": [
+  {
+   "id": "k1",
+   "t0": 0.3,
+   "t1": 4.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k2",
+   "t0": 4.3,
+   "t1": 8.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k3",
+   "t0": 8.3,
+   "t1": 12.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k4",
+   "t0": 12.3,
+   "t1": 16.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k5",
+   "t0": 16.3,
+   "t1": 20.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k6",
+   "t0": 20.3,
+   "t1": 24.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k7",
+   "t0": 24.3,
+   "t1": 28.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k8",
+   "t0": 28.3,
+   "t1": 32.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k9",
+   "t0": 32.3,
+   "t1": 36.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k10",
+   "t0": 36.3,
+   "t1": 40.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k11",
+   "t0": 40.3,
+   "t1": 44.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k12",
+   "t0": 44.3,
+   "t1": 48.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k13",
+   "t0": 48.3,
+   "t1": 52.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k14",
+   "t0": 52.3,
+   "t1": 56.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k15",
+   "t0": 56.3,
+   "t1": 60.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k16",
+   "t0": 60.3,
+   "t1": 64.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k17",
+   "t0": 64.3,
+   "t1": 68.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k18",
+   "t0": 68.3,
+   "t1": 72.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k19",
+   "t0": 72.3,
+   "t1": 76.3,
+   "cap": "Contoh situasi baru."
+  },
+  {
+   "id": "k20",
+   "t0": 76.3,
+   "t1": 80.3,
+   "cap": "Contoh situasi baru."
+  }
+ ]
+}

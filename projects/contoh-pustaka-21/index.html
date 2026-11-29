@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka 21</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// Contoh pustaka 21: video dari data adegan (projects/_bersama/ADEGAN.md). Isi ADEGAN: python3 projects/_bersama/rancang_adegan.py projects/contoh-pustaka-21
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'flat-cerah');
+pakaiTokoh(Q.get('tokoh') || 'lab');
+ADEGAN([
+  // ADEGAN-MULAI (contoh pustaka 21: 20 situasi & 12 latar baru)
+  {"pakai": "situasi", "jenis": "ngabuburit", "baris": "k1", "judul": "situasi *ngabuburit*"},
+  {"pakai": "situasi", "jenis": "pagi-sekolah", "baris": "k2", "judul": "situasi *pagi-sekolah*"},
+  {"pakai": "situasi", "jenis": "telat-gerbang", "baris": "k3", "judul": "situasi *telat-gerbang*"},
+  {"pakai": "situasi", "jenis": "pasar-malam", "baris": "k4", "judul": "situasi *pasar-malam*"},
+  {"pakai": "situasi", "jenis": "mudik-pesawat", "baris": "k5", "judul": "situasi *mudik-pesawat*"},
+  {"pakai": "situasi", "jenis": "pesawat-tunda", "baris": "k6", "judul": "situasi *pesawat-tunda*"},
+  {"pakai": "situasi", "jenis": "dalam-kereta", "baris": "k7", "judul": "situasi *dalam-kereta*"},
+  {"pakai": "situasi", "jenis": "pelabuhan", "baris": "k8", "judul": "situasi *pelabuhan*"},
+  {"pakai": "situasi", "jenis": "makan-restoran", "baris": "k9", "judul": "situasi *makan-restoran*"},
+  {"pakai": "situasi", "jenis": "bayar-tagihan", "baris": "k10", "judul": "situasi *bayar-tagihan*"},
+  {"pakai": "situasi", "jenis": "motor-mogok", "baris": "k11", "judul": "situasi *motor-mogok*"},
+  {"pakai": "situasi", "jenis": "ganti-ban", "baris": "k12", "judul": "situasi *ganti-ban*"},
+  {"pakai": "situasi", "jenis": "nonton-bola", "baris": "k13", "judul": "situasi *nonton-bola*"},
+  {"pakai": "situasi", "jenis": "lomba-sekolah", "baris": "k14", "judul": "situasi *lomba-sekolah*"},
+  {"pakai": "situasi", "jenis": "tamu-datang", "baris": "k15", "judul": "situasi *tamu-datang*"},
+  {"pakai": "situasi", "jenis": "rebahan-sofa", "baris": "k16", "judul": "situasi *rebahan-sofa*"},
+  {"pakai": "situasi", "jenis": "pulang-kampung", "baris": "k17", "judul": "situasi *pulang-kampung*"},
+  {"pakai": "situasi", "jenis": "sore-kampung", "baris": "k18", "judul": "situasi *sore-kampung*"},
+  {"pakai": "situasi", "jenis": "nyebrang-jalan", "baris": "k19", "judul": "situasi *nyebrang-jalan*"},
+  {"pakai": "situasi", "jenis": "macet-jalan", "baris": "k20", "judul": "situasi *macet-jalan*"},
+  // ADEGAN-SELESAI
+]);
+</script></body></html>
