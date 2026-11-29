@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 12</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 12: 12 diagram sains tambahan + 8 templat baru (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'flat-cerah');
+pakaiTokoh(Q.get('tokoh') || 'lab');
+const SJ = ['siang-malam', 'musim', 'gunung-api', 'lempeng', 'pelangi', 'sel', 'atom', 'pernapasan', 'saraf', 'rumah-kaca', 'magnet', 'wujud-zat'];
+ADEGAN([
+  { pakai: 'dekat', baris: 'd1', adriy: { d1: 'sapa', 'd1+1.5': 'jelaskan' }, ikon: 'mikroskop', judul: 'Pustaka *12*' },
+  ...SJ.map((j, i) => ({ pakai: 'sains', jenis: j, baris: 'x' + (i + 1), judul: 'sains: *' + j + '*', pip: i % 3 === 0, adriy: 'jelaskan', sfx: false })),
+  { pakai: 'cari', baris: 'y1', judul: 'Orang paling sering *mencari*…', ketik: 'kenapa langit biru', saran: ['kenapa langit biru siang hari', 'kenapa langit merah sore', 'kenapa laut biru'], sorot: 0 },
+  { pakai: 'berita', baris: 'y2', judul: 'Kabar *terbaru*', benda: 'roket', headline: 'Roket baru berhasil *meluncur*', ticker: 'Contoh teks berjalan di bawah layar' },
+  { pakai: 'tebak-gambar', baris: 'y3', judul: 'Tebak, *hewan apa* ini?', benda: 'jerapah', mode: 'siluet', bukaPada: 'y3+3', jawab: 'Jerapah!' },
+  { pakai: 'tebak-gambar', baris: 'y4', judul: 'Kalau yang *ini*?', benda: 'kura_kura_darat', mode: 'kotak', bukaPada: 'y4+3.4', jawab: 'Kura-kura!' },
+  { pakai: 'tebak-gambar', baris: 'y5', judul: 'Masih *buram*…', benda: 'gajah', mode: 'buram', bukaPada: 'y5+3.2', jawab: 'Gajah!' },
+  { pakai: 'bagaimana-jika', baris: 'y6', judul: 'Coba *bayangkan*', jika: 'Bumi berhenti *berputar*?', akibat: [{ teks: 'siang 6 bulan', ikon: 'matahari' }, { teks: 'malam 6 bulan', ikon: 'bulan' }, { teks: 'angin super kencang', ikon: 'awan' }] },
+  { pakai: 'rekor', baris: 'y7', judul: 'Hewan *terbesar*', benda: 'paus_bungkuk', nilai: 30, satuan: 'meter', nama: 'Contoh angka rekor' },
+  { pakai: 'zoom-skala', baris: 'y8', judul: 'Dari kecil ke *besar*', tahap: [{ objek: 'kucing_belang', label: 'kucing', ukuran: '±50 cm' }, { objek: 'gajah', ukuran: '±4 m' }, { objek: 'paus_bungkuk', label: 'paus', ukuran: '±15 m' }, { ikon: 'bumi', label: 'Bumi', ukuran: '±12.700 km' }] },
+  { pakai: 'polling', baris: 'y9', judul: 'Hasil *polling*', tanya: 'Kamu lebih suka…', pilihan: [{ teks: 'Pagi', nilai: 35 }, { teks: 'Siang', nilai: 15 }, { teks: 'Malam', nilai: 50 }], total: 'contoh data', hasilPada: 'y9+2.6' },
+  { pakai: 'termometer', baris: 'y10', judul: 'Suhu *naik*', nilai: 38, min: 20, maks: 45, penanda: [{ nilai: 37, teks: 'demam' }, { nilai: 25, teks: 'sejuk' }], label: 'Contoh angka suhu' },
+]);
+</script></body></html>
