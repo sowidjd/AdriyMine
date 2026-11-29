@@ -91,6 +91,26 @@ Rangkuman `r1` otomatis "Kita rangkum jadi tiga poin, ya." Beberapa resep juga m
 python3 projects/_bersama/resep.py tiga-alasan kulkas "3 alasan kamu buka kulkas padahal nggak lapar" --nama N3
 ```
 
+## Format lain (15 resep)
+
+| Resep | Format | Cocok untuk | Gaya saran |
+|---|---|---|---|
+| `hitung-mundur-5` | Top 5 hitung mundur ("Nomor lima… Dan nomor satu yang paling mengejutkan" otomatis) | fakta, rekor | pop-art, retro-80an, neon, kartun |
+| `pov-benda` | POV: kalau aku jadi… | tubuh, sains, benda | kartun, clay, krayon, papercut-laut |
+| `wawancara` | Wawancara dengan hewan/benda | hewan, benda, organ | manga, stiker, flat-cerah, papercut-hutan |
+| `debat` | Tim A vs tim B (CTA "Kamu tim yang mana?") | dua pilihan sehari-hari | pop-art, microgame, gradien, neon |
+| `surat-diri` | Surat untuk diriku | perasaan & motivasi | cat-air, pastel, sketchbook, krayon |
+| `tantangan-7-hari` | Tantangan 7 hari | kebiasaan baru | stiker, flat-cerah, microgame, papan-gabus |
+| `sehari-tanpa` | Sehari tanpa… | HP, gula, kebiasaan | minimal-hitam, noir, line-art, es |
+| `rumus-sukses` | Rumus rahasia… | belajar, uang, kebiasaan | papan-kapur, blueprint, emas, infografis-terang |
+| `enam-puluh-detik` | Dalam 60 detik… | tubuh, dunia, internet | hologram, terminal, studio-gelap, infografis-terang |
+| `perjalanan-benda` | Perjalanan sebuah… | makanan dalam tubuh, sampah, paket | papercut-hutan, kolase-kraft, flat-cerah, cat-air |
+| `benar-salah-kilat` | Benar atau salah? Jawab 3 detik | kumpulan mitos cepat | microgame, pop-art, stiker, neon |
+| `sebelum-sesudah` | Sebelum & sesudah | tubuh & kebiasaan | kaca, gradien, pastel, line-art |
+| `angka-sehari` | Dalam sehari, tubuhmu… | tubuh & angka | infografis-terang, studio-gelap, kosmik, blueprint |
+| `ekspektasi-realita` | Ekspektasi vs realita | rencana, liburan, belanja | manga, pop-art, vaporwave, kolase-koran |
+| `pertanyaan-anak` | Pertanyaan anak kecil yang susah dijawab | sains dasar | krayon, kartun, papan-tulis, papercut-laut |
+
 ## Yang diisi otomatis vs yang harus ditulis
 
 | Kalimat | Isi otomatis dari pustaka suara |
