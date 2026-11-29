@@ -17342,6 +17342,186 @@
    "generation_id": "ZblD9UzIt94FNfXLajid",
    "file": "amy/vi14.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vi15",
+   "suara": "amy",
+   "teks": "[curious] Pertanyaan apa yang mau kamu tanyakan?",
+   "session_id": "4V7cPjjvX189K5ct8X3F",
+   "generation_id": "435bNQSQX6nWYWh1WWHL",
+   "file": "amy/vi15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi16",
+   "suara": "amy",
+   "teks": "[playful] Kasih tahu aku di komentar, ya.",
+   "session_id": "VpQiBZ8DGmUl3jOYzJjX",
+   "generation_id": "wQM141j8WI9wyUGipqbn",
+   "file": "amy/vi16.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi17",
+   "suara": "amy",
+   "teks": "[curious] Fakta mana yang paling kamu suka?",
+   "session_id": "JbxqRzsdHv2aG94QIGJU",
+   "generation_id": "9SxHn21hOK9y8oxKxA4G",
+   "file": "amy/vi17.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi18",
+   "suara": "amy",
+   "teks": "[playful] Ketik iya kalau kamu juga pernah.",
+   "session_id": "niVy0vfxSX4wnEGq1tJA",
+   "generation_id": "kZsrvvHUy2vVplXc0htH",
+   "file": "amy/vi18.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi19",
+   "suara": "amy",
+   "teks": "[curious] Menurutmu, ini benar atau salah?",
+   "session_id": "f4eS0WHVUXDHvdhmRFhA",
+   "generation_id": "V70AB93w6kM71VeT0gpB",
+   "file": "amy/vi19.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vi20",
+   "suara": "amy",
+   "teks": "[playful] Jangan lupa komen jawabanmu.",
+   "session_id": "Dn3m9cNv4V0oXQQ14jVp",
+   "generation_id": "5XrXHcLtDftwEbKYhSfO",
+   "file": "amy/vi20.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj01",
+   "suara": "amy",
+   "teks": "[friendly] Simpan video ini, ya.",
+   "session_id": "n0XGAzmensaWzs9OWYGW",
+   "generation_id": "rPc28DD8h8sXxDvAP5sl",
+   "file": "amy/vj01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj02",
+   "suara": "amy",
+   "teks": "[upbeat] Bagikan ke temanmu.",
+   "session_id": "SmtGrhf8TuOIs57RcSuF",
+   "generation_id": "5tagB0HyJ7lfDzlF3YJh",
+   "file": "amy/vj02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj03",
+   "suara": "amy",
+   "teks": "[friendly] Kirim ke grup keluarga.",
+   "session_id": "e9NEGjHulOzEQShg2Mj6",
+   "generation_id": "Gg6685ojQrmli1Gvv90p",
+   "file": "amy/vj03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj04",
+   "suara": "amy",
+   "teks": "[upbeat] Ikuti untuk fakta seru lainnya.",
+   "session_id": "A0jkZFdo9X9BdysJsBRy",
+   "generation_id": "S00PTgi4WeqSTOZa5hU6",
+   "file": "amy/vj04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj05",
+   "suara": "amy",
+   "teks": "[upbeat] Jangan lupa ikuti Arfiy World.",
+   "session_id": "pk0JlFTQb2kIgamI9JYj",
+   "generation_id": "SAs1muOnOZgR1fw9sFeS",
+   "file": "amy/vj05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj06",
+   "suara": "amy",
+   "teks": "[friendly] Simpan buat nanti.",
+   "session_id": "2neuoW93i8kklA473Jlh",
+   "generation_id": "hhsd54T0vAbJ4kOuW3Jb",
+   "file": "amy/vj06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj07",
+   "suara": "amy",
+   "teks": "[upbeat] Ajak temanmu nonton juga.",
+   "session_id": "mKSgPWw8uhc8DLiP7XT4",
+   "generation_id": "6O19xNOo4riW9OzGk5BY",
+   "file": "amy/vj07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj08",
+   "suara": "amy",
+   "teks": "[friendly] Kirim ke orang yang perlu tahu.",
+   "session_id": "fSNI2DXziqgqO75jQQgG",
+   "generation_id": "3ywzRXDhDnVx4Hjp0SYA",
+   "file": "amy/vj08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj09",
+   "suara": "amy",
+   "teks": "[upbeat] Ikuti biar nggak ketinggalan.",
+   "session_id": "MhIYmC7iYZT9DQTsnosn",
+   "generation_id": "igEVroZqzE57LTVLghRI",
+   "file": "amy/vj09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj10",
+   "suara": "amy",
+   "teks": "[friendly] Bagikan kalau menurutmu ini berguna.",
+   "session_id": "Ok1x1Gb392F91KxyVHbW",
+   "generation_id": "MhSwBb8Ofh0dQlOjnB38",
+   "file": "amy/vj10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vj11",
+   "suara": "amy",
+   "teks": "[upbeat] Tonton lagi kalau masih penasaran.",
+   "session_id": "AisMp32rK8nRyQcfejuv",
+   "generation_id": "IudojeJBY1ZkmMDjLSZr",
+   "file": "amy/vj11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk01",
+   "suara": "amy",
+   "teks": "[warmly] Sekian dulu dari aku.",
+   "session_id": "VJXm5LlYHfrPcHfp1dXO",
+   "generation_id": "rGiBUYhTSq60izOia0Jb",
+   "file": "amy/vk01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk02",
+   "suara": "amy",
+   "teks": "[upbeat] Sampai jumpa lagi.",
+   "session_id": "Qc20yVZA9VLqkTmlhFCp",
+   "generation_id": "uGjbz3XKvLckp1Gn5LOD",
+   "file": "amy/vk02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vk03",
+   "suara": "amy",
+   "teks": "[warmly] Terima kasih sudah menonton.",
+   "session_id": "zoj9ZTnl0awSxgLH06vA",
+   "generation_id": "HaLDJaDOUPer22MIym3i",
+   "file": "amy/vk03.mp3",
+   "tahap": 10
   }
  ]
 }
