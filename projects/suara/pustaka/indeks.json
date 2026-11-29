@@ -15254,6 +15254,186 @@
    "generation_id": "qHxmFJdRNwfLgqEJNoPT",
    "file": "amy/va20.mp3",
    "tahap": 10
+  },
+  {
+   "id": "va21",
+   "suara": "amy",
+   "teks": "[curious] Pertanyaannya, kenapa harus begitu?",
+   "session_id": "lxbr8pQ8je4MTXw18LuZ",
+   "generation_id": "9CQH78RzZQIPqwnZNVFj",
+   "file": "amy/va21.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va22",
+   "suara": "amy",
+   "teks": "[playful] Kalau kamu tahu jawabannya, kamu hebat.",
+   "session_id": "6STx1fPVDXCzHu9pGg64",
+   "generation_id": "wl2jNEhxmv1eN5umiRGb",
+   "file": "amy/va22.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va23",
+   "suara": "amy",
+   "teks": "[mysterious] Ada cerita di balik setiap kebiasaan kecil.",
+   "session_id": "H7MOf8xWDc2aRzxmX8yK",
+   "generation_id": "9cLmwZbmUEgtXxVObEJU",
+   "file": "amy/va23.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va24",
+   "suara": "amy",
+   "teks": "[curious] Kenapa, ya, kita bisa begitu?",
+   "session_id": "tQZ9YVJ4T6tQuW4rUQgr",
+   "generation_id": "cgOK5D1Bw4iHTHU7yZjc",
+   "file": "amy/va24.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va25",
+   "suara": "amy",
+   "teks": "[playful] Ini mungkin fakta teraneh yang kamu dengar hari ini.",
+   "session_id": "tvieLu68LOO4CLEa49Im",
+   "generation_id": "BEZ80wuaSkhtkwmj8s9K",
+   "file": "amy/va25.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va26",
+   "suara": "amy",
+   "teks": "[curious] Kamu termasuk yang sering ngalamin ini?",
+   "session_id": "SaMbKVtgKDMUWe7SW2qv",
+   "generation_id": "uvHaQFpik6Jz7C7xxNLH",
+   "file": "amy/va26.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va27",
+   "suara": "amy",
+   "teks": "[surprised] Faktanya, ini terjadi lebih sering dari dugaanmu.",
+   "session_id": "wMrh4XKh1Rdy2asVIyK9",
+   "generation_id": "ovukaVt8taafw032VbUy",
+   "file": "amy/va27.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va28",
+   "suara": "amy",
+   "teks": "[curious] Ayo kita cari tahu bareng.",
+   "session_id": "icEBrJxa4jwU79IsTMZH",
+   "generation_id": "4nPmYVoG8QRRvfeLIpvW",
+   "file": "amy/va28.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va29",
+   "suara": "amy",
+   "teks": "[thoughtful] Mari kita mulai dari hal yang paling dekat.",
+   "session_id": "mQcbXbG7EqR1iJ0xfdaY",
+   "generation_id": "n6qBOGD0uQVyIhDC33Ma",
+   "file": "amy/va29.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va30",
+   "suara": "amy",
+   "teks": "[curious] Kenapa ini terasa biasa, padahal luar biasa?",
+   "session_id": "CSzLrbUHsM19DwY78D6q",
+   "generation_id": "UzEXAoc6FB9yDAEDemST",
+   "file": "amy/va30.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va31",
+   "suara": "amy",
+   "teks": "[playful] Kamu pasti senyum-senyum sendiri setelah tahu ini.",
+   "session_id": "pwtma1cPvrimPu0m4DSs",
+   "generation_id": "p2U9QWtA9crvXbWo4sZt",
+   "file": "amy/va31.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va32",
+   "suara": "amy",
+   "teks": "[curious] Pernah heran sama hal ini?",
+   "session_id": "vNo4OYLZZEi9DufU06H5",
+   "generation_id": "TDZl0Ur4fhVE3XmnTHEr",
+   "file": "amy/va32.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "va33",
+   "suara": "amy",
+   "teks": "[mysterious] Sesuatu yang kecil, tapi menyimpan banyak rahasia.",
+   "session_id": "Oe4rISkCxMnhhN9a0gEe",
+   "generation_id": "9LOg9oAG3J6CvXQciw2f",
+   "file": "amy/va33.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb01",
+   "suara": "amy",
+   "teks": "[confidently] Sekarang, mari kita lihat lebih dekat.",
+   "session_id": "mgomyfjEikA9epCy3zyU",
+   "generation_id": "USTqp2D4Qc1Gthg0OenS",
+   "file": "amy/vb01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb02",
+   "suara": "amy",
+   "teks": "[thoughtful] Tapi cerita belum selesai sampai di sini.",
+   "session_id": "My7ti1XcZknl5osq1UIj",
+   "generation_id": "Fh7K09CCDlGf5mG8V7EJ",
+   "file": "amy/vb02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb03",
+   "suara": "amy",
+   "teks": "[curious] Lalu, bagaimana caranya?",
+   "session_id": "VIi4Zwne7Hv0xWy2xK7i",
+   "generation_id": "bL9BwRR56HnrSa46cpjz",
+   "file": "amy/vb03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb04",
+   "suara": "amy",
+   "teks": "[confidently] Ini penjelasan paling sederhananya.",
+   "session_id": "WQ2mgNjDMX6BpQVtSsLq",
+   "generation_id": "mXfbW3c9soOXvdESENVy",
+   "file": "amy/vb04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb05",
+   "suara": "amy",
+   "teks": "[thoughtful] Supaya lebih mudah, kita pakai perumpamaan.",
+   "session_id": "OhuDpyvrnpW6crbHDFeU",
+   "generation_id": "dRihx68sKLyJ6qGKGoWn",
+   "file": "amy/vb05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb06",
+   "suara": "amy",
+   "teks": "[curious] Nah, sekarang pertanyaan berikutnya.",
+   "session_id": "t8uGk8jlUjHw9FW0Gkmg",
+   "generation_id": "b0E0AhrvzglAUuyTPjCd",
+   "file": "amy/vb06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vb07",
+   "suara": "amy",
+   "teks": "[confidently] Kita bagi jadi tiga bagian.",
+   "session_id": "LmJZlRRgvIz2vAQKdgPr",
+   "generation_id": "uPlwealYKHi9PRAPuS1g",
+   "file": "amy/vb07.mp3",
+   "tahap": 10
   }
  ]
 }
