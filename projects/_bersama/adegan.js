@@ -391,6 +391,36 @@ TEMPLAT.tangga = { posisi: 'kiri', pose: 'tunjukkan', gambar(sp, t) { const L = 
     GAYA.shape(rr(x, y + (1 - k) * 60, sw, 1240 - y, 6), mixh(_warna(i), GAYA.card || '#FFFFFF', .3), 1310 + i, {}); tag(it.teks, x + sw / 2, y - 50, 34, { age: ai - .1, maxW: sw + 60 }); });
   if (sp.tujuan) { const at = t - _muncul(sp, null, n, .7); if (at > 0) { ikon('bendera', 380 + n * sw - 30, 1240 - n * sh - 150, 120, { age: at }); tag(sp.tujuan, 760, 1240 - n * sh - 270, 46, { age: at - .2 }); } } } };
 
+
+// aplikasi: layar HP siap pakai. app: 'video-call'|'peta'|'keranjang'|'kalkulator'|'kalender'|'game'|'cuaca'|'galeri'|'timer'|'medsos'
+//   kolom per app: video-call {nama} · peta {dari, ke} · keranjang {item: [{teks, harga}]} · kalkulator {angka, rumus} · kalender {tanggal: [5, 12], judulBulan}
+//   game {nyawa: 0..1 di akhir, skor} · cuaca {suhu, kondisi: 'hujan'|'matahari'|'awan'} · galeri {jumlah} · timer {detik} · medsos {suka, teks}
+TEMPLAT.aplikasi = { posisi: 'kiri', pose: 'pegang', gambar(sp, t) { const a = umur(sp.pada ?? 0, t), k = seg(t, sp._a + .4, sp._b - .3), H2 = 880, W2 = 620;
+  _hp(640, 900, W2, H2, (w, h) => { const app = sp.app || 'medsos', T0 = (s, x, y, uk, c = '#22232B', ax = 'center') => teks(s, x, y, uk, c, { ax }), kepala = (judul, c) => { ctx.fillStyle = c; ctx.fillRect(-w / 2, -h / 2, w, 120); T0(judul, 0, -h / 2 + 78, 38, '#FFFFFF'); };
+    if (app === 'video-call') { ctx.fillStyle = '#1F2430'; ctx.fillRect(-w / 2, -h / 2, w, h); ikon('bicara', 0, -80, 220, { goyang: 0 }); T0(sp.nama || 'Ibu', 0, 120, 44, '#FFFFFF'); T0(Math.floor(a / 60) + ':' + String(Math.floor(a % 60)).padStart(2, '0'), 0, 175, 32, '#9AA3AD');
+      ctx.fillStyle = '#E5484D'; ctx.beginPath(); ctx.arc(0, h / 2 - 110, 48, 0, TAU); ctx.fill(); ctx.fillStyle = '#3A4252'; ctx.beginPath(); ctx.roundRect(w / 2 - 170, -h / 2 + 140, 140, 200, 18); ctx.fill(); }
+    else if (app === 'peta') { ctx.fillStyle = '#E8EEF2'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 26; for (const [x1, y1, x2, y2] of [[-300, -200, 300, -150], [-120, -400, -60, 400], [-300, 150, 300, 220], [140, -400, 200, 400]]) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+      const R = [[-90, 300], [-80, 180], [170, 205], [160, -160], [180, -300]], n = Math.max(1, Math.floor(k * (R.length - 1) * 10) / 10); ctx.strokeStyle = PAL.aksen2; ctx.lineWidth = 12; ctx.beginPath(); R.forEach(([x, y], i) => { if (i <= n) i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+      ikon('lokasi', 180, -330, 90, { goyang: 0 }); kepala((sp.dari || 'Rumah') + ' → ' + (sp.ke || 'Sekolah'), PAL.aksen2); }
+    else if (app === 'keranjang') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2, -h / 2, w, h); kepala('Keranjang', '#F2763B'); let tot = 0; (sp.item || [{ teks: 'Kaos', harga: 79000 }, { teks: 'Sepatu', harga: 249000 }, { teks: 'Ongkir', harga: 10000 }]).forEach((it, i) => { if (k * 4 < i) return; tot += it.harga;
+      T0(it.teks, -w / 2 + 40, -h / 2 + 200 + i * 110, 34, '#22232B', 'left'); T0('Rp' + it.harga.toLocaleString('id-ID'), w / 2 - 40, -h / 2 + 200 + i * 110, 34, '#F2763B', 'right'); });
+      ctx.fillStyle = '#F2763B'; ctx.beginPath(); ctx.roundRect(-w / 2 + 30, h / 2 - 150, w - 60, 100, 20); ctx.fill(); T0('Bayar Rp' + tot.toLocaleString('id-ID'), 0, h / 2 - 96, 36, '#FFFFFF'); }
+    else if (app === 'kalkulator') { ctx.fillStyle = '#1C1C1E'; ctx.fillRect(-w / 2, -h / 2, w, h); T0(sp.rumus || '', w / 2 - 40, -h / 2 + 120, 34, '#9AA3AD', 'right'); T0(Math.round((sp.angka ?? 1234) * easeOut(k)).toLocaleString('id-ID'), w / 2 - 40, -h / 2 + 220, 80, '#FFFFFF', 'right');
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { ctx.fillStyle = c === 3 ? '#FF9F0A' : '#3A3A3C'; ctx.beginPath(); ctx.arc(-w / 2 + 85 + c * 130, -h / 2 + 400 + r * 115, 50, 0, TAU); ctx.fill(); } }
+    else if (app === 'kalender') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2, -h / 2, w, h); kepala(sp.judulBulan || 'Desember', PAL.aksen); const tg = sp.tanggal || [5, 12, 25];
+      for (let d = 1; d <= 31; d++) { const c = (d - 1) % 7, r = Math.floor((d - 1) / 7), x = -w / 2 + 60 + c * 80, y = -h / 2 + 200 + r * 95, on = tg.includes(d) && k * 31 > d / 2; if (on) { ctx.fillStyle = rgba(PAL.aksen, .85); ctx.beginPath(); ctx.arc(x, y, 34, 0, TAU); ctx.fill(); } T0(String(d), x, y + 2, 30, on ? '#FFFFFF' : '#22232B'); } }
+    else if (app === 'game') { const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#2A1F4A'); g.addColorStop(1, '#3B2C6B'); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h); const ny = lerp(1, sp.nyawa ?? .15, k);
+      ctx.fillStyle = '#16121F'; ctx.fillRect(-w / 2 + 30, -h / 2 + 80, w - 60, 40); ctx.fillStyle = ny < .3 ? '#FF4B4B' : '#6EE06A'; ctx.fillRect(-w / 2 + 34, -h / 2 + 84, (w - 68) * ny, 32); T0('SKOR ' + Math.round((sp.skor ?? 9999) * k), 0, -h / 2 + 180, 40, '#FFD23F');
+      ikon('roket', Math.sin(T * 2) * 120, 60, 200, { goyang: 0 }); if (ny < .3) T0('GAME OVER?', 0, 280, 54, '#FF4B4B'); }
+    else if (app === 'cuaca') { const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#4FA3E0'); g.addColorStop(1, '#9ED8F0'); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h);
+      ikon(sp.kondisi === 'hujan' ? 'hujan' : sp.kondisi === 'awan' ? 'awan' : 'matahari', 0, -160, 260, { goyang: 0 }); T0(Math.round((sp.suhu ?? 34) * easeOut(k)) + '°', 0, 120, 140, '#FFFFFF'); T0(sp.kota || 'Jakarta', 0, 230, 40, '#FFFFFF'); }
+    else if (app === 'galeri') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2, -h / 2, w, h); kepala('Galeri · ' + (sp.jumlah ?? 2391) + ' foto', '#3C4350'); for (let i = 0; i < 18; i++) { if (k * 18 < i) break; ctx.fillStyle = _warna(i); ctx.fillRect(-w / 2 + 10 + (i % 3) * (w / 3), -h / 2 + 130 + Math.floor(i / 3) * 120, w / 3 - 10, 110); } }
+    else if (app === 'timer') { ctx.fillStyle = '#111318'; ctx.fillRect(-w / 2, -h / 2, w, h); const tot = sp.detik ?? 60, sisa = Math.max(0, tot * (1 - k)); ctx.lineWidth = 26; ctx.strokeStyle = '#2B2F3A'; ctx.beginPath(); ctx.arc(0, -40, 210, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = PAL.aksen; ctx.beginPath(); ctx.arc(0, -40, 210, -Math.PI / 2, -Math.PI / 2 + TAU * sisa / tot); ctx.stroke(); T0(Math.floor(sisa / 60) + ':' + String(Math.floor(sisa % 60)).padStart(2, '0'), 0, -30, 100, '#FFFFFF'); }
+    else { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.fillStyle = mixh(PAL.aksen2, '#FFFFFF', .4); ctx.fillRect(-w / 2, -h / 2 + 140, w, 440); ikon('kamera', 0, -h / 2 + 360, 180, { goyang: 0 });
+      ikon('hati', -w / 2 + 70, h / 2 - 220, 70, { goyang: 0, warna: '#E5484D' }); T0(Math.round((sp.suka ?? 12500) * easeOut(k)).toLocaleString('id-ID') + ' suka', -w / 2 + 120, h / 2 - 218, 34, '#22232B', 'left'); T0(sp.teks || 'Liburan kemarin!', -w / 2 + 40, h / 2 - 140, 30, '#4B5563', 'left'); }
+  }, a); } };
+
 // ======== PUSTAKA ANIMASI (kolom data di adegan mana pun; hemat token: tidak perlu menulis kode gerak) ========
 // gerak:     'mantul'|'putar'|'goyang'|'melayang'|'jatuh'|'masuk-kiri'|'masuk-kanan'|'zoom-in'|'denyut'|'getar'|'timbul'   (isi adegan bergerak)
 // kamera:    'dorong'|'tarik'|'geser-kiri'|'geser-kanan'|'naik'|'turun'|'tangan'|'fokus' (fokus: ke titik sp.fokus)
@@ -498,6 +528,37 @@ const SITUASI = {
   'nonton-bioskop':{ latar: 'bioskop', posisi: 'kiri', adriy: 'kaget', el: [{ objek: 'popcorn', x: 720, y: 1250, w: 220, gerak: 'mantul' }] },
   berkebun:        { latar: 'kebun', cahaya: 'pagi', posisi: 'kiri', adriy: 'senang', partikel: 'daun', el: [{ objek: 'pot_bunga', x: 720, y: 1180, w: 240 }, { objek: 'gembor', x: 900, y: 1050, w: 200, gerak: 'goyang' }, { objek: 'sayuran', x: 560, y: 1320, w: 180 }] },
   'bengkel-alat':  { latar: 'kantor', posisi: 'kanan', adriy: 'jelaskan', el: [{ objek: 'palu', x: 400, y: 900, w: 220, gerak: 'goyang' }, { objek: 'obeng', x: 560, y: 1050, w: 200 }, { objek: 'kunci_inggris', x: 360, y: 1200, w: 220, gerak: 'putar' }] },
+  // ---- tambahan 3: latar baru & kebiasaan sehari-hari ----
+  'antre-kasir':   { latar: 'minimarket', posisi: 'kiri', adriy: 'tanya', el: [{ objek: 'mesin_kasir', x: 800, y: 1080, w: 260 }, { objek: 'keranjang_belanja', x: 600, y: 1350, w: 240, gerak: 'goyang' }] },
+  'makan-kantin':  { latar: 'kantin', posisi: 'kanan', adriy: 'senang', partikel: 'asap', el: [{ objek: 'bakso', x: 300, y: 1060, w: 220 }, { objek: 'teh', x: 470, y: 1080, w: 120 }] },
+  'tunggu-bus':    { latar: 'halte', posisi: 'kiri', adriy: 'tanya', el: [{ objek: 'jam_tangan', x: 620, y: 760, w: 160, gerak: 'getar' }, { objek: 'bus', x: 760, y: 1180, w: 460, gerak: 'masuk-kanan' }] },
+  'naik-angkot':   { latar: 'angkot', posisi: 'kiri', adriy: 'senang', kamera: 'tangan', el: [{ objek: 'tas', x: 660, y: 1000, w: 200 }, { objek: 'uang_kertas', x: 860, y: 920, w: 180, gerak: 'goyang' }] },
+  'kos-berantakan':{ latar: 'kos', posisi: 'kanan', adriy: 'tanya', el: [{ objek: 'kardus', x: 360, y: 1300, w: 240 }, { objek: 'sandal', x: 560, y: 1430, w: 160 }, { objek: 'jaket', x: 200, y: 900, w: 200, gerak: 'goyang' }] },
+  'main-gang':     { latar: 'gang', cahaya: 'siang', posisi: 'kiri', adriy: 'rayakan', el: [{ objek: 'bola', x: 620, y: 1300, w: 160, gerak: 'mantul' }, { objek: 'sepeda', x: 820, y: 1300, w: 300 }] },
+  mancing:         { latar: 'sungai', cahaya: 'pagi', posisi: 'kiri', adriy: 'senang', el: [{ objek: 'gulungan_pancing', x: 620, y: 960, w: 220, gerak: 'goyang' }, { objek: 'ikan_cakalang', x: 820, y: 1180, w: 240, gerak: 'mantul' }] },
+  'wisata-air':    { latar: 'air-terjun', posisi: 'kiri', adriy: 'kaget', el: [{ objek: 'kamera', x: 760, y: 1250, w: 200, gerak: 'denyut' }] },
+  'gurun-panas':   { latar: 'gurun', cahaya: 'siang', posisi: 'kiri', adriy: 'tanya', el: [{ objek: 'unta', x: 760, y: 1220, w: 420, gerak: 'goyang' }, { objek: 'kaktus', x: 500, y: 1300, w: 180 }, { objek: 'botol_air', x: 920, y: 1420, w: 110 }] },
+  'kutub-dingin':  { latar: 'kutub', posisi: 'kiri', adriy: 'kaget', cuaca: 'salju', el: [{ objek: 'beruang_kutub', x: 760, y: 1240, w: 420, gerak: 'melayang' }] },
+  'jelajah-gua':   { latar: 'gua', posisi: 'kiri', adriy: 'lihat', partikel: 'debu', el: [{ objek: 'senter', x: 700, y: 1000, w: 200, gerak: 'goyang' }, { objek: 'helm', x: 880, y: 1300, w: 180 }] },
+  'malam-atap':    { latar: 'atap', posisi: 'kiri', adriy: 'pikir', partikel: 'kunang', el: [{ objek: 'gitar', x: 720, y: 1100, w: 260, gerak: 'goyang' }, { objek: 'kopi', x: 900, y: 1180, w: 110 }] },
+  'ulang-tahun':   { latar: 'rumah', posisi: 'kiri', adriy: 'rayakan', efek: { 0.8: 'konfeti' }, el: [{ objek: 'kue', x: 700, y: 1150, w: 260, gerak: 'denyut' }, { objek: 'balon', x: 880, y: 700, w: 200, gerak: 'melayang' }, { objek: 'hadiah', x: 900, y: 1350, w: 180 }] },
+  'kelas-online':  { latar: 'kamar', posisi: 'kanan', adriy: 'pikir', el: [{ objek: 'laptop', x: 400, y: 1050, w: 380 }, { objek: 'earphone', x: 620, y: 1200, w: 150 }, { objek: 'kalender', x: 380, y: 600, w: 200 }] },
+  'mati-lampu':    { latar: 'rumah', cahaya: 'gelap', posisi: 'kiri', adriy: 'kaget', el: [{ objek: 'lilin', x: 700, y: 1150, w: 140, gerak: 'denyut' }, { objek: 'senter', x: 880, y: 1000, w: 180, gerak: 'goyang' }] },
+  'gosok-gigi':    { latar: 'kamar-mandi', posisi: 'kiri', adriy: 'senang', partikel: 'gelembung', el: [{ objek: 'sikat_gosok', x: 720, y: 980, w: 200, gerak: 'goyang' }, { objek: 'sabun', x: 880, y: 1150, w: 150 }] },
+  'minum-air':     { latar: 'dapur', posisi: 'kanan', adriy: 'senang', el: [{ objek: 'botol_air', x: 380, y: 1000, w: 160, gerak: 'denyut' }, { objek: 'gelas_air', x: 560, y: 1080, w: 140 }] },
+  'timbang-badan': { latar: 'kamar-mandi', posisi: 'kiri', adriy: 'kaget', el: [{ objek: 'timbangan', x: 720, y: 1350, w: 280, gerak: 'getar' }] },
+  gajian:          { latar: 'kantor', cahaya: 'pagi', posisi: 'kiri', adriy: 'rayakan', partikel: 'uang', el: [{ objek: 'dompet', x: 720, y: 1050, w: 240, gerak: 'mantul' }, { objek: 'atm', x: 900, y: 1200, w: 220 }] },
+  'boros-belanja': { latar: 'minimarket', posisi: 'kiri', adriy: 'kaget', efek: { 1.2: 'garis-cepat' }, el: [{ objek: 'keranjang_belanja', x: 720, y: 1250, w: 320, gerak: 'mantul' }, { objek: 'dompet', x: 900, y: 900, w: 180, gerak: 'getar' }] },
+  kemah:           { latar: 'hutan', cahaya: 'malam', posisi: 'kiri', adriy: 'senang', partikel: 'kunang', el: [{ objek: 'tenda', x: 740, y: 1250, w: 420 }, { objek: 'kompor', x: 520, y: 1400, w: 160 }] },
+  'hujan-petir':   { latar: 'kota', cuaca: 'hujan', cahaya: 'malam', posisi: 'kiri', adriy: 'kaget', efek: { 0.6: 'kilat', 1.8: 'kilat' }, el: [{ objek: 'payung', x: 760, y: 1250, w: 300, gerak: 'getar' }] },
+  kepanasan:       { latar: 'kota', cahaya: 'siang', posisi: 'kiri', adriy: 'tanya', el: [{ objek: 'kipas_angin', x: 740, y: 1180, w: 280 }, { ikon: 'termometer', x: 820, y: 620, w: 200, gerak: 'denyut' }] },
+  mudik:           { latar: 'stasiun', posisi: 'kanan', adriy: 'senang', el: [{ objek: 'koper', x: 420, y: 1300, w: 260 }, { objek: 'tas', x: 620, y: 1330, w: 200 }] },
+  'naik-taksi':    { latar: 'kota', posisi: 'kanan', adriy: 'tunjuk', el: [{ objek: 'taksi', x: 420, y: 1350, w: 440, gerak: 'masuk-kiri' }, { objek: 'koper', x: 640, y: 1430, w: 180 }] },
+  'rekam-suara':   { latar: 'kamar', cahaya: 'lampu', posisi: 'kiri', adriy: 'senang', partikel: 'not', el: [{ objek: 'mikrofon', x: 720, y: 1000, w: 220, gerak: 'denyut' }, { objek: 'earphone', x: 900, y: 1200, w: 150 }] },
+  'jadwal-padat': { latar: 'kantor', posisi: 'kanan', adriy: 'tanya', el: [{ objek: 'kalender', x: 380, y: 740, w: 280, gerak: 'getar' }, { objek: 'jam_dinding', x: 640, y: 520, w: 160, gerak: 'denyut' }] },
+  'cuci-tangan':   { latar: 'kamar-mandi', posisi: 'kiri', adriy: 'jelaskan', partikel: 'gelembung', el: [{ objek: 'sabun', x: 760, y: 1100, w: 200, gerak: 'mantul' }] },
+  'santai-kelapa': { latar: 'pantai', cahaya: 'siang', posisi: 'kiri', adriy: 'senang', el: [{ objek: 'kelapa', x: 720, y: 1250, w: 200, gerak: 'goyang' }, { objek: 'topi', x: 880, y: 1420, w: 180 }, { objek: 'sandal', x: 560, y: 1480, w: 150 }] },
+  'buka-paket':    { latar: 'rumah', posisi: 'kiri', adriy: 'senang', efek: { 1.0: 'bintang' }, el: [{ objek: 'kardus', x: 740, y: 1250, w: 320, gerak: 'mantul' }] },
 };
 TEMPLAT.situasi = { posisi: 'kiri', gambar(sp, t) { const a0 = t - sp._a;
   (sp._elem || []).forEach((e, i) => { const a = a0 - .1 - i * .25; if (a <= 0) return; const dr = () => e._src ? gambarObjek(e._src, e.x, e.y, e.w ?? 260, a, { ayun: 0 }) : e.ikon ? ikon(e.ikon, e.x, e.y, e.w ?? 200, { age: a, goyang: 0 }) : null;

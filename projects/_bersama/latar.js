@@ -77,9 +77,40 @@ const LATAR = {};
     lapangan(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9FD3F7'); g.addColorStop(1, '#E9F6FD'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); S(ell(860, 260, 80, 80, 30), '#FFD86B', 10600);
       S(kotak(-20, 900, W + 40, H), '#6DB25A', 10601); for (let k = 0; k < 6; k++) S(kotak(-20, 900 + k * 180, W + 40, 90), '#7DC066', 10602 + k, { line: false });
       L([[540, 900], [540, H]], 8, '#FFFFFF', 10610, .9); L(ell(540, 1300, 160, 90, 40).concat([[700, 1300]]), 8, '#FFFFFF', 10611, .9); for (const x of [120, 960]) { L([[x - 60, 1000], [x - 60, 820], [x + 60, 820], [x + 60, 1000]], 10, '#FFFFFF', 10620 + x); } },
+    kantin(t) { dinding('#F3EAD7'); S(rr(60, 260, 960, 200, 12), '#E0605A', 10700); for (let k = 0; k < 5; k++) S(rr(110 + k * 180, 300, 140, 120, 10), '#FFF4E0', 10701 + k, { lw: 3 });
+      for (const x of [260, 820]) { S(rr(x - 200, 1120, 400, 30, 8), '#C99A69', 10710 + x); L([[x - 160, 1150], [x - 160, 1300]], 8, '#6B4A2E', 10711 + x); L([[x + 160, 1150], [x + 160, 1300]], 8, '#6B4A2E', 10712 + x); } lantai(1480, '#D9C3A0'); },
+    minimarket(t) { dinding('#F2F6FA'); S(kotak(-20, 200, W + 40, 70), '#2F6FD6', 10720); for (let r = 0; r < 4; r++) { S(rr(40, 360 + r * 200, 1000, 18, 3), '#9AA3AD', 10730 + r); for (let k = 0; k < 12; k++) S(rr(60 + k * 82, 360 + r * 200 - 110, 62, 110, 6), ['#E0605A', '#F2C94C', '#6DBE8A', '#5B8FC7', '#F29CB7'][(k + r * 2) % 5], 10740 + r * 12 + k, { lw: 2 }); }
+      S(rr(560, 1120, 480, 160, 10), '#D9DEE5', 10800); lantai(1480, '#E2E6EA'); },
+    halte(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#A9D5F5'); g.addColorStop(1, '#EAF5FD'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); awan(300, 280, 1, 10810);
+      S(kotak(80, 560, 920, 40), '#2F6FD6', 10811); for (const x of [120, 960]) L([[x, 600], [x, 1320]], 14, '#7A8FA6', 10812 + x); S(rr(200, 1180, 680, 30, 8), '#C99A69', 10815); S(rr(820, 420, 160, 120, 10), '#FFFFFF', 10816); lantai(1320, '#9AA3AD'); },
+    angkot(t) { dinding('#3E6FA6'); for (const x of [60, 560]) { S(rr(x, 260, 460, 380, 30), '#BFDDF2', 10820 + x); const gx = (t * 420 + x) % 900 - 200; S(rr(x + 20 + gx % 380, 380, 90, 160, 4), '#7FA88F', 10821 + x, { line: false }); }
+      S(rr(-20, 1050, W + 40, 120, 20), '#8E2B3A', 10830); S(rr(-20, 940, W + 40, 120, 30), '#B33A4A', 10831); L([[0, 720], [W, 720]], 8, '#C9CED6', 10832); for (let x = 100; x < W; x += 200) L([[x, 720], [x, 800]], 5, '#C9CED6', 10833 + x); lantai(1480, '#2A2D38'); },
+    kos(t) { dinding('#EFE6D6'); jendela(700, 260, 280, 300, '#BFDDF2', 10840); S(rr(-20, 1120, 560, 220, 20), '#B8C9E6', 10844); S(rr(40, 1060, 160, 80, 20), '#FFFFFF', 10845);
+      S(rr(620, 900, 200, 260, 6), '#C7A77E', 10846); S(rr(600, 1240, 120, 60, 10), '#E0605A', 10847); S(rr(760, 1250, 140, 50, 10), '#5B8FC7', 10848); S(ell(900, 700, 70, 70, 24), '#D9DEE5', 10849); lantai(1480, '#C9B190'); },
+    gang(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#BFE3F7'); g.addColorStop(1, '#F2EADB'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (const d of [-1, 1]) { S(d < 0 ? [[-20, 200], [340, 420], [340, 1400], [-20, 1600]] : [[W + 20, 200], [740, 420], [740, 1400], [W + 20, 1600]], d < 0 ? '#E8C9A0' : '#D9B6C2', 10850 + d, { lw: 4 });
+        for (let k = 0; k < 3; k++) S(rr(d < 0 ? 120 : 820, 520 + k * 280, 120, 150, 6), '#7FA8C9', 10855 + d * 5 + k); }
+      L([[340, 600], [740, 560]], 3, '#3A3A3A', 10870); for (let k = 0; k < 6; k++) S(rr(380 + k * 60, 570 - k * 6, 30, 46, 3), ['#E0605A', '#F2C94C', '#5B8FC7'][k % 3], 10871 + k, { lw: 2 }); lantai(1400, '#B8B0A2'); },
+    sungai(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#BCE3F5'); g.addColorStop(1, '#E9F6EE'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) pohon(i * 200 + 40, 1000, 1.2, '#5FA857', 10880 + i * 2);
+      const P = [[-20, 1050]]; for (let x = -20; x <= W + 20; x += 30) P.push([x, 1050 + Math.sin(x * .02 + t * 2) * 10]); P.push([W + 20, 1450], [-20, 1450]); S(P, '#4FA9D8', 10895, { lw: 3 });
+      for (let k = 0; k < 8; k++) L([[(k * 140 + t * 90) % (W + 100) - 50, 1150 + (k % 3) * 80], [(k * 140 + t * 90) % (W + 100) + 30, 1150 + (k % 3) * 80]], 4, '#E9F6FD', 10896 + k, .8); lantai(1450, '#9CC98A'); },
+    'air-terjun'(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#CFEAF7'); g.addColorStop(1, '#E3F3E8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      S([[-20, 300], [380, 260], [420, 1300], [-20, 1300]], '#7A8F7E', 10910); S([[W + 20, 300], [680, 260], [640, 1300], [W + 20, 1300]], '#6E8472', 10911); S(kotak(400, 270, 270, 1080), '#9ED8F0', 10912, { lw: 3 });
+      for (let k = 0; k < 9; k++) { const x = 420 + k * 28, y = (t * 600 + k * 130) % 1000 + 280; L([[x, y], [x, y + 110]], 6, '#FFFFFF', 10913 + k, .8); } for (let i = 0; i < 14; i++) { const a = (t * 2 + i) % 1; ctx.fillStyle = `rgba(255,255,255,${.6 * (1 - a)})`; ctx.beginPath(); ctx.arc(420 + hash(i) * 240, 1340 - a * 90, 14 + a * 30, 0, TAU); ctx.fill(); } lantai(1400, '#7DB06B'); },
+    gurun(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FFD58A'); g.addColorStop(1, '#FFF1D2'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); S(ell(820, 330, 110, 110, 30), '#FFB347', 10930);
+      for (let k = 0; k < 3; k++) { const P = [[-20, 1000 + k * 170]]; for (let x = -20; x <= W + 20; x += 40) P.push([x, 1000 + k * 170 - Math.sin(x * .006 + k * 2) * 80]); P.push([W + 20, H + 20], [-20, H + 20]); S(P, ['#F2C27B', '#E9B266', '#DDA055'][k], 10931 + k, { lw: 3 }); } },
+    kutub(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9FD0F0'); g.addColorStop(1, '#E6F5FC'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      S([[-20, 1000], [200, 760], [420, 1000]], '#FFFFFF', 10940); S([[380, 1000], [700, 620], [1100, 1000]], '#EAF6FC', 10941); S(kotak(-20, 1000, W + 40, 200), '#4FA3E0', 10942); S(kotak(-20, 1180, W + 40, H), '#F4FBFF', 10943, { lw: 3 });
+      for (let i = 0; i < 40; i++) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc((hash(i) * W + Math.sin(t + i) * 20) % W, (hash(i + 3) * H + t * 50) % H, 3 + hash(i) * 3, 0, TAU); ctx.fill(); } },
+    gua(t) { ctx.fillStyle = '#2A2420'; ctx.fillRect(0, 0, W, H); const P = [[-20, -20], [W + 20, -20], [W + 20, 600]]; for (let x = W; x >= 0; x -= 60) P.push([x, 260 + Math.abs(Math.sin(x * .03)) * 260]); P.push([-20, 600]); S(P, '#3B322B', 10950, { lw: 3 });
+      for (let k = 0; k < 7; k++) S([[k * 160 + 40, 300], [k * 160 + 90, 300], [k * 160 + 65, 460 + hash(k) * 120]], '#4A3F35', 10951 + k, { lw: 2 });
+      const gx = 540 + Math.sin(t * 2) * 6; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gl = ctx.createRadialGradient(gx, 1050, 30, gx, 1050, 700); gl.addColorStop(0, 'rgba(255,190,100,0.35)'); gl.addColorStop(1, 'rgba(255,190,100,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H); ctx.restore(); lantai(1450, '#3B322B'); },
+    atap(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0F1530'); g.addColorStop(1, '#3B2C5E'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 60; i++) { ctx.fillStyle = `rgba(255,255,230,${.3 + .5 * hash(i)})`; ctx.fillRect(hash(i) * W, hash(i + 4) * 700, 3, 3); }
+      for (let i = 0; i < 9; i++) { const w = 90 + hash(i) * 80, h = 200 + hash(i + 2) * 420, x = i * 125 - 20; S(kotak(x, 1150 - h, w, h), '#252A4A', 10960 + i, { lw: 2 }); for (let k = 0; k < 8; k++) if (hash(i * 9 + k) > .45) S(rr(x + 14 + (k % 2) * (w / 2 - 6), 1150 - h + 24 + Math.floor(k / 2) * 60, w / 2 - 30, 30, 3), '#FFD36E', 10970 + i * 8 + k, { line: false }); }
+      S(kotak(-20, 1150, W + 40, 60), '#4A4E6B', 11050); lantai(1210, '#363A57'); },
   });
 }
-const LATAR_GELAP = ['angkasa', 'malam', 'panggung', 'bawah-laut'];
+const LATAR_GELAP = ['angkasa', 'malam', 'panggung', 'bawah-laut', 'bioskop', 'gua', 'atap'];
 // gambar latar + lapisan redup. redup bawaan .3 (latar terang) / .25 (latar gelap gaya)
 let _LATAR_KANVAS = null;
 // Latar menyatu dengan gaya aktif: digambar dulu ke kanvas terpisah, lalu ditempel ke atas latar gaya (GAYA.bg)

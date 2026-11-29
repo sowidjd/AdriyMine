@@ -1,0 +1,323 @@
+{
+ "duration": 160.25,
+ "lines": [
+  {
+   "id": "s1",
+   "t0": 0.3,
+   "t1": 2.9,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s2",
+   "t0": 3.15,
+   "t1": 5.75,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s3",
+   "t0": 6.0,
+   "t1": 8.6,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s4",
+   "t0": 8.85,
+   "t1": 11.45,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s5",
+   "t0": 11.7,
+   "t1": 14.3,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s6",
+   "t0": 14.55,
+   "t1": 17.15,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s7",
+   "t0": 17.4,
+   "t1": 20.0,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s8",
+   "t0": 20.25,
+   "t1": 22.85,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s9",
+   "t0": 23.1,
+   "t1": 25.7,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s10",
+   "t0": 25.95,
+   "t1": 28.55,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s11",
+   "t0": 28.8,
+   "t1": 31.4,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s12",
+   "t0": 31.65,
+   "t1": 34.25,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s13",
+   "t0": 34.5,
+   "t1": 37.1,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s14",
+   "t0": 37.35,
+   "t1": 39.95,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s15",
+   "t0": 40.2,
+   "t1": 42.8,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s16",
+   "t0": 43.05,
+   "t1": 45.65,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s17",
+   "t0": 45.9,
+   "t1": 48.5,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s18",
+   "t0": 48.75,
+   "t1": 51.35,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s19",
+   "t0": 51.6,
+   "t1": 54.2,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s20",
+   "t0": 54.45,
+   "t1": 57.05,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s21",
+   "t0": 57.3,
+   "t1": 59.9,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s22",
+   "t0": 60.15,
+   "t1": 62.75,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s23",
+   "t0": 63.0,
+   "t1": 65.6,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s24",
+   "t0": 65.85,
+   "t1": 68.45,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s25",
+   "t0": 68.7,
+   "t1": 71.3,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s26",
+   "t0": 71.55,
+   "t1": 74.15,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s27",
+   "t0": 74.4,
+   "t1": 77.0,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s28",
+   "t0": 77.25,
+   "t1": 79.85,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s29",
+   "t0": 80.1,
+   "t1": 82.7,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "s30",
+   "t0": 82.95,
+   "t1": 85.55,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l1",
+   "t0": 85.8,
+   "t1": 88.4,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l2",
+   "t0": 88.65,
+   "t1": 91.25,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l3",
+   "t0": 91.5,
+   "t1": 94.1,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l4",
+   "t0": 94.35,
+   "t1": 96.95,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l5",
+   "t0": 97.2,
+   "t1": 99.8,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l6",
+   "t0": 100.05,
+   "t1": 102.65,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l7",
+   "t0": 102.9,
+   "t1": 105.5,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l8",
+   "t0": 105.75,
+   "t1": 108.35,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l9",
+   "t0": 108.6,
+   "t1": 111.2,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l10",
+   "t0": 111.45,
+   "t1": 114.05,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l11",
+   "t0": 114.3,
+   "t1": 116.9,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "l12",
+   "t0": 117.15,
+   "t1": 119.75,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa1",
+   "t0": 120.0,
+   "t1": 123.4,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa2",
+   "t0": 123.65,
+   "t1": 127.05,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa3",
+   "t0": 127.3,
+   "t1": 130.7,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa4",
+   "t0": 130.95,
+   "t1": 134.35,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa5",
+   "t0": 134.6,
+   "t1": 138.0,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa6",
+   "t0": 138.25,
+   "t1": 141.65,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa7",
+   "t0": 141.9,
+   "t1": 145.3,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa8",
+   "t0": 145.55,
+   "t1": 148.95,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa9",
+   "t0": 149.2,
+   "t1": 152.6,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "qa10",
+   "t0": 152.85,
+   "t1": 156.25,
+   "cap": "Contoh pustaka 7."
+  },
+  {
+   "id": "z",
+   "t0": 156.5,
+   "t1": 159.5,
+   "cap": "Stay curious, World!"
+  }
+ ]
+}

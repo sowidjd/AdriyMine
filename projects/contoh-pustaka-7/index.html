@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contoh pustaka adegan 7</title>
+<style>@font-face { font-family: 'Fredoka'; src: url(../_bersama/fonts/fredoka-latin.woff2) format('woff2'); font-weight: 300 700; }
+html,body{margin:0;background:#222}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../_bersama/dasar.js"></script><script src="../_bersama/gaya.js"></script><script src="../_bersama/ikon.js"></script><script src="../_bersama/adegan.js"></script><script src="../_bersama/tokoh_peta.js"></script><script src="../_bersama/tokoh.js"></script><script src="../_bersama/latar.js"></script><script src="../_bersama/objek_peta.js"></script>
+<script>
+// CONTOH 2: templat tambahan + adegan khas gaya skill (data contoh, bukan fakta).
+const Q = new URLSearchParams(location.search), GAYA = pakaiGaya(Q.get('gaya') || 'flat-cerah');
+pakaiTokoh(Q.get('tokoh') || 'santai');
+// CONTOH 7: 30 situasi tambahan, 12 latar baru, 10 layar aplikasi HP.
+const JENIS = ['antre-kasir', 'makan-kantin', 'tunggu-bus', 'naik-angkot', 'kos-berantakan', 'main-gang', 'mancing', 'wisata-air', 'gurun-panas', 'kutub-dingin', 'jelajah-gua', 'malam-atap', 'ulang-tahun', 'kelas-online', 'mati-lampu',
+  'gosok-gigi', 'minum-air', 'timbang-badan', 'gajian', 'boros-belanja', 'kemah', 'hujan-petir', 'kepanasan', 'mudik', 'naik-taksi', 'rekam-suara', 'jadwal-padat', 'cuci-tangan', 'santai-kelapa', 'buka-paket'];
+const LAT = ['kantin', 'minimarket', 'halte', 'angkot', 'kos', 'gang', 'sungai', 'air-terjun', 'gurun', 'kutub', 'gua', 'atap'];
+const APP = [{ app: 'video-call', nama: 'Ibu' }, { app: 'peta', dari: 'Kos', ke: 'Kampus' }, { app: 'keranjang' }, { app: 'kalkulator', angka: 3650000, rumus: '10.000 × 365' }, { app: 'kalender', tanggal: [1, 15, 25] },
+  { app: 'game', nyawa: .1, skor: 4200 }, { app: 'cuaca', suhu: 36, kondisi: 'matahari' }, { app: 'galeri', jumlah: 2391 }, { app: 'timer', detik: 90 }, { app: 'medsos', suka: 12500 }];
+ADEGAN([
+  ...JENIS.map((j, i) => ({ pakai: 'situasi', jenis: j, baris: 's' + (i + 1), judul: '*' + j + '*', sfx: false })),
+  ...LAT.map((n, i) => ({ pakai: 'tanya', baris: 'l' + (i + 1), latar: n, judul: 'latar: *' + n + '*', adriy: 'happy', sfx: false })),
+  ...APP.map((o, i) => ({ pakai: 'aplikasi', baris: 'qa' + (i + 1), judul: 'aplikasi: *' + o.app + '*', ...o })),
+]);
+</script></body></html>
