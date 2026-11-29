@@ -93,6 +93,9 @@ for g in grup:
     elif sit and sit not in [o_[2] for o_ in out]: sp.update(pakai='situasi', jenis=sit)
     elif b == 'c':
         sp['pakai'] = 'pilihan'; opsi = [x.strip().upper() for x in pil.groups()] if pil else ['A', 'B', 'C']; sp['pilihan'] = [o for o in opsi if o][:3]; sp['ajakan'] = '*' + (g[1]['text'] if len(g) > 1 else 'Tulis di komentar!').split('?')[-1].strip()[:28] + '*'
+    elif (sj := cari([('siklus air|penguapan|uap air', 'siklus-air'), ('tata surya|planet', 'tata-surya'), ('fotosintesis|daun membuat makanan', 'fotosintesis'), ('fase bulan|bulan sabit|purnama', 'fase-bulan'),
+        ('gerhana', 'gerhana'), ('peredaran darah|pembuluh|darah', 'peredaran-darah'), ('pencernaan|usus|lambung', 'pencernaan'), ('gelombang suara|getaran suara|bunyi merambat', 'gelombang-suara'),
+        ('listrik|arus|rangkaian', 'listrik'), ('gravitasi|gaya tarik', 'gravitasi'), ('muson|musim hujan|musim kemarau', 'muson'), ('inti bumi|lapisan bumi|kerak bumi', 'lapisan-bumi')], t)) and b in 'pd': sp.update(pakai='sains', jenis=sj)
     elif (kota := [k for k in ['banda aceh', 'medan', 'padang', 'palembang', 'jakarta', 'bandung', 'yogyakarta', 'surabaya', 'denpasar', 'pontianak', 'balikpapan', 'makassar', 'manado', 'kupang', 'ambon', 'jayapura'] if k in t]): sp.update(pakai='peta', wilayah='indonesia', pin=[k.title() for k in kota[:5]], rute=len(kota) > 1)
     elif (neg := [k for k in ['jepang', 'cina', 'india', 'arab', 'rusia', 'inggris', 'mesir', 'afrika selatan', 'amerika', 'brasil', 'australia'] if re.search(r'\b' + k + r'\b', t)]): sp.update(pakai='peta', wilayah='dunia', pin=['Indonesia'] + [k.title() for k in neg[:4]], rute=True)
     elif (pend := cari([('guru|pak guru|bu guru', 'guru'), ('ibu|mama|emak', 'ibu'), ('bapak|ayah|papa', 'bapak'), ('nenek|kakek', 'nenek'), ('dokter', 'dokter'), ('teman|temanmu|sahabat', 'teman-a')], t)) and b in 'hmc' and len(g) > 1:

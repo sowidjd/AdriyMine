@@ -3,7 +3,7 @@
 //   node projects/_bersama/render.mjs projects/<nama> --lembar=3,12,40    cuplikan di detik tertentu
 //   node projects/_bersama/render.mjs projects/<nama> --still=12.5        1 frame penuh
 //   node projects/_bersama/render.mjs projects/<nama>                     video-tanpa-suara.mp4 + cues.json (paralel, --kerja=3)
-//   opsi: --gaya=manga (coba gaya lain tanpa mengubah file) · --cepat (480p untuk uji, x264 ultrafast) · --dari=10 --sampai=30 (potongan) · --fps=24
+//   opsi: --gaya=manga / --tokoh=lab (coba gaya/outfit lain tanpa mengubah file) · --cepat (480p untuk uji, x264 ultrafast) · --dari=10 --sampai=30 (potongan) · --fps=24
 import { createRequire } from 'node:module';
 import { execSync, spawn } from 'node:child_process';
 import { writeFileSync, existsSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -19,7 +19,7 @@ const browser = await pw.chromium.launch({ args: ['--allow-file-access-from-file
 async function buka() {
   const ctxB = await browser.newContext({ viewport: { width: 1080, height: 1920 } }), page = await ctxB.newPage();
   page.on('pageerror', e => console.log('page error:', e.stack)); page.on('console', m => { if (m.type() === 'error' || /tidak ada|tidak dikenal/.test(m.text())) console.log('page:', m.text()); });
-  await page.goto(pathToFileURL(join(dir, 'index.html')).href + '?render' + (args.gaya ? '&gaya=' + args.gaya : '')); await page.evaluate(() => window.ready);
+  await page.goto(pathToFileURL(join(dir, 'index.html')).href + '?render' + (args.gaya ? '&gaya=' + args.gaya : '') + (args.tokoh ? '&tokoh=' + args.tokoh : '')); await page.evaluate(() => window.ready);
   if (existsSync(join(dir, 'timeline.json'))) await page.evaluate(tl => setTL(tl), JSON.parse(readFileSync(join(dir, 'timeline.json'))));
   return page;
 }

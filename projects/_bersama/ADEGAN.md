@@ -9,7 +9,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `ikon.js` | 107 ikon yang ikut gaya aktif |
 | `latar.js` | 38 latar tempat (§6): kamar, kelas, dapur, kota, hutan, pantai, bawah-laut, angkasa, lab, kantor, taman, malam, panggung, rumah, rumah-sakit, pasar, sawah, gunung, perpustakaan, kamar-mandi, warung, stasiun, museum, bioskop, kebun, lapangan, kantin, minimarket, halte, angkot, kos, gang, sungai, air-terjun, gurun, kutub, gua, atap |
 | `objek_peta.js` + `cari_objek.py` | 671 gambar hewan darat/laut & benda dari aset, dipanggil dengan nama: `objek: 'kucing'` |
-| `adegan.js` | 65 templat adegan (termasuk tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
+| `adegan.js` | 67 templat adegan (termasuk ADRIY close-up berbicara, 12 diagram sains, tokoh pendamping & peta, 100 situasi siap pakai, kartu bab/stop/kejutan, layar belah, 10 layar aplikasi HP, 10 templat gerak cerita & 7 adegan khas gaya skill) + pustaka animasi (gerak, kamera, transisi, partikel, cahaya, tandai, judulGerak) + 8 efek + cuaca + SFX otomatis |
 | `tokoh.js` + `tokoh_peta.js` | tokoh orang ADRIY (pengganti burung hantu, aturan §15): `pakaiTokoh('lab')` |
 | `render.mjs` | perender paralel (±2× lebih cepat) + lembar cuplikan |
 
@@ -18,7 +18,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 1. Siapkan naskah dan narasi seperti biasa (aturan.md, pustaka suara §17), sampai ada `timeline.json` (id kalimat `h1`, `m1`, …, `a1` nama channel, `z` penutup).
 2. Salin `projects/contoh-pustaka/index.html` ke `projects/<nama>/`, pilih gaya (§9, tidak boleh sama dengan video sebelumnya) dan outfit ADRIY sesuai topik (§15), lalu tulis `ADEGAN([...])`. Aset tokoh harus sudah diambil (`bash projects/karakter/ambil_aset.sh`).
 3. Cek: `node projects/_bersama/render.mjs projects/<nama> --lembar`. Hasilnya **1 gambar** berisi satu cuplikan per adegan. Lihat gambar ini, bukan banyak still terpisah.
-   - Mau mencoba gaya lain tanpa mengubah file? Tambahkan `--gaya=manga` (halaman harus membaca `?gaya=` seperti di contoh).
+   - Mau mencoba gaya/outfit lain tanpa mengubah file? Tambahkan `--gaya=manga` atau `--tokoh=lab` (halaman harus membaca `?gaya=` seperti di contoh).
 4. Uji gerak: `… --cepat` (540p, ±15 s untuk video 50 s). Hasilnya `uji.mp4`.
 5. Render final: `node projects/_bersama/render.mjs projects/<nama>`. Hasilnya `video-tanpa-suara.mp4` + `cues.json`. Lalu jalankan `python3 projects/_bersama/campur.py projects/<nama>`.
 
@@ -47,6 +47,7 @@ Contoh lengkapnya ada di `projects/contoh-pustaka/index.html` (11 adegan, sekita
 | `judulGerak` | animasi judul atas: `ketik`, `naik`, `stempel`, `gelombang`, `geser` |
 | `caption` | gaya caption narasi: `kotak` (bawaan), `karaoke` (kata menyala ikut suara), `besar` (tebal bergaris), `gelembung` (balon bicara ke ADRIY), `minimal`, `false` (tanpa). Untuk semua adegan: `ADEGAN([...], { caption: 'karaoke' })` |
 | `sumber` | catatan sumber fakta kecil di kiri bawah: `sumber: 'NASA, 2023'` |
+| `pip` | `true` atau `[x, y, r]`: wajah ADRIY berbicara dalam lingkaran di pojok (badan penuh disembunyikan); pose dari kolom `adriy` |
 | `reaksi` | stiker wajah: `{ h3: 'ngakak', 'h4+0.5': 'kaget' }`. Pilihan: ngakak, kaget, nangis, marah, cinta, mikir, malu, keren, mual, ngantuk, takut, bingung |
 | `objek` | gambar hewan/benda dari katalog (templat `gambar`, `zoom`, `galeri`, `dialog`). Cari namanya: `python3 projects/_bersama/cari_objek.py kucing` |
 
@@ -178,6 +179,13 @@ Objek juga boleh, misalnya `{ muka: 'happy', arms: [.6, 1.45], phone: true }` (o
 
 **Musik otomatis:** `python3 projects/_bersama/pilih_musik.py projects/<nama>` memilih lagu CC0 per bagian (masalah → penyebab → solusi → penutup, §5) yang belum dipakai video lain, mengunduhnya, dan menulis `musik.json`.
 
+**ADRIY close-up & diagram sains:**
+
+| `pakai` | Untuk | Kolom |
+|---|---|---|
+| `dekat` | ADRIY setengah badan besar. Mulutnya bergerak saat narasi berjalan (outfit santai memakai bentuk mulut asli; outfit lain memakai anggukan dan pergantian pose). | `adriy` (pose per kalimat: sapa, jelaskan, tunjuk, kaget, pikir, senang, rayakan, …), `ikon`/`benda` melayang |
+| `sains` | diagram sains bergerak | `jenis`: `siklus-air`, `tata-surya`, `fotosintesis`, `fase-bulan`, `gerhana`, `peredaran-darah`, `pencernaan`, `gelombang-suara`, `listrik` (`nyalaPada`), `gravitasi`, `muson` (`musim: 'hujan'/'kemarau'`), `lapisan-bumi`; `label: false` = tanpa label |
+
 **Tokoh pendamping** (aturan §15: boleh ada, tidak memakai baju bertulisan ADRIY). Digambar dengan gaya aktif.
 - Fungsi: `orangLain(x, y, tinggi, { jenis, muka, lengan, hadap, tanda })`.
 - `jenis`: anak, remaja, guru, ibu (berhijab), bapak, nenek, dokter, polisi, koki, pelajar, teman-a, teman-b.
@@ -229,7 +237,7 @@ Negara di peta dunia: Indonesia, Jepang, Cina, India, Arab, Rusia, Inggris, Mesi
 
 **Ikon** (`ikon.js`, 107; 40 terbaru: sendok, kue, roti, telur, susu, es-krim, permen, wortel, kucing, anjing, burung, kupu, semut, payung, sepatu, kaos, topi, kacamata, gunting, penggaris, kardus, troli, struk, kartu, mikroskop, magnet, tabung, atom, dna, otot, paru, colokan, stik-game, headphone, mikrofon, play, jempol, bagikan, simpan, lonceng): lampu, jam, hati, otak, tetes, api, bintang, petir, perisai, koin, uang, hp, mata, bicara, kaca-pembesar, piring, termometer, bulan, matahari, awan, centang, silang, tanya, seru, buku, gelas, kalender, rumah, pohon, ombak, bumi, roket, gembok, megafon, baterai, kamera, panah, mobil, pesawat, sepeda, sekolah, tas, pensil, laptop, jam-pasir, kunci, hadiah, piala, medali, bendera, lokasi, kompas, telinga, gigi, tulang, virus, pil, apel, mangkuk, kopi, hujan, gunung, daun, bunga, ikan, wifi, musik, tidur. Panggil dengan `ikon(nama, x, y, ukuran, {age, warna})`.
 
-Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), `-4/` (diagram, efek, latar baru), `-5/` (16 situasi + pustaka animasi), `-6/` (30 situasi tambahan + 6 latar), `-7/` (30 situasi, 12 latar, 10 layar aplikasi), `-8/` (10 templat gerak cerita + 24 situasi), `-9/` (caption, bab, stop, kejutan, belah, 40 ikon), dan `-10/` (tokoh pendamping, stiker reaksi, peta). Data contoh, bukan fakta.
+Contoh semua templat tambahan: `projects/contoh-pustaka-2/`, `-3/` (latar, objek, kuis, dialog, galeri), `-4/` (diagram, efek, latar baru), `-5/` (16 situasi + pustaka animasi), `-6/` (30 situasi tambahan + 6 latar), `-7/` (30 situasi, 12 latar, 10 layar aplikasi), `-8/` (10 templat gerak cerita + 24 situasi), `-9/` (caption, bab, stop, kejutan, belah, 40 ikon), `-10/` (tokoh pendamping, stiker reaksi, peta), dan `-11/` (ADRIY close-up, pip, 12 diagram sains). Data contoh, bukan fakta.
 
 **Ciri khas gaya skill** (bukit kertas papercut, tangan menggambar whiteboard, Ken Burns dokumenter, grafik infografis, kata bergerak kinetik) dipakai lewat adegan `kustom` dengan fungsi pustakanya (`PC`, `MM`, `WB`, `DOK`, `IG`, `KT`, lihat SKILL.md masing-masing). Templat biasa memberi latar, tekstur, garis, dan transisi gaya itu.
 

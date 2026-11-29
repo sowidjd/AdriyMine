@@ -12,7 +12,7 @@ const TOKOH_ORANG = {
   TANDA: { '?': 'tanya', idea: 'simpulkan', '!': 'kaget', sparkle: 'senang', heart: 'senang' },
   peta() { const p = TOKOH_PETA[this.outfit]; if (!p) throw new Error('outfit tidak ada: ' + this.outfit + '. Pilihan: ' + Object.keys(TOKOH_PETA).join(', ')); return p; },
   async muat() {
-    const P = this.peta(), daftar = [...Object.values(P.penuh).map(v => v[0]), ...Object.values(P.penuh.jalan || []), ...(P.dekat.netral || P.dekat.sapa || Object.values(P.dekat)[0] || []).slice(0, 1)];
+    const P = this.peta(), daftar = [...Object.values(P.penuh).map(v => v[0]), ...Object.values(P.penuh.jalan || []), ...Object.values(P.dekat).map(v => v[0]), ...(P.bicara || []), ...(P.kedip ? [P.kedip] : [])];
     const gagal = [];
     await Promise.all(daftar.map(([f]) => this.img[f] ? null : new Promise(r => { const im = new Image(); im.onload = () => { this.img[f] = im; this.siluet[f] = this._siluet(im); r(); }; im.onerror = () => { gagal.push(f); r(); }; im.src = this.dasar + f; })));
     if (gagal.length) throw new Error(`Aset tokoh ADRIY tidak ditemukan (${gagal.length} file, mis. ${this.dasar + gagal[0]}). Jalankan: bash projects/karakter/ambil_aset.sh`);
@@ -41,6 +41,14 @@ const TOKOH_ORANG = {
     const st = this.siluet[f], pd = this.PAD * s; ctx.drawImage(st, -dw / 2 - pd, -dh - pd, dw + 2 * pd, dh + 2 * pd); ctx.restore();
     if (o.mark) mark(o.mark, x + (x < 540 ? -1 : 1) * tinggi * .2, y - tinggi * .93 + (o.dy || 0) * u, u * 1.5, o.markAge ?? 1);
   },
+  // close-up setengah badan: (x, yBawah) = tengah bawah gambar, lebar px. o.bicara = mulut bergerak (bentuk mulut asli bila ada, selain itu angguk + ganti pose)
+  dekat(x, yb, lebar, pose = 'jelaskan', o = {}) {
+    const P = this.peta(), Dk = P.dekat; let v = (Dk[pose] || Dk.jelaskan || Dk.netral || Object.values(Dk)[0])[0];
+    if (o.bicara && P.bicara && P.bicara.length && (pose === 'jelaskan' || pose === 'netral' || pose === 'sapa')) v = P.bicara[Math.floor(T * 9) % P.bicara.length];
+    else if (o.bicara && Math.floor(T * 3) % 2 && Dk.netral && pose === 'jelaskan') v = Dk.netral[0];
+    if (!o.bicara && P.kedip && ((T + x * .01) % 3.6) < .12 && (pose === 'netral' || pose === 'jelaskan')) v = P.kedip;
+    const [f, w, h] = v, st = this.siluet[f]; if (!st) return; const s = lebar / w, angguk = o.bicara ? Math.abs(Math.sin(T * 7)) * lebar * .006 : Math.sin(T * 1.6) * lebar * .004, pd = this.PAD * s;
+    ctx.drawImage(st, x - lebar / 2 - pd, yb - h * s - pd + angguk, lebar + 2 * pd, h * s + 2 * pd); },
   // wajah dalam lingkaran (untuk lencana nama channel)
   wajah(cx, cy, r) { const P = this.peta().dekat, v = (P.netral || P.sapa || Object.values(P)[0])[0], im = v && this.img[v[0]]; if (!im) return false;
     const s = (r * 2.3) / im.width; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.clip();
