@@ -19178,6 +19178,204 @@
    "generation_id": "rBigBkhaMNZlNUQpHhGx",
    "file": "amy/vx06.mp3",
    "tahap": 10
+  },
+  {
+   "id": "vx07",
+   "suara": "amy",
+   "teks": "[thoughtful] Sejak saat itu, semuanya berbeda.",
+   "session_id": "qZ2FD0hwWNOfTgeQlAtP",
+   "generation_id": "AAJHG8ABD30udQDCnMMo",
+   "file": "amy/vx07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx08",
+   "suara": "amy",
+   "teks": "[curious] Bayangkan kamu ada di sana saat itu.",
+   "session_id": "5UXfxThI81OqilM89LtW",
+   "generation_id": "2O5KPWTmvm08u6tONh1l",
+   "file": "amy/vx08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx09",
+   "suara": "amy",
+   "teks": "[thoughtful] Cerita ini dimulai dari hal yang sangat sederhana.",
+   "session_id": "kwB3ixHOdqyGNPEGynf3",
+   "generation_id": "as6ggdfTX4aEUMPgBMLY",
+   "file": "amy/vx09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx10",
+   "suara": "amy",
+   "teks": "[amazed] Tidak ada yang menyangka akhirnya akan begini.",
+   "session_id": "YSDPPobhZA5vKIyIqUrC",
+   "generation_id": "PvKsJEU0DUU3auDtmlcv",
+   "file": "amy/vx10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx11",
+   "suara": "amy",
+   "teks": "[thoughtful] Dulu, keadaannya sangat berbeda.",
+   "session_id": "NJgcUWj01SSzrwujRMIi",
+   "generation_id": "ywnHNhiqfb0rmJwRnc1z",
+   "file": "amy/vx11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx12",
+   "suara": "amy",
+   "teks": "[curious] Apa yang akan kamu lakukan di posisinya?",
+   "session_id": "DsFLq4Uit5wz7UP5FPM5",
+   "generation_id": "XAbFOQnbTwSNQml3Aziv",
+   "file": "amy/vx12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx13",
+   "suara": "amy",
+   "teks": "[thoughtful] Kisah ini masih diceritakan sampai sekarang.",
+   "session_id": "9Hq5X9TpvE5MgTqpHiKo",
+   "generation_id": "CGNkfCgwX7jRxwr9fhOi",
+   "file": "amy/vx13.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx14",
+   "suara": "amy",
+   "teks": "[amazed] Dan itulah awal dari semuanya.",
+   "session_id": "WFQymIKC29bU1l94bgAP",
+   "generation_id": "zrqkW2OqjIO6MsYo36Rp",
+   "file": "amy/vx14.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vx15",
+   "suara": "amy",
+   "teks": "[thoughtful] Dari kejadian kecil, lahirlah pengetahuan besar.",
+   "session_id": "GBbP60Z8klsOMxav7pGG",
+   "generation_id": "qmc9sykYjtFu27lvcbsc",
+   "file": "amy/vx15.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy01",
+   "suara": "amy",
+   "teks": "[curious] Masuk akal, kan?",
+   "session_id": "42RwDTBo8ao1BWFQvpjz",
+   "generation_id": "RYz21uR7WjQo5fpPDnLl",
+   "file": "amy/vy01.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy02",
+   "suara": "amy",
+   "teks": "[curious] Aneh, ya?",
+   "session_id": "505ZRyBGMPNLQz7OgQzb",
+   "generation_id": "1NgBzVoGihRdKHIceJMI",
+   "file": "amy/vy02.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy03",
+   "suara": "amy",
+   "teks": "[curious] Siapa sangka?",
+   "session_id": "Skmv6eHEBagToOfPbZ6d",
+   "generation_id": "wzVLKjAw0lO0P82ua0zK",
+   "file": "amy/vy03.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy04",
+   "suara": "amy",
+   "teks": "[curious] Benar, kan?",
+   "session_id": "yjBH4S1pA0fD5W6ADc0N",
+   "generation_id": "d0PTzerhFzfECgotZFda",
+   "file": "amy/vy04.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy05",
+   "suara": "amy",
+   "teks": "[curious] Lalu, salah siapa?",
+   "session_id": "4e52ALWGiPqe0NRDVSda",
+   "generation_id": "qhmFVUFM7TsRkPkhlA88",
+   "file": "amy/vy05.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy06",
+   "suara": "amy",
+   "teks": "[curious] Apa yang salah?",
+   "session_id": "uLwQANKDVBsOZJbUXzr3",
+   "generation_id": "PPOntPuurBHzsrrl9tfj",
+   "file": "amy/vy06.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy07",
+   "suara": "amy",
+   "teks": "[curious] Siapa yang mau begitu?",
+   "session_id": "PgCp74Vzv0S5tAdFKYCZ",
+   "generation_id": "U3dLKxHPc9JLgFfk3OUo",
+   "file": "amy/vy07.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy08",
+   "suara": "amy",
+   "teks": "[curious] Kenapa nggak dari dulu?",
+   "session_id": "JUo3ubvWGp4vq9Ta2MUz",
+   "generation_id": "6vBWNwixOTY1d5Le5sMq",
+   "file": "amy/vy08.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy09",
+   "suara": "amy",
+   "teks": "[curious] Mana yang lebih baik?",
+   "session_id": "LUxI1VlqZuqsovIJdNhM",
+   "generation_id": "Twhm26Qn2tVE2s8juch7",
+   "file": "amy/vy09.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy10",
+   "suara": "amy",
+   "teks": "[curious] Pernah terpikir sebelumnya?",
+   "session_id": "RQz3qxYUafV0Cm32daqh",
+   "generation_id": "pPXymQNrBvbbr2hN9kG0",
+   "file": "amy/vy10.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy11",
+   "suara": "amy",
+   "teks": "[curious] Sudah siap?",
+   "session_id": "XvX4Brc1OKI3RewlFnCr",
+   "generation_id": "12Y4ORATwkmijsXjqS2O",
+   "file": "amy/vy11.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy12",
+   "suara": "amy",
+   "teks": "[curious] Penasaran, kan?",
+   "session_id": "LbCiAfuhYWAvPbbxtEyi",
+   "generation_id": "o5TKrZ85Cfn6oK4Xk74A",
+   "file": "amy/vy12.mp3",
+   "tahap": 10
+  },
+  {
+   "id": "vy13",
+   "suara": "amy",
+   "teks": "[curious] Mau tahu jawabannya?",
+   "session_id": "JkGJSZFa7fHhz6sB8x6r",
+   "generation_id": "vPMpMAMQDCNtuSoH4c5z",
+   "file": "amy/vy13.mp3",
+   "tahap": 10
   }
  ]
 }
