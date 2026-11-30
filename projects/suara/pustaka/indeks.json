@@ -19637,6 +19637,15 @@
    "generation_id": null,
    "file": "hasan/v-hp-nguping-r2.mp3",
    "tahap": "video:hp-nguping"
+  },
+  {
+   "id": "v-hp-nguping-m1",
+   "suara": "hasan",
+   "teks": "Mungkin sekarang pun kamu lagi pegang hape sambil ngalamin ini.",
+   "session_id": null,
+   "generation_id": null,
+   "file": "hasan/v-hp-nguping-m1.mp3",
+   "tahap": "video:hp-nguping"
   }
  ]
 }
