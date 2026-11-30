@@ -12,7 +12,8 @@ else
   git -C "$SUMBER" pull -q --ff-only || echo "(gagal memperbarui, pakai salinan yang ada)"
 fi
 TUJUAN="$SINI/aset"; mkdir -p "$TUJUAN"
-for d in santai travel arkeolog formal angkasa penyelam lab konstruksi objek; do
+for d in santai travel arkeolog formal angkasa penyelam lab konstruksi objek arfiy; do
+  [ -d "$SUMBER/$d" ] || { echo "(lewati $d: belum ada di repo aset)"; continue; }
   rm -rf "$TUJUAN/$d"; cp -a "$SUMBER/$d" "$TUJUAN/$d"
 done
 cp "$SUMBER/README.md" "$TUJUAN/README-sumber.md"

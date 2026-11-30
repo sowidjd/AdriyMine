@@ -1,0 +1,39 @@
+"""Peta pose tokoh ARFIY (outfit santai, jaket hijau zaitun + celana kargo krem) -> aset/arfiy/peta.json + tokoh_peta.js.
+   python3 projects/karakter/potong_lembar.py projects/karakter/aset/arfiy   # sekali: potong lembar jadi pose/
+   python3 projects/karakter/buat_peta_arfiy.py
+Badan penuh memakai potongan pose/lembar-NN-K.png. Close-up (dekat) memakai lembar-10 (setengah badan asli) dan potongan
+bagian atas pose badan penuh (disimpan sebagai pose/dekat-*.png). Bentuk mulut (bicara) & kedip belum ada fotonya: kosong."""
+import json, os, re
+from PIL import Image
+SINI = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(SINI, 'aset', 'arfiy'); P = os.path.join(D, 'pose')
+TINGGI = {os.path.basename(f)[:9]: Image.open(os.path.join(D, 'lembar', f)).height for f in os.listdir(os.path.join(D, 'lembar')) if f.startswith('lembar-')}
+
+# pose -> potongan badan penuh (urutan = varian; hanya varian pertama dipakai kecuali 'jalan')
+PENUH = {
+    'netral': ['01-1', '16-3'], 'sapa': ['11-1', '19-1'], 'jelaskan': ['13-1', '14-2'], 'tunjuk': ['01-3', '16-4'], 'angkat': ['13-3', '17-1'],
+    'jalan': ['04-3'], 'kaget': ['18-1'], 'pikir': ['01-2', '13-2'], 'pegang': ['18-2', '12-3'], 'sentuh': ['14-1', '18-4'], 'lihat': ['15-3', '04-1'],
+    'ajak': ['05-4', '12-2'], 'senang': ['09-2', '02-1'], 'tanya': ['17-3', '09-1'], 'banding': ['05-3'], 'rayakan': ['01-4', '11-4', '17-4'],
+    'simpulkan': ['15-1', '19-3'], 'tunjukkan': ['11-3', '17-2']}
+# close-up: lembar-10 asli setengah badan, sisanya dipotong dari badan penuh (bagian atas)
+DEKAT_ASLI = {'sapa': '10-1', 'tunjuk': '10-2', 'tunjukkan': '10-3', 'angkat': '10-4', 'kaget': '10-4'}
+DEKAT_POTONG = {'jelaskan': '13-1', 'pikir': '13-2', 'tanya': '17-3', 'rayakan': '11-4', 'senang': '09-2', 'simpulkan': '19-3', 'ajak': '05-4',
+                'lihat': '15-3', 'banding': '05-3', 'pegang': '18-2', 'sentuh': '14-1', 'jalan': '11-1', 'netral': '01-1'}
+
+def info(fn, rowH=None):
+    im = Image.open(os.path.join(P, fn)); return [f'arfiy/pose/{fn}', im.width, im.height, rowH or im.height + 10]
+
+def dekat_dari(kode):
+    sumber = os.path.join(P, f'lembar-{kode}.png'); fn = f'dekat-{kode}.png'; im = Image.open(sumber)
+    atas = im.crop((0, 0, im.width, int(im.height * .52))); bb = atas.getbbox(); atas = atas.crop(bb) if bb else atas
+    atas.save(os.path.join(P, fn), optimize=True); return info(fn)
+
+peta = {'penuh': {k: [info(f'lembar-{c}.png', TINGGI['lembar-' + c[:2]]) for c in v] for k, v in PENUH.items()}, 'dekat': {}, 'bicara': [], 'kedip': None}
+for k, c in DEKAT_ASLI.items(): peta['dekat'][k] = [info(f'lembar-{c}.png', TINGGI['lembar-10'] * .72)]
+for k, c in DEKAT_POTONG.items(): peta['dekat'][k] = [dekat_dari(c)]
+json.dump(peta, open(os.path.join(D, 'peta.json'), 'w'), ensure_ascii=False, indent=1)
+
+# sisipkan / perbarui outfit "arfiy" di tokoh_peta.js
+JS = os.path.join(SINI, '..', '_bersama', 'tokoh_peta.js'); s = open(JS).read(); i = s.index('{'); j = s.rindex('}') + 1
+semua = json.loads(s[i:j]); semua['arfiy'] = peta
+open(JS, 'w').write(s[:i] + json.dumps(semua, ensure_ascii=False, separators=(',', ':')) + s[j:])
+print(f'✓ outfit arfiy: {len(peta["penuh"])} pose penuh, {len(peta["dekat"])} close-up -> {os.path.relpath(JS)}')
