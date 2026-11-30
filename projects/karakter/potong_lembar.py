@@ -13,7 +13,7 @@ from scipy import ndimage
 
 D = os.path.abspath(sys.argv[1]); OUT = os.path.join(D, 'pose'); os.makedirs(OUT, exist_ok=True)
 hasil = []
-for f in sorted(glob.glob(os.path.join(D, 'lembar', 'lembar-*.png'))):
+for f in sorted(g for g in glob.glob(os.path.join(D, 'lembar', 'lembar-*.png')) if '.asli' not in g):
     nama = os.path.splitext(os.path.basename(f))[0]; im = Image.open(f).convert('RGBA'); a = np.array(im)
     alpha = a[..., 3]
     if (alpha > 250).mean() > .9: print(f'  lewati {nama}: latar tidak transparan'); continue
