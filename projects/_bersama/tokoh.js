@@ -4,7 +4,8 @@
 // Outfit: pakaiTokoh('lab') → santai (bawaan), travel, arkeolog, formal, angkasa, penyelam, lab.
 // Pose dipilih dari muka (kaget, senang, …) atau langsung: adriy(x, y, u, { pose: 'jelaskan' }).
 // Pose: netral sapa jelaskan tunjuk angkat jalan kaget pikir pegang sentuh lihat ajak senang tanya banding rayakan simpulkan tunjukkan
-// Tinggi tokoh = u × 30 px (u 18 ≈ 540 px). Gambar TIDAK pernah dicerminkan (ada tulisan ADRIY di baju).
+// Tinggi tokoh = u × 30 px (u 18 ≈ 540 px). Outfit ADRIY TIDAK pernah dicerminkan (ada tulisan ADRIY di baju).
+// Outfit arfiy (bolehCermin): pose menunjuk otomatis dicerminkan agar menunjuk ke tengah layar; paksa dengan { cermin: true/false }.
 const TOKOH_ORANG = {
   outfit: 'santai', dasar: window.TOKOH_DASAR || '../karakter/aset/', img: {}, siluet: {}, siap: false,
   MUKA: { neutral: 'netral', curious: 'pikir', happy: 'senang', laugh: 'rayakan', worried: 'tanya', sad: 'tanya', surprised: 'kaget', shock: 'kaget',
@@ -32,12 +33,14 @@ const TOKOH_ORANG = {
   },
   // gambar badan penuh; (x, y) = titik kaki
   gambar(x, y, u, o = {}) {
-    const P = this.peta().penuh, nama = this.pilihPose(o), var_ = P[nama] || P.netral || Object.values(P)[0];
+    const PT = this.peta(), P = PT.penuh, nama = this.pilihPose(o), var_ = P[nama] || P.netral || Object.values(P)[0];
+    // cermin: hanya outfit tanpa tulisan (bolehCermin). Otomatis bila arah tunjuk pose menjauhi tengah layar; o.cermin true/false memaksa
+    const arah = (PT.arah || {})[nama], cermin = PT.bolehCermin && (o.cermin ?? ((arah === 'kiri' && x < 540) || (arah === 'kanan' && x > 540)));
     const [f, w, h, rowH] = nama === 'jalan' ? var_[Math.floor(T * 6) % var_.length] : var_[0], im = this.img[f]; if (!im) return;
     const tinggi = u * 30, s = tinggi / rowH, dw = w * s, dh = h * s, sq = o.sq || 0, napas = 1 + .008 * Math.sin(T * 2.6 + x * .01);
     ctx.save(); ctx.translate(x, y + (o.dy || 0) * u);
     ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.beginPath(); ctx.ellipse(0, 0, dw * .42, tinggi * .025, 0, 0, TAU); ctx.fill();   // bayangan kaki
-    ctx.scale(1 + sq * .35, (1 - sq * .45) * napas);
+    ctx.scale((1 + sq * .35) * (cermin ? -1 : 1), (1 - sq * .45) * napas);
     const st = this.siluet[f], pd = this.PAD * s; ctx.drawImage(st, -dw / 2 - pd, -dh - pd, dw + 2 * pd, dh + 2 * pd); ctx.restore();
     if (o.mark) mark(o.mark, x + (x < 540 ? -1 : 1) * tinggi * .2, y - tinggi * .93 + (o.dy || 0) * u, u * 1.5, o.markAge ?? 1);
   },

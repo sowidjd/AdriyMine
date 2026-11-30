@@ -10,11 +10,11 @@ TINGGI = {os.path.basename(f)[:9]: Image.open(os.path.join(D, 'lembar', f)).heig
 
 # pose -> potongan badan penuh (urutan = varian; hanya varian pertama dipakai kecuali 'jalan')
 PENUH = {
-    'netral': ['01-1', '16-3'], 'sapa': ['11-1', '22-4', '28-2'], 'jelaskan': ['13-1', '14-2', '22-1'], 'tunjuk': ['01-3', '16-4', '26-1'],
+    'netral': ['01-1', '16-3'], 'sapa': ['11-1', '22-4', '28-2'], 'jelaskan': ['48-1', '13-1', '14-2', '22-1'], 'tunjuk': ['46-1', '47-1', '01-3', '16-4', '26-1'],
     'angkat': ['13-3', '17-1'], 'jalan': ['34-1', '35-1', '37-1'], 'kaget': ['18-1', '24-2', '45-3'], 'pikir': ['01-2', '13-2', '30-3', '39-2'],
     'pegang': ['18-2', '12-3', '26-3'], 'sentuh': ['14-1', '18-4'], 'lihat': ['15-3', '04-1'], 'ajak': ['05-4', '12-2', '33-4'],
     'senang': ['21-3', '09-2', '02-1', '23-2'], 'tanya': ['17-3', '09-1', '22-2'], 'banding': ['05-3'], 'rayakan': ['23-1', '24-3', '25-1', '01-4'],
-    'simpulkan': ['15-1', '19-3', '22-3'], 'tunjukkan': ['11-3', '17-2'],
+    'simpulkan': ['15-1', '19-3', '22-3'], 'tunjukkan': ['46-4', '11-3', '17-2'],
     # pose tambahan khusus ARFIY (panggil langsung: adriy(x, y, u, {pose: 'hormat'}))
     'hormat': ['20-3'], 'jempol': ['21-3'], 'oke': ['21-4'], 'loncat': ['23-1', '24-4', '25-2'], 'cinta': ['25-3'], 'telepon': ['28-3'],
     'hp': ['26-3'], 'kopi': ['26-4'], 'kamera': ['28-1'], 'laptop': ['31-3'], 'buku': ['32-3'], 'ransel': ['20-4'], 'dengar': ['27-2'],
@@ -22,7 +22,14 @@ PENUH = {
     'ide': ['37-2'], 'rahasia': ['38-2', '40-3'], 'pamit': ['40-4'], 'balik-jempol': ['40-1'], 'balik-tunjuk': ['41-1'], 'damai': ['41-2'],
     'cinta-jari': ['41-3'], 'kuda-kuda': ['42-1', '43-1'], 'pukul': ['42-3', '43-2'], 'tendang': ['43-3'], 'lutut': ['42-2'],
     'semangat': ['43-4', '42-4'], 'tahan': ['45-1', '44-1'], 'takut': ['45-2', '44-2'], 'lindung': ['44-3', '45-3'], 'meringkuk': ['44-4'],
-    'dingin': ['45-4']}
+    'dingin': ['45-4'],
+    # menunjuk ke arah tertentu (arah = sisi gambar; dicerminkan otomatis bila ARFIY di sisi lain, lihat ARAH)
+    'tunjuk-kiri': ['46-1', '46-2', '47-1', '48-2'], 'tunjuk-kanan': ['49-2', '51-2', '52-1', '50-2'], 'tunjuk-atas': ['53-2', '54-2', '55-1', '53-4'],
+    'tunjuk-atas-kiri': ['58-2', '60-2', '58-1'], 'tunjuk-bawah': ['61-1', '62-1', '63-1', '64-1', '65-1'], 'tunjuk-kaget': ['47-1', '50-1'],
+    'tunjuk-pikir': ['46-3', '48-3'], 'tunjuk-semangat': ['49-4', '51-4'], 'duduk-bersila': ['48-4']}
+# arah tunjuk pose (pada foto aslinya). tokoh.js mencerminkan foto bila arahnya menjauhi tengah layar (boleh: baju ARFIY tanpa tulisan)
+ARAH = {'tunjuk': 'kiri', 'tunjukkan': 'kiri', 'jelaskan': 'kiri', 'tunjuk-kiri': 'kiri', 'tunjuk-kaget': 'kiri', 'tunjuk-pikir': 'kiri',
+        'tunjuk-kanan': 'kanan', 'tunjuk-atas': 'kanan', 'tunjuk-atas-kiri': 'kiri', 'tunjuk-semangat': 'kanan', 'duduk-bersila': 'kiri'}
 # catatan: 20-2 (bantal logo merek) sengaja tidak dipakai
 # close-up: lembar-10 asli setengah badan, sisanya dipotong dari badan penuh (bagian atas)
 DEKAT_ASLI = {'sapa': '10-1', 'tunjuk': '10-2', 'tunjukkan': '10-3', 'angkat': '10-4', 'kaget': '10-4'}
@@ -37,7 +44,7 @@ def dekat_dari(kode):
     atas = im.crop((0, 0, im.width, int(im.height * .52))); bb = atas.getbbox(); atas = atas.crop(bb) if bb else atas
     atas.save(os.path.join(P, fn), optimize=True); return info(fn)
 
-peta = {'penuh': {k: [info(f'lembar-{c}.png', TINGGI['lembar-' + c[:2]]) for c in v] for k, v in PENUH.items()}, 'dekat': {}, 'bicara': [], 'kedip': None}
+peta = {'penuh': {k: [info(f'lembar-{c}.png', TINGGI['lembar-' + c[:2]]) for c in v] for k, v in PENUH.items()}, 'dekat': {}, 'bicara': [], 'kedip': None, 'bolehCermin': True, 'arah': ARAH}
 for k, c in DEKAT_ASLI.items(): peta['dekat'][k] = [info(f'lembar-{c}.png', TINGGI['lembar-10'] * .72)]
 for k, c in DEKAT_POTONG.items(): peta['dekat'][k] = [dekat_dari(c)]
 json.dump(peta, open(os.path.join(D, 'peta.json'), 'w'), ensure_ascii=False, indent=1)

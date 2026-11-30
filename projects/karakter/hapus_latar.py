@@ -31,6 +31,11 @@ for f in sys.argv[1:]:
         if al.mean() < 220 or dekatKhas[sl][m].mean() > .7: latar[sl] |= m
     # pinggiran 1 px di sekitar latar yang masih terang ikut dibuang (sisa anti-alias abu)
     pinggir = ndimage.binary_dilation(latar, iterations=1) & ~latar & (rgb.min(-1) >= TERANG - 20) & (rgb.max(-1) - rgb.min(-1) < 16)
+    # PINGGIR=n: piksel putih/abu muda sampai n px dari latar ikut dibuang (titik sisa kotak-kotak yang menempel di tepi badan)
+    n_p = int(os.environ.get('PINGGIR', 0))
+    if n_p:
+        dekat = ndimage.binary_dilation(latar | pinggir, iterations=n_p)
+        pinggir |= dekat & (rgb.min(-1) >= TERANG - 30) & (rgb.max(-1) - rgb.min(-1) < 20)
     a[..., 3] = np.where(latar | pinggir, 0, np.maximum(a[..., 3], 255 * (a[..., 3] >= 200)))
     Image.fromarray(a).save(f, optimize=True)
     print(f'  {os.path.basename(f)}: latar {latar.mean():.0%} dihapus')
