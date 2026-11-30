@@ -11,14 +11,18 @@ TINGGI = {os.path.basename(f)[:9]: Image.open(os.path.join(D, 'lembar', f)).heig
 # pose -> potongan badan penuh (urutan = varian; hanya varian pertama dipakai kecuali 'jalan')
 PENUH = {
     'netral': ['01-1', '16-3'], 'sapa': ['11-1', '22-4', '28-2'], 'jelaskan': ['13-1', '14-2', '22-1'], 'tunjuk': ['01-3', '16-4', '26-1'],
-    'angkat': ['13-3', '17-1'], 'jalan': ['34-1', '35-1'], 'kaget': ['18-1', '24-2'], 'pikir': ['01-2', '13-2', '30-3'],
+    'angkat': ['13-3', '17-1'], 'jalan': ['34-1', '35-1', '37-1'], 'kaget': ['18-1', '24-2', '45-3'], 'pikir': ['01-2', '13-2', '30-3', '39-2'],
     'pegang': ['18-2', '12-3', '26-3'], 'sentuh': ['14-1', '18-4'], 'lihat': ['15-3', '04-1'], 'ajak': ['05-4', '12-2', '33-4'],
     'senang': ['21-3', '09-2', '02-1', '23-2'], 'tanya': ['17-3', '09-1', '22-2'], 'banding': ['05-3'], 'rayakan': ['23-1', '24-3', '25-1', '01-4'],
     'simpulkan': ['15-1', '19-3', '22-3'], 'tunjukkan': ['11-3', '17-2'],
     # pose tambahan khusus ARFIY (panggil langsung: adriy(x, y, u, {pose: 'hormat'}))
     'hormat': ['20-3'], 'jempol': ['21-3'], 'oke': ['21-4'], 'loncat': ['23-1', '24-4', '25-2'], 'cinta': ['25-3'], 'telepon': ['28-3'],
     'hp': ['26-3'], 'kopi': ['26-4'], 'kamera': ['28-1'], 'laptop': ['31-3'], 'buku': ['32-3'], 'ransel': ['20-4'], 'dengar': ['27-2'],
-    'jam': ['27-4'], 'silang': ['22-3'], 'pede': ['31-4'], 'jalan-sapa': ['34-4'], 'jalan-jempol': ['34-2']}
+    'jam': ['27-4'], 'silang': ['22-3'], 'pede': ['31-4'], 'jalan-sapa': ['34-4'], 'jalan-jempol': ['34-2'],
+    'ide': ['37-2'], 'rahasia': ['38-2', '40-3'], 'pamit': ['40-4'], 'balik-jempol': ['40-1'], 'balik-tunjuk': ['41-1'], 'damai': ['41-2'],
+    'cinta-jari': ['41-3'], 'kuda-kuda': ['42-1', '43-1'], 'pukul': ['42-3', '43-2'], 'tendang': ['43-3'], 'lutut': ['42-2'],
+    'semangat': ['43-4', '42-4'], 'tahan': ['45-1', '44-1'], 'takut': ['45-2', '44-2'], 'lindung': ['44-3', '45-3'], 'meringkuk': ['44-4'],
+    'dingin': ['45-4']}
 # catatan: 20-2 (bantal logo merek) sengaja tidak dipakai
 # close-up: lembar-10 asli setengah badan, sisanya dipotong dari badan penuh (bagian atas)
 DEKAT_ASLI = {'sapa': '10-1', 'tunjuk': '10-2', 'tunjukkan': '10-3', 'angkat': '10-4', 'kaget': '10-4'}
