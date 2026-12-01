@@ -29,7 +29,7 @@ const TOKOH_ORANG = {
     if (o.pose) return o.pose; const F = o.face || 'neutral';
     if (o.arms && o.arms[1] > 1.2) return F === 'happy' || F === 'laugh' ? 'rayakan' : 'angkat';
     if (o.mark && this.TANDA[o.mark] && !['surprised', 'shock', 'happy', 'laugh'].includes(F)) return this.TANDA[o.mark];
-    return this.MUKA[F] || 'netral';
+    const M = this.peta().muka || {}; return M[F] || this.MUKA[F] || 'netral';
   },
   // gambar badan penuh; (x, y) = titik kaki
   gambar(x, y, u, o = {}) {
