@@ -26,10 +26,11 @@ PENUH = {
     # menunjuk ke arah tertentu (arah = sisi gambar; dicerminkan otomatis bila ARFIY di sisi lain, lihat ARAH)
     'tunjuk-kiri': ['46-1', '46-2', '47-1', '48-2'], 'tunjuk-kanan': ['49-2', '51-2', '52-1', '50-2'], 'tunjuk-atas': ['53-2', '54-2', '55-1', '53-4'],
     'tunjuk-atas-kiri': ['58-2', '60-2', '58-1'], 'tunjuk-bawah': ['61-1', '62-1', '63-1', '64-1', '65-1'], 'tunjuk-kaget': ['47-1', '50-1'],
-    'tunjuk-pikir': ['46-3', '48-3'], 'tunjuk-semangat': ['49-4', '51-4'], 'duduk-bersila': ['48-4']}
+    'tunjuk-pikir': ['46-3', '48-3'], 'tunjuk-semangat': ['49-4', '51-4'], 'duduk-bersila': ['48-4'],
+    'tunjuk-bawah-kanan': ['66-1', '66-3', '66-2', '66-4'], 'hitung-1': ['67-1'], 'hitung-2': ['67-2'], 'hitung-3': ['67-3'], 'hitung-4': ['67-4']}
 # arah tunjuk pose (pada foto aslinya). tokoh.js mencerminkan foto bila arahnya menjauhi tengah layar (boleh: baju ARFIY tanpa tulisan)
 ARAH = {'tunjuk': 'kiri', 'tunjukkan': 'kiri', 'jelaskan': 'kiri', 'tunjuk-kiri': 'kiri', 'tunjuk-kaget': 'kiri', 'tunjuk-pikir': 'kiri',
-        'tunjuk-kanan': 'kanan', 'tunjuk-atas': 'kanan', 'tunjuk-atas-kiri': 'kiri', 'tunjuk-semangat': 'kanan', 'duduk-bersila': 'kiri'}
+        'tunjuk-kanan': 'kanan', 'tunjuk-atas': 'kanan', 'tunjuk-atas-kiri': 'kiri', 'tunjuk-semangat': 'kanan', 'duduk-bersila': 'kiri', 'tunjuk-bawah-kanan': 'kanan'}
 # catatan: 20-2 (bantal logo merek) sengaja tidak dipakai
 # close-up: lembar-10 asli setengah badan, sisanya dipotong dari badan penuh (bagian atas)
 DEKAT_ASLI = {'sapa': '10-1', 'tunjuk': '10-2', 'tunjukkan': '10-3', 'angkat': '10-4', 'kaget': '10-4'}

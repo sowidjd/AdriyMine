@@ -41,10 +41,11 @@ for f in sorted(g for g in glob.glob(os.path.join(D, 'lembar', 'lembar-*.png')) 
         halus = ndimage.gaussian_filter(kikis, 1.0)
         bagian[..., 3] = (bagian[..., 3].astype(np.float32) * np.clip(halus * 1.15, 0, 1)).astype(np.uint8)
         # piksel tepi yang masih kemerahan/kekuningan: turunkan alpha
+        asli_a = a[y0:y1, x0:x1, 3]   # alpha asli: sisa latar biasanya setengah transparan, kulit (jari) tidak
         r, g, b = [bagian[..., c].astype(int) for c in range(3)]
         tepi = (kikis > 0) & ~ndimage.binary_erosion(kikis > 0, iterations=3)
         warna = ((r - g > 60) & (r - b > 60)) | ((r > 200) & (g > 170) & (b < 90))
-        bagian[..., 3][tepi & warna] = 0
+        bagian[..., 3][tepi & warna & (asli_a < 245)] = 0
         p = Image.fromarray(bagian); bb = p.getbbox(); p = p.crop(bb) if bb else p
         fn = f'{nama}-{k}.png'; p.save(os.path.join(OUT, fn), optimize=True); hasil.append((fn, p, im.height))
     print(f'  {nama}: {len(kotak)} pose')
