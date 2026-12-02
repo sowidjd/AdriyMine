@@ -7,9 +7,6 @@ import json, os, re
 from PIL import Image
 SINI = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(SINI, 'aset', 'arfiy'); P = os.path.join(D, 'pose')
 TINGGI = {os.path.basename(f)[:9]: Image.open(os.path.join(D, 'lembar', f)).height for f in os.listdir(os.path.join(D, 'lembar')) if f.startswith('lembar-')}
-# lembar 2 baris (2x2): tinggi satu baris = setengah tinggi lembar, supaya skala orangnya sama dengan lembar lain
-for k in ('lembar-78', 'lembar-79'): TINGGI[k] = TINGGI[k] * .55
-
 # pose -> potongan badan penuh (urutan = varian; hanya varian pertama dipakai kecuali 'jalan')
 PENUH = {
     'netral': ['01-1', '16-3', '75-1', '75-4'], 'sapa': ['11-1', '22-4', '28-2'], 'jelaskan': ['48-1', '13-1', '14-2', '22-1'], 'tunjuk': ['46-1', '47-1', '01-3', '16-4', '26-1'],
