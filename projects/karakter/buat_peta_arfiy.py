@@ -28,7 +28,7 @@ PENUH = {
     'tunjuk-pikir': ['46-3', '48-3'], 'tunjuk-semangat': ['49-4', '51-4'], 'duduk-bersila': ['48-4'],
     'tunjuk-bawah-kanan': ['66-1', '66-3', '66-2', '66-4'], 'hitung-1': ['67-1'], 'hitung-2': ['67-2'], 'hitung-3': ['67-3'], 'hitung-4': ['67-4'], 'hitung-5': ['68-1'], 'hitung-3-pikir': ['68-2'], 'hitung-3-senang': ['68-3'], 'hitung-2-kaget': ['68-4'],
     # emosi sedih / susah
-    'sedih': ['69-1', '70-1', '71-1'], 'pasrah': ['69-2', '71-3'], 'kecewa': ['71-4', '69-3'], 'stres': ['69-4', '71-2'], 'galau': ['70-2'],
+    'sedih': ['69-1', '70-1', '71-1'], 'pasrah': ['69-2', '71-3'], 'kecewa': ['71-4', '69-3', '87-2'], 'stres': ['69-4', '71-2'], 'galau': ['70-2'],
     'memohon': ['70-3'], 'lesu': ['70-4'], 'pusing': ['71-1'],
     # senang & netral tambahan
     'semangat-2': ['72-1', '74-1'], 'jempol-2': ['72-2'], 'oke-santai': ['72-3'], 'kamu': ['72-4'], 'salaman': ['73-1'], 'ide-2': ['73-2'],
@@ -42,9 +42,18 @@ PENUH = {
     'siap-lari': ['80-1'], 'mau-manjat': ['80-2'], 'muncul-tepi': ['80-3'], 'mencari': ['80-4'], 'manjat-tali': ['81-1'],
     'manjat-tangga': ['81-2'], 'manjat-tebing': ['81-3'], 'manjat-tembok': ['81-4'],
     # mendorong (ke kanan pada foto; dicerminkan otomatis ke arah tengah layar)
-    'dorong': ['82-1', '82-3'], 'dorong-kuat': ['82-4', '82-2'], 'tinju-dorong': ['82-2']}
+    'dorong': ['82-1', '82-3'], 'dorong-kuat': ['82-4', '82-2'], 'tinju-dorong': ['82-2'],
+    # bentuk mulut A I U E O (badan penuh; tiap foto badannya beda, jadi untuk ganti pose, bukan gerak bibir)
+    'mulut-a': ['83-1', '84-1'], 'mulut-i': ['83-2', '84-2'], 'mulut-u': ['83-3', '84-5'], 'mulut-e': ['83-4', '84-4'], 'mulut-o': ['83-5', '84-3'],
+    # kesal / marah
+    'kesal': ['85-2', '86-1'], 'marah': ['85-3', '86-3'], 'kesal-pinggang': ['86-1', '86-4'], 'sombong': ['86-2'], 'jengkel': ['85-4'],
+    'frustrasi': ['85-1'], 'tepuk-jidat': ['87-1', '87-2', '87-3'], 'lupa': ['87-4'],
+    # tertawa, malu, lega
+    'tertawa': ['88-3', '88-1', '88-2', '88-4'], 'tertawa-tunjuk': ['88-1'], 'tertawa-bungkuk': ['88-2'], 'tertawa-girang': ['88-4'],
+    'malu': ['89-1', '89-2', '89-3', '89-4'], 'malu-tutup': ['89-2'], 'malu-tunduk': ['89-3'], 'malu-jari': ['89-4'],
+    'lega': ['90-1'], 'santai-2': ['90-2'], 'bahagia': ['90-3'], 'peregangan-2': ['90-4']}
 # ekspresi muka -> pose khusus outfit ini (menimpa TOKOH_ORANG.MUKA)
-MUKA = {'sad': 'sedih', 'worried': 'pasrah', 'sleepy': 'ngantuk', 'angry': 'kecewa', 'shock': 'stres'}
+MUKA = {'sad': 'sedih', 'worried': 'pasrah', 'sleepy': 'ngantuk', 'angry': 'kesal-pinggang', 'shock': 'stres', 'laugh': 'tertawa'}
 # arah tunjuk pose (pada foto aslinya). tokoh.js mencerminkan foto bila arahnya menjauhi tengah layar (boleh: baju ARFIY tanpa tulisan)
 ARAH = {'tunjuk': 'kiri', 'tunjukkan': 'kiri', 'jelaskan': 'kiri', 'tunjuk-kiri': 'kiri', 'tunjuk-kaget': 'kiri', 'tunjuk-pikir': 'kiri',
         'tunjuk-kanan': 'kanan', 'tunjuk-atas': 'kanan', 'tunjuk-atas-kiri': 'kiri', 'tunjuk-semangat': 'kanan', 'duduk-bersila': 'kiri', 'tunjuk-bawah-kanan': 'kanan', 'dorong': 'kanan', 'dorong-kuat': 'kanan', 'tinju-dorong': 'kanan'}

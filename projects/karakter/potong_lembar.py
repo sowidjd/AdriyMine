@@ -13,6 +13,8 @@ from scipy import ndimage
 
 D = os.path.abspath(sys.argv[1]); OUT = os.path.join(D, 'pose'); os.makedirs(OUT, exist_ok=True)
 hasil = []
+import json
+J = os.path.join(D, 'lembar', 'jumlah.json'); JUMLAH = json.load(open(J)) if os.path.exists(J) else {}
 for f in sorted(g for g in glob.glob(os.path.join(D, 'lembar', 'lembar-*.png')) if '.asli' not in g):
     nama = os.path.splitext(os.path.basename(f))[0]; im = Image.open(f).convert('RGBA'); a = np.array(im)
     alpha = a[..., 3]
@@ -22,7 +24,8 @@ for f in sorted(g for g in glob.glob(os.path.join(D, 'lembar', 'lembar-*.png')) 
     if not n: continue
     ukuran = ndimage.sum(m, lab, range(1, n + 1)); besar = [i + 1 for i, s in enumerate(ukuran) if s > m.sum() * .04]
     # pose yang bersentuhan (satu komponen berisi 2-3 orang) dipisah di lembah profil kolom, sampai jumlah pose = 4
-    PER = int(os.environ.get('POSE_PER_LEMBAR', 4))
+    # jumlah pose per lembar: bawaan 4, kecuali diatur di lembar/jumlah.json (mis. {"lembar-83": 5})
+    PER = JUMLAH.get(nama, int(os.environ.get('POSE_PER_LEMBAR', 4)))
     while len(besar) < PER:
         lebar = {i: ndimage.find_objects((lab == i).astype(int))[0][1] for i in besar}; i = max(besar, key=lambda k: lebar[k].stop - lebar[k].start)
         xs = lebar[i]; prof = ndimage.uniform_filter1d((lab[:, xs] == i).sum(0).astype(float), 25); w = xs.stop - xs.start

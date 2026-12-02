@@ -7,7 +7,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-TERANG = int(os.environ.get('TERANG', 234))   # batas bawah kecerahan latar
+TERANG = int(os.environ.get('TERANG', 234))
+LUBANG = os.environ.get('LUBANG', '1') != '0'   # LUBANG=0: jangan hapus area terang yang terkurung (bila kaus putih ikut terhapus)   # batas bawah kecerahan latar
 for f in sys.argv[1:]:
     asli = f.replace('.png', '.asli.png')
     if not os.path.exists(asli): shutil.copy(f, asli)
@@ -28,7 +29,14 @@ for f in sys.argv[1:]:
         m = lab[sl] == i
         if m.sum() < 200: continue
         t = terang[sl][m]; al = a[..., 3][sl][m]
-        if al.mean() < 220 or dekatKhas[sl][m].mean() > .7: latar[sl] |= m
+        if al.mean() < 220 or (LUBANG and dekatKhas[sl][m].mean() > .7): latar[sl] |= m
+    # SEPATU=n: kembalikan bagian putih sepatu yang ikut terhapus (latar dan sol sama-sama putih):
+    # badan ditutup (closing n px) hanya di 14% bawah gambar, lubang kecil di dalamnya dikembalikan
+    n_s = int(os.environ.get('SEPATU', 0))
+    if n_s:
+        y0 = int(latar.shape[0] * .86); badan = ~latar[y0:]
+        tutup = ndimage.binary_fill_holes(ndimage.binary_closing(badan, iterations=n_s, border_value=0))
+        latar[y0:] &= ~tutup
     # pinggiran 1 px di sekitar latar yang masih terang ikut dibuang (sisa anti-alias abu)
     pinggir = ndimage.binary_dilation(latar, iterations=1) & ~latar & (rgb.min(-1) >= TERANG - 20) & (rgb.max(-1) - rgb.min(-1) < 16)
     # PINGGIR=n: piksel putih/abu muda sampai n px dari latar ikut dibuang (titik sisa kotak-kotak yang menempel di tepi badan)
