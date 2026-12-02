@@ -7,6 +7,8 @@ import json, os, re
 from PIL import Image
 SINI = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(SINI, 'aset', 'arfiy'); P = os.path.join(D, 'pose')
 TINGGI = {os.path.basename(f)[:9]: Image.open(os.path.join(D, 'lembar', f)).height for f in os.listdir(os.path.join(D, 'lembar')) if f.startswith('lembar-')}
+# lembar 2 baris (2x2): tinggi satu baris = setengah tinggi lembar, supaya skala orangnya sama dengan lembar lain
+for k in ('lembar-78', 'lembar-79'): TINGGI[k] = TINGGI[k] * .55
 
 # pose -> potongan badan penuh (urutan = varian; hanya varian pertama dipakai kecuali 'jalan')
 PENUH = {
@@ -35,12 +37,20 @@ PENUH = {
     'semangat-2': ['72-1', '74-1'], 'jempol-2': ['72-2'], 'oke-santai': ['72-3'], 'kamu': ['72-4'], 'salaman': ['73-1'], 'ide-2': ['73-2'],
     'girang': ['73-3'], 'cinta-tangan': ['73-4'], 'ngantuk': ['74-2'], 'pikir-senang': ['74-3'], 'sambut': ['74-4'],
     'diam': ['75-1', '77-1'], 'serius': ['75-2'], 'merenung': ['75-3'], 'santai': ['75-4', '77-4'], 'cek-jam': ['76-1'], 'main-hp': ['76-2'],
-    'rileks': ['76-3'], 'peregangan': ['76-4'], 'betulkan-kacamata': ['77-2'], 'angkat-bahu': ['77-3']}
+    'rileks': ['76-3'], 'peregangan': ['76-4'], 'betulkan-kacamata': ['77-2'], 'angkat-bahu': ['77-3'],
+    # jatuh / sakit
+    'terpeleset': ['78-1'], 'jatuh': ['78-3', '79-3'], 'jatuh-depan': ['79-1'], 'merangkak': ['79-2'], 'sakit-lutut': ['78-2', '79-4'],
+    'sakit-kepala-baring': ['78-4'],
+    # memanjat & bergerak
+    'siap-lari': ['80-1'], 'mau-manjat': ['80-2'], 'muncul-tepi': ['80-3'], 'mencari': ['80-4'], 'manjat-tali': ['81-1'],
+    'manjat-tangga': ['81-2'], 'manjat-tebing': ['81-3'], 'manjat-tembok': ['81-4'],
+    # mendorong (ke kanan pada foto; dicerminkan otomatis ke arah tengah layar)
+    'dorong': ['82-1', '82-3'], 'dorong-kuat': ['82-4', '82-2'], 'tinju-dorong': ['82-2']}
 # ekspresi muka -> pose khusus outfit ini (menimpa TOKOH_ORANG.MUKA)
 MUKA = {'sad': 'sedih', 'worried': 'pasrah', 'sleepy': 'ngantuk', 'angry': 'kecewa', 'shock': 'stres'}
 # arah tunjuk pose (pada foto aslinya). tokoh.js mencerminkan foto bila arahnya menjauhi tengah layar (boleh: baju ARFIY tanpa tulisan)
 ARAH = {'tunjuk': 'kiri', 'tunjukkan': 'kiri', 'jelaskan': 'kiri', 'tunjuk-kiri': 'kiri', 'tunjuk-kaget': 'kiri', 'tunjuk-pikir': 'kiri',
-        'tunjuk-kanan': 'kanan', 'tunjuk-atas': 'kanan', 'tunjuk-atas-kiri': 'kiri', 'tunjuk-semangat': 'kanan', 'duduk-bersila': 'kiri', 'tunjuk-bawah-kanan': 'kanan'}
+        'tunjuk-kanan': 'kanan', 'tunjuk-atas': 'kanan', 'tunjuk-atas-kiri': 'kiri', 'tunjuk-semangat': 'kanan', 'duduk-bersila': 'kiri', 'tunjuk-bawah-kanan': 'kanan', 'dorong': 'kanan', 'dorong-kuat': 'kanan', 'tinju-dorong': 'kanan'}
 # catatan: 20-2 (bantal logo merek) sengaja tidak dipakai
 # close-up: lembar-10 asli setengah badan, sisanya dipotong dari badan penuh (bagian atas)
 DEKAT_ASLI = {'sapa': '10-1', 'tunjuk': '10-2', 'tunjukkan': '10-3', 'angkat': '10-4', 'kaget': '10-4'}
