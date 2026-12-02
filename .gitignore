@@ -12,3 +12,6 @@ projects/*/.render/
 projects/*/narasi/
 projects/*/narasi.wav
 projects/*/audio.wav
+
+# cache Python
+__pycache__/
