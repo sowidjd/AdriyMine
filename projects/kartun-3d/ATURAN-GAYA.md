@@ -27,7 +27,19 @@ Rujukan: video `kukuh.budiarto0` & `kamubingung.id`. Contoh hasil yang sudah dis
 | **Ibu** | Kerudung + jubah tosca `#1f9e8f` (satu bentuk utuh, tanpa sambungan), wajah krem `#f3ebdd`, baju polkadot oranye `#e8792f` bertitik krem, kaki tongkat gelap |
 | **Bapak** | Topi biru `#2b55b5` dengan lidah topi ke arah hadap, rambut cokelat `#4a3326` di samping, kumis cokelat (selalu ada), baju biru `#2f6fd0` bergaris kuning `#f0a321`, kaki tongkat gelap |
 
-Tokoh baru harus ditambahkan ke tabel ini dulu (bentuk, warna, ciri), dibuat lembar ekspresi & pose-nya, baru dipakai. Ruang desain tokoh: 700 × 1200.
+Ciri wajib tokoh lain ada di `PUSTAKA-KARAKTER.md`. Ruang desain tokoh: 700 × 1200.
+
+### Tokoh mengikuti skrip
+
+- **Skrip yang menentukan tokoh, bukan pustaka.** Baca skrip dulu, lalu tentukan siapa saja tokohnya: umur, jenis kelamin, pekerjaan, sifat, dan perannya dalam cerita.
+- Pustaka (`PUSTAKA-KARAKTER.md`) hanya **titik awal**. Pakai tokoh pustaka kalau memang cocok. Kalau tidak cocok, atau skrip butuh ciri khusus (pekerjaan, pakaian, umur, ciri fisik, benda yang dibawa), **buat tokoh baru sendiri**, jangan memaksakan tokoh pustaka yang kurang pas.
+- Tokoh baru boleh dibuat dari nol atau dari resep pustaka yang diubah. Kalau butuh rambut, pakaian, atau aksesori yang belum ada, tambahkan pilihan baru di `pustaka/tokoh2d.js`.
+- Gaya dasar tetap sama untuk semua tokoh: garis tepi hitam tebal, kepala bulat, wajah 2D dengan 10 ekspresi, badan lonjong, kaki tongkat, gradasi halus.
+- **Umur harus terlihat dari proporsi** (`umur`: balita ±5 th, anak ±10 th, remaja 13–17 th, dewasa). Kepala sama besar, badan dan kaki makin pendek untuk yang lebih muda.
+- **Beragam:** perempuan dan laki-laki, berbagai umur, dan gaya rambut/jilbab yang berbeda. Jangan membuat tokoh perempuan yang model rambut dan bajunya mirip-mirip.
+- **Dalam satu video, setiap tokoh harus mudah dibedakan**, dilihat dari warna utama, penutup kepala/rambut, dan siluet. Jangan memakai dua tokoh yang mirip dalam satu adegan.
+- Tulis daftar pemeran di naskah video: peran → ID tokoh (tokoh pustaka atau tokoh baru).
+- Tokoh baru: buat lembar ekspresi & pose, lihat sendiri hasilnya (tanda ekspresi tidak tertutup, tangan tidak terpotong), lalu kirim ke pemilik. Setelah pemilik bilang **oke**, masukkan ke pustaka supaya bisa dipakai lagi dan desainnya tetap sama di video berikutnya.
 
 ## 2. Ekspresi & akting
 
@@ -116,6 +128,7 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - [ ] Tidak ada distorsi wajah atau anatomi. Tangan tidak keluar bidang gambar.
 - [ ] Tidak ada benda melayang. Semua menyentuh lantai dan punya bayangan.
 - [ ] Desain tokoh sama di semua shot.
+- [ ] Tokoh sesuai skrip (umur, peran, pakaian) dan setiap tokoh dalam satu adegan mudah dibedakan.
 - [ ] Keburaman sesuai tabel §6, ekspresi bervariasi sesuai dialog.
 - [ ] Aturan 180° dipatuhi. Teks tidak menutupi wajah atau tangan.
 - [ ] Render 1080 × 1920, peta bayangan 4096.
@@ -129,6 +142,7 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - Memakai sudut kamera secara acak (tanpa tujuan cerita).
 - Mengorbankan ekspresi tokoh demi efek visual.
 - Menambahkan tokoh atau benda yang tidak diperlukan cerita.
+- Memaksakan tokoh pustaka yang tidak cocok dengan skrip, atau memakai dua tokoh yang mirip dalam satu adegan.
 - Menghilangkan elemen penting dari gambar rujukan.
 
 ---
@@ -153,3 +167,5 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 |---|---|---|---|
 | 1 | 4 Des 2026 | Peningkatan kualitas hybrid 2D–3D: tokoh 2D asli, lingkungan detail, integrasi cahaya & bayangan, komposisi, kualitas produksi, larangan | §1, §3, §4, §5, §10, §11 |
 | 2 | 4 Des 2026 | Penyempurnaan: keburaman per jenis shot, penyutradaraan kamera (6 jenis shot + tujuan), 10 ekspresi & akting, kesinambungan visual (180°), subtitle, kualitas lingkungan | §2, §6, §7, §8, §9, §3, §11 |
+| 3 | 4 Des 2026 | Jangan cuma 2 tokoh: buat pustaka karakter, tokoh menyesuaikan judul/skrip. Tambah tokoh perempuan (rambut & model beragam), anak 5 th, 10 th, remaja, dan dewasa 25–30 th | §1 (Tokoh mengikuti skrip), §10, §11, `PUSTAKA-KARAKTER.md` |
+| 4 | 4 Des 2026 | Jangan terlalu terpaku pada pustaka: kalau skrip butuh, buat tokoh sendiri | §1 (Tokoh mengikuti skrip), §11 |

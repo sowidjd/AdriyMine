@@ -57,7 +57,7 @@ Lansia (nenek, kakek) memakai `tinggi: 1.75` agar sedikit lebih pendek.
 
 1. **Baca skrip**, lalu catat semua peran yang muncul (misalnya "Pak RT", "anak kos", "kurir paket").
 2. **Cocokkan ke pustaka** lewat kolom "Cocok untuk peran". Satu tokoh boleh memerankan peran yang mirip (misalnya `bapak` sebagai Pak RT).
-3. **Kalau tidak ada yang cocok**, buat tokoh baru (lihat di bawah). Gambar ujinya dikirim ke pemilik dulu.
+3. **Kalau tidak ada yang cocok, atau skrip butuh ciri khusus, buat tokoh baru sendiri** (lihat di bawah). Pustaka hanya titik awal, bukan batasan; skrip yang menentukan (lihat `ATURAN-GAYA.md` §1). Gambar ujinya dikirim ke pemilik dulu.
 4. Dalam satu video, **setiap tokoh harus mudah dibedakan** (warna penutup kepala/baju dan siluet berbeda). Jangan memakai dua tokoh yang mirip dalam satu adegan.
 5. Tulis daftar pemeran di naskah video: peran → ID tokoh.
 
