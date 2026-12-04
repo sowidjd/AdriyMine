@@ -3,7 +3,7 @@ import { makeCharacter } from './tokoh2d.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
-const SHOT = params.get('shot') || 'medium';
+const SHOT = params.get('shot') || '3-medium';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H);
@@ -209,11 +209,13 @@ for (let i = -5; i <= 5; i++) {
   roof.position.set(x, h + 0.8, z); roof.castShadow = true; scene.add(roof);
 }
 function tree(x, z, s, col = '#5a8a3a') {
-  cyl(0.13 * s, 0.18 * s, 2.6 * s, mat('#6d4c35'), x, 1.3 * s, z);
-  const leaf = mat(col, { map: leafTex, roughness: 0.9 });
-  for (let i = 0; i < 9; i++) {
-    const m = new THREE.Mesh(new THREE.IcosahedronGeometry((0.7 + rnd() * 0.5) * s, 2), leaf);
-    m.position.set(x + (rnd() - 0.5) * 1.8 * s, (2.8 + rnd() * 1.4) * s, z + (rnd() - 0.5) * 1.4 * s);
+  cyl(0.12 * s, 0.18 * s, 2.7 * s, mat('#6d4c35'), x, 1.35 * s, z);
+  const base = new THREE.Color(col);
+  const tones = [-0.06, 0, 0.07].map((d) => mat(base.clone().offsetHSL(0, 0, d), { map: leafTex, roughness: 0.95 }));
+  for (let i = 0; i < 18; i++) {
+    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 1.05 * s, hgt = (2.7 + rnd() * 1.5) * s;
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry((0.42 + rnd() * 0.3) * s * (1.15 - (hgt / s - 2.7) / 3), 3), tones[(hgt > 3.6 * s) ? 2 : i % 2]);
+    m.position.set(x + Math.cos(a) * r, hgt, z + Math.sin(a) * r * 0.8);
     m.castShadow = true; m.receiveShadow = true; scene.add(m);
   }
 }
@@ -238,15 +240,26 @@ box(0.7, 0.06, 0.06, mat('#8e897f'), -3.95, 6.6, -0.5);
 box(0.3, 0.1, 0.18, mat('#f3efe4', { emissive: '#ffe9b0', emissiveIntensity: 0.3 }), -3.6, 6.55, -0.5);
 
 // ================= shot & tokoh 2D =================
+// ===== DAFTAR SHOT (urutan cerita) =====
+// Aturan kesinambungan: kamera SELALU di sisi jalan (z positif) -> ibu selalu di kiri layar, bapak di kanan.
+// blur = tingkat keburaman latar, beda per jenis shot (wide hampir tajam, close-up paling buram).
 const shots = {
-  wide:    { cam: [2.4, 2.5, 12.5], look: [0.0, 2.1, -3.0], fov: 40, focus: 13.8, blur: 0.5, ibu: {}, bapak: {}, cap: 'di gang ini,', capY: 1560 },
-  medium:  { cam: [1.1, 1.4, 5.4], look: [-0.15, 1.45, -1.5], fov: 36, focus: 6.4, blur: 1, ibu: { expr: 'cemas', look: 0.7 }, bapak: { expr: 'kesal', look: -0.7 }, cap: 'tiap awal bulan,', capY: 1560 },
-  closeup: { cam: [0.22, 1.5, 0.15], look: [0.5, 1.44, -1.75], fov: 34, focus: 1.95, blur: 1.4, ibu: { expr: 'cemas', look: 0.7 }, bapak: { expr: 'curiga', look: -0.35 }, cap: 'rumah tengah,', capY: 1580 },
-  ots:     { cam: [-1.9, 1.7, 1.2], look: [-0.13, 1.48, -1.23], fov: 30, focus: 3.8, blur: 1.4, ibu: { back: true }, bapak: { expr: 'kesal', look: -0.8 }, cap: 'nggak pernah bayar.', capY: 1580 },
+  '1-wide':        { tujuan: 'perkenalan lokasi', cam: [2.4, 2.5, 12.5], look: [0.0, 2.1, -3.0], fov: 40, focus: 13.8, blur: 0.12,
+                     ibu: { expr: 'gugup', look: 0.5 }, bapak: { expr: 'kesal', look: -0.5 }, cap: 'Di gang ini,' },
+  '2-medium-wide': { tujuan: 'interaksi: bapak menunjuk rumah sebelah', cam: [1.5, 1.55, 8.2], look: [-0.05, 1.55, -1.6], fov: 36, focus: 9.4, blur: 0.3,
+                     ibu: { expr: 'bingung', look: 0.6, pose: 'garuk' }, bapak: { expr: 'curiga', look: 0.6, pose: 'tunjuk' }, cap: 'ada satu rumah...' },
+  '3-medium':      { tujuan: 'dialog', cam: [1.1, 1.4, 5.4], look: [-0.15, 1.45, -1.5], fov: 36, focus: 6.4, blur: 0.6,
+                     ibu: { expr: 'gugup', look: 0.7, pose: 'dada' }, bapak: { expr: 'kesal', look: -0.7, pose: 'pinggang' }, cap: 'tiap awal bulan,' },
+  '4-ots':         { tujuan: 'percakapan, fokus bapak yang bicara', cam: [-1.75, 1.55, 1.45], look: [0.0, 1.1, -1.25], fov: 33, focus: 4.0, blur: 0.9,
+                     ibu: { back: true }, bapak: { expr: 'marah', look: -0.8, pose: 'tunjuk', tilt: -4 }, cap: 'nggak pernah bayar!' },
+  '5-reaction':    { tujuan: 'reaksi ibu', cam: [-0.25, 1.45, 1.05], look: [-0.6, 1.3, -1.15], fov: 36, focus: 2.25, blur: 1.2,
+                     ibu: { expr: 'tidak-percaya', look: 0.8, tilt: 5 }, bapak: { expr: 'marah', look: -0.8 }, cap: 'masa sih, Pak?' },
+  '6-closeup':     { tujuan: 'emosi: bapak curiga', cam: [0.22, 1.5, 0.15], look: [0.5, 1.44, -1.75], fov: 34, focus: 1.95, blur: 1.2,
+                     ibu: { expr: 'gugup', look: 0.7 }, bapak: { expr: 'curiga', look: -0.35, tilt: 5 }, cap: 'pasti ada sesuatu...' },
 };
 const S = shots[SHOT];
-const ibu = makeCharacter(scene, 'ibu', { expr: 'cemas', look: 0.7, ...S.ibu }, { x: -0.72, z: -1.15 });
-const bapak = makeCharacter(scene, 'bapak', { expr: 'kesal', look: -0.7, ...S.bapak }, { x: 0.5, z: -1.75 });
+const ibu = makeCharacter(scene, 'ibu', { ...S.ibu }, { x: -0.72, z: -1.15 });
+const bapak = makeCharacter(scene, 'bapak', { ...S.bapak }, { x: 0.5, z: -1.75 });
 
 // ================= cahaya sore =================
 scene.add(new THREE.HemisphereLight('#ffe8cf', '#b48460', params.get('nohemi') ? 0.05 : 1.55));
@@ -261,7 +274,7 @@ const fill = new THREE.DirectionalLight('#9fb8ff', params.get('nohemi') ? 0 : 0.
 const camera = new THREE.PerspectiveCamera(S.fov, W / H, 0.05, 120);
 camera.position.set(...S.cam); camera.lookAt(...S.look); if (params.get('top')) { camera.position.set(0, 14, 6); camera.lookAt(0, 0, -2); }
 ibu.face(camera); bapak.face(camera); ibu.faceSun(sun); bapak.faceSun(sun);
-const capEl = document.getElementById('cap'); capEl.textContent = S.cap; capEl.style.top = S.capY + 'px';
+document.getElementById('cap').textContent = S.cap;   // posisi & ukuran teks tetap (lihat index.html)
 
 // ================= render + fokus kamera (depth of field) =================
 if (params.get('nodof')) { renderer.render(scene, camera); window.__done = true; throw 'selesai'; }

@@ -5,78 +5,129 @@ Proyek ini terpisah dari konten Adriy: **tidak memakai `aturan.md`** di akar rep
 
 Gaya visual: **tokoh kartun 2D bergaris tepi hitam tebal** yang berdiri di **lingkungan 3D bergaya kartunis**, dengan cahaya sinematik yang hangat. Hasil akhirnya harus terlihat seperti serial animasi profesional dengan identitas visual yang konsisten.
 
-Rujukan: video `kukuh.budiarto0` & `kamubingung.id` (lihat uji gaya di `uji-gaya/semua-shot.jpg`).
+> **Prioritas utama** bukan membuat gambar makin ramai atau realistis, melainkan meningkatkan **penyutradaraan, integrasi visual, dan pengalaman menonton**, tanpa kehilangan kesederhanaan dan daya tarik tokoh asli.
+
+Rujukan: video `kukuh.budiarto0` & `kamubingung.id`. Contoh hasil yang sudah disetujui ada di `uji-gaya/`: `semua-shot.jpg` (6 shot), `lembar-ekspresi.png`, dan `lembar-pose.png`.
 
 ---
 
 ## 1. Tokoh 2D
 
-- Pertahankan desain, bentuk wajah, proporsi tubuh, pakaian, dan warna asli setiap tokoh.
-- Garis tepi hitam **tebal, bersih, dan konsisten** (di kode: `LW = 11` satuan desain, warna `#161414`).
-- Warna kartun sederhana dengan **sedikit gradasi cahaya** (fungsi `shade()`), bukan warna datar polos dan bukan render 3D.
-- Ekspresi harus hidup dan mudah dibaca: bola mata + titik kilau, kelopak, alis tebal, mulut, pipi merona, tanda bergambar (keringat, dan lain-lain).
-- Posisi mata, alis, mulut, dan kepala selalu konsisten. Arah lirik (`look`) mengikuti lawan bicara.
-- Hindari perubahan bentuk tokoh yang tidak perlu.
+- Pertahankan desain, bentuk kepala, badan, wajah, proporsi, pakaian, dan warna asli setiap tokoh.
+- Garis tepi hitam **tebal, bersih, halus, dan konsisten** (di kode: `LW = 11` satuan desain, warna `#161414`).
+- Gradasi cahaya **sangat halus** di wajah dan pakaian (fungsi `shade()`). Warna kartun tetap bersih. Tokoh harus tetap terlihat seperti ilustrasi 2D, **bukan** tokoh 3D.
+- Desain tokoh **tidak berubah** di sudut kamera mana pun. Selalu pakai gambar dari `tokoh2d.js` dan jangan menggambar ulang per shot.
 
 ### Lembar tokoh resmi (tidak boleh diubah)
 
 | Tokoh | Ciri wajib |
 |---|---|
 | **Ibu** | Kerudung + jubah tosca `#1f9e8f` (satu bentuk utuh, tanpa sambungan), wajah krem `#f3ebdd`, baju polkadot oranye `#e8792f` bertitik krem, kaki tongkat gelap |
-| **Bapak** | Topi biru `#2b55b5` dengan lidah topi ke arah hadap, rambut cokelat `#4a3326` di samping, kumis cokelat, baju biru `#2f6fd0` bergaris kuning `#f0a321`, kaki tongkat gelap |
+| **Bapak** | Topi biru `#2b55b5` dengan lidah topi ke arah hadap, rambut cokelat `#4a3326` di samping, kumis cokelat (selalu ada), baju biru `#2f6fd0` bergaris kuning `#f0a321`, kaki tongkat gelap |
 
-Tokoh baru harus ditambahkan ke tabel ini dulu (bentuk, warna, ciri), baru dipakai. Semua tokoh digambar di `uji-gaya/tokoh2d.js` dengan ruang desain 700 × 1200.
+Tokoh baru harus ditambahkan ke tabel ini dulu (bentuk, warna, ciri), dibuat lembar ekspresi & pose-nya, baru dipakai. Ruang desain tokoh: 700 × 1200.
 
-## 2. Lingkungan 3D
+## 2. Ekspresi & akting
 
-- Latar selalu 3D (Three.js), tidak boleh diganti gambar datar.
-- Detail wajib: bangunan (genteng bertekstur, bubungan, talang, teras, pintu berpanel, jendela bergorden/teralis), jalan (aspal, marka, selokan), pagar, lantai, pepohonan, dan benda sehari-hari (pot, AC, lampu, tiang listrik & kabel).
-- Tekstur bersih, halus, dan kartunis. **Jangan terlalu realistis** sampai bertabrakan dengan tokoh 2D.
-- Setiap shot punya **kedalaman**: latar depan (foreground), tengah (midground), dan belakang (background, misalnya deretan rumah/pohon jauh dan langit berawan).
+**10 ekspresi resmi** (`EKSPRESI` di `tokoh2d.js`, lihat `lembar-ekspresi.png`):
+senang, sedih, marah, kesal, terkejut, takut, bingung, curiga, tidak-percaya, gugup.
 
-## 3. Menyatukan tokoh & lingkungan
+Masing-masing punya ciri alis + mata + mulut, dan sebagian punya **tanda bergambar** di luar kepala, kanan atas (urat marah, `?`, `...`, garis kaget, keringat, air mata). Tanda digambar paling akhir supaya tidak tertutup topi atau kerudung.
 
-- Arah arsiran tokoh **searah dengan matahari** (cahaya dari kiri berarti sisi kiri terang dan sisi kanan gelap). Kalau arah matahari diubah, arsiran di `shade()` ikut dibalik.
-- Selalu ada **bayangan kontak** di bawah kaki (`blobMat`).
-- Selalu ada **bayangan siluet** tokoh di lantai (papan bayangan `caster` yang menghadap matahari).
-- Ada bayangan halus di badan (misalnya bayangan kepala di badan).
-- Tokoh tidak boleh terlihat seperti stiker yang ditempel: tidak melayang, tidak tanpa bayangan, tidak beda arah cahaya.
+**6 pose tangan resmi** (`POSE`, lihat `lembar-pose.png`): diam, tunjuk, pinggang, angkat, dada, garuk. Ditambah kemiringan kepala `tilt` (maks. ±8°).
 
-## 4. Cahaya & warna
+Aturan akting:
+- Ekspresi **mengikuti dialog dan situasi**. Jangan memakai ekspresi yang sama sepanjang adegan.
+- Mata mengikuti arah perhatian (`look`, `lookY`). Alis berubah sesuai emosi.
+- Kepala bergerak alami (`tilt` kecil). Tubuh dan tangan mendukung bahasa tubuh, misalnya marah = tunjuk atau pinggang, gugup = dada, bingung = garuk, terkejut = angkat.
+- Saat dianimasikan: gerakan punya jeda dan kecepatan yang wajar (ada perlambatan di awal dan akhir, dan ada momen diam sebelum reaksi).
+- Jangan mengorbankan ekspresi demi efek visual.
 
-- Cahaya sinematik bergaya animasi: matahari sore hangat (`#ffd09a`), cahaya langit (hemisphere), dan sedikit cahaya isi kebiruan.
-- Bayangan lembut dan arahnya konsisten di semua shot dalam satu adegan.
-- Warna harmonis dan tidak terlalu jenuh. Suasana hangat dan nyaman, ditambah vignette tipis.
-- Tokoh selalu jadi fokus utama: latar dibuat sedikit buram dengan efek fokus kamera (DOF).
+## 3. Lingkungan 3D
 
-## 5. Komposisi & kamera
+- Latar selalu 3D (Three.js) bergaya kartunis, tidak boleh diganti gambar datar.
+- Detail: bangunan (genteng bertekstur, bubungan, talang, teras, pintu berpanel, jendela bergorden/teralis), jalan (aspal, marka, selokan), pagar, lantai, pepohonan (gumpalan daun kecil dengan 3 nada hijau), benda sehari-hari (pot, AC, lampu, tiang listrik & kabel).
+- Tekstur bersih, halus, dan kartunis. **Jangan terlalu realistis**, dan jangan terlalu detail sampai mengganggu tokoh.
+- Setiap shot punya kedalaman: latar depan, tengah, dan belakang.
+- **Tata letak lingkungan tidak berubah** antar-shot tanpa alasan cerita.
 
-- Komposisi direncanakan per shot (tulis dulu di daftar shot sebelum render).
-- Tokoh **tidak** berdiri simetris atau sejajar. Beri jarak depan-belakang dan kiri-kanan yang berbeda.
-- Variasikan shot: **wide** (perkenalan tempat), **medium** (dua tokoh), **close-up** (reaksi/ekspresi), **over-the-shoulder** (percakapan, punggung tokoh lain di tepi layar).
-- Jaga ruang kosong supaya tidak terlalu padat.
-- Wajah, ekspresi, dan gerakan penting tidak boleh tertutup benda, tokoh lain, atau teks.
-- Teks muncul per kata/frasa di sepertiga bawah (sekitar y 1550–1600 dari 1920), huruf Inter ExtraBold putih bergaris hitam.
+## 4. Menyatukan tokoh & lingkungan
 
-## 6. Kualitas produksi (cek sebelum dikirim)
+- Arsiran tokoh **searah dengan matahari** (cahaya dari kiri berarti sisi kiri terang). Kalau arah matahari diubah, `shade()` ikut dibalik.
+- Selalu ada **bayangan kontak** di bawah kaki (`blobMat`) dan **bayangan siluet** di lantai sesuai arah cahaya (papan `caster`).
+- Ada bayangan halus di badan (bayangan kepala di badan).
+- Tidak ada efek cahaya berlebihan. Tokoh tidak boleh terlihat seperti stiker.
 
-- [ ] Garis tokoh bersih, tidak bergerigi (pakai `alphaToCoverage` + MSAA, tekstur canvas 2× resolusi desain).
-- [ ] Tidak ada distorsi wajah atau anatomi.
+## 5. Cahaya & warna
+
+- Matahari sore hangat (`#ffd09a`) + cahaya langit (hemisphere) + sedikit cahaya isi kebiruan. Arahnya **sama di semua shot** dalam satu adegan.
+- Bayangan lembut, warna harmonis dan tidak terlalu jenuh, vignette tipis. Suasana hangat dan nyaman.
+
+## 6. Keburaman latar (kedalaman bidang) per jenis shot
+
+**Jangan pakai keburaman yang sama untuk semua shot.** Nilai `blur` di daftar shot:
+
+| Shot | `blur` | Aturan |
+|---|---|---|
+| Wide | ~0.1 | Lingkungan relatif tajam, bangunan jelas, terlihat hubungan tokoh dengan lokasi |
+| Medium wide | ~0.3 | Latar hampir tajam, interaksi terlihat |
+| Medium | ~0.6 | Latar sedikit buram, tokoh jadi fokus, lingkungan tetap dikenali |
+| Over the shoulder | ~0.9 | Tokoh latar depan buram sebagai bingkai, fokus pada yang bicara/bereaksi |
+| Close-up / Reaction | ~1.2 | Latar lebih buram, mata dan ekspresi harus tajam |
+
+Hindari blur berlebihan (jangan melebihi 1.4).
+
+## 7. Penyutradaraan kamera
+
+Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Jangan memindah kamera tanpa alasan dramatis.
+
+| Jenis shot | Dipakai untuk |
+|---|---|
+| Wide | Memperkenalkan lokasi |
+| Medium wide | Memperlihatkan interaksi dua tokoh |
+| Medium | Dialog |
+| Over the shoulder | Percakapan. Tokoh latar depan membingkai tepi layar, **maks. ±30% lebar layar**, dan tidak menutupi wajah atau tangan tokoh yang bicara |
+| Close-up | Menonjolkan emosi |
+| Reaction | Menunjukkan respons tokoh yang mendengar |
+
+- Tokoh tidak berdiri simetris atau sejajar. Ruang tidak terlalu padat.
+- Wajah, tangan, dan gerakan penting tidak tertutup benda, tokoh lain, atau teks.
+
+## 8. Kesinambungan visual
+
+- **Aturan 180°:** kamera selalu berada di satu sisi garis antara dua tokoh (sisi jalan, z positif). Akibatnya **ibu selalu di kiri layar dan bapak di kanan**, sehingga penonton tidak kehilangan arah.
+- Arah pandang logis: tokoh melirik ke lawan bicara (ibu `look` +, bapak `look` −), kecuali sedang melihat benda lain (misalnya menunjuk rumah).
+- Posisi tokoh di lingkungan tidak berubah tiba-tiba (posisi tetap di `makeCharacter`, hanya kamera yang pindah).
+- Desain, pakaian, dan arah cahaya tidak berubah. Ukuran tokoh mengikuti perspektif kamera (tinggi tokoh tetap 1,85 di dunia 3D).
+
+## 9. Teks (subtitle)
+
+- Huruf tebal mudah dibaca: Inter ExtraBold (800), putih, garis tepi hitam tebal.
+- **Ukuran tetap 72 px**, posisi tetap di area aman bawah: mulai y = 1370 (dari 1920), margin kiri 90 px dan kanan 150 px (sisi kanan dipakai tombol TikTok).
+- Frasa pendek (maks. ±3–4 kata per tampilan), muncul **sesuai waktu dialog**.
+- Tidak menutupi wajah, tangan, atau gerakan penting. Kalau bertabrakan, **atur kamera**, bukan memindah teks.
+- Hindari teks yang terlalu besar.
+
+## 10. Kualitas produksi (cek sebelum dikirim)
+
+- [ ] Garis tokoh bersih, tidak bergerigi (`alphaToCoverage` + MSAA, tekstur canvas 2× resolusi desain).
+- [ ] Tidak ada distorsi wajah atau anatomi. Tangan tidak keluar bidang gambar.
 - [ ] Tidak ada benda melayang. Semua menyentuh lantai dan punya bayangan.
-- [ ] Desain tokoh sama di semua shot (pakai `characterTexture`, jangan gambar ulang per shot).
-- [ ] Render tajam: 1080 × 1920, peta bayangan 4096.
-- [ ] Tidak terlihat datar seperti gambar presentasi: ada tekstur, kedalaman, cahaya, dan bayangan.
+- [ ] Desain tokoh sama di semua shot.
+- [ ] Keburaman sesuai tabel §6, ekspresi bervariasi sesuai dialog.
+- [ ] Aturan 180° dipatuhi. Teks tidak menutupi wajah atau tangan.
+- [ ] Render 1080 × 1920, peta bayangan 4096.
 - [ ] Lihat setiap hasil render sendiri sebelum dikirim ke pemilik.
 
-## 7. Larangan
+## 11. Larangan
 
-- Jangan mengganti desain tokoh.
-- Jangan mengubah pakaian atau warna tokoh.
-- Jangan mengubah identitas wajah.
-- Jangan mengubah tokoh menjadi 3D.
-- Jangan mengubah konsep hybrid 2D–3D.
-- Jangan menambahkan tokoh atau benda yang tidak diperlukan cerita.
-- Jangan menghilangkan elemen penting dari gambar rujukan.
+- Mengubah desain tokoh, warna pakaian, bentuk wajah, identitas visual, atau proporsi tubuh.
+- Mengubah gaya 2D menjadi 3D, atau mengubah konsep hybrid 2D–3D.
+- Memakai blur berlebihan atau blur yang sama untuk semua shot.
+- Memakai sudut kamera secara acak (tanpa tujuan cerita).
+- Mengorbankan ekspresi tokoh demi efek visual.
+- Menambahkan tokoh atau benda yang tidak diperlukan cerita.
+- Menghilangkan elemen penting dari gambar rujukan.
 
 ---
 
@@ -87,5 +138,7 @@ Tokoh baru harus ditambahkan ke tabel ini dulu (bentuk, warna, ciri), baru dipak
 - **Shadow acne:** kalau seluruh adegan tampak gelap rata tanpa bayangan jelas, naikkan `normalBias` (sekarang 0.06, `bias` -0.0008) dan perkecil kotak kamera bayangan (±11). Setelah mengubah kotaknya, panggil `updateProjectionMatrix()`.
 - Bayangan kontak dibuat dengan shader (`blobMat`), bukan tekstur canvas (versi tekstur tidak muncul).
 - Efek fokus kamera memakai shader DOF sendiri yang membaca kedalaman. Jangan pakai `BokehPass` bawaan, karena kedalamannya mengabaikan bagian transparan papan tokoh sehingga muncul kotak tajam di sekitar tokoh.
+- Tangan dibatasi di dalam bidang 700 px (`cl()` di `arms`), supaya tidak terpotong.
 - Cek bayangan: render dengan `?nodof=1&nohemi=1&top=1` (hanya cahaya matahari, kamera dari atas).
-- Render satu shot: `node render.mjs uji-gaya <keluaran.png> "?shot=medium"` (shot yang ada: `wide`, `medium`, `closeup`, `ots`).
+- Render satu shot: `node render.mjs uji-gaya <keluaran.png> "?shot=3-medium"` (shot: `1-wide`, `2-medium-wide`, `3-medium`, `4-ots`, `5-reaction`, `6-closeup`).
+- Lembar ekspresi/pose: `PAGE=lembar.html node render.mjs uji-gaya <keluaran.png> "?mode=ekspresi"` (atau `mode=pose`).

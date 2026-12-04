@@ -10,9 +10,10 @@ const srv = http.createServer((q, r) => {
 }).listen(0);
 const port = srv.address().port;
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+const p = await b.newPage({ viewport: { width: process.env.PAGE ? 2000 : 1080, height: 1920 } });
 p.on('console', m => console.log('[page]', m.text())); p.on('pageerror', e => console.log('[err]', e.message));
-await p.goto(`http://localhost:${port}/${dir}/index.html${process.argv[4] || ''}`);
+const page = process.env.PAGE || 'index.html';
+await p.goto(`http://localhost:${port}/${dir}/${page}${process.argv[4] || ''}`);
 await p.waitForFunction(() => window.__done, null, { timeout: 120000 });
 await p.locator('#wrap').screenshot({ path: out });
 await b.close(); srv.close(); console.log('ok', out);
