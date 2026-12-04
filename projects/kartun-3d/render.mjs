@@ -1,4 +1,4 @@
-// pakai: node render.mjs <folder> <output.png>
+// pakai: node render.mjs <folder> <output.png> [?query]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { chromium } from 'playwright';
 const root = path.resolve('.'); const [dir, out] = process.argv.slice(2);
@@ -12,7 +12,7 @@ const port = srv.address().port;
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('console', m => console.log('[page]', m.text())); p.on('pageerror', e => console.log('[err]', e.message));
-await p.goto(`http://localhost:${port}/${dir}/index.html`);
+await p.goto(`http://localhost:${port}/${dir}/index.html${process.argv[4] || ''}`);
 await p.waitForFunction(() => window.__done, null, { timeout: 120000 });
 await p.locator('#wrap').screenshot({ path: out });
 await b.close(); srv.close(); console.log('ok', out);
