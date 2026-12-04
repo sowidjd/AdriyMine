@@ -1,4 +1,4 @@
-// Tokoh 2D bergaris tepi tebal, digambar di canvas lalu dipasang di dunia 3D.
+// MESIN TOKOH 2D: menggambar tokoh dari resep di karakter.js, lalu memasangnya di dunia 3D.
 // Ruang desain 700 x 1200 (kaki di bawah, y ke bawah). Cahaya datang dari KIRI.
 //
 // Pilihan tokoh:  { expr, look, lookY, pose, tilt, back }
@@ -164,16 +164,20 @@ function symbols(g, hx, hy, expr) {
 }
 
 // ================= BADAN & POSE =================
-function dotsPattern(g) {
+// Motif baju dibuat sebagai pola kecil yang diulang
+function pattern(g, kind, c1, c2) {
   const c = document.createElement('canvas'); c.width = c.height = 64; const p = c.getContext('2d');
-  p.fillStyle = '#e8792f'; p.fillRect(0, 0, 64, 64); p.fillStyle = '#fff3e2';
-  for (const [x, y] of [[16, 16], [48, 48]]) { p.beginPath(); p.arc(x, y, 6.5, 0, 7); p.fill(); }
+  p.fillStyle = c1; p.fillRect(0, 0, 64, 64); p.fillStyle = c2; p.strokeStyle = c2;
+  if (kind === 'titik') for (const [x, y] of [[16, 16], [48, 48]]) { p.beginPath(); p.arc(x, y, 6.5, 0, 7); p.fill(); }
+  if (kind === 'kotak') { p.globalAlpha = 0.55; p.fillRect(0, 0, 64, 20); p.fillRect(0, 0, 20, 64); p.globalAlpha = 1; p.lineWidth = 3; p.strokeRect(0, 0, 64, 64); }
+  if (kind === 'zigzag') { p.lineWidth = 7; p.beginPath(); p.moveTo(0, 40); p.lineTo(16, 24); p.lineTo(32, 40); p.lineTo(48, 24); p.lineTo(64, 40); p.stroke(); }
+  if (kind === 'bunga') for (const [x, y] of [[16, 16], [48, 48]]) { for (let k = 0; k < 5; k++) { const a = k * 1.256; p.beginPath(); p.arc(x + Math.cos(a) * 6, y + Math.sin(a) * 6, 4.5, 0, 7); p.fill(); } }
   return g.createPattern(c, 'repeat');
 }
-function legs(g, cx, bodyBot) {
+function legs(g, cx, bodyBot, color = '#2a2420') {
   for (const s of [-1, 1]) {
     const lp = new Path2D(); lp.roundRect(cx + s * 46 - 10, bodyBot - 20, 20, 1180 - bodyBot + 12, 10);
-    g.fillStyle = '#2a2420'; g.fill(lp); ink(g, lp, 6);
+    g.fillStyle = color; g.fill(lp); ink(g, lp, 6);
     const shoe = ellipse(cx + s * 46 + s * 10, 1172, 38, 17);
     g.fillStyle = '#2f2824'; g.fill(shoe); shade(g, shoe, [cx - 100, 1150, cx + 100, 1190]); ink(g, shoe, 8);
   }
@@ -207,111 +211,257 @@ function headShadowOnBody(g, bodyPath, cx, y) {
 function withTilt(g, cx, pivotY, deg, fn) {
   g.save(); g.translate(cx, pivotY); g.rotate((Math.max(-8, Math.min(8, deg)) * Math.PI) / 180); g.translate(-cx, -pivotY); fn(); g.restore();
 }
+const darker = (hex, f = 0.7) => { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) * f, gg = ((n >> 8) & 255) * f, b = (n & 255) * f; return `rgb(${r | 0},${gg | 0},${b | 0})`; };
 
-function drawIbu(g, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false }) {
-  const cx = 350, teal = '#1f9e8f';
-  const bodyTop = 600, bodyBot = 900, hw = 150;
-  const d = look < 0 ? -1 : 1;
-  legs(g, cx, bodyBot);
-  const body = eggPath(cx, bodyTop, bodyBot, hw);
-  g.fillStyle = dotsPattern(g); g.fill(body); shade(g, body, [cx - hw, bodyTop, cx + hw, bodyBot]); ink(g, body);
-  withTilt(g, cx, 760, tilt * 0.4, () => {
-    // jilbab: kerudung + jubah jadi SATU bentuk
-    const R = 228, hy = 330, a0 = Math.PI * 0.8, a1 = Math.PI * 0.2;
-    const jil = new Path2D();
-    jil.moveTo(cx + Math.cos(a1) * R, hy + Math.sin(a1) * R * 1.04);
-    jil.ellipse(cx, hy, R, R * 1.04, 0, a1, a0, true);
-    jil.bezierCurveTo(cx - 214, 560, cx - 228, 680, cx - 226, 762);
-    jil.quadraticCurveTo(cx, 805, cx + 222, 760);
-    jil.bezierCurveTo(cx + 228, 680, cx + 214, 560, cx + Math.cos(a1) * R, hy + Math.sin(a1) * R * 1.04);
-    jil.closePath();
-    g.fillStyle = teal; g.fill(jil); shade(g, jil, [cx - 230, 90, cx + 230, 800], 1.1); ink(g, jil);
-    g.strokeStyle = 'rgba(15,60,55,0.5)'; g.lineWidth = 6;
-    for (const [x0, x1] of [[-95, -150], [95, 150]]) { g.beginPath(); g.moveTo(cx + x0, 640); g.quadraticCurveTo(cx + (x0 + x1) / 2, 710, cx + x1, 765); g.stroke(); }
-    if (back) return;
-    withTilt(g, cx, 520, tilt * 0.6, () => {
-      const lx = look * 20;
-      const fp = ellipse(cx + lx, 345, 172, 180);
-      g.fillStyle = SKIN; g.fill(fp); shade(g, fp, [cx - 172 + lx, 165, cx + 172 + lx, 525], 0.7); ink(g, fp, 9);
-      face(g, cx + lx, 345, expr, look, lookY);
-    });
-    if (!back) symbols(g, cx, 330, expr);
-  });
-  // tangan keluar dari bawah jubah
-  arms(g, cx, 196, 712, back ? 'diam' : pose, d, 146);
+// ---------- badan (telur) + motif + detail baju ----------
+function drawBody(g, cx, B) {
+  const { top, bot, hw } = B.shape;
+  const body = eggPath(cx, top, bot, hw);
+  const b = B.baju;
+  g.fillStyle = b.motif && b.motif !== 'polos' && b.motif !== 'garis' ? pattern(g, b.motif, b.warna, b.warna2) : b.warna; g.fill(body);
+  g.save(); g.clip(body);
+  if (b.motif === 'garis') g.fillStyle = b.warna2, g.fillRect(cx - 200, b.garisY ?? 690, 400, b.garisH ?? 34);
+  const line = (w = 6, c = darker(b.warna, 0.55)) => { g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; };
+  switch (b.detail) {
+    case 'koko':      // kerah tegak + kancing
+      line(); g.beginPath(); g.moveTo(cx, top + 10); g.lineTo(cx, top + 150); g.stroke();
+      g.fillStyle = darker(b.warna, 0.6); for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(cx + 14, top + 40 + i * 32, 6, 0, 7); g.fill(); }
+      g.fillStyle = b.aksen || b.warna; g.fillRect(cx - 60, top - 4, 120, 22); line(5); g.strokeRect(cx - 60, top - 4, 120, 22); break;
+    case 'seragam':   // kerah lipat + saku + lencana
+      g.fillStyle = b.aksen || '#fff'; g.beginPath(); g.moveTo(cx - 80, top + 6); g.lineTo(cx, top + 70); g.lineTo(cx + 80, top + 6); g.lineTo(cx + 40, top - 4); g.lineTo(cx, top + 30); g.lineTo(cx - 40, top - 4); g.closePath(); g.fill(); line(5); g.stroke();
+      line(5); g.strokeRect(cx + 40, top + 100, 60, 50);
+      if (b.lencana) { g.fillStyle = b.lencana; g.beginPath(); g.moveTo(cx - 75, top + 95); g.lineTo(cx - 45, top + 95); g.lineTo(cx - 45, top + 125); g.lineTo(cx - 60, top + 140); g.lineTo(cx - 75, top + 125); g.closePath(); g.fill(); line(4, INK); g.stroke(); }
+      break;
+    case 'hoodie':    // kantong depan + tali
+      line(6); g.beginPath(); g.roundRect(cx - 90, top + 170, 180, 80, 20); g.stroke();
+      g.strokeStyle = '#e9e4da'; g.lineWidth = 7; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 26, top + 10); g.lineTo(cx + s * 30, top + 110); g.stroke(); }
+      break;
+    case 'jaket':     // ritsleting + kerah + garis reflektif
+      line(6); g.beginPath(); g.moveTo(cx, top); g.lineTo(cx, bot); g.stroke();
+      if (b.aksen) { g.fillStyle = b.aksen; g.fillRect(cx - 200, top + 150, 400, 18); }
+      break;
+    case 'blazer':    // kerah V + kancing
+      g.fillStyle = b.aksen || '#fff'; g.beginPath(); g.moveTo(cx - 50, top); g.lineTo(cx, top + 120); g.lineTo(cx + 50, top); g.closePath(); g.fill();
+      line(6); g.beginPath(); g.moveTo(cx - 70, top + 4); g.lineTo(cx, top + 140); g.lineTo(cx + 70, top + 4); g.stroke();
+      g.fillStyle = darker(b.warna, 0.5); for (const y of [top + 170, top + 215]) { g.beginPath(); g.arc(cx, y, 7, 0, 7); g.fill(); }
+      break;
+    case 'kaos':      // leher bulat
+      line(6); g.beginPath(); g.arc(cx, top - 6, 46, 0.2, Math.PI - 0.2); g.stroke(); break;
+  }
+  g.restore();
+  if (B.headShadow) headShadowOnBody(g, body, cx, top - 12);
+  shade(g, body, [cx - hw, top, cx + hw, bot]); ink(g, body);
 }
 
-function drawBapak(g, { expr = 'kesal', look = -0.6, lookY = 0, pose = 'diam', tilt = 0, back = false }) {
-  const cx = 350, blue = '#2f6fd0', capBlue = '#2b55b5';
-  const bodyTop = 560, bodyBot = 905, hw = 155;
-  const d = look < 0 ? -1 : 1;
-  legs(g, cx, bodyBot);
-  const body = eggPath(cx, bodyTop, bodyBot, hw);
-  g.fillStyle = blue; g.fill(body);
-  g.save(); g.clip(body); g.fillStyle = '#f0a321'; g.fillRect(cx - 200, 690, 400, 34); g.restore();
-  headShadowOnBody(g, body, cx, 548);
-  shade(g, body, [cx - hw, bodyTop, cx + hw, bodyBot]); ink(g, body);
-  const behind = ['diam', 'pinggang'].includes(pose) || back;
-  if (behind) arms(g, cx, 138, 690, back ? 'diam' : pose, d);
-  withTilt(g, cx, 540, tilt, () => {
-    const lx = back ? 0 : look * 20;
-    part(g, ellipse(cx - lx * 0.3, 345, 200, 196), '#4a3326', [cx - 200, 150, cx + 200, 540]);   // rambut
-    if (!back) {
-      part(g, ellipse(cx + lx, 352, 182, 186), SKIN, [cx - 182 + lx, 166, cx + 182 + lx, 538], 0.7);
-      face(g, cx + lx, 368, expr, look, lookY, SKIN, 16);
-      // kumis (ciri tetap bapak, di atas mulut)
-      const mx = cx + lx + look * 26 * 1.1, my = 368 + 82;   // sama dengan posisi mulut di face()
-      g.fillStyle = '#3b2a20'; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath();
-      g.moveTo(mx, my - 22); g.bezierCurveTo(mx - 30, my - 40, mx - 62, my - 24, mx - 66, my - 4);
-      g.bezierCurveTo(mx - 40, my - 14, mx - 18, my - 8, mx, my - 12);
-      g.bezierCurveTo(mx + 18, my - 8, mx + 40, my - 14, mx + 66, my - 4);
-      g.bezierCurveTo(mx + 62, my - 24, mx + 30, my - 40, mx, my - 22); g.fill(); g.stroke();
-    } else {
-      const nape = new Path2D(); nape.moveTo(cx - 120, 470); nape.quadraticCurveTo(cx, 560, cx + 120, 470);
-      g.strokeStyle = 'rgba(20,10,5,0.5)'; g.lineWidth = 6; g.stroke(nape);
-    }
+// ---------- bawahan: sarung / rok ----------
+function drawBawah(g, cx, b) {
+  if (!b) return;
+  if (b.jenis === 'celana') {          // celana pendek: dua pipa di atas kaki
+    const p = new Path2D(); p.moveTo(cx - 140, 820); p.lineTo(cx + 140, 820); p.lineTo(cx + 132, 975); p.lineTo(cx + 12, 975); p.lineTo(cx, 900); p.lineTo(cx - 12, 975); p.lineTo(cx - 132, 975); p.closePath();
+    g.fillStyle = b.warna; g.fill(p); shade(g, p, [cx - 140, 820, cx + 140, 975]); ink(g, p); return;
+  }
+  const p = new Path2D();
+  const y0 = 820, y1 = b.jenis === 'sarung' ? 1090 : 1000, w0 = 140, w1 = b.jenis === 'sarung' ? 150 : 175;
+  p.moveTo(cx - w0, y0); p.lineTo(cx + w0, y0); p.lineTo(cx + w1, y1); p.quadraticCurveTo(cx, y1 + 14, cx - w1, y1); p.closePath();
+  g.fillStyle = b.motif ? pattern(g, b.motif, b.warna, b.warna2) : b.warna; g.fill(p);
+  shade(g, p, [cx - w1, y0, cx + w1, y1]); ink(g, p);
+}
+
+// ---------- jilbab (kerudung + jubah satu bentuk) ----------
+function jilbabPath(cx) {
+  const R = 228, hy = 330, a0 = Math.PI * 0.8, a1 = Math.PI * 0.2;
+  const jil = new Path2D();
+  jil.moveTo(cx + Math.cos(a1) * R, hy + Math.sin(a1) * R * 1.04);
+  jil.ellipse(cx, hy, R, R * 1.04, 0, a1, a0, true);
+  jil.bezierCurveTo(cx - 214, 560, cx - 228, 680, cx - 226, 762);
+  jil.quadraticCurveTo(cx, 805, cx + 222, 760);
+  jil.bezierCurveTo(cx + 228, 680, cx + 214, 560, cx + Math.cos(a1) * R, hy + Math.sin(a1) * R * 1.04);
+  jil.closePath(); return jil;
+}
+
+// ---------- rambut, penutup kepala, aksesori wajah ----------
+function hairBack(g, cx, lx, K) {          // bagian rambut di BELAKANG kepala
+  const c = K.rambut?.warna || '#4a3326';
+  switch (K.rambut?.gaya) {
+    case 'samping': part(g, ellipse(cx - lx * 0.3, 345, 200, 196), c, [cx - 200, 150, cx + 200, 540]); break;
+    case 'kuncir':
+      for (const s of [-1, 1]) { const t = ellipse(cx + s * 205, 380, 58, 74); part(g, t, c, [cx + s * 205 - 60, 300, cx + s * 205 + 60, 460]);
+        g.fillStyle = K.rambut.ikat || '#e0413a'; g.beginPath(); g.arc(cx + s * 172, 350, 16, 0, 7); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
+      part(g, ellipse(cx - lx * 0.3, 342, 196, 194), c, [cx - 196, 150, cx + 196, 536]); break;
+    case 'keriting': {
+      const p = new Path2D();
+      for (let a = Math.PI * 0.95; a <= Math.PI * 2.05; a += Math.PI / 9) p.ellipse(cx - lx * 0.3 + Math.cos(a) * 178, 340 + Math.sin(a) * 178, 58, 58, 0, 0, 7);
+      p.ellipse(cx - lx * 0.3, 340, 190, 190, 0, 0, 7);
+      g.fillStyle = c; g.fill(p); shade(g, p, [cx - 240, 100, cx + 240, 540]); ink(g, p); break; }
+    case 'uban': for (const s of [-1, 1]) part(g, ellipse(cx + s * 172 + lx, 400, 44, 60), c, [cx + s * 172 - 44, 340, cx + s * 172 + 44, 460]); break;
+    case 'jabrik': {   // duri rambut menempel di kepala (digambar di belakang, pangkalnya tertutup rambut)
+      const sp = new Path2D(); const x0 = cx - lx * 0.3;
+      for (let i = 0; i < 5; i++) { const a = Math.PI * (1.15 + i * 0.175), bx = x0 + Math.cos(a) * 170, by = 345 + Math.sin(a) * 170;
+        sp.moveTo(bx + Math.cos(a + 1.57) * 48, by + Math.sin(a + 1.57) * 48); sp.lineTo(x0 + Math.cos(a) * 262, 345 + Math.sin(a) * 262); sp.lineTo(bx - Math.cos(a + 1.57) * 48, by - Math.sin(a + 1.57) * 48); sp.closePath(); }
+      part(g, sp, c, [cx - 260, 60, cx + 260, 300]);
+      part(g, ellipse(x0, 345, 194, 192), c, [cx - 194, 150, cx + 194, 540]); break; }
+    case 'pendek': part(g, ellipse(cx - lx * 0.3, 345, 194, 192), c, [cx - 194, 150, cx + 194, 540]); break;
+  }
+}
+function hairFront(g, cx, lx, K) {         // poni / bagian rambut di DEPAN kepala
+  const c = K.rambut?.warna || '#4a3326';
+  const g0 = K.rambut?.gaya;
+  if (!['pendek', 'kuncir', 'jabrik', 'keriting'].includes(g0)) return;
+  const hx = cx + lx;
+  const p = new Path2D();
+  p.moveTo(hx - 184, 300);
+  p.bezierCurveTo(hx - 200, 150, hx + 200, 150, hx + 184, 300);
+  if (g0 === 'jabrik') { for (let i = 0; i <= 6; i++) { const x = hx + 186 - i * 62; p.lineTo(x - 31, i % 2 ? 236 : 205); } p.lineTo(hx - 184, 300); }
+  else if (g0 === 'keriting') { for (let i = 0; i < 6; i++) { const x0 = hx + 186 - i * 62; p.quadraticCurveTo(x0 - 31, 262, x0 - 62, 220); } }
+  else { p.quadraticCurveTo(hx + 120, 228, hx + 40, 218); p.quadraticCurveTo(hx - 40, 250, hx - 120, 214); p.quadraticCurveTo(hx - 170, 230, hx - 184, 300); }
+  p.closePath();
+  part(g, p, c, [hx - 200, 140, hx + 200, 330]);
+}
+function headwear(g, cx, lx, d, K, back) {
+  const t = K.penutup?.jenis, col = K.penutup?.warna;
+  if (t === 'topi') {
     const dome = new Path2D();
     dome.moveTo(cx - 205 + lx, 300); dome.bezierCurveTo(cx - 205 + lx, 120, cx + 205 + lx, 120, cx + 205 + lx, 300);
     dome.quadraticCurveTo(cx + lx, 270, cx - 205 + lx, 300); dome.closePath();
-    part(g, dome, capBlue, [cx - 205, 140, cx + 205, 300]);
+    part(g, dome, col, [cx - 205, 140, cx + 205, 300]);
     g.strokeStyle = 'rgba(15,30,80,0.6)'; g.lineWidth = 5;
     g.beginPath(); g.moveTo(cx + lx, 160); g.quadraticCurveTo(cx + lx - 6, 230, cx + lx, 285); g.stroke();
-    g.fillStyle = '#1d3f8f'; g.beginPath(); g.arc(cx + lx, 158, 13, 0, 7); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+    g.fillStyle = darker(col, 0.7); g.beginPath(); g.arc(cx + lx, 158, 13, 0, 7); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+    if (K.penutup.logo) { g.fillStyle = K.penutup.logo; g.beginPath(); g.moveTo(cx + lx - 22, 210); g.lineTo(cx + lx + 22, 210); g.lineTo(cx + lx + 22, 240); g.lineTo(cx + lx, 256); g.lineTo(cx + lx - 22, 240); g.closePath(); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
     if (!back) {
       const brim = new Path2D();
       brim.moveTo(cx - 150 + lx, 292); brim.quadraticCurveTo(cx + d * 120 + lx, 262, cx + d * 270 + lx, 296);
       brim.quadraticCurveTo(cx + d * 150 + lx, 332, cx - 150 + lx, 300); brim.closePath();
-      part(g, brim, '#2a4fa8', [cx - 300, 260, cx + 300, 335]);
+      part(g, brim, K.penutup.lidah || darker(col, 0.9), [cx - 300, 260, cx + 300, 335]);
     }
+  } else if (t === 'peci') {
+    const p = new Path2D(); const x = cx + lx;
+    p.moveTo(x - 160, 262); p.lineTo(x - 146, 150); p.quadraticCurveTo(x, 128, x + 146, 150); p.lineTo(x + 160, 262); p.quadraticCurveTo(x, 240, x - 160, 262); p.closePath();
+    part(g, p, col, [x - 160, 130, x + 160, 262], col === '#ffffff' || col === '#f4f1ea' ? 0.8 : 1.2);
+    if (K.penutup.motif) { g.save(); g.clip(p); g.strokeStyle = darker(col, 0.8); g.lineWidth = 4; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(x - 160, 205 + k * 18); g.quadraticCurveTo(x, 185 + k * 18, x + 160, 205 + k * 18); g.stroke(); } g.restore(); }
+  } else if (t === 'helm') {
+    const p = new Path2D(); const x = cx + lx * 0.6;
+    p.moveTo(x - 222, 360); p.bezierCurveTo(x - 232, 70, x + 232, 70, x + 222, 360); p.quadraticCurveTo(x + 150, 300, x + 120, 250); p.lineTo(x - 120, 250); p.quadraticCurveTo(x - 150, 300, x - 222, 360); p.closePath();
+    part(g, p, col, [x - 230, 90, x + 230, 360]);
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(x - 90, 160, 50, 22, -0.4, 0, 7); g.fill();
+    if (K.penutup.garis) { g.save(); g.clip(p); g.fillStyle = K.penutup.garis; g.fillRect(x - 20, 80, 40, 200); g.restore(); ink(g, p); }
+    if (!back) { g.strokeStyle = INK; g.lineWidth = 6; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + s * 205, 360); g.quadraticCurveTo(x + s * 150, 520, x, 548); g.stroke(); } }
+  }
+}
+function faceExtras(g, fx, fy, look, K, mdy) {
+  const lx = look * 26, L = fx - 64 + lx, R = fx + 64 + lx, ey = fy - 6;
+  const mx = fx + lx * 1.1, my = fy + 82;
+  const A = K.wajah || {};
+  if (A.kerutan) { g.strokeStyle = 'rgba(80,50,40,0.55)'; g.lineWidth = 5; g.lineCap = 'round';
+    for (const [x, s] of [[L - 44, -1], [R + 44, 1]]) for (const dy of [-10, 6]) { g.beginPath(); g.moveTo(x, ey + dy); g.lineTo(x + s * 18, ey + dy + 6); g.stroke(); }
+    for (const dy of [0, 16]) { g.beginPath(); g.moveTo(fx - 50 + lx, fy - 112 + dy); g.quadraticCurveTo(fx + lx, fy - 120 + dy, fx + 50 + lx, fy - 112 + dy); g.stroke(); } }
+  if (A.jenggot) {
+    const p = new Path2D(); const x = fx + lx * 0.5;
+    p.moveTo(x - 150, fy + 40); p.quadraticCurveTo(x - 120, fy + 190, x, fy + 210); p.quadraticCurveTo(x + 120, fy + 190, x + 150, fy + 40);
+    p.quadraticCurveTo(x + 110, fy + 130, x + 40, fy + 140 + mdy); p.quadraticCurveTo(x, fy + 120 + mdy, x - 40, fy + 140 + mdy); p.quadraticCurveTo(x - 110, fy + 130, x - 150, fy + 40); p.closePath();
+    g.fillStyle = A.jenggot; g.fill(p); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(p);
+  }
+  if (A.kumis) {
+    const m = my;
+    g.fillStyle = A.kumis; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath();
+    g.moveTo(mx, m - 22); g.bezierCurveTo(mx - 30, m - 40, mx - 62, m - 24, mx - 66, m - 4);
+    g.bezierCurveTo(mx - 40, m - 14, mx - 18, m - 8, mx, m - 12);
+    g.bezierCurveTo(mx + 18, m - 8, mx + 40, m - 14, mx + 66, m - 4);
+    g.bezierCurveTo(mx + 62, m - 24, mx + 30, m - 40, mx, m - 22); g.fill(); g.stroke();
+  }
+  if (A.kacamata) {
+    g.strokeStyle = A.kacamata; g.lineWidth = 9;
+    for (const x of [L, R]) { g.beginPath(); g.arc(x, ey, 48, 0, 7); g.stroke(); }
+    g.beginPath(); g.moveTo(L + 48, ey - 4); g.quadraticCurveTo(fx + lx, ey - 18, R - 48, ey - 4); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.25)'; for (const x of [L, R]) { g.beginPath(); g.ellipse(x - 18, ey - 18, 12, 6, -0.6, 0, 7); g.fill(); }
+  }
+  if (A.tahiLalat) { g.fillStyle = INK; g.beginPath(); g.arc(mx + 52, my + 20, 5, 0, 7); g.fill(); }
+}
+
+// ================= MENGGAMBAR SATU TOKOH DARI RESEPNYA =================
+export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false } = {}) {
+  const cx = 350, d = look < 0 ? -1 : 1;
+  const skin = K.kulit || SKIN;
+  const jil = K.penutup?.jenis === 'jilbab';
+  const shape = jil ? { top: 600, bot: 900, hw: 150 } : { top: 560, bot: 905, hw: 155 };
+  legs(g, cx, shape.bot, K.kaki || '#2a2420');
+  drawBawah(g, cx, K.bawah);
+  drawBody(g, cx, { shape, baju: K.baju, headShadow: !jil });
+
+  if (jil) {
+    withTilt(g, cx, 760, tilt * 0.4, () => {
+      const p = jilbabPath(cx), col = K.penutup.warna;
+      g.fillStyle = col; g.fill(p); shade(g, p, [cx - 230, 90, cx + 230, 800], 1.1); ink(g, p);
+      g.strokeStyle = darker(col, 0.5); g.globalAlpha = 0.5; g.lineWidth = 6;
+      for (const [x0, x1] of [[-95, -150], [95, 150]]) { g.beginPath(); g.moveTo(cx + x0, 640); g.quadraticCurveTo(cx + (x0 + x1) / 2, 710, cx + x1, 765); g.stroke(); }
+      g.globalAlpha = 1;
+      if (K.penutup.bros) { g.fillStyle = K.penutup.bros; g.beginPath(); g.arc(cx, 560, 14, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); }
+      if (back) return;
+      withTilt(g, cx, 520, tilt * 0.6, () => {
+        const lx = look * 20;
+        const fp = ellipse(cx + lx, 345, 172, 180);
+        g.fillStyle = skin; g.fill(fp); shade(g, fp, [cx - 172 + lx, 165, cx + 172 + lx, 525], 0.7); ink(g, fp, 9);
+        face(g, cx + lx, 345, expr, look, lookY, skin);
+        faceExtras(g, cx + lx, 345, look, K, 0);
+      });
+      symbols(g, cx, 330, expr);
+    });
+    arms(g, cx, 196, 712, back ? 'diam' : pose, d, 146);
+    return;
+  }
+
+  const behind = ['diam', 'pinggang'].includes(pose) || back;
+  if (behind) arms(g, cx, 138, 690, back ? 'diam' : pose, d);
+  withTilt(g, cx, 540, tilt, () => {
+    const lx = back ? 0 : look * 20;
+    hairBack(g, cx, lx, K);
+    if (!back) {
+      const mdy = K.wajah?.kumis ? 16 : 0;
+      part(g, ellipse(cx + lx, 352, 182, 186), skin, [cx - 182 + lx, 166, cx + 182 + lx, 538], 0.7);
+      face(g, cx + lx, 368, expr, look, lookY, skin, mdy);
+      faceExtras(g, cx + lx, 368, look, K, mdy);
+      hairFront(g, cx, lx, K);
+    } else {
+      // dari belakang: kepala tertutup rambut (kalau ada), tengkuk
+      if (K.rambut && K.rambut.gaya !== 'uban') part(g, ellipse(cx, 352, 186, 190), K.rambut.warna, [cx - 186, 166, cx + 186, 540]);
+      else part(g, ellipse(cx, 352, 182, 186), skin, [cx - 182, 166, cx + 182, 538], 0.7);
+    }
+    headwear(g, cx, lx, d, K, back);
     if (!back) symbols(g, cx, 352, expr);
   });
   if (!behind) arms(g, cx, 138, 690, pose, d);
 }
 
+// ================= PUSTAKA & 3D =================
+import { KARAKTER } from './karakter.js';
 const cache = new Map();
-export function drawCharacter(g, who, opts) { (who === 'ibu' ? drawIbu : drawBapak)(g, opts); }
-export function characterTexture(who, opts) {
-  const key = who + JSON.stringify(opts);
+export function drawCharacter(g, id, opts) {
+  const K = KARAKTER[id]; if (!K) throw new Error('Tokoh tidak ada di pustaka: ' + id);
+  drawPerson(g, K, opts);
+}
+export function characterTexture(id, opts) {
+  const key = id + JSON.stringify(opts);
   if (cache.has(key)) return cache.get(key);
   const c = document.createElement('canvas'); c.width = DESIGN.w * SCALE; c.height = DESIGN.h * SCALE;
   const g = c.getContext('2d'); g.scale(SCALE, SCALE);
-  drawCharacter(g, who, opts);
+  drawCharacter(g, id, opts);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   cache.set(key, t); return t;
 }
 
 // pasang tokoh sebagai papan tegak di dunia 3D (selalu menghadap kamera secara horizontal)
-export function makeCharacter(scene, who, opts, { x, z, height = 1.85, groundY = 0.2 }) {
-  const tex = characterTexture(who, opts);
-  const w = height * DESIGN.w / DESIGN.h;
-  const geo = new THREE.PlaneGeometry(w, height); geo.translate(0, height / 2 - height * (10 / DESIGN.h), 0);
+export function makeCharacter(scene, id, opts, { x, z, groundY = 0.2, height }) {
+  const tex = characterTexture(id, opts);
+  const h = height ?? KARAKTER[id].tinggi ?? 1.85;
+  const w = h * DESIGN.w / DESIGN.h;
+  const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2 - h * (10 / DESIGN.h), 0);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, alphaToCoverage: true, color: '#fff3e6', side: THREE.DoubleSide }));
   m.position.set(x, groundY, z); scene.add(m);
   // papan bayangan tak terlihat yang selalu menghadap matahari (lihat ATURAN-GAYA.md, catatan teknis)
   const caster = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, colorWrite: false, depthWrite: false, side: THREE.DoubleSide }));
   caster.position.copy(m.position); caster.castShadow = true; scene.add(caster);
-  // bayangan kontak di bawah kaki
-  const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.26), blobMat());
+  // bayangan kontak di bawah kaki (ukuran ikut tinggi tokoh)
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.62 * h / 1.85, 0.26 * h / 1.85), blobMat());
   blob.rotation.x = -Math.PI / 2; blob.position.set(x + 0.03, groundY + 0.004, z + 0.02); scene.add(blob);
   return {
     mesh: m,

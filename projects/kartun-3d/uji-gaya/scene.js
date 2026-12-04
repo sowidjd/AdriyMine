@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeCharacter } from './tokoh2d.js';
+import { makeCharacter } from '../pustaka/tokoh2d.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);

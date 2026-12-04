@@ -9,7 +9,7 @@ Gaya visual: **tokoh kartun 2D bergaris tepi hitam tebal** yang berdiri di **lin
 
 **Cara aturan ini bertambah:** setiap saran baru dari pemilik dikerjakan dulu di gambar uji, lalu hasilnya dikirim. Setelah pemilik bilang **oke**, sarannya langsung ditulis ke file ini (dan dicatat di Riwayat saran di bawah), supaya selalu dipakai ke depannya.
 
-Rujukan: video `kukuh.budiarto0` & `kamubingung.id`. Contoh hasil yang sudah disetujui ada di `uji-gaya/`: `semua-shot.jpg` (6 shot), `lembar-ekspresi.png`, dan `lembar-pose.png`.
+Rujukan: video `kukuh.budiarto0` & `kamubingung.id`. Contoh hasil yang sudah disetujui: `uji-gaya/semua-shot.jpg` (6 shot), `pustaka/ekspresi-ibu-bapak.png`, dan `pustaka/pose-ibu-bapak.png`. Daftar semua tokoh ada di `PUSTAKA-KARAKTER.md`.
 
 ---
 
@@ -18,7 +18,7 @@ Rujukan: video `kukuh.budiarto0` & `kamubingung.id`. Contoh hasil yang sudah dis
 - Pertahankan desain, bentuk kepala, badan, wajah, proporsi, pakaian, dan warna asli setiap tokoh.
 - Garis tepi hitam **tebal, bersih, halus, dan konsisten** (di kode: `LW = 11` satuan desain, warna `#161414`).
 - Gradasi cahaya **sangat halus** di wajah dan pakaian (fungsi `shade()`). Warna kartun tetap bersih. Tokoh harus tetap terlihat seperti ilustrasi 2D, **bukan** tokoh 3D.
-- Desain tokoh **tidak berubah** di sudut kamera mana pun. Selalu pakai gambar dari `tokoh2d.js` dan jangan menggambar ulang per shot.
+- Desain tokoh **tidak berubah** di sudut kamera mana pun. Selalu pakai gambar dari `pustaka/tokoh2d.js` dan jangan menggambar ulang per shot.
 
 ### Lembar tokoh resmi (tidak boleh diubah)
 
@@ -31,12 +31,12 @@ Tokoh baru harus ditambahkan ke tabel ini dulu (bentuk, warna, ciri), dibuat lem
 
 ## 2. Ekspresi & akting
 
-**10 ekspresi resmi** (`EKSPRESI` di `tokoh2d.js`, lihat `lembar-ekspresi.png`):
+**10 ekspresi resmi** (`EKSPRESI` di `pustaka/tokoh2d.js`, lihat `pustaka/ekspresi-ibu-bapak.png`):
 senang, sedih, marah, kesal, terkejut, takut, bingung, curiga, tidak-percaya, gugup.
 
 Masing-masing punya ciri alis + mata + mulut, dan sebagian punya **tanda bergambar** di luar kepala, kanan atas (urat marah, `?`, `...`, garis kaget, keringat, air mata). Tanda digambar paling akhir supaya tidak tertutup topi atau kerudung.
 
-**6 pose tangan resmi** (`POSE`, lihat `lembar-pose.png`): diam, tunjuk, pinggang, angkat, dada, garuk. Ditambah kemiringan kepala `tilt` (maks. ±8°).
+**6 pose tangan resmi** (`POSE`, lihat `pustaka/pose-ibu-bapak.png`): diam, tunjuk, pinggang, angkat, dada, garuk. Ditambah kemiringan kepala `tilt` (maks. ±8°).
 
 Aturan akting:
 - Ekspresi **mengikuti dialog dan situasi**. Jangan memakai ekspresi yang sama sepanjang adegan.
@@ -143,7 +143,7 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - Tangan dibatasi di dalam bidang 700 px (`cl()` di `arms`), supaya tidak terpotong.
 - Cek bayangan: render dengan `?nodof=1&nohemi=1&top=1` (hanya cahaya matahari, kamera dari atas).
 - Render satu shot: `node render.mjs uji-gaya <keluaran.png> "?shot=3-medium"` (shot: `1-wide`, `2-medium-wide`, `3-medium`, `4-ots`, `5-reaction`, `6-closeup`).
-- Lembar ekspresi/pose: `PAGE=lembar.html node render.mjs uji-gaya <keluaran.png> "?mode=ekspresi"` (atau `mode=pose`).
+- Lembar ekspresi/pose/pustaka: `PAGE=lembar.html node render.mjs pustaka <keluaran.png> "?mode=ekspresi&id=ibu,bapak"` (atau `mode=pose`, `mode=pustaka`).
 
 ---
 
