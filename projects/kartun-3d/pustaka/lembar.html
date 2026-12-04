@@ -12,7 +12,7 @@ canvas{width:380px;height:651px}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
 <body><div id="wrap"></div>
 <script type="module">
-import { drawCharacter, EKSPRESI, POSE } from './tokoh2d.js';
+import { drawCharacter, EKSPRESI, POSE, tinggiPapan } from './tokoh2d.js';
 import { KARAKTER } from './karakter.js';
 await document.fonts.load('900 100px Inter');
 const q = new URLSearchParams(location.search);
@@ -21,7 +21,7 @@ const ids = q.get('id') ? q.get('id').split(',') : Object.keys(KARAKTER);
 const wrap = document.getElementById('wrap');
 function cell(row, id, opts, label, sub) {
   const d = document.createElement('div'); d.className = 'cell';
-  const K = KARAKTER[id], s = (K.tinggi ?? 1.85) / 1.85;            // tokoh pendek digambar lebih kecil
+  const K = KARAKTER[id], s = tinggiPapan(K) / 1.85;            // tokoh pendek digambar lebih kecil
   const c = document.createElement('canvas'); c.width = 760; c.height = 1302;
   const g = c.getContext('2d'); g.translate(380 * (1 - s), 1302 * (1 - s)); g.scale(1.085 * s, 1.085 * s); drawCharacter(g, id, opts);
   d.append(c, label); if (sub) { const sm = document.createElement('small'); sm.textContent = sub; d.append(sm); }

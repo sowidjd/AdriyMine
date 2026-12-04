@@ -5,24 +5,53 @@ Kumpulan tokoh resmi untuk proyek kartun 2D + 3D. Semua tokoh memakai **gaya yan
 - Resep tokoh (data): `pustaka/karakter.js`
 - Mesin penggambar: `pustaka/tokoh2d.js`
 - Lembar semua tokoh: `pustaka/lembar-pustaka.png`
-- Contoh lembar ekspresi: `pustaka/ekspresi-ibu-bapak.png`, `pustaka/contoh-ekspresi-kakek-remaja.png`. Lembar pose: `pustaka/pose-ibu-bapak.png`
+- Contoh lembar ekspresi: `pustaka/ekspresi-ibu-bapak.png`, `pustaka/contoh-ekspresi-kakek-remaja.png`, `pustaka/contoh-tokoh-baru-ekspresi.png`. Lembar pose: `pustaka/pose-ibu-bapak.png`, `pustaka/contoh-tokoh-baru-pose.png`
+
+## Kelompok umur
+
+Kepala **selalu sama besar** (gaya chibi); yang berubah badan dan kaki. Tebal garis tepi tetap sama.
+
+| `umur` | Kira-kira | Ciri |
+|---|---|---|
+| `balita` | ±5 tahun | badan bulat kecil, kaki sangat pendek |
+| `anak` | ±10 tahun | badan pendek, kaki pendek |
+| `remaja` | 13–17 tahun | hampir setinggi dewasa, badan lebih ramping |
+| `dewasa` | 20 tahun ke atas (bawaan) | ukuran penuh |
+
+Lansia (nenek, kakek) memakai `tinggi: 1.75` agar sedikit lebih pendek.
 
 ## Daftar tokoh
 
-| ID | Nama | Cocok untuk peran | Ciri wajib (tidak boleh diubah) | Tinggi |
+| ID | Nama | Cocok untuk peran | Ciri wajib (tidak boleh diubah) | Umur |
 |---|---|---|---|---|
-| `ibu` | Ibu | ibu rumah tangga, tetangga, pembeli | Jilbab tosca `#1f9e8f`, baju polkadot oranye `#e8792f` | 1,85 |
-| `bapak` | Bapak | bapak kompleks, Pak RT, kepala keluarga | Topi biru `#2b55b5`, rambut cokelat di samping, kumis cokelat, baju biru bergaris kuning | 1,85 |
-| `anak-laki` | Anak laki-laki | anak SD, anak tetangga, adik | Rambut pendek hitam, seragam putih berkerah + lencana merah, celana pendek merah | 1,30 |
-| `anak-perempuan` | Anak perempuan | anak kecil, adik, murid | Rambut kuncir dua (ikat merah muda), kaos kuning motif bunga, rok merah muda | 1,30 |
-| `nenek` | Nenek | nenek, orang tua, penjual jamu | Jilbab ungu `#9b7bc4` + bros kuning, kacamata cokelat, kerutan, baju ungu motif bunga | 1,75 |
-| `kakek` | Kakek | kakek, pensiunan, tetua kampung | Peci hitam, rambut & kumis uban, kacamata, kerutan, baju koko batik cokelat, sarung kotak hijau | 1,75 |
-| `ustadz` | Pak Ustadz | ustadz, imam/pengurus masjid | Peci putih bermotif, jenggot hitam, baju koko putih, sarung kotak ungu | 1,85 |
-| `remaja` | Remaja | anak SMA/kuliah, anak kos, gamer | Rambut keriting hitam, hoodie biru dongker bertali | 1,80 |
-| `pemuda` | Pemuda | karang taruna, kakak, teman nongkrong | Rambut jabrik, kaos merah, celana jin | 1,85 |
-| `satpam` | Pak Satpam | satpam kompleks, penjaga, petugas | Topi dongker berlogo kuning, seragam dongker berlencana, tahi lalat | 1,85 |
-| `kurir` | Kurir | kurir paket, ojek, pengantar makanan | Helm oranye bergaris putih, jaket abu gelap bergaris hijau stabilo | 1,85 |
-| `bu-guru` | Bu Guru | guru, wali kelas, ibu kantoran | Jilbab cokelat muda `#c98b5a` + bros putih, kacamata, baju batik cokelat | 1,85 |
+| `ibu` | Ibu | ibu rumah tangga, tetangga, pembeli | Jilbab tosca `#1f9e8f`, baju polkadot oranye `#e8792f` | dewasa |
+| `bapak` | Bapak | bapak kompleks, Pak RT, kepala keluarga | Topi biru `#2b55b5`, rambut cokelat di samping, kumis cokelat, baju biru bergaris kuning | dewasa |
+| `anak-laki` | Anak laki-laki | anak SD, anak tetangga, adik | Rambut pendek hitam, seragam putih berkerah + lencana merah, celana pendek merah | anak |
+| `anak-perempuan` | Anak perempuan | anak kecil, adik, murid | Rambut kuncir dua (ikat merah muda), kaos kuning motif bunga, rok merah muda | anak |
+| `nenek` | Nenek | nenek, orang tua, penjual jamu | Jilbab ungu `#9b7bc4` + bros kuning, kacamata cokelat, kerutan, baju ungu motif bunga | lansia |
+| `kakek` | Kakek | kakek, pensiunan, tetua kampung | Peci hitam, rambut & kumis uban, kacamata, kerutan, baju koko batik cokelat, sarung kotak hijau | lansia |
+| `ustadz` | Pak Ustadz | ustadz, imam/pengurus masjid | Peci putih bermotif, jenggot hitam, baju koko putih, sarung kotak ungu | dewasa |
+| `remaja` | Remaja (hoodie) | anak SMA/kuliah, anak kos, gamer | Rambut keriting hitam, hoodie biru dongker bertali | remaja |
+| `pemuda` | Pemuda | karang taruna, kakak, teman nongkrong | Rambut jabrik, kaos merah, celana jin | dewasa |
+| `satpam` | Pak Satpam | satpam kompleks, penjaga, petugas | Topi dongker berlogo kuning, seragam dongker berlencana, tahi lalat | dewasa |
+| `kurir` | Kurir | kurir paket, ojek, pengantar makanan | Helm oranye bergaris putih, jaket abu gelap bergaris hijau stabilo | dewasa |
+| `bu-guru` | Bu Guru | guru, wali kelas, ibu kantoran | Jilbab cokelat muda `#c98b5a` + bros putih, kacamata, baju batik cokelat | dewasa |
+| `mbak-kantor` | Mbak Kantor | karyawati, staf kantor, pegawai bank | Rambut bob cokelat + jepit kuning, blazer & rok dongker | dewasa |
+| `mahasiswi` | Mahasiswi | mahasiswi, anak kos, teman, pacar | Rambut panjang lurus + bando kuning, kaos ungu muda, jin | dewasa |
+| `ibu-muda` | Ibu Muda | ibu muda, istri, mama muda | Pashmina merah muda `#d99aa5`, rok panjang ungu tua | dewasa |
+| `mbak-warung` | Mbak Warung | penjual warung, ibu kantin | Rambut sanggul (ikat merah), daster hijau bunga, celemek krem | dewasa |
+| `tante` | Tante | tante, bibi, ibu arisan | Rambut ikal panjang cokelat, kemeja magenta, tahi lalat | dewasa |
+| `dokter` | Bu Dokter | dokter, bidan, perawat | Kuncir kuda, kacamata biru muda, jas putih, stetoskop | dewasa |
+| `kakak-berjilbab` | Kakak Berjilbab | kakak perempuan, mbak kos, karyawati muda | Jilbab instan (pendek) kuning mustard, kemeja biru, rok panjang gelap | dewasa |
+| `mas-kantoran` | Mas Kantoran | karyawan, sales, bos muda, suami | Rambut klimis belah samping, kemeja biru muda, dasi merah | dewasa |
+| `mas-gondrong` | Mas Gondrong | anak band, seniman, abang-abang | Rambut gondrong sebahu, bakal janggut, kaos hitam | dewasa |
+| `balita-perempuan` | Balita Perempuan | adik kecil, anak TK, cucu | Rambut bob berponi + pita merah muda, gaun merah muda polkadot | balita |
+| `balita-laki` | Balita Laki-laki | adik kecil, anak TK, cucu | Rambut jambul, kaos biru muda bergaris, celana pendek kuning | balita |
+| `anak-berjilbab` | Anak Berjilbab | murid SD, anak mengaji | Jilbab pendek putih, seragam putih, rok panjang merah | anak |
+| `siswi-smp` | Siswi SMP | murid SMP, adik remaja | Rambut kepang dua (ikat biru), seragam putih, rok biru | remaja |
+| `siswi-sma` | Siswi SMA Berjilbab | murid SMA, anak rohis | Jilbab pendek putih + bros abu, rok panjang abu-abu | remaja |
+| `siswa-smp` | Siswa SMP | murid SMP, kakak kelas | Rambut belah tengah, seragam putih, celana panjang biru | remaja |
+| `remaja-cewek` | Remaja Cewek | cewek remaja, anak gaul, konten kreator | Rambut sebahu berponi rata, hoodie merah muda | remaja |
 
 ## Cara memakai untuk judul/skrip baru
 
@@ -35,10 +64,10 @@ Kumpulan tokoh resmi untuk proyek kartun 2D + 3D. Semua tokoh memakai **gaya yan
 ## Membuat tokoh baru
 
 1. Salin resep yang paling mirip di `pustaka/karakter.js`, beri ID baru (huruf kecil, pakai tanda hubung).
-2. Ubah ciri: `penutup`, `rambut`, `baju` (warna, motif, detail), `bawah`, `wajah` (kumis, jenggot, kacamata, kerutan, tahi lalat), `kulit`, `kaki`, dan `tinggi`.
+2. Ubah ciri: `umur`, `penutup` (termasuk model jilbab), `rambut` (gaya, poni, pita/bando/jepit), `baju` (warna, motif, detail, dasi, celemek, stetoskop), `bawah`, `wajah` (kumis, jenggot, brewok, kacamata, kerutan, tahi lalat, rona pipi), `kulit`, `kaki`. Semua pilihan tertulis di komentar atas `pustaka/karakter.js`.
 3. **Ciri harus beda** dari tokoh lain: minimal warna utama dan satu ciri siluet (penutup kepala, rambut, atau bawahan).
 4. Jangan mengubah gaya dasar: garis tepi, bentuk kepala bulat, wajah 2D, badan lonjong, kaki tongkat.
 5. Buat lembarnya: `PAGE=lembar.html node render.mjs pustaka <keluaran.png> "?mode=ekspresi&id=<id>"`, lalu cek semua ekspresi terlihat jelas (tanda tidak tertutup, kacamata tidak menabrak mata).
 6. Kirim ke pemilik. Setelah pemilik bilang **oke**, tambahkan baris ke tabel di atas dan buat ulang `lembar-pustaka.png` (`?mode=pustaka`).
 
-Bila butuh bagian yang belum ada (misalnya rambut panjang, celemek, tas), tambahkan pilihan baru di `tokoh2d.js` dengan gaya garis yang sama, lalu tulis pilihannya di komentar bagian atas `karakter.js`.
+Bila butuh bagian yang belum ada (misalnya tas, topi bayi, kerudung bayi), tambahkan pilihan baru di `tokoh2d.js` dengan gaya garis yang sama, lalu tulis pilihannya di komentar bagian atas `karakter.js`.

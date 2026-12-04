@@ -4,13 +4,22 @@
 // lalu buat lembarnya (lihat PUSTAKA-KARAKTER.md).
 //
 // Pilihan resep:
+//   umur    : 'balita' (±5 th) | 'anak' (±10 th) | 'remaja' (13-17 th) | 'dewasa' (bawaan)
+//             kepala tetap sama besar, badan & kaki makin pendek; tinggi papan 3D otomatis
 //   penutup : { jenis: 'jilbab' | 'topi' | 'peci' | 'helm', warna, ... }
-//   rambut  : { gaya: 'samping' | 'pendek' | 'jabrik' | 'keriting' | 'kuncir' | 'uban', warna }
+//             jilbab: model 'panjang' (bawaan) | 'pendek' (instan, sebatas dada) | 'pashmina'; bros
+//   rambut  : { gaya, warna, ikat, poni, pita, bando, jepit }
+//             gaya laki-laki : 'samping' | 'pendek' | 'jabrik' | 'keriting' | 'klimis' | 'belah' | 'jambul' | 'gondrong' | 'uban'
+//             gaya perempuan : 'panjang' | 'ikal' | 'bob' | 'kuda' (kuncir kuda) | 'sanggul' | 'kepang' | 'kuncir' (kuncir dua)
+//             poni (opsional, menimpa bawaan): 'rata' | 'samping' | 'tengah' | 'klimis' | 'pendek'
+//             pita / bando / jepit : warna aksesori rambut
 //   baju    : { warna, motif: 'polos' | 'garis' | 'titik' | 'kotak' | 'zigzag' | 'bunga', warna2,
-//               detail: 'kaos' | 'koko' | 'seragam' | 'hoodie' | 'jaket' | 'blazer', aksen, lencana }
-//   bawah   : { jenis: 'sarung' | 'rok' | 'celana', warna, motif, warna2 }
-//   wajah   : { kumis, jenggot, kacamata, kerutan, tahiLalat }
-//   kulit, kaki (warna kaki/celana panjang), tinggi (meter di dunia 3D: dewasa 1.85, lansia 1.75, anak 1.3)
+//               detail: 'kaos' | 'koko' | 'seragam' | 'hoodie' | 'jaket' | 'blazer' | 'kemeja' | 'jas',
+//               aksen, lencana, dasi, celemek, stetoskop, dalam (warna baju di dalam jas) }
+//   bawah   : { jenis: 'sarung' | 'rok' | 'rok-panjang' | 'celana' (pendek), warna, motif, warna2 }
+//   wajah   : { kumis, jenggot, brewok, kacamata, kerutan, tahiLalat, pipi (rona pipi) }
+//   kulit, kaki (warna kaki/celana panjang)
+//   tinggi  : (opsional) tinggi papan 3D dalam meter; kalau tidak diisi dihitung dari umur. Lansia: 1.75
 
 export const KARAKTER = {
   ibu: {
@@ -32,14 +41,14 @@ export const KARAKTER = {
     rambut: { gaya: 'pendek', warna: '#2b2018' },
     baju: { warna: '#f7f5f0', detail: 'seragam', aksen: '#ffffff', lencana: '#d9483b' },
     bawah: { jenis: 'celana', warna: '#c0392b' },
-    kulit: '#f1dfc6', tinggi: 1.3,
+    kulit: '#f1dfc6', umur: 'anak',
   },
   'anak-perempuan': {
     nama: 'Anak perempuan', peran: 'anak kecil, adik, murid',
     rambut: { gaya: 'kuncir', warna: '#2b2018', ikat: '#ff6fa8' },
     baju: { warna: '#f6c445', detail: 'kaos', motif: 'bunga', warna2: '#fff6d8' },
     bawah: { jenis: 'rok', warna: '#ff8fb1' },
-    tinggi: 1.3,
+    umur: 'anak',
   },
   nenek: {
     nama: 'Nenek', peran: 'nenek, orang tua, penjual jamu',
@@ -67,10 +76,10 @@ export const KARAKTER = {
     kulit: '#efe0c8', tinggi: 1.85,
   },
   remaja: {
-    nama: 'Remaja', peran: 'anak SMA/kuliah, anak kos, gamer',
+    nama: 'Remaja (hoodie)', peran: 'anak SMA, anak kos, gamer',
     rambut: { gaya: 'keriting', warna: '#1c1714' },
     baju: { warna: '#2d3a5c', detail: 'hoodie' },
-    kaki: '#3a3a44', tinggi: 1.8,
+    kaki: '#3a3a44', umur: 'remaja',
   },
   pemuda: {
     nama: 'Pemuda', peran: 'pemuda karang taruna, kakak, teman nongkrong',
@@ -98,5 +107,126 @@ export const KARAKTER = {
     wajah: { kacamata: '#3a3a3a' },
     baju: { warna: '#7a3e2b', motif: 'zigzag', warna2: '#e2b26b' },
     tinggi: 1.85,
+  },
+
+  // ---------- PEREMPUAN DEWASA (25-30 th) ----------
+  'mbak-kantor': {
+    nama: 'Mbak Kantor', peran: 'karyawati, staf kantor, kakak perempuan, pegawai bank',
+    rambut: { gaya: 'bob', poni: 'samping', warna: '#3a2418', jepit: '#e8b04a' },
+    baju: { warna: '#2c3e66', detail: 'blazer', aksen: '#f4f1ea' },
+    bawah: { jenis: 'rok', warna: '#2c3e66' },
+    kulit: '#f1dcc2',
+  },
+  mahasiswi: {
+    nama: 'Mahasiswi', peran: 'mahasiswi, anak kos, teman, pacar',
+    rambut: { gaya: 'panjang', warna: '#2b1d16', bando: '#f2c14e' },
+    baju: { warna: '#a58fd6', detail: 'kaos' },
+    kaki: '#3c5a8a', wajah: { pipi: '#ff8a8a' },
+  },
+  'ibu-muda': {
+    nama: 'Ibu Muda', peran: 'ibu muda, istri, mama muda, tetangga baru',
+    penutup: { jenis: 'jilbab', model: 'pashmina', warna: '#d99aa5' },
+    baju: { warna: '#8a6f9e' },
+    bawah: { jenis: 'rok-panjang', warna: '#5e4b6e' },
+    kulit: '#f2e1cc',
+  },
+  'mbak-warung': {
+    nama: 'Mbak Warung', peran: 'penjual warung, ibu kantin, penjual gorengan',
+    rambut: { gaya: 'sanggul', warna: '#2b1d16', ikat: '#d9483b' },
+    baju: { warna: '#3f9a6b', motif: 'bunga', warna2: '#ffe9a8', celemek: '#f6efe2' },
+    bawah: { jenis: 'rok-panjang', warna: '#2f6b4f' },
+    kulit: '#e8c9a3',
+  },
+  tante: {
+    nama: 'Tante', peran: 'tante, bibi, ibu arisan, ibu-ibu gaul',
+    rambut: { gaya: 'ikal', warna: '#6a3a24' },
+    baju: { warna: '#c43b6e', detail: 'kemeja', aksen: '#f5d6e0' },
+    bawah: { jenis: 'rok', warna: '#3a2a3a' },
+    wajah: { tahiLalat: true },
+  },
+  dokter: {
+    nama: 'Bu Dokter', peran: 'dokter, bidan, perawat, petugas puskesmas',
+    rambut: { gaya: 'kuda', warna: '#2b1d16', ikat: '#5fa8d3' },
+    baju: { warna: '#fafafa', detail: 'jas', dalam: '#7fb3d9', stetoskop: '#2f6fd0' },
+    kaki: '#3a4a6a', wajah: { kacamata: '#5fa8d3' },
+  },
+  'kakak-berjilbab': {
+    nama: 'Kakak Berjilbab', peran: 'kakak perempuan, mbak kos, karyawati muda',
+    penutup: { jenis: 'jilbab', model: 'pendek', warna: '#e3a72f' },
+    baju: { warna: '#3f6fb5', detail: 'kemeja', aksen: '#3f6fb5' },
+    bawah: { jenis: 'rok-panjang', warna: '#2f2f3f' },
+  },
+
+  // ---------- LAKI-LAKI DEWASA (25-30 th) ----------
+  'mas-kantoran': {
+    nama: 'Mas Kantoran', peran: 'karyawan, sales, bos muda, suami',
+    rambut: { gaya: 'klimis', warna: '#1f1712' },
+    baju: { warna: '#dfe9f5', detail: 'kemeja', aksen: '#ffffff', dasi: '#b8322f' },
+    kaki: '#3b3f4a', kulit: '#efd9bd',
+  },
+  'mas-gondrong': {
+    nama: 'Mas Gondrong', peran: 'anak band, seniman, abang-abang, tetangga santai',
+    rambut: { gaya: 'gondrong', warna: '#2a1d16' },
+    baju: { warna: '#2b2b2e', detail: 'kaos' },
+    kaki: '#4a5a7a', kulit: '#e2bf98', wajah: { brewok: '#3a2a20' },
+  },
+
+  // ---------- BALITA (±5 th) ----------
+  'balita-perempuan': {
+    nama: 'Balita Perempuan', peran: 'adik kecil, anak TK, cucu',
+    umur: 'balita',
+    rambut: { gaya: 'bob', warna: '#2b1d16', pita: '#ff5c8a' },
+    baju: { warna: '#ff9cc2', detail: 'kaos', motif: 'titik', warna2: '#ffffff' },
+    bawah: { jenis: 'rok', warna: '#ff9cc2', motif: 'titik', warna2: '#ffffff' },
+    wajah: { pipi: '#ff6f86' },
+  },
+  'balita-laki': {
+    nama: 'Balita Laki-laki', peran: 'adik kecil, anak TK, cucu',
+    umur: 'balita',
+    rambut: { gaya: 'jambul', warna: '#2b1d16' },
+    baju: { warna: '#4fb3e8', detail: 'kaos', motif: 'garis', warna2: '#ffffff' },
+    bawah: { jenis: 'celana', warna: '#f0a321' },
+    wajah: { pipi: '#ff6f86' }, kulit: '#f1dcc0',
+  },
+
+  // ---------- ANAK (±10 th) ----------
+  'anak-berjilbab': {
+    nama: 'Anak Berjilbab', peran: 'murid SD, anak mengaji, adik perempuan',
+    umur: 'anak',
+    penutup: { jenis: 'jilbab', model: 'pendek', warna: '#fbfaf6' },
+    baju: { warna: '#fbfaf6', detail: 'seragam', lencana: '#d9483b' },
+    bawah: { jenis: 'rok-panjang', warna: '#c0392b' },
+    kulit: '#ecd2b0', wajah: { pipi: '#ff8a8a' },
+  },
+
+  // ---------- REMAJA (13-17 th) ----------
+  'siswi-smp': {
+    nama: 'Siswi SMP', peran: 'murid SMP, adik remaja, teman sekolah',
+    umur: 'remaja',
+    rambut: { gaya: 'kepang', warna: '#2b1d16', ikat: '#3d7be0' },
+    baju: { warna: '#f7f5f0', detail: 'seragam', lencana: '#3d7be0' },
+    bawah: { jenis: 'rok', warna: '#2d4f9e' },
+  },
+  'siswi-sma': {
+    nama: 'Siswi SMA Berjilbab', peran: 'murid SMA, ketua kelas, anak rohis',
+    umur: 'remaja',
+    penutup: { jenis: 'jilbab', model: 'pendek', warna: '#f4f1ea', bros: '#8a8f98' },
+    baju: { warna: '#f7f5f0' },
+    bawah: { jenis: 'rok-panjang', warna: '#8a8f98' },
+    kulit: '#f0dcc4',
+  },
+  'siswa-smp': {
+    nama: 'Siswa SMP', peran: 'murid SMP, kakak kelas, anak tetangga',
+    umur: 'remaja',
+    rambut: { gaya: 'belah', warna: '#1f1712' },
+    baju: { warna: '#f7f5f0', detail: 'seragam', lencana: '#3d7be0' },
+    kaki: '#2d4f9e', kulit: '#e6c49c',
+  },
+  'remaja-cewek': {
+    nama: 'Remaja Cewek', peran: 'cewek remaja, adik, anak gaul, konten kreator',
+    umur: 'remaja',
+    rambut: { gaya: 'gondrong', poni: 'rata', warna: '#4a2a1c' },
+    baju: { warna: '#f07fa8', detail: 'hoodie' },
+    kaki: '#3a3a44', wajah: { pipi: '#ff6f86' },
   },
 };
