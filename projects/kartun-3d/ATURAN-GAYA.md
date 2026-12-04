@@ -7,6 +7,8 @@ Gaya visual: **tokoh kartun 2D bergaris tepi hitam tebal** yang berdiri di **lin
 
 > **Prioritas utama** bukan membuat gambar makin ramai atau realistis, melainkan meningkatkan **penyutradaraan, integrasi visual, dan pengalaman menonton**, tanpa kehilangan kesederhanaan dan daya tarik tokoh asli.
 
+**Cara aturan ini bertambah:** setiap saran baru dari pemilik dikerjakan dulu di gambar uji, lalu hasilnya dikirim. Setelah pemilik bilang **oke**, sarannya langsung ditulis ke file ini (dan dicatat di Riwayat saran di bawah), supaya selalu dipakai ke depannya.
+
 Rujukan: video `kukuh.budiarto0` & `kamubingung.id`. Contoh hasil yang sudah disetujui ada di `uji-gaya/`: `semua-shot.jpg` (6 shot), `lembar-ekspresi.png`, dan `lembar-pose.png`.
 
 ---
@@ -142,3 +144,12 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - Cek bayangan: render dengan `?nodof=1&nohemi=1&top=1` (hanya cahaya matahari, kamera dari atas).
 - Render satu shot: `node render.mjs uji-gaya <keluaran.png> "?shot=3-medium"` (shot: `1-wide`, `2-medium-wide`, `3-medium`, `4-ots`, `5-reaction`, `6-closeup`).
 - Lembar ekspresi/pose: `PAGE=lembar.html node render.mjs uji-gaya <keluaran.png> "?mode=ekspresi"` (atau `mode=pose`).
+
+---
+
+## Riwayat saran pemilik
+
+| # | Tanggal | Isi saran | Masuk ke bagian |
+|---|---|---|---|
+| 1 | 4 Des 2026 | Peningkatan kualitas hybrid 2D–3D: tokoh 2D asli, lingkungan detail, integrasi cahaya & bayangan, komposisi, kualitas produksi, larangan | §1, §3, §4, §5, §10, §11 |
+| 2 | 4 Des 2026 | Penyempurnaan: keburaman per jenis shot, penyutradaraan kamera (6 jenis shot + tujuan), 10 ekspresi & akting, kesinambungan visual (180°), subtitle, kualitas lingkungan | §2, §6, §7, §8, §9, §3, §11 |
