@@ -1,14 +1,3 @@
-cek-tiruan-suara.m4a
-alfabet/
-alfabet.wav
-alfabet-suaraku.m4a
-alfabet_v2.json
-alfabet-versi*.wav
-alfabet-versi*.m4a
-alfabet-final.m4a
-__pycache__/
-ref*.wav
-prompt*.wav
-*.mp3
-rekaman*
-contoh-suara-*.m4a
+# rekaman suara asli & hasil tiruan: jangan diunggah
+rekaman/
+hasil-tiruan/
