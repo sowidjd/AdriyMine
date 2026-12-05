@@ -23,13 +23,13 @@ Polanya meniru cara bercerita akun animasi yang sedang viral (misalnya Kacaurus)
 
 | Tokoh | ID tokoh | Sifat di cerita | Suara | Posisi (aturan 180°) |
 |---|---|---|---|---|
-| **Bayu** (pencerita, 17 th) | `remaja` | kakak yang sayang tapi cepat curiga | `bima` (suara pemilik) | kanan layar |
+| **Bayu** (pencerita, 17 th) | `remaja` | kakak yang sayang tapi cepat curiga | `dimas` (dipilih pemilik) | kanan layar |
 | **Dinda** (adik, 10 th) | `anak-perempuan` | pendiam, menyimpan rahasia | `anak` (fira +3 semiton) | kiri layar |
 | **Ibu** | `ibu` | jualan kue keliling, sakit tapi menyembunyikannya | `ririn` | tengah / kiri |
 | **Reza** (anak SMP) | `siswa-smp` | dikira tukang palak, ternyata baik | `gading` | kanan, di depan sekolah |
 | **Mbak apotek** | `kakak-berjilbab` | ramah | `lastri` | di balik meja apotek |
 
-Peran utama suara: **bima** (episode 01 memakai abas, jadi rotasinya aman). Narasi dan dialog Bayu memakai suara yang sama, karena pencerita adalah Bayu sendiri.
+Peran utama suara: **dimas** (episode 01 memakai abas, jadi rotasinya aman). Narasi dan dialog Bayu memakai suara yang sama, karena pencerita adalah Bayu sendiri.
 
 ## Properti & lingkungan (ada yang baru)
 
@@ -43,7 +43,7 @@ Peran utama suara: **bima** (episode 01 memakai abas, jadi rotasinya aman). Nara
 
 ## Adegan per shot
 
-Keterangan: **N** = narasi Bayu (pembawa acara, suara bima, mulut tidak bergerak). Narasi **mengisi hampir seluruh video**: setiap shot punya suara, dan jeda tanpa suara maksimal 1 detik. Subtitle muncul kata per kata. Ekspresi memakai daftar di ATURAN-GAYA §2.
+Keterangan: **N** = narasi Bayu (pembawa acara, suara dimas, mulut tidak bergerak). Narasi **mengisi hampir seluruh video**: setiap shot punya suara, dan jeda tanpa suara maksimal 1 detik. Subtitle muncul kata per kata. Ekspresi memakai daftar di ATURAN-GAYA §2.
 
 ### Bagian 1: Curiga (0:00–1:00)
 
