@@ -39,11 +39,6 @@
    "mulai": 0.2,
    "teks": "PART 2 (TERAKHIR)",
    "gaya": "Kaget"
-  },
-  {
-   "shot": "36",
-   "mulai": 0.3,
-   "teks": "Tag kakak/adik kamu ↓\nFollow buat cerita berikutnya"
   }
  ],
  "musik": [
@@ -69,7 +64,7 @@
   },
   {
    "dari": "31",
-   "sampai": "36",
+   "sampai": "36c",
    "file": "patreon-challenge-09.ogg",
    "gain": -12
   }
@@ -113,6 +108,10 @@
    "gain": -13,
    "ulang": 8,
    "jarak": 0.15
+  },
+  "ting": {
+   "file": "tones/tone-ding-high.wav",
+   "gain": -8
   }
  },
  "efek_tambahan": [
@@ -170,6 +169,16 @@
    "uang",
    "28",
    1.2
+  ],
+  [
+   "ting",
+   "36c",
+   0.05
+  ],
+  [
+   "ting",
+   "36c",
+   0.75
   ]
  ],
  "pojok": "PART 2"

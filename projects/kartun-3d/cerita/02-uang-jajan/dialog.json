@@ -445,7 +445,7 @@
   "tokoh": null,
   "tempo": 0.95,
   "takes": 1,
-  "teks": "Isi kaleng itu... bikin gue nyesel seumur hidup."
+  "teks": "Gue buka kaleng itu pelan-pelan..."
  },
  {
   "id": "r1",
@@ -478,5 +478,29 @@
   "tempo": 0.95,
   "takes": 1,
   "teks": "Dan di bawah ranjang adik gue... ada kaleng biskuit."
+ },
+ {
+  "id": "n21d",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Dan yang ada di dalamnya... bikin gue nangis malam itu."
+ },
+ {
+  "id": "n21e",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Menurut kalian, isinya apa? Tulis di komentar. Kalau tebakan kalian bener... gue sebut di Part 2."
+ },
+ {
+  "id": "n36b",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kalau cerita ini bikin kalian inget Ibu... kirim ke kakak atau adik kalian. Dan follow, cerita berikutnya nggak kalah bikin nangis."
  }
 ]

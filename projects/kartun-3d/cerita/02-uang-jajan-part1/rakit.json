@@ -40,22 +40,9 @@
    "teks": "Malamnya…"
   },
   {
-   "shot": "21c",
-   "mulai": 0.4,
-   "kilat": true
-  },
-  {
-   "shot": "21c",
-   "mulai": 0.5,
-   "teks": "Isinya apa?\nTebak di komentar ↓",
-   "gaya": "Atas",
-   "sampai": 3.3
-  },
-  {
-   "shot": "21c",
-   "mulai": 3.4,
-   "teks": "PART 2\ndi profil!",
-   "gaya": "Kaget"
+   "shot": "21e",
+   "mulai": 0.3,
+   "teks": "Isinya apa?\nTulis di komentar ↓"
   }
  ],
  "musik": [
@@ -83,11 +70,19 @@
    "file": "ludum-dare-30-05.ogg",
    "gain": -13,
    "offset": 40
+  },
+  {
+   "dari": "21e",
+   "sampai": "21f",
+   "file": "ludum-dare-28-07.ogg",
+   "gain": -15,
+   "offset": 20
   }
  ],
  "hening": [
   "13",
-  "21c"
+  "21c",
+  "21d"
  ],
  "efek": {
   "whoosh": {
@@ -127,6 +122,30 @@
    "gain": -13,
    "ulang": 8,
    "jarak": 0.15
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -4,
+   "ulang": 5,
+   "jarak": 0.78
+  },
+  "detak2": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -10,
+   "ulang": 5,
+   "jarak": 0.78
+  },
+  "naik": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -6
+  },
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "ting": {
+   "file": "tones/tone-ding-high.wav",
+   "gain": -8
   }
  },
  "efek_tambahan": [
@@ -166,9 +185,39 @@
    0.0
   ],
   [
-   "whoosh",
+   "detak",
    "21c",
-   0.3
+   0.0
+  ],
+  [
+   "detak2",
+   "21c",
+   0.2
+  ],
+  [
+   "naik",
+   "21d",
+   0.2
+  ],
+  [
+   "kertas",
+   "21d",
+   0.5
+  ],
+  [
+   "dum",
+   "21e",
+   0.0
+  ],
+  [
+   "ting",
+   "21f",
+   0.05
+  ],
+  [
+   "ting",
+   "21f",
+   0.65
   ]
  ],
  "pojok": "PART 1"

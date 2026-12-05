@@ -98,7 +98,60 @@ const GAMBAR = { kaleng, kertas };
 // fokus kamera per sisipan: [x, y, skala awal, skala akhir] (titik yang didekati)
 const FOKUS = { kaleng: [540, 960, 1.0, 1.12], kertas: [540, 900, 1.0, 1.1], 'kertas-gambar': [770, 1440, 1.7, 1.95] };
 const cache = {};
+
+// --- bocoran isi kaleng (akhir Part 1): tutup bergeser, isi buram, hanya potongan "JANGAN BILANG…" yang terbaca ---
+const ez = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function intip(g, t, dur) {
+  if (!cache.kaleng) { const c = document.createElement('canvas'); c.width = W; c.height = H; kaleng(c.getContext('2d')); cache.kaleng = c; }
+  const cx = 540, cy = 960, z = 1 + 0.12 * (t / dur);
+  g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.translate(cx, cy); g.scale(z, z); g.translate(-cx, -cy);
+  g.filter = 'blur(26px) brightness(0.8)'; g.drawImage(cache.kaleng, 0, 0); g.filter = 'none';
+  const p = ez((t - 0.35) / 1.5);   // tutup bergeser
+  // potongan kertas yang terbaca
+  if (p > 0.25) {
+    g.save(); g.globalAlpha = ez((p - 0.25) / 0.4); g.translate(cx + 20, cy + 90); g.rotate(-0.08); g.scale(1.3, 1.3);
+    const k = new Path2D(); k.moveTo(-300, -90); for (let i = 0; i <= 12; i++) k.lineTo(-300 + i * 50, -90 + (i % 2 ? 14 : 0)); k.lineTo(300, 90); for (let i = 12; i >= 0; i--) k.lineTo(-300 + i * 50, 90 - (i % 2 ? 12 : 0)); k.closePath();
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 30; g.fillStyle = '#fffdf4'; g.fill(k); g.shadowBlur = 0; garis(g, k, 6);
+    g.strokeStyle = 'rgba(120,150,210,0.6)'; g.lineWidth = 3; for (let y = -55; y < 80; y += 34) { g.beginPath(); g.moveTo(-285, y); g.lineTo(285, y); g.stroke(); }
+    seed(9); tulisTangan(g, 'JANGAN BILANG…', -250, 22, 82, '#d23a2a', 0.03);
+    g.restore();
+  }
+  // tutup kaleng
+  g.save(); g.translate(cx + p * 760, cy - p * 980); g.rotate(p * 0.6);
+  g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.arc(20, 30, 450, 0, 7); g.fill();
+  const tt = new Path2D(); tt.arc(0, 0, 445, 0, 7); g.fillStyle = '#2a5fae'; g.fill(tt); garis(g, tt, 12);
+  g.strokeStyle = '#f0c24b'; g.lineWidth = 22; g.beginPath(); g.arc(0, 0, 400, 0, 7); g.stroke();
+  g.fillStyle = '#ffffff'; g.font = '900 120px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BISKUIT', 0, 0);
+  g.restore(); g.restore();
+  lampu(g, 380, 700, 1000, 0.5);
+  if (t > dur - 0.3) { g.fillStyle = `rgba(0,0,0,${ez((t - dur + 0.3) / 0.25)})`; g.fillRect(0, 0, W, H); }
+}
+
+// --- layar penutup ajakan ---
+function hati(g, x, y, s) { g.beginPath(); g.moveTo(x, y + s * 0.3); g.bezierCurveTo(x, y, x - s * 0.5, y - s * 0.1, x - s * 0.5, y + s * 0.3); g.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.8, x, y + s); g.bezierCurveTo(x, y + s * 0.8, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3); g.bezierCurveTo(x + s * 0.5, y - s * 0.1, x, y, x, y + s * 0.3); g.fill(); }
+function pop(g, t, t0, x, y, f) { const a = ez((t - t0) / 0.18); if (a <= 0) return; const s = a < 1 ? 0.6 + 0.55 * a - 0.15 * Math.sin(a * Math.PI) : 1; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); f(); g.restore(); }
+function teks(g, s, size, warna, w = 900) { g.font = `${w} ${size}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = size * 0.16; g.strokeStyle = '#000'; g.strokeText(s, 0, 0); g.fillStyle = warna; g.fillText(s, 0, 0); }
+function pil(g, s, size, bg) { g.font = `900 ${size}px Inter, sans-serif`; const w = g.measureText(s).width + size * 1.4, h = size * 1.7; g.fillStyle = bg; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 4); }
+function latar(g, t) { const r = g.createRadialGradient(540, 900, 50, 540, 960, 1200); r.addColorStop(0, '#3a2418'); r.addColorStop(1, '#0c0807'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) { const x = (i * 397) % W, y = (i * 733 + t * 60 * (1 + i % 3)) % H; g.fillStyle = `rgba(255,210,120,${0.08 + (i % 4) * 0.04})`; g.beginPath(); g.arc(x, H - y, 6 + (i % 5) * 3, 0, 7); g.fill(); } }
+function penutup1(g, t) {
+  latar(g, t);
+  pop(g, t, 0.05, 540, 640, () => teks(g, 'PART 2', 230, '#FFDC2E'));
+  pop(g, t, 0.3, 540, 860, () => teks(g, '→ CEK PROFIL', 110, '#ffffff'));
+  pop(g, t, 0.6, 540, 1120, () => pil(g, 'FOLLOW', 80, '#e0303a'));
+  pop(g, t, 0.8, 540, 1290, () => teks(g, 'biar nggak ketinggalan', 62, '#ffffff', 800));
+}
+function penutup2(g, t) {
+  latar(g, t);
+  pop(g, t, 0.05, 540, 560, () => { g.fillStyle = '#ff5a6e'; hati(g, 0, -110, 220); });
+  pop(g, t, 0.3, 540, 820, () => teks(g, 'Kirim ke', 110, '#ffffff'));
+  pop(g, t, 0.4, 540, 950, () => teks(g, 'kakak / adikmu', 120, '#FFDC2E'));
+  pop(g, t, 0.7, 540, 1190, () => pil(g, 'FOLLOW', 80, '#e0303a'));
+  pop(g, t, 0.9, 540, 1360, () => teks(g, 'buat cerita berikutnya', 62, '#ffffff', 800));
+}
+const KHUSUS = { intip, penutup1, penutup2 };
 export function draw(nama, g, t, dur) {
+  if (KHUSUS[nama]) { g.save(); KHUSUS[nama](g, t, dur); g.restore(); return; }
   const base = nama.startsWith('kertas') ? 'kertas' : nama;
   if (!cache[base]) { const c = document.createElement('canvas'); c.width = W; c.height = H; GAMBAR[base](c.getContext('2d')); cache[base] = c; }
   const [fx, fy, s0, s1] = FOKUS[nama]; const e = t / Math.max(dur, 0.1), s = s0 + (s1 - s0) * e;

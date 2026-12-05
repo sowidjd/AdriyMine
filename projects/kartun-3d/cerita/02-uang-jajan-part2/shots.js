@@ -10,5 +10,7 @@ export const SHOTS = [
   ulang('18', 'R3', 'r3'),
   { id: 'R4', waktu: 'malam', tempat: 'kamar', pos: 'kamar', lines: ['r4'], kamera: ['bebas'], cam: [0.15, 1.0, -0.95, -0.75, 0.38, -3.2, 44, 0.7], pre: 0.15, post: 0.4, tokoh: {} },
   ...SEMUA.slice(mulai),
+  { ...ambil('35'), id: '36b', lines: ['n36b'], teks: undefined, pre: 0.3, post: 0.5 },   // ajakan: kirim ke saudara + follow
+  { id: '36c', waktu: 'pagi', tempat: 'gang', pos: 'gang', dur: 2.8, sisipan: 'penutup2', kamera: ['closeup', 'bayu'], tokoh: {} },
 ];
 export const POKOKNYA = {};
