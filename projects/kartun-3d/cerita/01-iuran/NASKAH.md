@@ -32,7 +32,7 @@ Keterangan: **blur** mengikuti ATURAN-GAYA §6, **tempo** mengikuti tabel emosi 
 | 1 | 0,0–3,0 | **Medium** Pak RT (hook: langsung masalah) | Pak RT | "Pokoknya rumah nomor tujuh itu nggak pernah bayar iuran!" | Pak RT `marah`, `tunjuk` ke luar layar kiri | abas, tempo 1,08 |
 | 2 | 3,0–5,0 | **Reaction** Bu Ani | Bu Ani | "S-sejak kapan, Pak?" | `gugup`, `dada`, keringat | ririn, tempo 1,0 |
 | 3 | 5,0–8,5 | **Medium** Pak RT | Pak RT | "Sejak Januari! Sebelas bulan, Bu. Sebelas!" | `kesal`, `pinggang` | abas, tempo 1,05 |
-| 4 | 8,5–11,5 | **Wide** (perkenalan lokasi, Riko datang dari kanan) | Riko | "Wah, parah tuh, Pak. Rumah yang mana sih?" | Riko `penasaran`→`bingung`, Pak RT `kesal`, Bu Ani `gugup` | gading, tempo 1,0 |
+| 4 | 8,5–11,5 | **Wide** (perkenalan lokasi, Riko datang dari kanan) | Riko | "Wah, parah tuh, Pak. Rumah yang mana sih?" | Riko `bingung`, Pak RT `kesal`, Bu Ani `gugup` | gading, tempo 1,0 |
 | 5 | 11,5–16,0 | **Over the shoulder** dari bahu Bu Ani ke Pak RT | Pak RT | "Yang catnya biru, pagarnya hitam. Tiap ditagih, orangnya nggak pernah ada!" | Pak RT `marah`, `tunjuk`, kepala miring −4° | abas, tempo 1,05 |
 | 6 | 16,0–18,5 | **Medium wide** Bu Ani & Riko saling lirik | Riko | "Hmm… kok kayak pernah lihat ya." | Riko `curiga`, Bu Ani `bingung`, `garuk` | gading, tempo 0,95 |
 | 7 | 18,5–21,5 | **Close-up** Pak RT (emosi memuncak) | Pak RT | "Pokoknya besok saya datangi. Saya tunggu sampai subuh!" | `marah`, simbol urat | abas, tempo 1,10 |
