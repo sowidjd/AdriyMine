@@ -1,12 +1,15 @@
-// LINGKUNGAN GANG KOMPLEKS (dipakai semua episode). waktu: 'sore' | 'malam' | 'pagi'
+// LINGKUNGAN (dipakai semua episode). waktu: 'sore' | 'malam' | 'pagi'
+// tempat: 'gang' (bawaan) | 'sekolah' | 'apotek' | 'rumah' (ruang tengah) | 'kamar'. Semua memakai koordinat yang sama: tokoh berdiri di z -1..-3, kamera di z positif.
 // Disalin dari uji-gaya/scene.js (gaya yang sudah disetujui) + rumah bisa diatur (warna, nomor, jemuran, kandang), warung, dan 3 suasana cahaya.
 import * as THREE from 'three';
+import { sekolah, apotek, ruangan, DALAM } from './tempat.js';
 const SKY = {
   sore:  [[0, '#79a9d8'], [0.5, '#b9d3ea'], [0.85, '#f1d9c0'], [1, '#f7cfa8']],
   pagi:  [[0, '#6fb2e6'], [0.5, '#a9d4f0'], [0.85, '#e4f0f2'], [1, '#f4ecd8']],
   malam: [[0, '#0d1633'], [0.5, '#1c2a52'], [0.85, '#33406a'], [1, '#4a4a6a']],
 };
-export function buildWorld(scene, { waktu = 'sore' } = {}) {
+export function buildWorld(scene, { waktu = 'sore', tempat = 'gang' } = {}) {
+  const luar = !['rumah', 'kamar'].includes(tempat);
   // ================= helper =================
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   function tex(w, h, draw, repeat) {
@@ -101,6 +104,7 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
   });
 
   // ================= jalan, selokan, trotoar =================
+  if (luar) {
   const road = new THREE.Mesh(new THREE.PlaneGeometry(80, 24), mat('#ffffff', { map: asphalt, roughness: 0.96 }));
   road.rotation.x = -Math.PI / 2; road.position.set(0, 0, 12.4); road.receiveShadow = true; scene.add(road);
   for (let x = -40; x < 40; x += 3.4) box(2.2, 0.012, 0.13, mat('#ece6d8'), x, 0.006, 1.9);  // marka putus-putus tepi
@@ -111,6 +115,7 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
   for (let x = -40; x < 40; x += 2.6) box(0.9, 0.05, 0.46, mat('#b7ad9c'), x, 0.21, 0.16);
   // trotoar
   box(80, 0.2, 3.1, mat('#ffffff', { map: pavers }), 0, 0.1, -1.69);
+  }
 
   // ================= rumah =================
   function house(cx, o) {
@@ -204,13 +209,15 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
 
 
   // barisan rumah jauh + pohon (latar belakang)
+  let tree = () => {};
+  if (luar) {
   for (let i = -5; i <= 5; i++) {
     const x = i * 5.2 + (rnd() - 0.5), h = 3 + rnd() * 1.5, z = -16 - rnd() * 3;
     box(4.6, h, 4, mat(['#e9d6b8', '#dfcdb0'][i & 1]), x, h / 2, z);
     const roof = new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.6, 4), mat('#d98a60')); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.8);
     roof.position.set(x, h + 0.8, z); roof.castShadow = true; scene.add(roof);
   }
-  function tree(x, z, s, col = '#5a8a3a') {
+  tree = function (x, z, s, col = '#5a8a3a') {
     cyl(0.12 * s, 0.18 * s, 2.7 * s, mat('#6d4c35'), x, 1.35 * s, z);
     const base = new THREE.Color(col);
     const tones = [-0.06, 0, 0.07].map((d) => mat(base.clone().offsetHSL(0, 0, d), { map: leafTex, roughness: 0.95 }));
@@ -221,7 +228,7 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
       m.castShadow = true; m.receiveShadow = true; scene.add(m);
     }
   }
-  tree(3.5, -4.4, 1.05); tree(-9.6, -4.3, 0.95, '#62904a'); tree(10.2, -4.6, 0.9);
+  if (tempat === 'gang') { tree(3.5, -4.4, 1.05); tree(-9.6, -4.3, 0.95, '#62904a'); tree(10.2, -4.6, 0.9); }
   for (let i = 0; i < 8; i++) tree(-24 + i * 7 + rnd() * 2, -19 - rnd() * 4, 1.4, '#6f9a58');
 
   // tiang listrik + kabel melengkung
@@ -240,8 +247,10 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
   // lampu jalan di tiang
   box(0.7, 0.06, 0.06, mat('#8e897f'), -3.95, 6.6, -0.5);
   box(0.3, 0.1, 0.18, mat('#f3efe4', { emissive: '#ffe9b0', emissiveIntensity: 0.3 }), -3.6, 6.55, -0.5);
+  }
 
   // ================= rumah-rumah cerita =================
+  if (tempat === 'gang') {
   house(-6.7, { wall: '#ecd3a8', lower: '#c86f58', roof: '#e98b5c', pillar: '#efe3cf', pots: [[2.4, 1], [-2.5, 0.9]], col: -0.2, nomor: '8', nyala: true });
   house(0, { wall: '#8fb4de', lower: '#4f6f9a', roof: '#f0915e', pillar: '#dce8f4', ac: true, besi: '#17181b', nomor: '7', jemuran: true, kandang: true, nyala: true, pots: [[-2.5, 1.1]] });
   house(6.7, { wall: '#e8cfae', lower: '#a9705a', roof: '#d97d52', pillar: '#eadbc4', ac: true, pots: [[-2.3, 1]], nyala: true });
@@ -259,6 +268,11 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
     box(1.6, 0.4, 0.04, mat('#ffffff', { map: sign }), wx, 2.85, wz + 0.62);
     for (let i = 0; i < 6; i++) box(0.16, 0.24, 0.12, mat(['#e8792f', '#2f6fd0', '#f0c24b'][i % 3]), wx - 0.6 + i * 0.24, 1.27, wz - 0.1);
   }
+  }
+  const T = { scene, tex, mat, box, cyl, rnd, noise, plaster, ceramic, roofTile, doorTex, windowTex, stoneWall, leafTex, tree, waktu };
+  if (tempat === 'sekolah') sekolah(T);
+  if (tempat === 'apotek') apotek(T);
+  if (!luar) ruangan(T, tempat);
 
   // ================= cahaya =================
   const L = {
@@ -266,6 +280,7 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
     pagi:  { hemi: ['#eaf4ff', '#a99a80', 1.6], sun: ['#fff1d6', 3.0], fill: 0.4, fog: '#e6eef0', exp: 1.08 },
     malam: { hemi: ['#4a5c96', '#1c1828', 0.32], sun: ['#8fa6ff', 0.55], fill: 0.08, fog: '#141a32', exp: 1.05 },
   }[waktu];
+  if (!luar) { Object.assign(L, DALAM[waktu]); scene.background = new THREE.Color('#2a2420'); }
   scene.fog = new THREE.Fog(L.fog, 22, 60);
   scene.add(new THREE.HemisphereLight(...L.hemi));
   const sun = new THREE.DirectionalLight(...L.sun);
@@ -274,6 +289,7 @@ export function buildWorld(scene, { waktu = 'sore' } = {}) {
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 }); sun.shadow.camera.updateProjectionMatrix();
   scene.add(sun, sun.target);
   const fill = new THREE.DirectionalLight('#9fb8ff', L.fill); fill.position.set(8, 4, 6); scene.add(fill);
-  if (waktu === 'malam') { const st = new THREE.PointLight('#ffe0a0', 10, 12, 1.4); st.position.set(-3.6, 6.4, -0.3); scene.add(st); }
+  if (waktu === 'malam' && luar) { const st = new THREE.PointLight('#ffe0a0', 10, 12, 1.4); st.position.set(-3.6, 6.4, -0.3); scene.add(st); }
+  if (!luar) sun.position.set(-4, 6, 6);   // cahaya dari jendela/pintu depan (di belakang kamera)
   return { sun, exposure: L.exp };
 }

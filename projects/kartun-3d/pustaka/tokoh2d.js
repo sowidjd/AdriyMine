@@ -9,7 +9,7 @@
 //   back : true = dilihat dari belakang (untuk over-the-shoulder)
 import * as THREE from 'three';
 
-export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup'];
+export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup', 'menangis'];
 export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk'];
 
 const INK = '#161414';
@@ -150,12 +150,25 @@ function face(g, fx, fy, expr, look, lookY = 0, skin = SKIN, mdy = 0, anim = {})
       brow(L - 34, ey - 76, L + 28, ey - 72, -6); brow(R - 28, ey - 82, R + 34, ey - 88, -6);
       mouthOpen(() => { g.moveTo(mx - 30, my + 6); g.lineTo(mx + 26, my + 2); g.lineTo(mx + 24, my + 26); g.lineTo(mx - 28, my + 30); }, '#6b2a2a', false);
       break;
+    case 'menangis': {   // mata terpejam rapat, alis naik di tengah, mulut gemetar terbuka, aliran air mata di kedua pipi
+      for (const [x, s] of [[L, -1], [R, 1]]) {
+        g.fillStyle = 'rgba(140,200,255,0.75)'; g.beginPath();   // aliran air mata dari ujung luar mata ke bawah
+        g.moveTo(x + s * 12, ey + 10); g.quadraticCurveTo(x + s * 30, ey + 70, x + s * 22, ey + 128);
+        g.lineTo(x + s * 4, ey + 128); g.quadraticCurveTo(x + s * 14, ey + 70, x - s * 2, ey + 12); g.closePath(); g.fill();
+        g.strokeStyle = 'rgba(70,140,210,0.8)'; g.lineWidth = 4; g.stroke();
+        g.beginPath(); g.moveTo(x - 30, ey - 2); g.quadraticCurveTo(x, ey + 16, x + 30, ey - 2); stroke(9);   // kelopak terpejam
+        g.beginPath(); g.moveTo(x + s * 30, ey - 2); g.lineTo(x + s * 40, ey - 10); stroke(6);            // kerut di ujung mata
+      }
+      brow(L - 34, ey - 44, L + 28, ey - 72, 4); brow(R - 28, ey - 72, R + 34, ey - 44, 4);
+      mouthOpen(() => { g.moveTo(mx - 44, my + 34); for (let i = 1; i <= 8; i++) g.lineTo(mx - 44 + i * 11, my + 10 + (i % 2 ? -6 : 2)); g.lineTo(mx + 44, my + 34); g.quadraticCurveTo(mx, my + 62, mx - 44, my + 34); }, '#6b2a2a', true);
+      tear(L - 40, ey + 60); tear(R + 40, ey + 46); blush(0.38); break;
+    }
     case 'gugup': default:
       sclera(L, ey); sclera(R, ey); pupil(L, ey, 12); pupil(R, ey, 12);
       brow(L - 34, ey - 52, L + 26, ey - 72, -4); brow(R - 26, ey - 72, R + 34, ey - 52, -4);
       wavy(mx, my, 48, 7); sweat(fx + 150, fy - 70); blush(0.2); break;
   }
-  if (!['senang', 'sedih', 'marah', 'gugup'].includes(expr)) blush(0.14);
+  if (!['senang', 'sedih', 'marah', 'gugup', 'menangis'].includes(expr)) blush(0.14);
   if (anim.mulut > 0) {   // animasi bicara: mulut terbuka (0 = mulut ekspresi biasa, 1 = setengah, 2 = lebar)
     const a = Math.min(anim.mulut, 2) / 2;
     g.fillStyle = skin; g.beginPath(); g.ellipse(mx, my + 18, 58, 42, 0, 0, 7); g.fill();
