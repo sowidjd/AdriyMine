@@ -1,0 +1,31 @@
+# Daftar suara (VoxCPM2)
+
+Semua suara milik pemilik akun dan teman-teman yang sudah setuju suaranya dipakai.
+File rekaman ada di `rekaman/` dan hasil di `hasil-tiruan/`; **keduanya tidak diunggah ke GitHub**.
+Untuk setiap suara: `rekaman/<id>.wav` + teks rekaman `rekaman/<id>.txt`.
+
+| ID | Nama | Jenis | Rekaman | Cocok untuk |
+|---|---|---|---|---|
+| `bima` | Bima | laki-laki | 25 dtk (`bima-25s.wav`/`.txt`, kalimat terakhir dipotong) | pemuda, remaja, anak sekolah |
+| `dimas` | Dimas | laki-laki | 11 dtk | kurir, karyawan, mas-mas |
+| `gading` | Gading | laki-laki | 14 dtk | pemuda, remaja, teman nongkrong |
+| `abas` | Abas | laki-laki | 11 dtk | bapak, Pak RT (nada kesal/menegur) |
+| `emran` | Emran | laki-laki | 14 dtk | penengah yang tenang, ustadz, bapak bijak |
+| `kakek-steven` | Kakek Steven | laki-laki, lansia | 27 dtk | kakek, tetua kampung |
+| `lastri` | Lastri | perempuan | 17 dtk (kalimat terakhir terpotong) | ibu-ibu, tetangga |
+| `fira` | Fira | perempuan | 15 dtk | mbak, remaja putri |
+| `ririn` | Ririn | perempuan | 18 dtk | ibu, tante, tetangga |
+| `nenek-ulfa` | Nenek Ulfa | perempuan, lansia | 16 dtk | nenek |
+| `anak` | Suara anak | dari Fira, nada **+3 semiton** | (pakai rekaman Fira) | anak ±10 th, balita (disetujui pemilik) |
+
+## Cara membuat suara
+
+```bash
+# python di /root/vox (VoxCPM2 + faster-whisper)
+/root/vox/bin/python tiru_suara.py rekaman/abas.wav "$(cat rekaman/abas.txt)" "Kalimat baru." hasil-tiruan/keluaran.wav
+# suara anak:
+/root/vox/bin/python tiru_suara.py rekaman/fira.wav "$(cat rekaman/fira.txt)" "Kalimat anak." hasil-tiruan/anak.wav --naik 3
+```
+
+Setelah membuat, cek hasilnya dengan Whisper (semua kata harus terbaca benar). Kalau ada kata yang salah, buat ulang (hasil tiap pembuatan sedikit berbeda).
+Teks rekaman ditulis otomatis dengan Whisper; kalau pemilik memberi teks yang benar, ganti isi `.txt`-nya.
