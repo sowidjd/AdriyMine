@@ -26,6 +26,25 @@ function papan(T, teks, bg, fg, { w = 512, h = 128, size = 78, sub, ikon } = {})
 }
 const noShadow = (m) => { m.castShadow = false; return m; };
 
+// kipas angin berdiri (dipakai di kamar & ruang tengah). x,z posisi kaki; tinggi = tinggi pusat baling-baling
+function kipas(T, x, z, { tinggi = 1.3, warna = '#8fc3e6', putar = -0.35 } = {}) {
+  const { mat, cyl, scene } = T;
+  const g = new THREE.Group(); g.position.set(x, 0.2, z); g.rotation.y = putar; scene.add(g);
+  const putih = mat('#f4f2ee', { roughness: 0.5 }), biru = mat(warna, { roughness: 0.45 });
+  cyl(0.24, 0.27, 0.06, putih, 0, 0.03, 0, g, 24);
+  cyl(0.025, 0.03, tinggi - 0.15, putih, 0, (tinggi - 0.15) / 2, 0, g);
+  cyl(0.11, 0.1, 0.22, putih, 0, tinggi, -0.13, g).rotation.x = Math.PI / 2;      // rumah motor
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.012, 6, 32), biru); ring.position.set(0, tinggi, 0.02); g.add(ring);
+  const ring2 = ring.clone(); ring2.scale.setScalar(0.55); ring2.position.z = 0.05; g.add(ring2);
+  for (let i = 0; i < 12; i++) { const sp = cyl(0.005, 0.005, 0.6, biru, 0, tinggi, 0.02, g, 4); sp.rotation.z = (i / 12) * Math.PI; }
+  for (let i = 0; i < 3; i++) {   // baling-baling transparan
+    const b = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16), mat(warna, { transparent: true, opacity: 0.75, side: THREE.DoubleSide }));
+    b.scale.set(1, 0.55, 1); const a = (i / 3) * Math.PI * 2 + 0.3; b.position.set(Math.cos(a) * 0.14, tinggi + Math.sin(a) * 0.14, 0); b.rotation.z = a; g.add(b);
+  }
+  cyl(0.05, 0.05, 0.05, biru, 0, tinggi, 0.03, g).rotation.x = Math.PI / 2;
+  return g;
+}
+
 // ================= DEPAN SEKOLAH =================
 export function sekolah(T) {
   const { box, cyl, mat, tex, rnd, noise, plaster, roofTile, doorTex, windowTex, stoneWall, tree, scene } = T;
@@ -182,19 +201,58 @@ export function ruangan(T, jenis) {
     const jam = tex(128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#2a2a2a'; g.lineWidth = 8; g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 26); g.moveTo(64, 64); g.lineTo(92, 72); g.stroke(); });
     const j = cyl(0.22, 0.22, 0.04, mat('#ffffff', { map: jam }), 0.9, 2.75, -4.56, scene, 24); j.rotation.x = Math.PI / 2;
     box(0.4, 0.55, 0.02, mat('#ffffff', { map: papan(T, '2026', '#d9483b', '#ffffff', { w: 128, h: 176, size: 40 }) }), 3.8, 2.4, -4.58);
+    // bangku kayu panjang berbantal di bawah jendela
+    const jati = mat('#8a5a36');
+    box(1.7, 0.08, 0.55, jati, 2.5, 0.62, -4.2); box(1.7, 0.1, 0.5, mat('#c8323a'), 2.5, 0.71, -4.18);
+    box(1.7, 0.55, 0.06, jati, 2.5, 1.02, -4.47); for (const dx of [-0.8, 0.8]) { box(0.07, 0.42, 0.5, jati, 2.5 + dx, 0.41, -4.2); box(0.07, 0.2, 0.5, jati, 2.5 + dx, 0.86, -4.2); }
+    box(0.35, 0.28, 0.12, mat('#f0c24b'), 1.95, 0.88, -4.3);                                 // bantal kursi
+    // dispenser + galon biru
+    box(0.4, 0.9, 0.4, mat('#f4f2ee'), -4.6, 0.65, -3.0); box(0.12, 0.08, 0.06, mat('#d9483b'), -4.65, 0.95, -2.78); box(0.12, 0.08, 0.06, mat('#2f6fd0'), -4.5, 0.95, -2.78);
+    cyl(0.17, 0.17, 0.42, mat('#6fb6e8', { transparent: true, opacity: 0.8, roughness: 0.15 }), -4.6, 1.31, -3.0, scene, 20);
+    // keranjang kue Ibu (bakul + kain) & nampan bertumpuk
+    cyl(0.32, 0.26, 0.34, mat('#c99a5a'), -2.9, 0.37, -3.5, scene, 20); box(0.5, 0.04, 0.5, mat('#e8792f'), -2.9, 0.56, -3.5).rotation.y = 0.5;
+    for (let k = 0; k < 3; k++) box(0.6, 0.03, 0.45, mat('#d9cfbf'), -3.6, 0.23 + k * 0.035, -2.9);
+    // toples kue & piring di meja
+    for (const [dx, c] of [[0.05, '#f0c24b'], [1.15, '#b0613a']]) { cyl(0.08, 0.08, 0.17, mat('#e6f2f6', { transparent: true, opacity: 0.55, roughness: 0.1 }), 0.6 + dx - 0.25, 0.65, -3.85); cyl(0.07, 0.07, 0.1, mat(c), 0.6 + dx - 0.25, 0.62, -3.85); }
+    // tanaman lidah mertua di pot
+    cyl(0.18, 0.14, 0.36, mat('#b8643e'), 4.7, 0.38, -3.0);
+    for (let k = 0; k < 6; k++) { const d = box(0.07, 0.6 + rnd() * 0.3, 0.02, mat(['#4f8a3a', '#6fa04a'][k % 2]), 4.7 + (rnd() - 0.5) * 0.18, 0.85, -3.0 + (rnd() - 0.5) * 0.15); d.rotation.z = (rnd() - 0.5) * 0.4; }
+    // vas bunga & taplak di atas bufet TV, kipas angin berdiri di sudut
+    box(1.15, 0.01, 0.45, mat('#f4efe4'), 4.0, 0.81, -4.3); cyl(0.05, 0.07, 0.22, mat('#3a7ab0'), 3.55, 0.92, -4.2);
+    for (const [dx, c] of [[-0.04, '#d9483b'], [0.03, '#f0c24b'], [0, '#ffffff']]) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), mat(c)); f.position.set(3.55 + dx, 1.1 + Math.abs(dx), -4.2); scene.add(f); }
+    kipas(T, 1.45, -4.3, { tinggi: 1.35, warna: '#8fc3e6', putar: -0.3 });
+    // sandal di depan pintu kamar & sajadah tergantung
+    for (const dx of [-0.1, 0.1]) box(0.11, 0.03, 0.28, mat('#2f6fd0'), -2.2 + dx, 0.22, -4.15);
+    box(0.5, 0.9, 0.02, mat('#ffffff', { map: tex(64, 128, (g, w, h) => { g.fillStyle = '#7a2a3a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f0c24b'; g.lineWidth = 4; g.strokeRect(6, 6, w - 12, h - 12); g.beginPath(); g.moveTo(w / 2, 20); g.lineTo(w - 14, 50); g.lineTo(14, 50); g.closePath(); g.stroke(); }) }), -4.9, 2.0, -3.6).rotation.y = Math.PI / 2;
     // pintu kamar bertirai kain
     box(1.0, 2.2, 0.05, mat('#1a1410'), -2.2, 1.3, -4.58);
     box(1.0, 2.0, 0.04, mat('#ffffff', { map: gorden }), -2.2, 1.35, -4.52);
   } else {
-    // kamar Dinda: kasur di lantai, bantal, guling, selimut, meja belajar, tas sekolah, seragam tergantung, kaleng biskuit di bawah kasur
+    // kamar Dinda: ranjang kayu, bantal, guling, selimut, boneka, kipas angin, meja belajar, tas sekolah, seragam tergantung, kaleng biskuit di bawah ranjang
     const sprei = tex(256, 256, (g, w, h) => { g.fillStyle = '#fbe3ea'; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { g.fillStyle = ['#f6a7bb', '#ffd36b', '#9fd3f0'][i % 3]; g.beginPath(); g.arc(rnd() * w, rnd() * h, 7, 0, 7); g.fill(); } });
-    box(2.2, 0.26, 1.3, mat('#ffffff', { map: sprei }), -0.9, 0.33, -3.6);
-    box(0.6, 0.14, 0.4, mat('#ffffff'), -1.65, 0.53, -3.6);
-    const gul = cyl(0.12, 0.12, 1.0, mat('#f6d1dc'), -0.6, 0.58, -3.0); gul.rotation.z = Math.PI / 2;
-    box(1.1, 0.05, 1.1, mat('#9fc8e8'), -0.4, 0.48, -3.6);                                   // selimut
-    // kaleng biskuit biru, sedikit menyembul dari bawah kasur
-    const kal = tex(256, 64, (g, w, h) => { g.fillStyle = '#2a5fae'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0c24b'; g.fillRect(0, 8, w, 6); g.fillRect(0, h - 14, w, 6); g.fillStyle = '#ffffff'; g.font = '900 26px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('BISKUIT', w / 2, 42); });
-    cyl(0.2, 0.2, 0.18, mat('#ffffff', { map: kal, metalness: 0.4, roughness: 0.35 }), 0.35, 0.31, -2.85, scene, 24);
+    const kayu = mat('#a86e42'), bx = -1.25, bz = -3.75;
+    for (const [dx, dz] of [[-1.1, -0.55], [1.1, -0.55], [-1.1, 0.55], [1.1, 0.55]]) box(0.09, 0.3, 0.09, kayu, bx + dx, 0.35, bz + dz);
+    box(2.3, 0.14, 1.25, kayu, bx, 0.56, bz);                                                  // rangka ranjang
+    box(2.15, 0.2, 1.15, mat('#ffffff', { map: sprei }), bx, 0.73, bz);                        // kasur
+    box(0.1, 1.15, 1.3, kayu, bx - 1.15, 0.85, bz); box(0.08, 0.2, 1.2, mat('#c98b5a'), bx - 1.15, 1.45, bz);   // sandaran kepala
+    box(0.1, 0.7, 1.3, kayu, bx + 1.15, 0.6, bz);                                             // sandaran kaki
+    box(0.55, 0.14, 0.42, mat('#ffffff'), bx - 0.75, 0.9, bz);                                 // bantal
+    const gul = cyl(0.11, 0.11, 0.95, mat('#f6d1dc'), bx - 0.05, 0.94, bz - 0.4); gul.rotation.z = Math.PI / 2;
+    box(1.0, 0.06, 1.17, mat('#9fc8e8'), bx + 0.45, 0.86, bz);                                 // selimut terlipat
+    // boneka beruang di ujung ranjang
+    const bon = mat('#b9824f'); cyl(0.13, 0.15, 0.22, bon, bx + 0.7, 0.98, bz - 0.25); const kb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), bon); kb.position.set(bx + 0.7, 1.17, bz - 0.25); kb.castShadow = true; scene.add(kb);
+    for (const s2 of [-1, 1]) { const tl = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), bon); tl.position.set(bx + 0.7 + s2 * 0.08, 1.27, bz - 0.25); scene.add(tl); }
+    // kaleng biskuit biru, setengah menyembul dari bawah ranjang
+    const kal = tex(256, 64, (g, w, h) => { g.fillStyle = '#2a5fae'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0c24b'; g.fillRect(0, 8, w, 6); g.fillRect(0, h - 14, w, 6); g.fillStyle = '#ffffff'; g.font = '900 26px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BISKUIT', w / 2, 34); });
+    cyl(0.19, 0.19, 0.16, mat('#ffffff', { map: kal, metalness: 0.4, roughness: 0.35 }), bx + 0.55, 0.29, bz + 0.62, scene, 24);
+    // kipas angin berdiri di samping ranjang
+    kipas(T, 0.55, -4.05, { tinggi: 1.25, warna: '#f2a7b8', putar: -0.25 });
+    // rak dinding kecil dengan buku & celengan ayam
+    box(1.0, 0.05, 0.25, mat('#c98b5a'), -1.0, 2.0, -4.5);
+    for (let k = 0; k < 5; k++) box(0.07, 0.25, 0.18, mat(['#d9483b', '#2f6fd0', '#f0c24b', '#5fb37a', '#b07cc6'][k]), -1.4 + k * 0.08, 2.15, -4.5);
+    cyl(0.08, 0.1, 0.16, mat('#e8792f'), -0.75, 2.11, -4.5);
+    // keset kecil di lantai
+    box(1.0, 0.015, 0.6, mat('#f0c24b'), 1.0, 0.21, -2.4);
     // meja belajar kecil + buku + tas merah
     box(1.1, 0.06, 0.55, mat('#c98b5a'), 3.2, 0.75, -4.2); for (const dx of [-0.48, 0.48]) box(0.05, 0.55, 0.5, mat('#a86e42'), 3.2 + dx, 0.47, -4.2);
     for (let k = 0; k < 4; k++) box(0.06, 0.3, 0.22, mat(['#d9483b', '#2f6fd0', '#f0c24b', '#5fb37a'][k]), 2.9 + k * 0.07, 0.93, -4.3);
