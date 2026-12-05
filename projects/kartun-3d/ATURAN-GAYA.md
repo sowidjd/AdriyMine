@@ -133,6 +133,7 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - [ ] Aturan 180° dipatuhi. Teks tidak menutupi wajah atau tangan.
 - [ ] Render 1080 × 1920, peta bayangan 4096.
 - [ ] Lihat setiap hasil render sendiri sebelum dikirim ke pemilik.
+- [ ] Suara: setiap tokoh suaranya beda dan kontras, emosi suara sama dengan ekspresi wajah, jeda bervariasi, semua kata terbaca benar, riwayat pemakaian suara sudah dicatat (§12).
 
 ## 11. Larangan
 
@@ -143,7 +144,56 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - Mengorbankan ekspresi tokoh demi efek visual.
 - Menambahkan tokoh atau benda yang tidak diperlukan cerita.
 - Memaksakan tokoh pustaka yang tidak cocok dengan skrip, atau memakai dua tokoh yang mirip dalam satu adegan.
+- Memakai suara yang sama untuk dua tokoh dalam satu video, suara datar tanpa emosi, atau suara yang sama terus-menerus sebagai peran utama di setiap video.
 - Menghilangkan elemen penting dari gambar rujukan.
+
+## 12. Suara (pengisi suara dari VoxCPM2)
+
+Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: suara **tidak itu-itu saja** dan **tidak membosankan**, di dalam satu video maupun dari video ke video.
+
+### Memilih suara (casting)
+
+- **Satu tokoh = satu suara** dalam satu video. Dua tokoh yang muncul di video yang sama **tidak boleh** memakai suara yang sama.
+- Pilih suara yang **paling kontras** satu sama lain: laki-laki vs perempuan, muda vs tua, nada tenang vs meledak-ledak. Lawan bicara jangan punya warna suara yang mirip.
+- Suara harus cocok dengan **umur & sifat tokoh** di skrip (lihat kolom "Cocok untuk" di `DAFTAR-SUARA.md`). Tokoh anak/balita memakai suara anak (Fira `--naik 3`).
+- Narator (kalau ada) memakai suara yang **berbeda** dari semua tokoh di video itu.
+- Tulis daftar pemeran suara di naskah: tokoh → ID suara (+ geser nada kalau ada).
+
+### Rotasi antar video
+
+- Suara untuk peran utama **diputar**. Satu suara tidak boleh jadi peran utama lebih dari **2 video berturut-turut**.
+- Kalau satu suara terpaksa dipakai lagi untuk tokoh lain di video berbeda, beri **tanda tangan suara** sendiri untuk tokoh itu: geser nada ±1–1,5 semiton (`--naik`) dan/atau tempo (`--tempo`), supaya terdengar sebagai orang lain. Dalam satu video, geseran itu **tetap sama** untuk tokoh tersebut.
+- Setiap video dicatat di tabel **Riwayat pemakaian suara** di `DAFTAR-SUARA.md` (video, tokoh → suara). Cek tabel itu sebelum memilih pemeran.
+
+### Akting suara per kalimat
+
+- Buat suara **per kalimat/per giliran bicara**, jangan satu skrip sekaligus, supaya setiap kalimat bisa punya emosi sendiri.
+- Emosi kalimat harus **sama dengan ekspresi wajah tokoh** di shot itu (§2). Tulis dialognya supaya emosinya terbaca dari kata-kata dan tanda baca:
+
+| Emosi | Cara menulis dialog | Atur tempo (`--tempo`) |
+|---|---|---|
+| Marah / kesal | kalimat pendek, tegas, tanda seru, kata seru ("Lho!", "Astaga!") | 1,05–1,10 |
+| Terkejut | kata seru di depan ("Hah?!", "Eh, serius?") | 1,05 |
+| Senang | kalimat mengalir, tawa kecil ("hehe") | 1,0–1,05 |
+| Sedih | kalimat pelan, ada jeda ("…"), kata lirih | 0,90–0,95 |
+| Takut / gugup | terputus-putus ("A-aku… nggak tahu…") | 1,0 |
+| Bingung / curiga | pertanyaan, "hmm…", "masa sih?" | 0,95–1,0 |
+
+- Pakai bahasa lisan sehari-hari ("nggak", "udah", "kok", "sih", "dong"), bukan bahasa buku.
+- Variasikan panjang kalimat: campur kalimat pendek (1–4 kata) dengan yang lebih panjang. Jangan semua kalimat sama panjang.
+- Satu giliran bicara **maksimal 2 kalimat**; kalau lebih, pecah dengan reaksi tokoh lain atau potongan shot.
+
+### Irama percakapan
+
+- Jeda antar giliran bicara **bervariasi** 0,15–0,6 detik: cepat saat bertengkar/kaget, lebih lama sebelum kalimat penting atau setelah kejutan.
+- Sesekali tokoh **menyela** (kalimat berikutnya mulai sebelum yang lain selesai, tumpang tindih ±0,2 detik) atau memberi **reaksi pendek** ("Hah?", "Hmm…", "Lho?") supaya terasa hidup.
+- Hindari pola "A bicara, B bicara, A bicara" yang terlalu rata. Selingi dengan reaksi diam (close-up/reaction shot) tanpa suara.
+
+### Kualitas suara
+
+- Kalimat penting dibuat **2–3 kali**, pilih yang paling ekspresif.
+- Setiap hasil dicek dengan Whisper: semua kata harus terbaca benar. Kalau ada kata salah, suara robot, atau bunyi aneh, buat ulang.
+- Semua kalimat diseragamkan kerasnya (sekitar −16 LUFS) supaya tidak ada tokoh yang terlalu pelan atau terlalu keras.
 
 ---
 
@@ -169,3 +219,4 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 | 2 | 4 Des 2026 | Penyempurnaan: keburaman per jenis shot, penyutradaraan kamera (6 jenis shot + tujuan), 10 ekspresi & akting, kesinambungan visual (180°), subtitle, kualitas lingkungan | §2, §6, §7, §8, §9, §3, §11 |
 | 3 | 4 Des 2026 | Jangan cuma 2 tokoh: buat pustaka karakter, tokoh menyesuaikan judul/skrip. Tambah tokoh perempuan (rambut & model beragam), anak 5 th, 10 th, remaja, dan dewasa 25–30 th | §1 (Tokoh mengikuti skrip), §10, §11, `PUSTAKA-KARAKTER.md` |
 | 4 | 4 Des 2026 | Jangan terlalu terpaku pada pustaka: kalau skrip butuh, buat tokoh sendiri | §1 (Tokoh mengikuti skrip), §11 |
+| 5 | 5 Des 2026 | Aturan suara supaya tidak itu-itu saja dan tidak membosankan: casting kontras, rotasi antar video, akting suara per kalimat, irama percakapan | §12, §10, §11, `projects/suara/DAFTAR-SUARA.md` |

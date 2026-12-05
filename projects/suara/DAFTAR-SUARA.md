@@ -28,4 +28,14 @@ Untuk setiap suara: `rekaman/<id>.wav` + teks rekaman `rekaman/<id>.txt`.
 ```
 
 Setelah membuat, cek hasilnya dengan Whisper (semua kata harus terbaca benar). Kalau ada kata yang salah, buat ulang (hasil tiap pembuatan sedikit berbeda).
+Pilihan tambahan: `--naik N` (geser nada N semiton, boleh minus, misalnya `--naik -1`) dan `--tempo X` (misalnya `--tempo 0.93` untuk sedih, `1.08` untuk marah).
+Aturan memilih dan memutar suara: `projects/kartun-3d/ATURAN-GAYA.md` §12.
+
 Teks rekaman ditulis otomatis dengan Whisper; kalau pemilik memberi teks yang benar, ganti isi `.txt`-nya.
+
+## Riwayat pemakaian suara
+
+Isi setiap kali video selesai. Cek sebelum memilih pemeran: satu suara tidak boleh jadi peran utama lebih dari 2 video berturut-turut.
+
+| # | Tanggal | Video | Pemeran (tokoh → suara, geser nada/tempo) | Peran utama |
+|---|---|---|---|---|
