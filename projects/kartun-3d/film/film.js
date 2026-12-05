@@ -36,6 +36,7 @@ function headY(k) {   // tinggi pusat kepala tokoh di dunia 3D
 const camera = new THREE.PerspectiveCamera(36, W / H, 0.05, 120);
 function camFor(S, at) {
   const [tipe, a, b] = S.kamera;
+  if (tipe === 'bebas') { const c = S.cam; return { pos: new THREE.Vector3(c[0], c[1], c[2]), look: new THREE.Vector3(c[3], c[4], c[5]), fov: c[6], blur: c[7] ?? 0.8 }; }   // kamera bebas: [x,y,z, lihatX,lihatY,lihatZ, fov, blur]
   const A = at[a], hy = headY(a);
   const v = (x, y, z) => new THREE.Vector3(x, y, z);
   switch (tipe) {

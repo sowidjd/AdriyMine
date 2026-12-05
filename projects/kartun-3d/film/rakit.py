@@ -85,6 +85,8 @@ for L in TL['lines']:
             ev.append((1, t0, t1, 'Sub', ' '.join(parts)))
 json.dump(cache, open(cache_f, 'w'))
 
+if cfg.get('pojok'): ev.append((2, 0, total, 'Pojok', cfg['pojok']))   # label tetap di pojok kiri atas, mis. PART 1
+
 # penghitung "Pokoknya ×n"
 for sid, n in TL['pokoknya'].items():
     L = next(l for l in TL['lines'] if l['shot'] == sid); s = shot_at[sid]
@@ -113,6 +115,7 @@ Style: Sub,Inter ExtraBold,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,
 Style: Atas,Inter ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,8,90,150,250,1
 Style: Kaget,Inter Black,120,&H002EDCFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,4,8,60,120,330,1
 Style: Hitung,Inter ExtraBold,50,&H00000000,&H00FFFFFF,&H002EDCFF,&H64000000,0,0,0,0,100,100,0,0,3,14,0,9,0,170,150,1
+Style: Pojok,Inter ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&H003030E0,&H64000000,0,0,0,0,100,100,0,0,3,12,0,7,70,0,200,1
 Style: Kilat,Inter,20,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
