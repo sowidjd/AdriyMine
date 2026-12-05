@@ -4,6 +4,6 @@ export { CAST, POS };
 const akhir = SEMUA.findIndex((s) => s.id === '21');
 export const SHOTS = [
   ...SEMUA.slice(0, akhir + 1),
-  { id: '21c', waktu: 'malam', tempat: 'kamar', pos: 'kamar', lines: ['n21c'], kamera: ['bebas'], cam: [-0.3, 0.72, -1.75, -0.7, 0.32, -3.13, 38, 0.9], pre: 0.6, post: 2.2, tokoh: {} },
+  { id: '21c', waktu: 'malam', tempat: 'kamar', pos: 'kamar', lines: ['n21c'], kamera: ['bebas'], cam: [0.15, 1.0, -0.95, -0.75, 0.38, -3.2, 44, 0.7], pre: 0.6, post: 2.2, tokoh: {} },
 ];
 export const POKOKNYA = {};

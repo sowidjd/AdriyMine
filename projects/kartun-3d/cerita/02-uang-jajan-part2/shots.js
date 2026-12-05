@@ -8,7 +8,7 @@ export const SHOTS = [
   ulang('4', 'R1', 'r1'),
   ulang('12', 'R2', 'r2'),
   ulang('18', 'R3', 'r3'),
-  { id: 'R4', waktu: 'malam', tempat: 'kamar', pos: 'kamar', lines: ['r4'], kamera: ['bebas'], cam: [-0.3, 0.72, -1.75, -0.7, 0.32, -3.13, 38, 0.9], pre: 0.15, post: 0.4, tokoh: {} },
+  { id: 'R4', waktu: 'malam', tempat: 'kamar', pos: 'kamar', lines: ['r4'], kamera: ['bebas'], cam: [0.15, 1.0, -0.95, -0.75, 0.38, -3.2, 44, 0.7], pre: 0.15, post: 0.4, tokoh: {} },
   ...SEMUA.slice(mulai),
 ];
 export const POKOKNYA = {};

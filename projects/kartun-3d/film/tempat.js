@@ -244,7 +244,7 @@ export function ruangan(T, jenis) {
     for (const s2 of [-1, 1]) { const tl = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), bon); tl.position.set(bx + 0.7 + s2 * 0.08, 1.27, bz - 0.25); scene.add(tl); }
     // kaleng biskuit biru, setengah menyembul dari bawah ranjang
     const kal = tex(256, 64, (g, w, h) => { g.fillStyle = '#2a5fae'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0c24b'; g.fillRect(0, 8, w, 6); g.fillRect(0, h - 14, w, 6); g.fillStyle = '#ffffff'; g.font = '900 26px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BISKUIT', w / 2, 34); });
-    cyl(0.19, 0.19, 0.16, mat('#ffffff', { map: kal, metalness: 0.4, roughness: 0.35 }), bx + 0.55, 0.29, bz + 0.62, scene, 24);
+    cyl(0.19, 0.19, 0.16, mat('#ffffff', { map: kal, metalness: 0.4, roughness: 0.35 }), bx + 0.55, 0.29, bz + 0.62, scene, 24).rotation.y = 0.37 - Math.PI;   // tulisan menghadap kamera
     // kipas angin berdiri di samping ranjang
     kipas(T, 0.55, -4.05, { tinggi: 1.25, warna: '#f2a7b8', putar: -0.25 });
     // rak dinding kecil dengan buku & celengan ayam
