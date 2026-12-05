@@ -1,12 +1,15 @@
 // Merender satu frame film: tokoh 2D (mulut bergerak mengikuti suara, kedip, berjalan) di lingkungan 3D + fokus kamera.
 import * as THREE from 'three';
 import { buildWorld } from './world.js';
+import { draw as drawSisipan } from './sisipan.js';
 import { makeCharacter, clearTextureCache, UMUR, tinggiPapan } from '../pustaka/tokoh2d.js';
 import { KARAKTER } from '../pustaka/karakter.js';
 
 const W = 1080, H = 1920;
 const q = new URLSearchParams(location.search);
-const EP = q.get('ep'), WAKTU = q.get('waktu') || 'sore';
+const EP = q.get('ep'), WAKTU = q.get('waktu') || 'sore', TEMPAT = q.get('tempat') || 'gang';
+const DALAM = ['rumah', 'kamar'].includes(TEMPAT);
+await document.fonts.load('40px "Patrick Hand"'); await document.fonts.load('900 40px Inter');
 const { SHOTS, CAST, POS } = await import(`../cerita/${EP}/shots.js`);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -15,13 +18,13 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.append(renderer.domElement);
 const scene = new THREE.Scene();
-const { sun, exposure } = buildWorld(scene, { waktu: WAKTU });
+const { sun, exposure } = buildWorld(scene, { waktu: WAKTU, tempat: TEMPAT });
 renderer.toneMappingExposure = exposure;
 
 // ---------- tokoh ----------
 const tokoh = {};
 for (const [k, id] of Object.entries(CAST)) { tokoh[k] = makeCharacter(scene, id, { expr: 'gugup' }, { x: 0, z: -2 }); tokoh[k].visible(false); }
-const TINT = { sore: '#fff3e6', pagi: '#fffaf3', malam: '#aab3d8' }[WAKTU];   // tokoh ikut suasana cahaya (malam kebiruan)
+const TINT = DALAM ? { sore: '#fff0e0', pagi: '#fffaf3', malam: '#f0d6b8' }[WAKTU] : { sore: '#fff3e6', pagi: '#fffaf3', malam: '#aab3d8' }[WAKTU];   // dalam rumah malam: hangat (lampu bohlam)   // tokoh ikut suasana cahaya (malam kebiruan)
 for (const k in tokoh) tokoh[k].mesh.material.color.set(TINT);
 function headY(k) {   // tinggi pusat kepala tokoh di dunia 3D
   const K = KARAKTER[CAST[k]], h = tinggiPapan(K), sh = UMUR[K.umur || 'dewasa'].top - 560;
@@ -48,7 +51,8 @@ function camFor(S, at) {
       return { pos: v(A[0] - 0.85, hy + 0.08, A[1] + 2.55), look: v(B[0] - 0.1, hb - 0.32, B[1]), fov: 33, blur: 0.9 };
     }
     default: {   // wide
-      const xs = Object.keys(S.tokoh).map((k) => POS[S.pos][k][0]); const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const xs = Object.keys(S.tokoh || {}).map((k) => POS[S.pos][k][0]); const cx = S.pusat ?? (xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0);
+      if (DALAM) return { pos: v(cx + 0.5, 1.75, 4.0), look: v(cx, 1.3, -3.0), fov: 50, blur: 0.12 };   // di dalam rumah kamera tetap di dalam ruangan
       return { pos: v(cx + 1.2, 1.95, 6.9), look: v(cx, 1.5, -2.6), fov: 46, blur: 0.12 };
     }
   }
@@ -58,7 +62,7 @@ function camFor(S, at) {
 const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
 const rtDepth = new THREE.WebGLRenderTarget(W, H, { depthTexture: new THREE.DepthTexture(W, H) });
 const dof = new THREE.ShaderMaterial({
-  uniforms: { tColor: { value: rtColor.texture }, tDepth: { value: rtDepth.depthTexture }, near: { value: 0.05 }, far: { value: 120 }, focus: { value: 5 }, k: { value: 10 }, maxR: { value: 8 }, res: { value: new THREE.Vector2(W, H) }, dark: { value: WAKTU === 'malam' ? 0.55 : 0.72 } },
+  uniforms: { tColor: { value: rtColor.texture }, tDepth: { value: rtDepth.depthTexture }, near: { value: 0.05 }, far: { value: 120 }, focus: { value: 5 }, k: { value: 10 }, maxR: { value: 8 }, res: { value: new THREE.Vector2(W, H) }, dark: { value: WAKTU === 'malam' ? (DALAM ? 0.6 : 0.55) : 0.72 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `
     #include <packing>
@@ -98,14 +102,16 @@ function mouthAt(k, T) {
 }
 const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 
+const kanvas2d = document.createElement('canvas'); kanvas2d.width = W; kanvas2d.height = H;
 window.renderFrame = (idx, t) => {
   const S = SHOTS[idx], info = TL.shots[idx], T = info.start + t;
+  if (S.sisipan) { drawSisipan(S.sisipan, kanvas2d.getContext('2d'), t, info.dur); return kanvas2d.toDataURL('image/jpeg', 0.93); }
   if (curShot !== idx) { clearTextureCache(); curShot = idx; }
   const base = POS[S.pos];
   // posisi tokoh (dengan gerakan masuk/keluar/lari)
   const at = {}, hop = {}, wob = {};
   for (const k of Object.keys(CAST)) {
-    if (!S.tokoh[k]) { tokoh[k].visible(false); continue; }
+    if (!S.tokoh?.[k]) { tokoh[k].visible(false); continue; }
     let [x, z] = base[k]; let h = 0, w = 0; const g = S.gerak?.[k];
     if (g) {
       const [t0, t1] = g.t, e = ease((t - t0) / Math.max(0.01, Math.min(t1, info.dur) - t0));
@@ -132,7 +138,7 @@ window.renderFrame = (idx, t) => {
     let look = st.look; if (look === undefined) { const spk = info.speaker, sp = spk && spk !== k && at[spk] ? at[spk] : null; look = sp ? Math.sign(sp[0] - at[k][0]) * 0.6 : 0.3; }
     const m = S.diam ? 0 : mouthAt(k, T);
     const sd = seedOf(k), blink = !st.kedip && ((T + sd * 0.37) % 3.4) < 0.13;
-    ch.set({ expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt: st.tilt || 0, back: !!st.back, mulut: m, kedip: st.kedip || blink });
+    ch.set({ expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt: st.tilt || 0, back: !!st.back, mulut: m, kedip: st.kedip || blink, ...(st.pegang ? { pegang: st.pegang } : {}) });
     const breathe = Math.sin(T * 2.1 + sd) * 0.006 + (m ? 0.008 : 0);
     ch.place(at[k][0], at[k][1], hop[k] + breathe);
     ch.face(camera); ch.faceSun(sun); ch.mesh.rotation.z = wob[k];

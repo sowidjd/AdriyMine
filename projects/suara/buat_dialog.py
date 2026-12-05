@@ -36,7 +36,9 @@ for L in lines:
         if best is None or s > best[0]: best = (s, got, wav)
         if k + 1 >= L.get("takes", 1) and best[0] >= 0.85: break
     raw = f"{out}/{L['id']}.mentah.wav"; sf.write(raw, best[2], sr)
-    af = f"atempo={L.get('tempo', 1)},volume={L.get('gain', 0)}dB,loudnorm=I=-16:TP=-1.5:LRA=11,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+    naik = L.get("naik", 0); f = 2 ** (naik / 12)   # geser nada (suara anak: fira + naik 3, sedikit lebih cepat)
+    pitch = f"asetrate={sr}*{f},aresample={sr}," if naik else ""
+    af = pitch + f"atempo={L.get('tempo', 1) * (1.05 if naik >= 2 else 1) / f},volume={L.get('gain', 0)}dB,loudnorm=I=-16:TP=-1.5:LRA=11,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ar", "48000", "-ac", "1", f"{out}/{L['id']}.wav"], check=True)
     os.remove(raw)
     dur = sf.info(f"{out}/{L['id']}.wav").duration

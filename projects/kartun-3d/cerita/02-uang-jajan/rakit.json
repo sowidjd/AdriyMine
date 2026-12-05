@@ -1,0 +1,38 @@
+{
+ "ejaan": {"Ja... jajan": "J-jajan", "...": "…", "lima ribu": "5.000", "Lima ribu": "5.000", "tujuh belas": "17", "empat puluh lima ribu": "Rp45.000", "tiga puluh lima ribu": "Rp35.000", "sepuluh ribu": "10.000"},
+ "kunci": ["lima ribu", "5.000", "hilang", "dipalak", "obat", "kaleng biskuit", "jangan bilang ibu", "nahan lapar", "dua uang jajan", "tanya kabarnya"],
+ "teks": [
+  {"shot": "1", "mulai": 0.0, "teks": "Uang jajan adik gue\nhilang tiap hari ↓"},
+  {"shot": "3", "mulai": 0.0, "sampai": 2.2, "teks": "Dua minggu sebelumnya…"},
+  {"shot": "13", "mulai": 0.2, "kilat": true},
+  {"shot": "13", "mulai": 0.3, "teks": "Part 1 selesai…\nlanjut ↓", "gaya": "Kaget"},
+  {"shot": "17", "mulai": 0.0, "sampai": 2.0, "teks": "Malamnya…"},
+  {"shot": "23", "mulai": 0.4, "teks": "Kira-kira isinya apa?\nTebak di komentar ↓"},
+  {"shot": "35", "mulai": 0.0, "sampai": 2.2, "teks": "Seminggu kemudian…"}
+ ],
+ "musik": [
+  {"dari": "1", "sampai": "2", "file": "sketchbook-2024-12-18.ogg", "gain": -12},
+  {"dari": "3", "sampai": "6", "file": "ludum-dare-30-05.ogg", "gain": -13},
+  {"dari": "7", "sampai": "16", "file": "ludum-dare-28-07.ogg", "gain": -14},
+  {"dari": "17", "sampai": "24b", "file": "ludum-dare-30-05.ogg", "gain": -13, "offset": 40},
+  {"dari": "25", "sampai": "30", "file": "sketchbook-2024-12-18.ogg", "gain": -13, "offset": 10},
+  {"dari": "31", "sampai": "36", "file": "patreon-challenge-09.ogg", "gain": -12}
+ ],
+ "hening": ["13", "23"],
+ "efek": {
+  "whoosh": {"file": "whooshes/whoosh-fast-hard.wav", "gain": -6},
+  "koin": {"file": "money/money-coins-pour.wav", "gain": -6},
+  "koin1": {"file": "money/money-coin-drop.wav", "gain": -8, "ulang": 4, "jarak": 0.55},
+  "uang": {"file": "money/money-notes.wav", "gain": -8},
+  "bel": {"file": "everyday-props/props-shop-bell.wav", "gain": -8},
+  "kertas": {"file": "everyday-props/props-page-turn.wav", "gain": -6},
+  "langkah": {"file": "impacts/impact-light-soft.wav", "gain": -14, "ulang": 8, "jarak": 0.24},
+  "lari": {"file": "impacts/impact-light-soft.wav", "gain": -13, "ulang": 8, "jarak": 0.15}
+ },
+ "efek_tambahan": [
+  ["langkah", "3", 0.0], ["uang", "4", 1.0], ["lari", "7", 0.0], ["langkah", "11b", 0.0], ["uang", "12", 1.5],
+  ["whoosh", "13", 0.1], ["langkah", "14", 0.0], ["koin", "22", 0.0], ["kertas", "24", 0.1],
+  ["bel", "25", 0.2], ["langkah", "25", 0.0], ["koin", "25b", 0.6], ["koin1", "27", 1.6],
+  ["langkah", "28", 0.0], ["uang", "28", 1.2]
+ ]
+}

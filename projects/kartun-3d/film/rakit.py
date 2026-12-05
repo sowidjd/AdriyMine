@@ -50,7 +50,7 @@ kunci = [k.lower() for k in cfg.get('kunci', [])]
 def warnai(words):   # tandai kata yang termasuk frasa kunci
     low = [re.sub(r'[^\w-]', '', w.lower()) for w in words]; hit = [False] * len(words)
     for k in kunci:
-        kw = k.split()
+        kw = [re.sub(r'[^\w-]', '', x) for x in k.split()]
         for i in range(len(words) - len(kw) + 1):
             if low[i:i + len(kw)] == kw: hit[i:i + len(kw)] = [True] * len(kw)
     return hit

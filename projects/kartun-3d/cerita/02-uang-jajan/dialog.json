@@ -1,0 +1,442 @@
+[
+{
+"id": "n1",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 2,
+"teks": "Dua minggu, uang jajan adik gue hilang lima ribu tiap hari."
+},
+{
+"id": "n2",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.92,
+"takes": 2,
+"teks": "Dan waktu gue tahu ke mana uang itu pergi... gue nyesel pernah marahin dia."
+},
+{
+"id": "n3",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Gue Bayu, tujuh belas tahun. Ayah udah nggak ada dari tiga tahun lalu."
+},
+{
+"id": "n3b",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Sejak itu, Ibu bangun jam tiga pagi buat bikin kue, terus dijual keliling kampung. Semua buat nyekolahin gue sama adik gue, Dinda."
+},
+{
+"id": "n4",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Tiap pagi, sebelum berangkat, Ibu selalu ngasih Dinda uang jajan."
+},
+{
+"id": "d4",
+"tokoh": "ibu",
+"tempo": 1.0,
+"takes": 1,
+"teks": "Ini jajannya, Nak. Lima ribu. Jangan dihabisin semua, ya.",
+"suara": "ririn"
+},
+{
+"id": "d5",
+"tokoh": "dinda",
+"tempo": 0.95,
+"takes": 1,
+"teks": "Iya, Bu.",
+"suara": "fira",
+"naik": 3
+},
+{
+"id": "n5",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Lima ribu. Buat kami, itu bukan uang kecil."
+},
+{
+"id": "batuk1",
+"tokoh": "ibu",
+"tempo": 1.0,
+"takes": 1,
+"teks": "Uhuk... uhuk.",
+"suara": "ririn",
+"gain": -3
+},
+{
+"id": "n6",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Pagi itu Ibu batuk. Gue denger... tapi gue nggak mikir apa-apa."
+},
+{
+"id": "n7",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 1.0,
+"takes": 1,
+"teks": "Tapi ada yang aneh. Tiap pulang sekolah, Dinda selalu kelaparan. Nasi sepiring habis sekejap... kayak dia nggak jajan sama sekali."
+},
+{
+"id": "n8",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 1.0,
+"takes": 1,
+"teks": "Hari kelima, gue nggak tahan lagi."
+},
+{
+"id": "d8",
+"tokoh": "bayu",
+"tempo": 1.0,
+"takes": 1,
+"teks": "Din, uang jajan kamu ke mana?",
+"suara": "dimas"
+},
+{
+"id": "d9",
+"tokoh": "dinda",
+"tempo": 0.9,
+"takes": 1,
+"teks": "Ja... jajan, Kak...",
+"suara": "fira",
+"naik": 3
+},
+{
+"id": "n9",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Cuma dua kata. Matanya nggak berani lihat gue."
+},
+{
+"id": "n10",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Dia bohong. Gue kenal adik gue. Dan sebagai kakak... gue harus tahu kenapa."
+},
+{
+"id": "n11",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 1.0,
+"takes": 1,
+"teks": "Besoknya, gue tungguin dia di depan sekolah. Ngumpet di balik pohon, kayak maling."
+},
+{
+"id": "n11b",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 1.0,
+"takes": 1,
+"teks": "Bel pulang bunyi. Dinda keluar paling akhir... dan dia nggak langsung pulang."
+},
+{
+"id": "n12",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 1.0,
+"takes": 1,
+"teks": "Dia nyamperin anak SMP di gerobak cilok. Terus gue lihat sendiri... uang jajannya pindah ke tangan anak itu."
+},
+{
+"id": "n13",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 1.0,
+"takes": 2,
+"teks": "Adik gue... dipalak?"
+},
+{
+"id": "n14",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 1.05,
+"takes": 1,
+"teks": "Darah gue langsung naik. Gue samperin anak itu."
+},
+{
+"id": "d14",
+"tokoh": "bayu",
+"tempo": 1.08,
+"takes": 1,
+"teks": "Heh! Kamu malakin adik saya, ya?!",
+"suara": "dimas"
+},
+{
+"id": "d15",
+"tokoh": "reza",
+"tempo": 1.05,
+"takes": 1,
+"teks": "Hah? Nggak, Bang! Dia nitip saya beliin obat... di apotek.",
+"suara": "gading"
+},
+{
+"id": "d15b",
+"tokoh": "reza",
+"tempo": 1.0,
+"takes": 1,
+"teks": "Katanya jangan bilang siapa-siapa, Bang. Apalagi ke kakaknya.",
+"suara": "gading"
+},
+{
+"id": "n15b",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Mukanya pucat. Dan gue tahu... dia nggak bohong."
+},
+{
+"id": "n16",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Obat? Buat apa anak kelas empat SD beli obat? Dan buat siapa?"
+},
+{
+"id": "n17",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.92,
+"takes": 1,
+"teks": "Malamnya, gue nggak bisa berhenti mikir. Rumah sepi... cuma kedengeran satu suara."
+},
+{
+"id": "batuk2",
+"tokoh": "ibu",
+"tempo": 1.0,
+"takes": 1,
+"teks": "Uhuk, uhuk... uhuk, uhuk, uhuk.",
+"suara": "ririn",
+"gain": -4
+},
+{
+"id": "n18",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.92,
+"takes": 1,
+"teks": "Ibu batuk lagi. Udah seminggu kayak gitu. Gue baru sadar, Ibu makin kurus. Dan tiap ditanya, jawabannya selalu sama."
+},
+{
+"id": "d19",
+"tokoh": "ibu",
+"tempo": 0.95,
+"takes": 1,
+"teks": "Ibu cuma masuk angin, Bay. Udah, tidur sana.",
+"suara": "ririn"
+},
+{
+"id": "n19",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.92,
+"takes": 1,
+"teks": "Ibu senyum. Senyum yang sama kayak tiap hari."
+},
+{
+"id": "n20",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.9,
+"takes": 2,
+"teks": "Dan gue percaya. Bodohnya... gue percaya."
+},
+{
+"id": "n21",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Gue masuk ke kamar Dinda. Dia udah tidur, masih pakai seragam. Di bawah ranjangnya, ada kaleng biskuit."
+},
+{
+"id": "n22",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Isinya uang receh. Lima ratusan, seribuan... ditata rapi. Sama secarik kertas yang dilipat kecil."
+},
+{
+"id": "n23",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.9,
+"takes": 2,
+"teks": "Tulisan di kertas itu... bikin gue nggak bisa tidur."
+},
+{
+"id": "n24",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.88,
+"takes": 2,
+"teks": "Obat batuk Ibu... empat puluh lima ribu. Udah kekumpul... tiga puluh lima ribu. Kurang dua hari lagi. Jangan bilang Ibu."
+},
+{
+"id": "n24b",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.9,
+"takes": 1,
+"teks": "Tulisannya miring-miring. Tulisan anak kelas empat. Dan di pojoknya... ada gambar Ibu, lagi senyum."
+},
+{
+"id": "n25",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Besoknya, gue ikutin Dinda lagi. Kali ini bukan ke sekolah... tapi ke apotek di ujung jalan."
+},
+{
+"id": "n25b",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Dia numpahin semua isi kalengnya ke meja. Satu-satu dia hitung."
+},
+{
+"id": "d26",
+"tokoh": "mbak",
+"tempo": 0.95,
+"takes": 1,
+"teks": "Uangnya kurang sepuluh ribu, Dik.",
+"suara": "lastri"
+},
+{
+"id": "d27",
+"tokoh": "dinda",
+"tempo": 0.9,
+"takes": 1,
+"teks": "Besok saya balik lagi ya, Kak... Batuk Ibu saya udah parah.",
+"suara": "fira",
+"naik": 3
+},
+{
+"id": "n27",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.92,
+"takes": 1,
+"teks": "Suaranya kecil banget. Tapi tangannya nggak berhenti ngitung ulang."
+},
+{
+"id": "n28",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.92,
+"takes": 1,
+"teks": "Gue nggak kuat lagi."
+},
+{
+"id": "d28",
+"tokoh": "bayu",
+"tempo": 0.95,
+"takes": 1,
+"teks": "Pakai uang saya aja, Mbak.",
+"suara": "dimas"
+},
+{
+"id": "d29",
+"tokoh": "dinda",
+"tempo": 1.05,
+"takes": 1,
+"teks": "Kak Bayu?!",
+"suara": "fira",
+"naik": 3
+},
+{
+"id": "d30",
+"tokoh": "dinda",
+"tempo": 0.9,
+"takes": 1,
+"teks": "Jangan bilang Ibu ya, Kak... Ibu nggak mau kita tahu Ibu sakit.",
+"suara": "fira",
+"naik": 3
+},
+{
+"id": "n30",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.9,
+"takes": 2,
+"teks": "Adik gue, umurnya sepuluh tahun... lebih ngerti Ibu daripada gue."
+},
+{
+"id": "n31",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Sorenya, Dinda sendiri yang kasih obat itu ke Ibu."
+},
+{
+"id": "d31",
+"tokoh": "ibu",
+"tempo": 0.92,
+"takes": 1,
+"teks": "Kalian... dapet uang dari mana?",
+"suara": "ririn"
+},
+{
+"id": "d32",
+"tokoh": "dinda",
+"tempo": 0.95,
+"takes": 1,
+"teks": "Dari jajan Dinda, Bu. Dinda nggak lapar, kok.",
+"suara": "fira",
+"naik": 3
+},
+{
+"id": "n33",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.9,
+"takes": 2,
+"teks": "Ibu nggak ngomong apa-apa. Ibu cuma meluk Dinda... lama banget."
+},
+{
+"id": "n34",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.9,
+"takes": 2,
+"teks": "Dua minggu adik gue nahan lapar... biar Ibu bisa sembuh. Dan gue, kakaknya, malah nuduh dia bohong."
+},
+{
+"id": "n35",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.95,
+"takes": 1,
+"teks": "Batuk Ibu udah sembuh. Dan sekarang tiap pagi, Dinda dapet dua uang jajan. Satu dari Ibu... satu dari gue."
+},
+{
+"id": "n36",
+"suara": "dimas",
+"tokoh": null,
+"tempo": 0.9,
+"takes": 2,
+"teks": "Kalau kalian masih punya Ibu... udah tanya kabarnya hari ini?"
+}
+]

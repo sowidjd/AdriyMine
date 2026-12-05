@@ -10,7 +10,8 @@
 import * as THREE from 'three';
 
 export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup', 'menangis'];
-export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk'];
+export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk', 'pegang', 'beri'];
+export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh'];   // benda di tangan (opsi pegang)
 
 const INK = '#161414';
 const LW = 11;               // tebal garis tepi (satuan desain)
@@ -219,12 +220,13 @@ function legs(g, cx, bodyBot, color = '#2a2420') {
     g.fillStyle = '#2f2824'; g.fill(shoe); shade(g, shoe, [cx - 100, 1150, cx + 100, 1190]); ink(g, shoe, 8);
   }
 }
+const TANGAN = [];   // posisi tangan terakhir yang digambar (untuk benda di tangan)
 function limb(g, pts) {
   g.lineCap = 'round'; g.lineJoin = 'round';
   for (const [w, c] of [[34, INK], [22, '#2f2824']]) {
     g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.stroke();
   }
-  const [hx, hy] = pts[pts.length - 1];
+  const [hx, hy] = pts[pts.length - 1]; TANGAN.push([hx, hy]);
   g.fillStyle = '#2f2824'; g.beginPath(); g.arc(hx, hy, 19, 0, 7); g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
 }
 // pose tangan: d = arah hadap (+1 kanan layar, -1 kiri layar)
@@ -238,6 +240,8 @@ function arms(g, cx, sx, sy, pose, d, hip = sx - 6) {
     case 'angkat': for (const s of [-1, 1]) limb(g, [sh(s), [cx + s * (sx + 62), sy - 56], [cx + s * (sx + 74), sy - 168]]); break;
     case 'dada': rest(d); limb(g, [sh(-d), [cx - d * (sx + 18), sy + 92], [cx - d * 20, sy + 48]]); break;
     case 'garuk': rest(-1); limb(g, [sh(1), [cx + sx + 100, sy - 120], [cx + 186, sy - 300]]); break;
+    case 'pegang': for (const s of [-1, 1]) limb(g, [sh(s), [cx + s * (sx + 22), sy + 70], [cx + s * 62, sy + 118]]); break;   // dua tangan memegang benda di depan perut
+    case 'beri': rest(-d); limb(g, [sh(d), [cl(cx + d * (sx + 70)), sy + 46], [cl(cx + d * (sx + 140)), sy + 40]]); break;     // menyodorkan benda
     default: rest(-1); rest(1);
   }
 }
@@ -554,7 +558,41 @@ function faceExtras(g, fx, fy, look, K, mdy) {
 }
 
 // ================= MENGGAMBAR SATU TOKOH DARI RESEPNYA =================
-export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false, mulut = 0, kedip = false } = {}) {
+function withBenda(g, K, o) {
+  TANGAN.length = 0; drawPerson(g, K, { ...o, pegang: null });
+  const hs = TANGAN.slice(-2); if (!hs.length) return;
+  if (o.pose === 'pegang' && hs.length === 2) benda(g, o.pegang, (hs[0][0] + hs[1][0]) / 2, (hs[0][1] + hs[1][1]) / 2 + 10);
+  else { const h = o.pose === 'beri' ? hs[hs.length - 1] : hs.reduce((a, b) => (b[1] < a[1] ? b : a)); benda(g, o.pegang, h[0], h[1] + 18); }
+}
+// benda kecil di tangan, digambar bergaris tebal seperti tokoh
+function benda(g, jenis, x, y) {
+  const garis = (p, w = 7) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(p); };
+  if (jenis === 'nampan') {
+    const p = new Path2D(); p.ellipse(x, y - 8, 150, 34, 0, 0, 7); g.fillStyle = '#c9cdd2'; g.fill(p); garis(p);
+    const cols = ['#e8792f', '#5fb37a', '#f0c24b', '#d9483b', '#b07cc6', '#f6d1dc'];
+    for (let i = 0; i < 6; i++) { const k = new Path2D(); k.roundRect(x - 112 + i * 38, y - 40 - (i % 2) * 8, 34, 26, 7); g.fillStyle = cols[i]; g.fill(k); garis(k, 5); }
+  } else if (jenis === 'uang' || jenis === 'uang2') {
+    for (let i = 0; i < (jenis === 'uang2' ? 2 : 1); i++) {
+      g.save(); g.translate(x + i * 10, y - 30 - i * 8); g.rotate(-0.25 + i * 0.15);
+      const p = new Path2D(); p.rect(-52, -26, 104, 52); g.fillStyle = '#c9a274'; g.fill(p); garis(p, 6);
+      g.fillStyle = '#7a5a3a'; g.font = '900 24px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('5000', 0, 2); g.restore();
+    }
+  } else if (jenis === 'botol') {
+    const p = new Path2D(); p.roundRect(x - 28, y - 104, 56, 92, 10); g.fillStyle = '#7a3f2a'; g.fill(p); garis(p);
+    const l = new Path2D(); l.rect(x - 22, y - 80, 44, 40); g.fillStyle = '#fffaf0'; g.fill(l); garis(l, 4);
+    g.fillStyle = '#d9483b'; g.fillRect(x - 6, y - 72, 12, 24); g.fillRect(x - 12, y - 66, 24, 12);
+    const c = new Path2D(); c.roundRect(x - 18, y - 124, 36, 24, 6); g.fillStyle = '#d9483b'; g.fill(c); garis(c, 6);
+  } else if (jenis === 'kaleng') {
+    const p = new Path2D(); p.roundRect(x - 84, y - 96, 168, 92, 14); g.fillStyle = '#2a5fae'; g.fill(p); garis(p);
+    g.fillStyle = '#f0c24b'; g.fillRect(x - 80, y - 84, 160, 8); g.fillRect(x - 80, y - 22, 160, 8);
+    g.fillStyle = '#ffffff'; g.font = '900 26px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BISKUIT', x, y - 50);
+  } else if (jenis === 'receh') {
+    for (let i = 0; i < 7; i++) { const c = new Path2D(); c.ellipse(x - 50 + (i % 4) * 32, y - 36 - Math.floor(i / 4) * 22, 18, 12, 0, 0, 7); g.fillStyle = i % 3 ? '#c9ccd0' : '#e0b84a'; g.fill(c); garis(c, 4); }
+  }
+}
+
+export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false, mulut = 0, kedip = false, pegang = null } = {}) {
+  if (pegang) { const o = arguments[2]; return withBenda(g, K, o); }
   const anim = { mulut, kedip };
   const cx = 350, d = look < 0 ? -1 : 1;
   const skin = K.kulit || SKIN;

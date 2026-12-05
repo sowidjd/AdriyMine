@@ -36,7 +36,7 @@ if (mode === 'pustaka') {
     const h = document.createElement('h2'); h.textContent = `${KARAKTER[id].nama}: ${mode === 'ekspresi' ? `${EKSPRESI.length} ekspresi` : '6 pose'}`; wrap.append(h);
     const row = document.createElement('div'); row.className = 'row'; wrap.append(row);
     const look = 0.5;
-    if (mode === 'ekspresi') for (const e of (q.get('expr') ? q.get('expr').split(',') : EKSPRESI)) cell(row, id, { expr: e, look }, e);
+    if (mode === 'ekspresi') for (const e of (q.get('expr') ? q.get('expr').split(',') : EKSPRESI)) cell(row, id, { expr: e, look, ...(q.get('pose') ? { pose: q.get('pose') } : {}), ...(q.get('pegang') ? { pegang: q.get('pegang') } : {}) }, e);
     else for (const p of POSE) cell(row, id, { expr: 'kesal', look, pose: p }, p);
   }
 }

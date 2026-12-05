@@ -26,19 +26,28 @@ def env(path):   # tingkat buka mulut per frame: 0 tutup, 1 setengah, 2 lebar
         if lv[i] == 2 and lv[i - 1] == 2 and i % 3 == 0: lv[i] = 1
     return lv.tolist()
 
-DEF_PRE, DEF_POST = 0.2, 0.35
+DEF_PRE, DEF_POST, DEF_GAP = 0.2, 0.35, 0.3
+def tokoh_of(lid):   # tokoh yang mulutnya bergerak; None = narasi (suara di luar adegan)
+    d = dialog[lid]
+    if 'tokoh' in d: return d['tokoh']
+    return SUARA_KE_TOKOH.get(d['suara'])
 def build(scale):
+    """Durasi shot = pre + (suara1 + jeda + suara2 + ...) + post. Shot boleh berisi beberapa suara (narasi + dialog): 'lines'."""
     t, out, lines = 0.0, [], []
     for s in S:
-        if s.get('line'):
-            f = f'{vdir}/{s["line"]}.wav'; dur_a = sf.info(f).duration if os.path.exists(f) else 2.0
-            pre = s.get('pre', DEF_PRE * scale); post = s.get('post', DEF_POST * scale)
-            d = pre + dur_a + post
-            spk = SUARA_KE_TOKOH[dialog[s['line']]['suara']]
-            lines.append({'id': s['line'], 'shot': s['id'], 'char': spk, 'start': round(t + pre, 3), 'file': f, 'durasi': dur_a})
-        else: d, spk = s['dur'], None
-        d = max(d, 0.9)
-        out.append({'id': s['id'], 'waktu': s['waktu'], 'start': round(t, 3), 'dur': round(round(d * FPS) / FPS, 4), 'speaker': spk})
+        ids = s.get('lines') or ([s['line']] if s.get('line') else [])
+        spk = None
+        if ids:
+            pre = s.get('pre', DEF_PRE * scale); post = s.get('post', DEF_POST * scale); cur = t + pre
+            for j, lid in enumerate(ids):
+                f = f'{vdir}/{lid}.wav'; dur_a = sf.info(f).duration if os.path.exists(f) else 2.0
+                ch = tokoh_of(lid); spk = spk or ch
+                lines.append({'id': lid, 'shot': s['id'], 'char': ch, 'start': round(cur, 3), 'file': f, 'durasi': dur_a})
+                cur += dur_a + (s.get('jeda', DEF_GAP * min(scale, 1.5)) if j + 1 < len(ids) else 0)
+            d = cur - t + post
+        else: d = s['dur']
+        d = max(d, s.get('min', 0.9))
+        out.append({'id': s['id'], 'waktu': s['waktu'], 'tempat': s.get('tempat', 'gang'), 'start': round(t, 3), 'dur': round(round(d * FPS) / FPS, 4), 'speaker': spk})
         t += out[-1]['dur']
     return out, lines, t
 scale = 1.0
