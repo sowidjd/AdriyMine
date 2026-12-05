@@ -133,13 +133,16 @@ window.renderFrame = (idx, t) => {
   if (S.fx?.includes('goyang')) { const s = 0.012 * Math.max(0, 1 - t / 0.9); p.x += Math.sin(t * 61) * s; p.y += Math.cos(t * 53) * s; }
   if (S.fx?.includes('zoom')) fov = c.fov - 9 * ease(t / 0.22);
   camera.fov = fov; camera.updateProjectionMatrix(); camera.position.copy(p); camera.lookAt(c.look);
+  // bus kota lewat (shot.bus = { dari, ke, t: [mulai, selesai] }, posisi x), selain itu disembunyikan jauh
+  const bus = scene.getObjectByName('bus');
+  if (bus) { const B = S.bus; if (B) { const e = Math.min(Math.max((t - B.t[0]) / (B.t[1] - B.t[0]), 0), 1); bus.position.x = B.dari + (B.ke - B.dari) * e; bus.position.y = Math.sin(t * 9) * 0.015; } else bus.position.x = 60; }
   // gambar tokoh: ekspresi + mulut + kedip
   for (const k of Object.keys(at)) {
     const st = S.tokoh[k]; const ch = tokoh[k]; ch.visible(true);
     let look = st.look; if (look === undefined) { const spk = info.speaker, sp = spk && spk !== k && at[spk] ? at[spk] : null; look = sp ? Math.sign(sp[0] - at[k][0]) * 0.6 : 0.3; }
     const m = S.diam ? 0 : mouthAt(k, T);
     const sd = seedOf(k), blink = !st.kedip && ((T + sd * 0.37) % 3.4) < 0.13;
-    ch.set({ expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt: st.tilt || 0, back: !!st.back, mulut: m, kedip: st.kedip || blink, ...(st.pegang ? { pegang: st.pegang } : {}) });
+    ch.set({ expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt: st.tilt || 0, back: !!st.back, mulut: m, kedip: st.kedip || blink, ...(st.pegang ? { pegang: st.pegang } : {}), ...(st.duduk ? { duduk: true } : {}) });
     const breathe = Math.sin(T * 2.1 + sd) * 0.006 + (m ? 0.008 : 0);
     ch.place(at[k][0], at[k][1], hop[k] + breathe);
     ch.face(camera); ch.faceSun(sun); ch.mesh.rotation.z = wob[k];

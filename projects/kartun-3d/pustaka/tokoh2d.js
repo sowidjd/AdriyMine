@@ -212,7 +212,16 @@ function pattern(g, kind, c1, c2) {
   if (kind === 'bunga') for (const [x, y] of [[16, 16], [48, 48]]) { for (let k = 0; k < 5; k++) { const a = k * 1.256; p.beginPath(); p.arc(x + Math.cos(a) * 6, y + Math.sin(a) * 6, 4.5, 0, 7); p.fill(); } }
   return g.createPattern(c, 'repeat');
 }
-function legs(g, cx, bodyBot, color = '#2a2420') {
+function legs(g, cx, bodyBot, color = '#2a2420', duduk = false) {
+  if (duduk) {   // duduk menghadap kamera: paha mengarah ke penonton (lutut bulat), betis turun ke lantai, kaki agak terbuka
+    for (const s of [-1, 1]) {
+      const kx = cx + s * 58, ky = bodyBot + 4;
+      const lp = new Path2D(); lp.roundRect(kx - 12, ky, 24, 150, 12); g.fillStyle = color; g.fill(lp); ink(g, lp, 6);   // betis pendek (sisanya tertutup bangku)
+      const lutut = ellipse(kx, ky + 4, 36, 30); g.fillStyle = color; g.fill(lutut); ink(g, lutut, 7);
+      const shoe = ellipse(kx + s * 6, ky + 150, 40, 20); g.fillStyle = '#2f2824'; g.fill(shoe); shade(g, shoe, [cx - 110, 1150, cx + 110, 1192]); ink(g, shoe, 8);
+    }
+    return;
+  }
   for (const s of [-1, 1]) {
     const lp = new Path2D(); lp.roundRect(cx + s * 46 - 10, bodyBot - 20, 20, 1180 - bodyBot + 12, 10);
     g.fillStyle = color; g.fill(lp); ink(g, lp, 6);
@@ -608,7 +617,7 @@ function bendaAsli(g, jenis, x, y) {
   }
 }
 
-export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false, mulut = 0, kedip = false, pegang = null } = {}) {
+export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false, mulut = 0, kedip = false, pegang = null, duduk = false } = {}) {
   if (pegang) { const o = arguments[2]; return withBenda(g, K, o); }
   const anim = { mulut, kedip };
   const cx = 350, d = look < 0 ? -1 : 1;
@@ -618,7 +627,7 @@ export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose =
   const shape = jil ? { top: U.top + 40, bot: U.bot - 5, hw: U.hw - 5 } : { top: U.top, bot: U.bot, hw: U.hw };
   const lxH = back ? 0 : look * 20;
   const headGroup = (fn) => { g.save(); g.translate(0, sh); fn(); g.restore(); };
-  legs(g, cx, shape.bot, K.kaki || '#2a2420');
+  legs(g, cx, shape.bot, K.kaki || '#2a2420', duduk);
   drawBawah(g, cx, K.bawah, shape);
   if (!jil && !back) headGroup(() => withTilt(g, cx, 540, tilt, () => hairFar(g, cx, lxH, K)));
   drawBody(g, cx, { shape, baju: K.baju, headShadow: !jil });

@@ -264,3 +264,62 @@ export function ruangan(T, jenis) {
     box(0.7, 0.5, 0.02, mat('#ffffff', { map: tex(256, 180, (g, w, h) => { g.fillStyle = '#fffaf0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f0a321'; g.lineWidth = 8; g.beginPath(); g.arc(60, 60, 30, 0, 7); g.stroke(); g.fillStyle = '#5fb37a'; g.fillRect(0, h - 40, w, 40); g.fillStyle = '#d9483b'; g.fillRect(140, 70, 60, 70); g.beginPath(); g.moveTo(130, 70); g.lineTo(170, 35); g.lineTo(210, 70); g.fill(); }) }), -2.6, 2.3, -4.58);
   }
 }
+
+// ================= HALTE BUS di tepi jalan raya (episode 03) + bus kota yang lewat =================
+// Bangku halte di z -2.75: tokoh yang duduk ditaruh di z -2.85 (di balik papan depan bangku) dengan duduk: true. Bus bernama 'bus', digerakkan film.js (shot.bus).
+export function halte(T) {
+  const { box, cyl, mat, tex, rnd, plaster, waktu, scene } = T;
+  const X = 0, Z = -2.75;
+  // ---- deretan ruko di belakang (toko tutup sore, papan nama) ----
+  const zF = -5.4;
+  const toko = [['WARTEG BAHARI', '#d9483b'], ['TOKO BANGUNAN', '#2f6fd0'], ['PULSA & KUOTA', '#f0a321'], ['BENGKEL MOTOR', '#3a3a44'], ['JAMU GENDONG', '#5f9a3a']];
+  toko.forEach(([nama, warna], i) => {
+    const x = (i - 2) * 5.2;
+    box(5.2, 4.6, 3, mat(['#efe3cf', '#e4d6c0', '#ece1d2', '#e0d2bc', '#efe6d6'][i], { map: plaster }), x, 2.3, zF - 1.5);
+    box(5.0, 0.7, 0.1, mat('#ffffff', { map: papan(T, nama, warna, '#ffffff', { w: 768, h: 112, size: 64 }), ...(waktu === 'malam' ? { emissive: '#ffffff', emissiveIntensity: 0.35 } : {}) }), x, 3.35, zF + 0.06);
+    box(5.2, 0.1, 1.2, mat('#c9583a'), x, 2.95, zF + 0.6);                                    // kanopi
+    box(4.2, 2.3, 0.05, mat('#ffffff', { map: shutterTex(T), metalness: 0.35, roughness: 0.5 }), x, 1.35, zF + 0.04);   // rolling door
+    for (const dx of [-1.2, 1.2]) box(1.2, 0.8, 0.05, mat('#ffffff', { map: T.windowTex, roughness: 0.4 }), x + dx, 4.0, zF + 0.04);
+  });
+  box(26, 0.22, 1.3, mat('#d8d0c0'), 0, 0.11, zF + 0.65);   // teras ruko
+  // ---- halte: atap seng melengkung, tiang hijau, papan iklan belakang, bangku besi ----
+  const hijau = mat('#2f7d5a', { metalness: 0.4, roughness: 0.45 });
+  for (const dx of [-2.3, 2.3]) for (const dz of [-0.45, 0.55]) cyl(0.06, 0.06, 2.55, hijau, X + dx, 1.47, Z + dz);
+  const atap = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 5.0, 24, 1, true, -0.55, 1.1), mat('#9fb7c2', { side: THREE.DoubleSide, metalness: 0.5, roughness: 0.4 }));
+  atap.rotation.z = Math.PI / 2; atap.rotation.y = Math.PI; atap.position.set(X, 1.25, Z + 0.05); atap.castShadow = atap.receiveShadow = true; scene.add(atap);
+  box(5.1, 0.12, 0.12, hijau, X, 2.75, Z + 0.55); box(5.1, 0.12, 0.12, hijau, X, 2.75, Z - 0.45);
+  // papan iklan di dinding belakang
+  const iklan = tex(512, 256, (g, w, h) => { g.fillStyle = '#f7e9c6'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8792f'; g.fillRect(0, 0, w, 70); g.fillStyle = '#fff'; g.font = '900 48px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('MIE SEDAP RASA', w / 2, 52);
+    g.fillStyle = '#d9483b'; g.beginPath(); g.ellipse(150, 170, 90, 55, 0, 0, 7); g.fill(); g.fillStyle = '#f0c24b'; for (let i = 0; i < 9; i++) { g.fillRect(90 + i * 13, 140 + Math.sin(i) * 8, 6, 50); }
+    g.fillStyle = '#3a3a44'; g.font = '800 38px Inter, sans-serif'; g.fillText('Hangat', 370, 160); g.fillText('di hati', 370, 205); });
+  box(4.4, 1.5, 0.06, mat('#ffffff', { map: iklan }), X, 1.45, Z - 0.5);
+  box(4.6, 1.6, 0.04, hijau, X, 1.45, Z - 0.54);
+  // bangku besi panjang
+  const besi = mat('#6c7680', { metalness: 0.6, roughness: 0.35 });
+  box(3.8, 0.06, 0.42, mat('#8a96a0', { metalness: 0.5, roughness: 0.4 }), X, 0.44, Z - 0.12);
+  box(3.8, 0.4, 0.05, mat('#8a96a0', { metalness: 0.5, roughness: 0.4 }), X, 0.72, Z - 0.34);
+  box(3.8, 0.4, 0.04, mat('#7d8994', { metalness: 0.5, roughness: 0.45 }), X, 0.27, Z + 0.1);   // papan depan bangku: kaki tokoh yang duduk (z -2.85) tertutup
+  for (const dx of [-1.7, 0, 1.7]) { box(0.06, 0.26, 0.06, besi, X + dx, 0.32, Z - 0.0); box(0.06, 0.5, 0.06, besi, X + dx, 0.45, Z - 0.3); }
+  // tiang papan HALTE + tempat sampah + pohon peneduh
+  cyl(0.05, 0.05, 2.6, mat('#9aa3aa', { metalness: 0.5 }), X + 3.1, 1.5, Z + 0.7);
+  box(0.95, 0.6, 0.05, mat('#ffffff', { map: papan(T, 'HALTE', '#1f5fae', '#ffffff', { w: 384, h: 240, size: 96, sub: 'BUS KOTA' }) }), X + 3.1, 2.6, Z + 0.72);
+  cyl(0.22, 0.2, 0.6, mat('#2f7d4f'), X + 2.8, 0.5, Z - 0.1); cyl(0.24, 0.24, 0.06, mat('#245f3c'), X + 2.8, 0.82, Z - 0.1);
+  T.tree(-3.8, -3.3, 1.05); T.tree(5.6, -3.4, 1.0, '#62904a');
+  // ---- bus kota ----
+  const bus = new THREE.Group(); bus.name = 'bus'; bus.position.set(40, 0, 2.6); scene.add(bus);
+  const badan = tex(1024, 256, (g, w, h) => { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f5fae'; g.fillRect(0, h * 0.7, w, h * 0.3); g.fillStyle = '#f0a321'; g.fillRect(0, h * 0.64, w, h * 0.06);
+    g.fillStyle = '#1f5fae'; g.font = '900 54px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('BUS KOTA', w * 0.55, h * 0.6); });
+  const bm = mat('#ffffff', { map: badan, roughness: 0.4, metalness: 0.2 });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(9.5, 2.5, 2.4), [mat('#1f5fae'), mat('#1f5fae'), mat('#f4f1ea'), mat('#3a3a44'), bm, bm]); b.position.set(0, 1.6, 0); b.castShadow = b.receiveShadow = true; bus.add(b);
+  const kaca = mat('#24313c', { roughness: 0.1, metalness: 0.6 });
+  for (let i = 0; i < 6; i++) { box(1.25, 0.85, 2.44, kaca, -3.3 + i * 1.42, 2.3, 0, bus); }
+  box(0.06, 1.25, 2.1, kaca, -4.76, 2.05, 0, bus);                       // kaca depan
+  box(0.9, 1.7, 2.45, mat('#2a3540', { roughness: 0.2 }), -3.6, 1.35, 0.0, bus);   // pintu
+  box(2.2, 0.35, 1.4, mat('#e9e6df'), 0.5, 3.0, 0, bus);                  // AC di atap
+  for (const dz of [-0.85, 0.85]) box(0.06, 0.18, 0.35, mat('#fff6c8', { emissive: '#fff2b0', emissiveIntensity: 0.6 }), -4.78, 0.75, dz, bus);
+  for (const x of [-3.0, 3.0]) for (const z of [-1.15, 1.15]) {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.32, 20), mat('#1c1c1e', { roughness: 0.9 })); r.rotation.x = Math.PI / 2; r.position.set(x, 0.52, z); r.castShadow = true; bus.add(r);
+    const v = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.34, 12), mat('#b9bcbf', { metalness: 0.6 })); v.rotation.x = Math.PI / 2; v.position.set(x, 0.52, z); bus.add(v);
+  }
+}
+function shutterTex(T) { return T.tex(256, 256, (g, w, h) => { g.fillStyle = '#b9bcbf'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 10) { g.fillStyle = 'rgba(60,60,60,0.35)'; g.fillRect(0, y, w, 3); } g.fillStyle = 'rgba(255,255,255,0.15)'; g.fillRect(0, 0, w, h / 3); }); }

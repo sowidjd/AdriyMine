@@ -2,7 +2,7 @@
 // tempat: 'gang' (bawaan) | 'sekolah' | 'apotek' | 'rumah' (ruang tengah) | 'kamar'. Semua memakai koordinat yang sama: tokoh berdiri di z -1..-3, kamera di z positif.
 // Disalin dari uji-gaya/scene.js (gaya yang sudah disetujui) + rumah bisa diatur (warna, nomor, jemuran, kandang), warung, dan 3 suasana cahaya.
 import * as THREE from 'three';
-import { sekolah, apotek, ruangan, DALAM } from './tempat.js';
+import { sekolah, apotek, ruangan, DALAM, halte } from './tempat.js';
 const SKY = {
   sore:  [[0, '#79a9d8'], [0.5, '#b9d3ea'], [0.85, '#f1d9c0'], [1, '#f7cfa8']],
   pagi:  [[0, '#6fb2e6'], [0.5, '#a9d4f0'], [0.85, '#e4f0f2'], [1, '#f4ecd8']],
@@ -272,6 +272,7 @@ export function buildWorld(scene, { waktu = 'sore', tempat = 'gang' } = {}) {
   const T = { scene, tex, mat, box, cyl, rnd, noise, plaster, ceramic, roofTile, doorTex, windowTex, stoneWall, leafTex, tree, waktu };
   if (tempat === 'sekolah') sekolah(T);
   if (tempat === 'apotek') apotek(T);
+  if (tempat === 'halte') halte(T);
   if (!luar) ruangan(T, tempat);
 
   // ================= cahaya =================

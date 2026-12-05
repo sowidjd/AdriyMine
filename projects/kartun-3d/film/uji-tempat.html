@@ -15,12 +15,13 @@ const scene = new THREE.Scene(); const { sun, exposure } = buildWorld(scene, { w
 const chars = [];
 const TINT = { sore: '#fff3e6', pagi: '#fffaf3', malam: '#aab3d8' }[waktu];
 for (const s of (q.get('t') || '').split(',').filter(Boolean)) {
-  const [id, x, z, expr, pose, look] = s.split(':');
-  const c = makeCharacter(scene, id, { expr: expr || 'gugup', pose: pose || 'diam', look: look ? +look : 0.5 }, { x: +x, z: +z });
+  const [id, x, z, expr, pose, look, pegang, duduk] = s.split(':');
+  const c = makeCharacter(scene, id, { expr: expr || 'gugup', pose: pose || 'diam', look: look ? +look : 0.5, ...(pegang ? { pegang } : {}), ...(duduk ? { duduk: true } : {}) }, { x: +x, z: +z });
   chars.push(c); c.mesh.material.color.set(['rumah', 'kamar'].includes(q.get('tempat')) && waktu === 'malam' ? '#e8c8a8' : TINT);
 }
 const [cx, cy, cz, lx, ly, lz, fov] = (q.get('cam') || '1.2,1.95,6.9,0,1.5,-2.6,46').split(',').map(Number);
 const cam = new THREE.PerspectiveCamera(fov, W / H, 0.05, 120); cam.position.set(cx, cy, cz); cam.lookAt(lx, ly, lz);
 for (const c of chars) { c.face(cam); c.faceSun(sun); }
+if (q.get('bus') && scene.getObjectByName('bus')) scene.getObjectByName('bus').position.x = +q.get('bus');   // posisi bus kota (uji)
 r.render(scene, cam); window.__done = true;
 </script></body></html>
