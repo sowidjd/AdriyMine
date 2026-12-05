@@ -52,6 +52,9 @@ Lansia (nenek, kakek) memakai `tinggi: 1.75` agar sedikit lebih pendek.
 | `siswi-sma` | Siswi SMA Berjilbab | murid SMA, anak rohis | Jilbab pendek putih + bros abu, rok panjang abu-abu | remaja |
 | `siswa-smp` | Siswa SMP | murid SMP, kakak kelas | Rambut belah tengah, seragam putih, celana panjang biru | remaja |
 | `remaja-cewek` | Remaja Cewek | cewek remaja, anak gaul, konten kreator | Rambut sebahu berponi rata, hoodie merah muda | remaja |
+| `arya` | Arya | cucu remaja, pencerita, anak SMA (episode 03) | Rambut jambul hitam, jaket hijau army bergaris kuning, jin | remaja |
+| `udin` | Udin | anak penjual koran, anak jalanan (episode 03) | Topi merah, kaos garis krem lusuh, celana pendek cokelat, kulit sawo | anak |
+| `bu-siti` | Bu Siti | tetangga suka bergosip (episode 03) | Jilbab pendek merah marun + bros, baju hijau bunga, rok panjang kotak cokelat, tahi lalat | dewasa |
 
 ## Cara memakai untuk judul/skrip baru
 

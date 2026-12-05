@@ -229,4 +229,29 @@ export const KARAKTER = {
     baju: { warna: '#f07fa8', detail: 'hoodie' },
     kaki: '#3a3a44', wajah: { pipi: '#ff6f86' },
   },
+
+  // ---------- tokoh episode 03 (Nenek di Halte) ----------
+  arya: {
+    nama: 'Arya', peran: 'cucu remaja, pencerita, anak SMA',
+    umur: 'remaja',
+    rambut: { gaya: 'jambul', warna: '#1c1612' },
+    baju: { warna: '#5b7a3c', detail: 'jaket', aksen: '#f0c24b' },
+    kaki: '#2f3f66', kulit: '#e6c49c',
+  },
+  udin: {
+    nama: 'Udin', peran: 'anak penjual koran, anak jalanan, anak pasar',
+    umur: 'anak',
+    penutup: { jenis: 'topi', warna: '#d9483b', lidah: '#b8352a' },
+    rambut: { gaya: 'pendek', warna: '#2b2018' },
+    baju: { warna: '#c9b38a', detail: 'kaos', motif: 'garis', warna2: '#a8936a' },
+    bawah: { jenis: 'celana', warna: '#6b5a44' },
+    kulit: '#d9ac7c', wajah: { pipi: '#e08a6a' },
+  },
+  'bu-siti': {
+    nama: 'Bu Siti', peran: 'tetangga suka bergosip, ibu kampung',
+    penutup: { jenis: 'jilbab', model: 'pendek', warna: '#9e2f45', bros: '#f0c24b' },
+    baju: { warna: '#3f8f7a', motif: 'bunga', warna2: '#f6d58a' },
+    bawah: { jenis: 'rok-panjang', warna: '#5a3a2a', motif: 'kotak', warna2: '#8a6a4a' },
+    wajah: { tahiLalat: true }, kulit: '#ecd2b0', tinggi: 1.82,
+  },
 };

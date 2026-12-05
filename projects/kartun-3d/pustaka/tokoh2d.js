@@ -11,7 +11,7 @@ import * as THREE from 'three';
 
 export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup', 'menangis'];
 export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk', 'pegang', 'beri'];
-export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh'];   // benda di tangan (opsi pegang)
+export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran'];   // benda di tangan (opsi pegang)
 
 const INK = '#161414';
 const LW = 11;               // tebal garis tepi (satuan desain)
@@ -566,6 +566,11 @@ function withBenda(g, K, o) {
 }
 // benda kecil di tangan, digambar bergaris tebal seperti tokoh
 function benda(g, jenis, x, y) {
+  const BESAR = { bungkus: 1.5, bungkus2: 1.45, koran: 1.7 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
+  if (BESAR) { g.save(); g.translate(x, y); g.scale(BESAR, BESAR); g.translate(-x, -y); bendaAsli(g, jenis, x, y); g.restore(); return; }
+  bendaAsli(g, jenis, x, y);
+}
+function bendaAsli(g, jenis, x, y) {
   const garis = (p, w = 7) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(p); };
   if (jenis === 'nampan') {
     const p = new Path2D(); p.ellipse(x, y - 8, 150, 34, 0, 0, 7); g.fillStyle = '#c9cdd2'; g.fill(p); garis(p);
@@ -586,6 +591,18 @@ function benda(g, jenis, x, y) {
     const p = new Path2D(); p.roundRect(x - 84, y - 96, 168, 92, 14); g.fillStyle = '#2a5fae'; g.fill(p); garis(p);
     g.fillStyle = '#f0c24b'; g.fillRect(x - 80, y - 84, 160, 8); g.fillRect(x - 80, y - 22, 160, 8);
     g.fillStyle = '#ffffff'; g.font = '900 26px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BISKUIT', x, y - 50);
+  } else if (jenis === 'bungkus' || jenis === 'bungkus2') {   // nasi bungkus kertas cokelat + karet merah
+    for (let i = (jenis === 'bungkus2' ? 1 : 0); i >= 0; i--) {
+      const bx = x + i * 16, by = y - i * 34;
+      const p = new Path2D(); p.moveTo(bx - 70, by - 10); p.quadraticCurveTo(bx - 74, by - 64, bx - 30, by - 76); p.lineTo(bx + 30, by - 76); p.quadraticCurveTo(bx + 74, by - 64, bx + 70, by - 10); p.closePath();
+      g.fillStyle = i ? '#b98a5a' : '#c99a66'; g.fill(p); garis(p, 6);
+      g.strokeStyle = 'rgba(80,50,30,0.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(bx - 30, by - 76); g.lineTo(bx - 8, by - 40); g.lineTo(bx + 30, by - 76); g.stroke();
+      g.strokeStyle = '#d9483b'; g.lineWidth = 5; g.beginPath(); g.moveTo(bx - 66, by - 40); g.quadraticCurveTo(bx, by - 30, bx + 66, by - 40); g.stroke();
+    }
+  } else if (jenis === 'koran') {   // tumpukan koran terlipat
+    for (let i = 0; i < 3; i++) { const p = new Path2D(); p.rect(x - 70 + i * 4, y - 40 - i * 12, 140, 34); g.fillStyle = '#efece4'; g.fill(p); garis(p, 5);
+      g.fillStyle = '#6b6b6b'; for (let k = 0; k < 4; k++) g.fillRect(x - 58 + i * 4 + k * 30, y - 32 - i * 12, 22, 4); }
+    g.fillStyle = '#22201e'; g.font = '900 20px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KORAN', x + 8, y - 54);
   } else if (jenis === 'receh') {
     for (let i = 0; i < 7; i++) { const c = new Path2D(); c.ellipse(x - 50 + (i % 4) * 32, y - 36 - Math.floor(i / 4) * 22, 18, 12, 0, 0, 7); g.fillStyle = i % 3 ? '#c9ccd0' : '#e0b84a'; g.fill(c); garis(c, 4); }
   }
