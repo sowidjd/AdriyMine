@@ -134,6 +134,7 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - [ ] Render 1080 × 1920, peta bayangan 4096.
 - [ ] Lihat setiap hasil render sendiri sebelum dikirim ke pemilik.
 - [ ] Suara: setiap tokoh suaranya beda dan kontras, emosi suara sama dengan ekspresi wajah, jeda bervariasi, semua kata terbaca benar, riwayat pemakaian suara sudah dicatat (§12).
+- [ ] Ada pembawa acara/narasi dan tidak ada bagian kosong tanpa suara lebih dari 1 detik (§12). Cerita mengikuti pola cerita viral, bukan komedi (§13).
 
 ## 11. Larangan
 
@@ -146,6 +147,8 @@ Setiap shot **wajib punya tujuan cerita** (kolom `tujuan` di daftar shot). Janga
 - Memaksakan tokoh pustaka yang tidak cocok dengan skrip, atau memakai dua tokoh yang mirip dalam satu adegan.
 - Memakai suara yang sama untuk dua tokoh dalam satu video, suara datar tanpa emosi, atau suara yang sama terus-menerus sebagai peran utama di setiap video.
 - Menghilangkan elemen penting dari gambar rujukan.
+- Video tanpa pembawa acara/narasi, atau bagian kosong tanpa suara lebih dari 1 detik.
+- Membuat cerita komedi/lucu kalau pemilik tidak memintanya (lihat §13).
 
 ## 12. Suara (pengisi suara dari VoxCPM2)
 
@@ -183,11 +186,19 @@ Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: s
 - Variasikan panjang kalimat: campur kalimat pendek (1–4 kata) dengan yang lebih panjang. Jangan semua kalimat sama panjang.
 - Satu giliran bicara **maksimal 2 kalimat**; kalau lebih, pecah dengan reaksi tokoh lain atau potongan shot.
 
+### Pembawa acara (narasi)
+
+- Setiap video memakai **pembawa acara / pencerita** supaya video **tidak pernah kosong**. Bentuk yang dipakai: tokoh utama bercerita sendiri sebagai orang pertama ("Gue…"), dengan bahasa sehari-hari.
+- **Setiap shot punya suara** (narasi atau dialog). Jeda tanpa suara **maksimal 1 detik**, dan itu pun hanya untuk efek dramatis (akhir bagian, sebelum kejutan).
+- Narasi mengisi: perkenalan tokoh & latar, apa yang dipikirkan/dirasakan pencerita, jembatan antaradegan ("Besoknya…", "Malamnya…"), reaksi setelah dialog penting, dan penutup yang mengajak penonton berkomentar.
+- Saat narasi berbunyi, **mulut tokoh tidak bergerak** (suara di luar adegan). Mulut hanya bergerak untuk dialog.
+- Kalau pencerita adalah tokoh di cerita, narasi dan dialog tokoh itu memakai suara yang sama. Pencerita yang bukan tokoh memakai suara yang berbeda dari semua tokoh.
+
 ### Irama percakapan
 
 - Jeda antar giliran bicara **bervariasi** 0,15–0,6 detik: cepat saat bertengkar/kaget, lebih lama sebelum kalimat penting atau setelah kejutan.
 - Sesekali tokoh **menyela** (kalimat berikutnya mulai sebelum yang lain selesai, tumpang tindih ±0,2 detik) atau memberi **reaksi pendek** ("Hah?", "Hmm…", "Lho?") supaya terasa hidup.
-- Hindari pola "A bicara, B bicara, A bicara" yang terlalu rata. Selingi dengan reaksi diam (close-up/reaction shot) tanpa suara.
+- Hindari pola "A bicara, B bicara, A bicara" yang terlalu rata. Selingi dengan narasi pencerita atau reaksi diam singkat (≤1 detik).
 
 ### Kualitas suara
 
@@ -196,6 +207,14 @@ Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: s
 - Semua kalimat diseragamkan kerasnya (sekitar −16 LUFS) supaya tidak ada tokoh yang terlalu pelan atau terlalu keras.
 
 ---
+
+## 13. Jenis cerita
+
+- Cerita mengikuti pola cerita animasi yang **sedang viral di TikTok**: diceritakan orang pertama, masalah sehari-hari yang dekat dengan penonton (keluarga, sekolah, tetangga), ada **rahasia** yang membuat penasaran, tebakan penonton yang ternyata salah, lalu **kejutan** di akhir yang menyentuh atau mengagetkan.
+- **Bukan komedi.** Nadanya drama keluarga, haru, atau misteri, kecuali pemilik meminta yang lain.
+- Pembuka (3 detik pertama) langsung menjanjikan akhir cerita atau masalah utamanya. Contoh: "Dua minggu, uang jajan adik gue hilang…".
+- Boleh dibagi **3 bagian bersambung** (±1 menit per bagian), dan setiap bagian berakhir menggantung.
+- Cari dulu contoh cerita yang sedang viral sebelum menulis naskah baru. Tiru **polanya**, jangan tiru ceritanya.
 
 ## Catatan teknis (pelajaran dari uji gaya, supaya tidak terulang)
 
@@ -220,3 +239,4 @@ Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: s
 | 3 | 4 Des 2026 | Jangan cuma 2 tokoh: buat pustaka karakter, tokoh menyesuaikan judul/skrip. Tambah tokoh perempuan (rambut & model beragam), anak 5 th, 10 th, remaja, dan dewasa 25–30 th | §1 (Tokoh mengikuti skrip), §10, §11, `PUSTAKA-KARAKTER.md` |
 | 4 | 4 Des 2026 | Jangan terlalu terpaku pada pustaka: kalau skrip butuh, buat tokoh sendiri | §1 (Tokoh mengikuti skrip), §11 |
 | 5 | 5 Des 2026 | Aturan suara supaya tidak itu-itu saja dan tidak membosankan: casting kontras, rotasi antar video, akting suara per kalimat, irama percakapan | §12, §10, §11, `projects/suara/DAFTAR-SUARA.md` |
+| 6 | 5 Des 2026 | Bukan cerita lucu: ikuti pola cerita viral TikTok. Tambah suara pembawa acara dan perbanyak narasi supaya video tidak kosong | §12 (Pembawa acara), §13, §11 |
