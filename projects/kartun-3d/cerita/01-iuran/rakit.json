@@ -1,0 +1,33 @@
+{
+ "ejaan": {"Se... sejak": "S-sejak", "Le... lho": "L-lho", "E... eh...": "E-eh…", "tivinya": "TV-nya", "Pak erte": "Pak RT", "...": "…"},
+ "kunci": ["nomor tujuh", "sebelas bulan", "sebelas", "topi biru", "si jago", "rumah bapak sendiri", "bendaharanya", "nomor delapan"],
+ "teks": [
+  {"shot": "H2", "mulai": 0.0, "sampai": 2.05, "teks": "11 bulan nggak bayar iuran.\nTebak siapa orangnya? ↓"},
+  {"shot": "H2", "mulai": 2.0, "kilat": true},
+  {"shot": "H2", "mulai": 2.12, "teks": "Sehari sebelumnya…"},
+  {"shot": "19", "mulai": 0.3, "teks": "Udah bisa nebak?\nJawab di komentar! ↓"},
+  {"shot": "20", "mulai": 0.1, "sampai": 2.3, "teks": "Malamnya…"},
+  {"shot": "23", "mulai": 1.0, "sampai": 2.5, "teks": "KUKURUYUUUK!", "gaya": "Kaget"},
+  {"shot": "31", "mulai": 0.0, "sampai": 1.9, "teks": "Besok paginya…"}
+ ],
+ "musik": [
+  {"dari": "H1", "sampai": "H2", "file": "sketchbook-2024-03-30_02.ogg", "gain": -11},
+  {"dari": "1", "sampai": "19", "file": "sketchbook-2024-02-28_01.ogg", "gain": -13},
+  {"dari": "20", "sampai": "30", "file": "sketchbook-2024-03-30_02.ogg", "gain": -11, "offset": 8},
+  {"dari": "31", "sampai": "43", "file": "sketchbook-2024-02-28_01.ogg", "gain": -13, "offset": 30}
+ ],
+ "hening": ["15", "23", "34", "40"],
+ "efek": {
+  "whoosh": {"file": "whooshes/whoosh-fast-hard.wav", "gain": -4},
+  "ting": {"file": "tones/tone-ding-high.wav", "gain": -8},
+  "ketuk": {"file": "impacts/impact-medium-firm.wav", "gain": -3, "ulang": 3, "jarak": 0.27},
+  "ayam": {"file": "suara:kukuruyuk.wav", "gain": -1},
+  "kepak": {"file": "foley/foley-fabric-touch.wav", "gain": -6, "ulang": 8, "jarak": 0.09},
+  "tuing": {"file": "bounce-spin-zoom/move-spring.wav", "gain": -2},
+  "langkah": {"file": "impacts/impact-light-soft.wav", "gain": -14, "ulang": 10, "jarak": 0.19}
+ },
+ "efek_tambahan": [
+  ["whoosh", "H2", 1.85], ["kepak", "23", 1.6], ["kepak", "24", 0.3], ["langkah", "24", 0.0],
+  ["langkah", "12", 0.0], ["langkah", "43", 0.1], ["langkah", "43", 0.6]
+ ]
+}

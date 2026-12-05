@@ -61,7 +61,7 @@ Keterangan: **blur** mengikuti ATURAN-GAYA §6, **tempo** suara mengikuti tabel 
 | 5 | 0:18–0:22 | **Wide** (lokasi; rumah "7" terlihat di belakang Pak RT; Riko datang dari kanan) | Riko | "Wah, ada apa nih, Pak? Kok rame?" | Riko `bingung` | gading, 1,0 |
 | 6 | 0:22–0:27 | **Medium wide** Pak RT & Riko | Pak RT | "Ada warga nggak tahu diri, Rik. Uang sampah, uang ronda… kosong semua!" | `kesal`, `angkat` | abas, 1,05 |
 | 7 | 0:27–0:30 | **Reaction** Riko | Riko | "Hah?! Sebelas bulan?" | `terkejut` | gading, 1,05 |
-| 8 | 0:30–0:36 | **Over the shoulder** (bahu Bu Ani → Riko & Pak RT) | Riko | "Emang rumah yang mana sih, Pak?" | Riko `curiga`; Pak RT `kesal` | gading, 1,0 |
+| 8 | 0:30–0:36 | **Over the shoulder** (bahu Pak RT → Riko) | Riko | "Emang rumah yang mana sih, Pak?" | Riko `curiga` | gading, 1,0 |
 
 ### Babak 2: Ciri-ciri (0:36–1:20)
 

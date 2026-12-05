@@ -59,7 +59,8 @@ function eggPath(cx, top, bot, hw) {
 
 // ================= WAJAH =================
 // Setiap ekspresi = kombinasi alis + mata + mulut + tanda. Bentuk wajah tidak berubah.
-function face(g, fx, fy, expr, look, lookY = 0, skin = SKIN, mdy = 0) {
+function face(g, fx, fy, expr, look, lookY = 0, skin = SKIN, mdy = 0, anim = {}) {
+  const blink = !!anim.kedip;   // animasi: mata terpejam sesaat
   const lx = look * 26;
   g.lineCap = 'round'; g.lineJoin = 'round';
   const L = fx - 64 + lx, R = fx + 64 + lx, ey = fy - 6;
@@ -67,13 +68,16 @@ function face(g, fx, fy, expr, look, lookY = 0, skin = SKIN, mdy = 0) {
   const px = look * 9, py = lookY * 9;
 
   const stroke = (w) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(); };
-  const sclera = (x, y, rx = 30, ry = 35) => { g.fillStyle = '#fffdf8'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); stroke(7); };
+  const shut = (x, y) => { g.beginPath(); g.moveTo(x - 28, y + 4); g.quadraticCurveTo(x, y + 18, x + 28, y + 4); stroke(9); };
+  const sclera = (x, y, rx = 30, ry = 35) => { if (blink) return shut(x, y); g.fillStyle = '#fffdf8'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); stroke(7); };
   const pupil = (x, y, r = 13, dx = px, dy = py) => {
+    if (blink) return;
     g.fillStyle = INK; g.beginPath(); g.arc(x + dx, y + dy + 3, r, 0, 7); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(x + dx - r * 0.35, y + dy - r * 0.2, Math.max(2.5, r * 0.32), 0, 7); g.fill();
   };
   // kelopak: tutup dari atas; tilt > 0 = sudut dalam lebih turun (marah), < 0 = sudut luar turun (sedih)
   const lid = (x, y, rx, ry, cover, side, slope = 0) => {
+    if (blink) return;
     const top = y - ry + ry * 2 * cover; const inner = slope * ry * 0.8 * (side < 0 ? 1 : -1);
     g.save(); g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.clip();
     g.fillStyle = skin; g.beginPath(); g.moveTo(x - rx - 4, y - ry - 4); g.lineTo(x + rx + 4, y - ry - 4);
@@ -82,7 +86,7 @@ function face(g, fx, fy, expr, look, lookY = 0, skin = SKIN, mdy = 0) {
     g.restore(); g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); stroke(7);
   };
   const brow = (x1, y1, x2, y2, bend = 0, w = 13) => { g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 + bend, x2, y2); stroke(w); };
-  const arcEye = (x, y, up = true) => { g.beginPath(); up ? g.arc(x, y + 14, 26, Math.PI * 1.1, Math.PI * 1.9) : g.arc(x, y - 14, 26, Math.PI * 0.1, Math.PI * 0.9); stroke(9); };
+  const arcEye = (x, y, up = true) => { if (blink) return shut(x, y); g.beginPath(); up ? g.arc(x, y + 14, 26, Math.PI * 1.1, Math.PI * 1.9) : g.arc(x, y - 14, 26, Math.PI * 0.1, Math.PI * 0.9); stroke(9); };
   const mouthLine = (x0, y0, x1, y1, bend) => { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + bend, x1, y1); stroke(7); };
   const mouthOpen = (pts, fill = '#6b2a2a', tongue = true) => {
     g.beginPath(); pts(); g.closePath(); g.fillStyle = fill; g.fill();
@@ -152,6 +156,16 @@ function face(g, fx, fy, expr, look, lookY = 0, skin = SKIN, mdy = 0) {
       wavy(mx, my, 48, 7); sweat(fx + 150, fy - 70); blush(0.2); break;
   }
   if (!['senang', 'sedih', 'marah', 'gugup'].includes(expr)) blush(0.14);
+  if (anim.mulut > 0) {   // animasi bicara: mulut terbuka (0 = mulut ekspresi biasa, 1 = setengah, 2 = lebar)
+    const a = Math.min(anim.mulut, 2) / 2;
+    g.fillStyle = skin; g.beginPath(); g.ellipse(mx, my + 18, 58, 42, 0, 0, 7); g.fill();
+    const rx = 22 + 12 * a, ry = 9 + 19 * a, cy = my + 16;
+    g.beginPath(); g.ellipse(mx, cy, rx, ry, 0, 0, 7); g.fillStyle = '#6b2a2a'; g.fill();
+    g.save(); g.clip();
+    if (['marah', 'kesal'].includes(expr)) { g.fillStyle = '#fffdf8'; g.fillRect(mx - rx, cy - ry, rx * 2, ry * 0.55); }
+    g.fillStyle = '#e07a6e'; g.beginPath(); g.ellipse(mx, cy + ry * 0.75, rx * 0.7, ry * 0.5, 0, 0, 7); g.fill(); g.restore();
+    g.beginPath(); g.ellipse(mx, cy, rx, ry, 0, 0, 7); stroke(7);
+  }
 }
 
 // Tanda bergambar di luar kepala (kanan atas), digambar paling akhir supaya tidak tertutup topi/kerudung
@@ -527,7 +541,8 @@ function faceExtras(g, fx, fy, look, K, mdy) {
 }
 
 // ================= MENGGAMBAR SATU TOKOH DARI RESEPNYA =================
-export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false } = {}) {
+export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose = 'diam', tilt = 0, back = false, mulut = 0, kedip = false } = {}) {
+  const anim = { mulut, kedip };
   const cx = 350, d = look < 0 ? -1 : 1;
   const skin = K.kulit || SKIN;
   const U = UMUR[K.umur || 'dewasa'], sh = U.top - 560;     // kepala hanya DIGESER (tidak diperkecil)
@@ -560,7 +575,7 @@ export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose =
         const lx = look * 20;
         const fp = ellipse(cx + lx, 345, 172, 180);
         g.fillStyle = skin; g.fill(fp); shade(g, fp, [cx - 172 + lx, 165, cx + 172 + lx, 525], 0.7); ink(g, fp, 9);
-        face(g, cx + lx, 345, expr, look, lookY, skin);
+        face(g, cx + lx, 345, expr, look, lookY, skin, 0, anim);
         faceExtras(g, cx + lx, 345, look, K, 0);
       });
       symbols(g, cx, 330, expr);
@@ -579,7 +594,7 @@ export function drawPerson(g, K, { expr = 'gugup', look = 0.6, lookY = 0, pose =
     if (!back) {
       const mdy = K.wajah?.kumis ? 16 : 0;
       part(g, ellipse(cx + lx, 352, 182, 186), skin, [cx - 182 + lx, 166, cx + 182 + lx, 538], 0.7);
-      face(g, cx + lx, 368, expr, look, lookY, skin, mdy);
+      face(g, cx + lx, 368, expr, look, lookY, skin, mdy, anim);
       faceExtras(g, cx + lx, 368, look, K, mdy);
       hairFront(g, cx, lx, K);
     } else {
@@ -600,6 +615,7 @@ export function drawCharacter(g, id, opts) {
   const K = KARAKTER[id]; if (!K) throw new Error('Tokoh tidak ada di pustaka: ' + id);
   drawPerson(g, K, opts);
 }
+export function clearTextureCache() { for (const t of cache.values()) t.dispose(); cache.clear(); }
 export function characterTexture(id, opts) {
   const key = id + JSON.stringify(opts);
   if (cache.has(key)) return cache.get(key);
@@ -624,10 +640,16 @@ export function makeCharacter(scene, id, opts, { x, z, groundY = 0.2, height }) 
   // bayangan kontak di bawah kaki (ukuran ikut tinggi tokoh)
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.62 * h / 1.85, 0.26 * h / 1.85), blobMat());
   blob.rotation.x = -Math.PI / 2; blob.position.set(x + 0.03, groundY + 0.004, z + 0.02); scene.add(blob);
+  const blobOff = new THREE.Vector3(0.03, 0.004, 0.02);
   return {
-    mesh: m,
-    faceSun(sun) { caster.rotation.y = Math.atan2(sun.position.x - x, sun.position.z - z); },
-    face(cam) { m.rotation.y = Math.atan2(cam.position.x - x, cam.position.z - z); },
+    mesh: m, caster, blob, height: h,
+    faceSun(sun) { caster.rotation.y = Math.atan2(sun.position.x - m.position.x, sun.position.z - m.position.z); },
+    face(cam) { m.rotation.y = Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z); },
+    // animasi: ganti gambar tokoh (ekspresi/pose/mulut/kedip)
+    set(o) { const t = characterTexture(id, o); m.material.map = t; caster.material.map = t; },
+    // animasi: pindah posisi (y = lompatan kecil), kontak bayangan tetap di tanah
+    place(nx, nz, hop = 0) { m.position.set(nx, groundY + hop, nz); caster.position.copy(m.position); blob.position.set(nx + blobOff.x, groundY + blobOff.y, nz + blobOff.z); blob.scale.setScalar(1 - Math.min(hop, 0.3)); },
+    visible(v) { m.visible = caster.visible = blob.visible = v; },
   };
 }
 let _blobMat;
