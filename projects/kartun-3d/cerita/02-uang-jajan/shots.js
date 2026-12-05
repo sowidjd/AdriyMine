@@ -38,7 +38,7 @@ export const SHOTS = [
     tokoh: { dinda: { expr: 'gugup', look: -0.4, lookY: 0.7 } } },
   { id: '10', waktu: 'sore', tempat: R, pos: 'rumah', lines: ['n10'], kamera: ['closeup', 'bayu'],
     tokoh: { bayu: { expr: 'curiga', look: -0.6 } } },
-  { id: '11', waktu: 'sore', tempat: SK, pos: 'sekolah', lines: ['n11'], kamera: ['wide', 'bayu'], pusat: 2.4,
+  { id: '11', waktu: 'sore', tempat: SK, pos: 'sekolah', lines: ['n11'], kamera: ['wide', 'bayu'], pusat: 3.9,
     tokoh: { bayu: { expr: 'curiga', look: -0.8 } } },
   { id: '11b', waktu: 'sore', tempat: SK, pos: 'sekolah', lines: ['n11b'], kamera: ['medium', 'dinda'],
     gerak: { dinda: { dari: [0.0, -5.5], t: [0, 2.4] } },
