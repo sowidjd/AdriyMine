@@ -135,7 +135,10 @@ window.renderFrame = (idx, t) => {
   camera.fov = fov; camera.updateProjectionMatrix(); camera.position.copy(p); camera.lookAt(c.look);
   // bus kota lewat (shot.bus = { dari, ke, t: [mulai, selesai] }, posisi x), selain itu disembunyikan jauh
   const bus = scene.getObjectByName('bus');
-  if (bus) { const B = S.bus; if (B) { const e = Math.min(Math.max((t - B.t[0]) / (B.t[1] - B.t[0]), 0), 1); bus.position.x = B.dari + (B.ke - B.dari) * e; bus.position.y = Math.sin(t * 9) * 0.015; } else bus.position.x = 60; }
+  if (bus) {   // shot.bus boleh satu atau daftar (beberapa bus lewat bergantian)
+    const B = [].concat(S.bus || []).find((b) => t >= b.t[0] && t <= b.t[1]);
+    if (B) { const e = (t - B.t[0]) / (B.t[1] - B.t[0]); bus.position.x = B.dari + (B.ke - B.dari) * e; bus.position.y = Math.sin(t * 9) * 0.015; } else bus.position.x = 60;
+  }
   // gambar tokoh: ekspresi + mulut + kedip
   for (const k of Object.keys(at)) {
     const st = S.tokoh[k]; const ch = tokoh[k]; ch.visible(true);

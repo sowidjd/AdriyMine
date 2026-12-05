@@ -189,13 +189,18 @@ export function ruangan(T, jenis) {
     // TV tabung di atas bufet kecil
     box(1.2, 0.6, 0.5, mat('#9a6a42'), 4.0, 0.5, -4.3); box(0.75, 0.6, 0.55, mat('#3a3a3c'), 4.0, 1.1, -4.3);
     box(0.6, 0.45, 0.02, mat('#20262c', { roughness: 0.2, ...(waktu === 'malam' ? { emissive: '#5a7a9a', emissiveIntensity: 0.3 } : {}) }), 4.0, 1.12, -4.02);
-    // foto Ayah berbingkai (detail cerita), jam dinding, kalender
+    // foto almarhum (Kakek/Ayah) berbingkai dengan pita duka, jam dinding, kalender
     const foto = tex(192, 240, (g, w, h) => {
       g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, w, h); g.fillStyle = '#b8a07a'; g.fillRect(16, 16, w - 32, h - 32);
       g.fillStyle = '#6a5a48'; g.beginPath(); g.ellipse(w / 2, h * 0.92, 66, 60, 0, Math.PI, 0); g.fill();
       g.fillStyle = '#efe2c8'; g.beginPath(); g.arc(w / 2, h * 0.45, 42, 0, 7); g.fill(); g.strokeStyle = '#2a1f18'; g.lineWidth = 4; g.stroke();
       g.fillStyle = '#2a1f18'; g.beginPath(); g.moveTo(w / 2 - 40, h * 0.36); g.lineTo(w / 2 - 34, h * 0.24); g.quadraticCurveTo(w / 2, h * 0.19, w / 2 + 34, h * 0.24); g.lineTo(w / 2 + 40, h * 0.36); g.closePath(); g.fill();
-      g.beginPath(); g.ellipse(w / 2, h * 0.53, 18, 5, 0, 0, 7); g.fill(); g.fillRect(w / 2 - 22, h * 0.44, 8, 6); g.fillRect(w / 2 + 14, h * 0.44, 8, 6);
+      g.fillStyle = '#d8d4cc'; g.beginPath(); g.ellipse(w / 2, h * 0.53, 22, 7, 0, 0, 7); g.fill();          // kumis putih
+      g.strokeStyle = '#2a1f18'; g.lineWidth = 3; for (const dx of [-15, 15]) { g.beginPath(); g.arc(w / 2 + dx, h * 0.45, 11, 0, 7); g.stroke(); }   // kacamata
+      g.beginPath(); g.moveTo(w / 2 - 4, h * 0.45); g.lineTo(w / 2 + 4, h * 0.45); g.stroke();
+      g.fillStyle = '#2a1f18'; g.fillRect(w / 2 - 17, h * 0.445, 4, 4); g.fillRect(w / 2 + 13, h * 0.445, 4, 4);
+      g.fillStyle = '#d8d4cc'; g.fillRect(w / 2 - 44, h * 0.37, 7, 16); g.fillRect(w / 2 + 37, h * 0.37, 7, 16);   // uban di samping
+      g.fillStyle = '#151515'; g.beginPath(); g.moveTo(w - 70, 0); g.lineTo(w, 0); g.lineTo(w, 70); g.closePath(); g.fill();   // pita duka di pojok
     });
     box(0.62, 0.78, 0.04, mat('#5a3a22'), -1.3, 2.35, -4.58); box(0.5, 0.64, 0.02, mat('#ffffff', { map: foto }), -1.3, 2.35, -4.55);
     const jam = tex(128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#2a2a2a'; g.lineWidth = 8; g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 26); g.moveTo(64, 64); g.lineTo(92, 72); g.stroke(); });

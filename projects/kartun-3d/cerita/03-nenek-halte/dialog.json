@@ -1,0 +1,170 @@
+[
+ {
+  "id": "n1",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Setiap jam empat sore, nenek gue duduk di halte yang sama. Dan dia selalu bawa dua bungkus nasi."
+ },
+ {
+  "id": "n2",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Orang-orang bilang nenek gue pikun. Dan jujur... gue sempat percaya."
+ },
+ {
+  "id": "n3",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Gue Arya, enam belas tahun. Sejak Ayah kerja di luar kota, gue tinggal berdua sama Nenek."
+ },
+ {
+  "id": "n4",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Tiap jam setengah empat, Nenek bungkus nasi. Selalu dua."
+ },
+ {
+  "id": "d4",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Arya, Nenek keluar sebentar, ya."
+ },
+ {
+  "id": "d5",
+  "suara": "dimas",
+  "tokoh": "arya",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Ke mana, Nek?"
+ },
+ {
+  "id": "n5",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Nenek cuma senyum. Nggak pernah jawab."
+ },
+ {
+  "id": "d6",
+  "suara": "ririn",
+  "tokoh": "siti",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Ya, nenekmu itu lho, tiap sore duduk di halte. Nggak naik bus, nggak nunggu siapa-siapa."
+ },
+ {
+  "id": "d7",
+  "suara": "ririn",
+  "tokoh": "siti",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Kasihan... udah pikun, kayaknya."
+ },
+ {
+  "id": "n7",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Satu gang mulai ngomongin. Temen-temen gue juga."
+ },
+ {
+  "id": "n8",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Gue malu. Jadi sore itu, gue ikutin Nenek."
+ },
+ {
+  "id": "n9",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Nenek duduk di ujung bangku. Persis jam empat."
+ },
+ {
+  "id": "n10",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Bus pertama lewat. Nenek diem aja. Bus kedua... Nenek tetap nggak naik."
+ },
+ {
+  "id": "n11",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Terus Nenek naruh satu bungkus nasi di sebelahnya... dan mulai ngobrol."
+ },
+ {
+  "id": "n12",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Sama kursi kosong."
+ },
+ {
+  "id": "n13",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Malamnya, gue nggak tahan lagi."
+ },
+ {
+  "id": "d14",
+  "suara": "dimas",
+  "tokoh": "arya",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Nek, Nenek nungguin siapa sih di halte?"
+ },
+ {
+  "id": "d15",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.92,
+  "takes": 2,
+  "teks": "Nungguin Kakekmu, Ya. Dia pulang sore."
+ },
+ {
+  "id": "n16",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kakek... udah meninggal sepuluh tahun lalu."
+ },
+ {
+  "id": "n17",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Gue kira Nenek beneran pikun. Sampai suatu sore... gue ikut duduk di halte itu."
+ },
+ {
+  "id": "n18",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Dan Nenek bilang sesuatu yang bikin gue nangis di halte. Menurut kalian, Nenek pikun atau nggak? Tulis di komentar."
+ }
+]
