@@ -39,3 +39,4 @@ Isi setiap kali video selesai. Cek sebelum memilih pemeran: satu suara tidak bol
 
 | # | Tanggal | Video | Pemeran (tokoh → suara, geser nada/tempo) | Peran utama |
 |---|---|---|---|---|
+| 1 | 5 Des 2026 | kartun-3d 01 "Iuran yang Tak Pernah Dibayar" | Pak RT → abas (0,90–1,10); Bu Ani → ririn (0,92–1,05); Riko → gading (1,0–1,08); Mbak Sri → lastri (1,0–1,08); Kakek → kakek-steven (0,92–0,95); ayam → emran (nada +30 %) | abas (Pak RT) |
