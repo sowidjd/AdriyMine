@@ -21,7 +21,7 @@ const ids = q.get('id') ? q.get('id').split(',') : Object.keys(KARAKTER);
 const wrap = document.getElementById('wrap');
 function cell(row, id, opts, label, sub) {
   const d = document.createElement('div'); d.className = 'cell';
-  const K = KARAKTER[id], s = tinggiPapan(K) / 1.85;            // tokoh pendek digambar lebih kecil
+  const K = KARAKTER[id], s = q.get('besar') ? 1 : tinggiPapan(K) / 1.85;            // tokoh pendek digambar lebih kecil (&besar=1: tanpa skala)
   const c = document.createElement('canvas'); c.width = 760; c.height = 1302;
   const g = c.getContext('2d'); g.translate(380 * (1 - s), 1302 * (1 - s)); g.scale(1.085 * s, 1.085 * s); drawCharacter(g, id, opts);
   d.append(c, label); if (sub) { const sm = document.createElement('small'); sm.textContent = sub; d.append(sm); }

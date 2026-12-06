@@ -254,4 +254,23 @@ export const KARAKTER = {
     bawah: { jenis: 'rok-panjang', warna: '#5a3a2a', motif: 'kotak', warna2: '#8a6a4a' },
     wajah: { tahiLalat: true }, kulit: '#ecd2b0', tinggi: 1.82,
   },
+  'pak-parkir': {
+    nama: 'Pak Darto', peran: 'tukang parkir, bapak yang merantau, ayah Nisa (episode 04)',
+    penutup: { jenis: 'topi', warna: '#6b6f5a', lidah: '#5a5e4a' },
+    rambut: { gaya: 'samping', warna: '#3a2e26' },
+    wajah: { kumis: '#2e2420', kerutan: true },
+    baju: { warna: '#8b8f96', detail: 'kaos', rompi: '#f07a1e', peluit: '#2f6fd0' },
+    kaki: '#3a3a42', kulit: '#d9ac7c',
+  },
+  'nisa-kecil': {
+    nama: 'Nisa Kecil', peran: 'Nisa umur 9 tahun, kilas balik (episode 04)',
+    rambut: { gaya: 'panjang', warna: '#2b1d16', bando: '#f2c14e' },
+    baju: { warna: '#a58fd6', detail: 'kaos', motif: 'titik', warna2: '#efe6ff' },
+    bawah: { jenis: 'rok', warna: '#f2c14e' },
+    wajah: { pipi: '#ff8a8a' }, umur: 'anak',
+  },
+  'kucing-oyen': {
+    nama: 'Oyen', peran: 'kucing oren gendut berkalung merah (episode 04)', jenis: 'kucing',
+    bulu: '#f0a040', belang: '#d27a24', krem: '#fbe3bf', kalung: '#d9483b', tinggi: 0.62,
+  },
 };
