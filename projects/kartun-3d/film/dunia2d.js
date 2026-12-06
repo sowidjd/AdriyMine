@@ -145,6 +145,7 @@ export const LATAR = {
   ruang(P, waktu) {
     const g = P.g; g.fillStyle = '#3a2a24'; g.fillRect(0, 0, W, H);
     const dind = '#f1dfbd', z0 = -4.2;
+    g.fillStyle = '#c99a6a'; g.fillRect(0, P.cam.hy, W, H - P.cam.hy);   // lantai sampai bawah layar (kamera dekat)
     P.poly([[-4.5, 0, z0], [4.5, 0, z0], [4.5, 0, 8], [-4.5, 0, 8]], '#c99a6a', { garis: false });     // lantai kayu
     for (let x = -4.5; x < 4.5; x += 0.45) P.poly([[x, 0.001, z0], [x + 0.02, 0.001, z0], [x + 0.02, 0.001, 8], [x, 0.001, 8]], 'rgba(90,50,25,0.35)', { garis: false });
     P.poly([[-4.5, 0.002, -3.4], [4.0, 0.002, -3.4], [4.0, 0.002, -0.6], [-4.5, 0.002, -0.6]], '#b8463a', { garis: false });   // karpet
