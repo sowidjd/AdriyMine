@@ -55,6 +55,10 @@ Lansia (nenek, kakek) memakai `tinggi: 1.75` agar sedikit lebih pendek.
 | `arya` | Arya | cucu remaja, pencerita, anak SMA (episode 03) | Rambut jambul hitam, jaket hijau army bergaris kuning, jin | remaja |
 | `udin` | Udin | anak penjual koran, anak jalanan (episode 03) | Topi merah, kaos garis krem lusuh, celana pendek cokelat, kulit sawo | anak |
 | `bu-siti` | Bu Siti | tetangga suka bergosip (episode 03) | Jilbab pendek merah marun + bros, baju hijau bunga, rok panjang kotak cokelat, tahi lalat | dewasa |
+| `bu-wati` | Bu Wati | ibu Nisa, ibu pekerja keras (episode 04) | Rambut bob cokelat + jepit kuning, kacamata cokelat, daster merah bunga panjang, kerutan | dewasa |
+| `pak-parkir` | Pak Darto | tukang parkir, bapak perantau, ayah Nisa (episode 04) | Topi hijau zaitun lusuh, kumis, kulit sawo, kaos abu + rompi oranye bergaris putih, peluit bertali biru | dewasa |
+| `nisa-kecil` | Nisa Kecil | Nisa umur 9 th, kilas balik (episode 04) | Rambut panjang + bando kuning (sama dengan mahasiswi), kaos ungu bertitik, rok kuning | anak |
+| `kucing-oyen` | Oyen (kucing) | kucing peliharaan (episode 04), `jenis: 'kucing'` | Kucing oren gendut belang, perut krem, kalung merah + lonceng kuning, tinggi 0,62 m | — |
 
 ## Cara memakai untuk judul/skrip baru
 

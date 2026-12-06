@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | **Nisa** (pencerita, 19 th, mahasiswi) | `mahasiswi` (pustaka) | penasaran, keras kepala, menyimpan luka ditinggal Bapak | `fira` (**suara utama baru**) | kanan layar |
 | **Oyen** (kucing oren) | **baru:** `kucing-oyen` | kucing gendut, kalung merah, kalem | tanpa dialog, efek "meong" | dekat kaki Nisa |
-| **Ibu Nisa** | `ibu` (pustaka) | tegas, kerja keras, tidak mau Nisa dianggap mencuri | `lastri` | kiri layar |
+| **Ibu Nisa** (Bu Wati) | **baru:** `bu-wati` (rambut bob + jepit kuning, kacamata, daster merah bunga) | tegas, kerja keras, tidak mau Nisa dianggap mencuri | `lastri` | kiri layar |
 | **Mbak Warung** | `mbak-warung` (pustaka) | ramah, tahu semua yang lewat gang | `ririn` | kiri, di warung |
 | **Bapak** (Pak Darto, tukang parkir) | **baru:** `pak-parkir` (rompi oranye, peluit, topi lusuh, kumis tipis) | pendiam, malu, sayang tapi ngeyel | `emran` (tempo 0,93) | kiri layar |
 | **Nisa kecil** (kilas balik, 9 th) | **baru:** `nisa-kecil` (bando kuning sama seperti Nisa dewasa) | ceria | tanpa dialog | kanan |
