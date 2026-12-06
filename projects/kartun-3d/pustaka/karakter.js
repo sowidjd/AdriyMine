@@ -280,4 +280,23 @@ export const KARAKTER = {
     bawah: { jenis: 'rok-panjang', warna: '#c8453c', motif: 'bunga', warna2: '#ffd9cf' },
     wajah: { kerutan: true, kacamata: '#5a3a2a' }, kulit: '#e8c49a',
   },
+  'nisa-a': {
+    nama: 'Nisa (A)', peran: 'rambut panjang poni sapu + bando, kardigan ungu',
+    rambut: { gaya: 'panjang', warna: '#2b1d16', poni: 'sapu', bando: '#f2c14e' },
+    baju: { warna: '#b49be0', detail: 'jaket', aksen: '#f7f0ff' },
+    kaki: '#3c5a8a', kulit: '#f6e3d0', wajah: { pipi: '#ff7f9a', bulumata: true },
+  },
+  'nisa-b': {
+    nama: 'Nisa (B)', peran: 'kuncir kuda + pita, kemeja merah muda',
+    rambut: { gaya: 'kuda', warna: '#2b1d16', pita: '#f2c14e' },
+    baju: { warna: '#f2a7bd', detail: 'kemeja', aksen: '#fff4f7' },
+    kaki: '#3c5a8a', kulit: '#f6e3d0', wajah: { pipi: '#ff7f9a', bulumata: true },
+  },
+  'nisa-c': {
+    nama: 'Nisa (C)', peran: 'rambut panjang poni sapu + jepit, kaos kuning bunga, rok',
+    rambut: { gaya: 'panjang', warna: '#2b1d16', poni: 'sapu', jepit: '#f2c14e' },
+    baju: { warna: '#f6d56a', detail: 'kaos', motif: 'bunga', warna2: '#fff8e0' },
+    bawah: { jenis: 'rok', warna: '#6f8fd6' },
+    kulit: '#f6e3d0', wajah: { pipi: '#ff7f9a', bulumata: true },
+  },
 };

@@ -492,6 +492,7 @@ function hairFront(g, cx, lx, K) {         // poni / bagian rambut di DEPAN kepa
   else if (poni === 'keriting') { for (let i = 0; i < 6; i++) { const x0 = hx + 186 - i * 62; p.quadraticCurveTo(x0 - 31, 262, x0 - 62, 220); } }
   else if (poni === 'rata') { p.quadraticCurveTo(hx + 176, 250, hx + 140, 244); p.quadraticCurveTo(hx, 254, hx - 140, 244); p.quadraticCurveTo(hx - 176, 250, hx - 184, 300); }
   else if (poni === 'samping') { p.quadraticCurveTo(hx + 150, 205, hx + 60, 198); p.quadraticCurveTo(hx - 70, 205, hx - 140, 250); p.quadraticCurveTo(hx - 172, 272, hx - 184, 300); }
+  else if (poni === 'sapu') { p.quadraticCurveTo(hx + 176, 236, hx + 112, 214); p.quadraticCurveTo(hx - 6, 232, hx - 118, 290); p.quadraticCurveTo(hx - 160, 304, hx - 184, 300); }   // poni menyapu ke samping (manis)
   else if (poni === 'tengah') { p.quadraticCurveTo(hx + 150, 212, hx + 8, 190); p.lineTo(hx - 8, 190); p.quadraticCurveTo(hx - 150, 212, hx - 184, 300); }
   else if (poni === 'klimis') { p.quadraticCurveTo(hx + 120, 196, hx - 58, 190); p.quadraticCurveTo(hx - 150, 214, hx - 184, 300); }
   else { p.quadraticCurveTo(hx + 120, 228, hx + 40, 218); p.quadraticCurveTo(hx - 40, 250, hx - 120, 214); p.quadraticCurveTo(hx - 170, 230, hx - 184, 300); }
@@ -500,6 +501,7 @@ function hairFront(g, cx, lx, K) {         // poni / bagian rambut di DEPAN kepa
   g.strokeStyle = darker(c, 0.5); g.lineWidth = 5; g.lineCap = 'round';
   if (poni === 'tengah') { g.beginPath(); g.moveTo(hx, 192); g.lineTo(hx - 4, 160); g.stroke(); }
   if (poni === 'klimis') { g.beginPath(); g.moveTo(hx - 58, 192); g.lineTo(hx - 72, 160); g.stroke(); }
+  if (poni === 'sapu') for (const [x0, y0, x1, y1] of [[110, 222, -40, 262], [60, 214, -90, 274], [150, 240, 40, 236]]) { g.beginPath(); g.moveTo(hx + x0, y0); g.quadraticCurveTo(hx + (x0 + x1) / 2, (y0 + y1) / 2 - 10, hx + x1, y1); g.stroke(); }
   if (poni === 'rata') for (const x of [-90, -30, 40, 100]) { g.beginPath(); g.moveTo(hx + x, 246); g.lineTo(hx + x + 4, 222); g.stroke(); }
   // aksesori rambut
   const A = K.rambut || {};
@@ -548,6 +550,13 @@ function faceExtras(g, fx, fy, look, K, mdy) {
   const mx = fx + lx * 1.1, my = fy + 82;
   const A = K.wajah || {};
   if (A.pipi) { g.fillStyle = A.pipi; g.globalAlpha = 0.35; for (const x of [L - 16, R + 16]) { g.beginPath(); g.ellipse(x, ey + 66, 30, 17, 0, 0, 7); g.fill(); } g.globalAlpha = 1; }
+  if (A.bulumata) {    // bulu mata lentik di sudut luar atas kedua mata
+    g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round';
+    for (const [x, s] of [[L, -1], [R, 1]]) for (const a of [0.55, 0.85, 1.15]) {
+      const ang = -Math.PI / 2 + s * a, x0 = x + Math.cos(ang) * 31, y0 = ey + Math.sin(ang) * 36;
+      g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + Math.cos(ang) * 10, y0 + Math.sin(ang) * 14 - 4, x0 + Math.cos(ang) * 18 + s * 4, y0 + Math.sin(ang) * 18 - 8); g.stroke();
+    }
+  }
   if (A.brewok) {      // bakal janggut tipis (rahang)
     const p = new Path2D(); const x = fx + lx * 0.5;
     p.moveTo(x - 160, fy + 30); p.quadraticCurveTo(x - 130, fy + 205, x, fy + 212); p.quadraticCurveTo(x + 130, fy + 205, x + 160, fy + 30);
