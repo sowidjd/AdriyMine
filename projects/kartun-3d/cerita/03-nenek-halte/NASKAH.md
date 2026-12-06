@@ -1,7 +1,7 @@
 # Naskah 03: Nenek Gue Tiap Hari Nunggu di Halte
 
 - **Durasi:** ±4 menit, video tegak 1080 × 1920. Dibagi **2 part** (±2 menit per part), seperti episode 02. Part 1 berakhir menggantung, Part 2 dibuka dengan rangkuman singkat.
-- **Status:** naskah, **menunggu oke pemilik**. Video belum dibuat.
+- **Status:** **selesai** (6 Des 2026). Part 1 1:24 (`cerita/03-nenek-halte-part1`), Part 2 1:36 (`cerita/03-nenek-halte-part2`).
 - **Jenis cerita:** drama keluarga yang mengharukan, **bukan komedi**. Diceritakan oleh tokoh utama sebagai pencerita ("gue"), bahasa sehari-hari.
 - **Logline:** Setiap jam empat sore, nenek Arya duduk di halte yang sama sambil membawa dua bungkus nasi, dan tidak pernah naik bus. Satu kampung bilang Nenek pikun, dan Arya ikut malu. Ternyata Nenek tidak pikun: di halte itulah Kakek dulu menunggu Nenek untuk terakhir kalinya.
 
@@ -98,4 +98,5 @@ Keterangan: **N** = narasi Arya (pembawa acara, suara dimas, mulut tidak bergera
 
 ## Judul & tag (siap salin, total ≤ 98 huruf)
 
-Dibuat setelah video jadi.
+- **Part 1:** `Nenekku tiap sore nunggu di halte bawa 2 nasi… buat siapa? 😢 Part 1` + `#ceritasedih #nenek #fyp` (92)
+- **Part 2:** `Nenek nggak pikun… dia cuma kangen kakek 😭 Part 2 (End)` + `#ceritasedih #nenek #kakek #fyp` (87)

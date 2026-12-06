@@ -41,3 +41,4 @@ Isi setiap kali video selesai. Cek sebelum memilih pemeran: satu suara tidak bol
 |---|---|---|---|---|
 | 1 | 5 Des 2026 | kartun-3d 01 "Iuran yang Tak Pernah Dibayar" | Pak RT → abas (0,90–1,10); Bu Ani → ririn (0,92–1,05); Riko → gading (1,0–1,08); Mbak Sri → lastri (1,0–1,08); Kakek → kakek-steven (0,92–0,95); ayam → emran (nada +30 %) | abas (Pak RT) |
 | 2 | 5 Des 2026 | kartun-3d 02 "Uang Jajan Adik Gue Hilang Tiap Hari" | Bayu + narator → dimas; Dinda → fira (nada +3); Ibu → ririn; Reza → gading; Mbak apotek → lastri | dimas (Bayu/narator) |
+| 3 | 6 Des 2026 | kartun-3d 03 "Nenek Gue Tiap Hari Nunggu di Halte" (2 part) | Arya + narator → dimas; Nenek → nenek-ulfa; Bu Siti → ririn; Kakek → kakek-steven; Udin tanpa suara | dimas (Arya/narator), **episode 04 wajib ganti** |
