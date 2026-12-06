@@ -1,0 +1,31 @@
+{
+ "pojok": "PART 1",
+ "ejaan": {"...": "…", "empat puluh tujuh": "47", "lima ribu": "5.000", "Lima juta": "5 juta", "Dua puluh juta": "20 juta", "Seratus juta": "100 juta", "sepuluh orang": "10 orang", "Satu miliar": "1 miliar", "satu miliar": "1 miliar", "jam lima": "jam 5", "Jam empat lewat lima puluh sembilan": "Jam 4 lewat 59", "hape": "HP", "Hape-mu": "HP-mu", "Be,": "B,", "atau Be": "atau B"},
+ "kunci": ["lima ribu", "5.000", "5 juta", "20 juta", "100 juta", "1 miliar", "jam 5", "mati", "nggak pernah telat", "Kejar", "Komen A atau B"],
+ "teks": [
+  {"shot": "1", "mulai": 0.0, "teks": "HARI KE-47"},
+  {"shot": "5", "mulai": 0.1, "kilat": true},
+  {"shot": "16", "mulai": 0.1, "kilat": true}
+ ],
+ "musik": [
+  {"dari": "1", "sampai": "5", "file": "sketchbook-2024-07-07.ogg", "gain": -14},
+  {"dari": "6", "sampai": "14", "file": "sketchbook-2024-02-14_l03.ogg", "gain": -14},
+  {"dari": "15", "sampai": "17", "file": "sketchbook-2024-02-14_l03.ogg", "gain": -17, "offset": 40},
+  {"dari": "18", "sampai": "19", "file": "sketchbook-2024-07-07.ogg", "gain": -15, "offset": 20}
+ ],
+ "hening": [],
+ "efek": {
+  "meong": {"file": "suara:../../../../suara/hasil-tiruan/04-kucing-uang/meong.wav", "gain": -2},
+  "kaching": {"file": "money/money-register.wav", "gain": -7},
+  "dum": {"file": "booms-and-bass/boom-drop-soft.wav", "gain": -4},
+  "whoosh": {"file": "whooshes/whoosh-fast-hard.wav", "gain": -8},
+  "langkah": {"file": "impacts/impact-light-soft.wav", "gain": -14, "ulang": 5, "jarak": 0.2},
+  "motor": {"file": "mechanical/mechanical-ratchet-heavy.wav", "gain": -10},
+  "rem": {"file": "mechanical/mechanical-slider-heavy.wav", "gain": -8},
+  "pintu": {"file": "mechanical/mechanical-latch-heavy.wav", "gain": -6},
+  "ramai": {"file": "phone/phone-vibrate-hand.wav", "gain": -10, "ulang": 3, "jarak": 0.6},
+  "detak": {"file": "booms-and-bass/boom-hit-soft.wav", "gain": -6, "ulang": 6, "jarak": 0.8},
+  "ting": {"file": "tones/tone-ding-high.wav", "gain": -8}
+ },
+ "efek_tambahan": [["ting", "19", 0.05], ["ting", "19", 0.65]]
+}

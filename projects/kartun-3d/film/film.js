@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildWorld } from './world.js';
 import { draw as drawSisipan } from './sisipan.js';
 import { drawHUD, hudState } from './hud.js';
-import { makeCharacter, clearTextureCache, UMUR, tinggiPapan, setGaya } from '../pustaka/tokoh2d.js';
+import { makeCharacter, clearTextureCache, UMUR, tinggiPapan, setGaya, GAYA } from '../pustaka/tokoh2d.js';
 import { KARAKTER } from '../pustaka/karakter.js';
 
 const W = 1080, H = 1920;
@@ -30,7 +30,7 @@ const TINT = DALAM ? { sore: '#fff0e0', pagi: '#fffaf3', malam: '#f0d6b8' }[WAKT
 for (const k in tokoh) tokoh[k].mesh.material.color.set(TINT);
 function headY(k) {   // tinggi pusat kepala tokoh di dunia 3D
   const K = KARAKTER[CAST[k]], h = tinggiPapan(K), sh = UMUR[K.umur || 'dewasa'].top - 560;
-  const yc = (K.penutup?.jenis === 'jilbab' ? 345 : 352) + sh;
+  const yc = (K.gaya || GAYA) === 2 && K.jenis !== 'kucing' ? 232 : (K.penutup?.jenis === 'jilbab' ? 345 : 352) + sh;   // gaya 2: pusat wajah di y 232
   return 0.2 + h * (1 - 10 / 1200) - h * (yc / 1200);
 }
 

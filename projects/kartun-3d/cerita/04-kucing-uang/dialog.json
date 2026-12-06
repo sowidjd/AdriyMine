@@ -1,0 +1,163 @@
+[
+ {
+  "id": "n1",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kucingmu tiap sore pulang bawa uang lima ribu."
+ },
+ {
+  "id": "n2",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Hari ke empat puluh tujuh, orang asing udah nunggu di depan pagarmu."
+ },
+ {
+  "id": "d3",
+  "suara": "dimas",
+  "tokoh": "asing",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Saya beli kucingnya. Lima juta."
+ },
+ {
+  "id": "n4",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kamu ketawa. Oyen cuma kucing kampung. Kamu mungut dia dari got."
+ },
+ {
+  "id": "n5",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Tapi dia nggak bercanda."
+ },
+ {
+  "id": "d6",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.08,
+  "takes": 2,
+  "teks": "Dua puluh juta! Saya jual warung saya!"
+ },
+ {
+  "id": "n7",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Motor berhenti. Dua orang loncat turun."
+ },
+ {
+  "id": "d7",
+  "suara": "abas",
+  "tokoh": "pemburu",
+  "tempo": 1.05,
+  "takes": 2,
+  "teks": "Seratus juta! Tunai!"
+ },
+ {
+  "id": "n8",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Nggak lama, sepuluh orang asing ada di halamanmu. Semuanya ngecek hape... terus ngecek jam."
+ },
+ {
+  "id": "n9",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Lalu, mobil hitam berhenti."
+ },
+ {
+  "id": "d10",
+  "suara": "gading",
+  "tokoh": "bram",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Satu miliar. Tapi kucingnya saya bawa sebelum jam lima."
+ },
+ {
+  "id": "n11",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Hape-mu mati sejak pagi. Jadi cuma kamu yang nggak tahu kenapa."
+ },
+ {
+  "id": "d12",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 1.05,
+  "takes": 2,
+  "teks": "Jangan dijual sebelum jam lima!"
+ },
+ {
+  "id": "d13",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Emang ada apa jam lima, Bu?"
+ },
+ {
+  "id": "d14",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Pokoknya jangan! Oyen nggak pernah telat."
+ },
+ {
+  "id": "n15",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Jam empat lewat lima puluh sembilan. Oyen berdiri... dan jalan ke ujung gang. Kayak tiap sore."
+ },
+ {
+  "id": "d16",
+  "suara": "gading",
+  "tokoh": "bram",
+  "tempo": 1.05,
+  "takes": 2,
+  "teks": "Kejar kucing itu!"
+ },
+ {
+  "id": "n17",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kamu yang nentuin."
+ },
+ {
+  "id": "n18",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "A, jual satu miliar. Be, ikutin Oyen. Komen A atau Be!"
+ },
+ {
+  "id": "meong",
+  "suara": "fira",
+  "tokoh": "oyen",
+  "tempo": 1.0,
+  "naik": 6,
+  "takes": 1,
+  "teks": "Meooong."
+ }
+]

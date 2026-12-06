@@ -361,7 +361,7 @@ function deretanRuko(T, toko, { buka = [] } = {}) {
 }
 
 // motor matik sederhana (kartunis): roda, dek, jok, setang, lampu. rot = arah hadap (radian)
-function motor(T, x, z, rot, warna) {
+export function motor(T, x, z, rot, warna) {
   const { box, cyl, mat, scene } = T;
   const g = new THREE.Group(); g.position.set(x, 0.2, z); g.rotation.y = rot; scene.add(g);
   const ban = mat('#222222', { roughness: 0.9 }), velg = mat('#b9bec4', { metalness: 0.6 }), cat = mat(warna, { roughness: 0.35, metalness: 0.2 }), hitam = mat('#2a2a2e');
