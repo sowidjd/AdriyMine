@@ -273,4 +273,24 @@ export const KARAKTER = {
     nama: 'Oyen', peran: 'kucing oren gendut berkalung merah (episode 04)', jenis: 'kucing',
     bulu: '#f0a040', belang: '#d27a24', krem: '#fbe3bf', kalung: '#d9483b', tinggi: 0.62,
   },
+  'bu-wati-a': {
+    nama: 'Bu Wati (A)', peran: 'ibu Nisa: jilbab dongker, daster batik kuning',
+    penutup: { jenis: 'jilbab', model: 'pendek', warna: '#2c3e6b', bros: '#e9e4da' },
+    baju: { warna: '#e0a92e', motif: 'zigzag', warna2: '#8a4b1f' },
+    bawah: { jenis: 'rok-panjang', warna: '#8a4b1f', motif: 'kotak', warna2: '#e0a92e' },
+    wajah: { tahiLalat: true }, kulit: '#efd6b8',
+  },
+  'bu-wati-b': {
+    nama: 'Bu Wati (B)', peran: 'ibu Nisa: rambut bob + jepit, daster merah bunga',
+    rambut: { gaya: 'bob', warna: '#3a2a22', jepit: '#f2c14e' },
+    baju: { warna: '#c8453c', motif: 'bunga', warna2: '#ffd9cf' },
+    bawah: { jenis: 'rok-panjang', warna: '#c8453c', motif: 'bunga', warna2: '#ffd9cf' },
+    wajah: { kerutan: true }, kulit: '#e8c49a',
+  },
+  'bu-wati-c': {
+    nama: 'Bu Wati (C)', peran: 'ibu Nisa: jilbab hitam, kacamata, gamis hijau kotak',
+    penutup: { jenis: 'jilbab', model: 'panjang', warna: '#2a2626' },
+    baju: { warna: '#3f7d5c', motif: 'kotak', warna2: '#a8d1b4' },
+    wajah: { kacamata: '#7a2f2f' }, kulit: '#f3dfc5',
+  },
 };
