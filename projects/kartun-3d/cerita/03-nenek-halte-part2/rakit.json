@@ -1,0 +1,32 @@
+{
+ "pojok": "PART 2",
+ "ejaan": {"...": "…", "jam empat": "jam 4", "sepuluh tahun": "10 tahun"},
+ "kunci": ["dua bungkus nasi", "meninggal", "nggak pikun", "kangen", "serangan jantung", "sampai akhir", "kursi kakekmu", "kursi kakek", "tiga bungkus nasi", "nemenin"],
+ "teks": [
+  {"shot": "R1", "mulai": 0.0, "sampai": 2.6, "teks": "Sebelumnya…"},
+  {"shot": "R3", "mulai": 0.2, "teks": "PART 2 (TERAKHIR)", "gaya": "Kaget"},
+  {"shot": "23", "mulai": 0.0, "sampai": 2.4, "teks": "Dulu…"},
+  {"shot": "32", "mulai": 0.0, "sampai": 2.2, "teks": "Seminggu kemudian…"},
+  {"shot": "33", "mulai": 0.3, "teks": "Kapan terakhir kamu\nnemenin nenek/kakekmu? ↓"}
+ ],
+ "musik": [
+  {"dari": "R1", "sampai": "R3", "file": "ludum-dare-28-07.ogg", "gain": -14},
+  {"dari": "20", "sampai": "22", "file": "ludum-dare-30-05.ogg", "gain": -14, "offset": 20},
+  {"dari": "23", "sampai": "28", "file": "sketchbook-2024-12-18.ogg", "gain": -13, "offset": 10},
+  {"dari": "29", "sampai": "35", "file": "patreon-challenge-09.ogg", "gain": -12}
+ ],
+ "hening": [],
+ "efek": {
+  "whoosh": {"file": "whooshes/whoosh-fast-hard.wav", "gain": -6},
+  "bus": {"file": "suara:bus.wav", "gain": -6},
+  "kertas": {"file": "everyday-props/props-page-turn.wav", "gain": -8},
+  "langkah": {"file": "impacts/impact-light-soft.wav", "gain": -14, "ulang": 9, "jarak": 0.24},
+  "dum": {"file": "booms-and-bass/boom-drop-soft.wav", "gain": -5},
+  "ting": {"file": "tones/tone-ding-high.wav", "gain": -8}
+ },
+ "efek_tambahan": [
+  ["whoosh", "R3", 0.1], ["langkah", "20", 0.0], ["whoosh", "23", 0.0], ["kertas", "24", 0.3],
+  ["dum", "26", 0.0], ["kertas", "29", 1.0], ["kertas", "31", 0.6],
+  ["ting", "35", 0.05], ["ting", "35", 0.75]
+ ]
+}

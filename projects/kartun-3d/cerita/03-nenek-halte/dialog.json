@@ -166,5 +166,149 @@
   "tempo": 0.95,
   "takes": 1,
   "teks": "Dan Nenek bilang sesuatu yang bikin gue nangis di halte. Menurut kalian, Nenek pikun atau nggak? Tulis di komentar."
+ },
+ {
+  "id": "r1",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Tiap sore, nenek gue duduk di halte, bawa dua bungkus nasi."
+ },
+ {
+  "id": "r2",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Katanya... dia nungguin Kakek."
+ },
+ {
+  "id": "r3",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Padahal Kakek udah meninggal sepuluh tahun lalu."
+ },
+ {
+  "id": "n20",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Besoknya, gue nggak ngumpet lagi. Gue duduk di sebelah Nenek."
+ },
+ {
+  "id": "d21",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Kamu kira Nenek pikun, ya?"
+ },
+ {
+  "id": "d22",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Nenek tahu kok, Ya. Kakekmu udah nggak ada."
+ },
+ {
+  "id": "d23",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Dulu, Nenek kerja di pasar. Tiap sore, Kakekmu jemput di halte ini. Bawa dua bungkus nasi... buat makan berdua di sini."
+ },
+ {
+  "id": "d24",
+  "suara": "kakek-steven",
+  "tokoh": "kakek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Ayo makan dulu, Sih. Pulangnya nanti."
+ },
+ {
+  "id": "d25",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Sore itu, Nenek telat pulang. Kakekmu nunggu... lama."
+ },
+ {
+  "id": "n26",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kakek kena serangan jantung. Di bangku itu. Masih megang dua bungkus nasi."
+ },
+ {
+  "id": "d27",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Dia nunggu Nenek sampai akhir. Jadi sekarang... gantian Nenek yang nungguin dia."
+ },
+ {
+  "id": "n28",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Ternyata Nenek nggak pikun. Nenek cuma... kangen."
+ },
+ {
+  "id": "n29",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Dan bungkus nasi yang kedua? Ternyata selalu Nenek kasih ke siapa pun yang duduk di sebelahnya."
+ },
+ {
+  "id": "d30",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Biar kursi Kakekmu nggak pernah kosong."
+ },
+ {
+  "id": "d31",
+  "suara": "nenek-ulfa",
+  "tokoh": "nenek",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Hari ini... yang duduk di kursi Kakek, kamu."
+ },
+ {
+  "id": "n32",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Sekarang tiap jam empat sore, Nenek nggak sendirian lagi. Gue ikut duduk di sana. Dan kami bawa tiga bungkus nasi."
+ },
+ {
+  "id": "n33",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kalau kalian masih punya nenek atau kakek... kapan terakhir kalian duduk nemenin mereka?"
+ },
+ {
+  "id": "n34",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kirim video ini ke orang yang kalian sayang. Dan follow, cerita berikutnya nggak kalah bikin nangis."
  }
 ]

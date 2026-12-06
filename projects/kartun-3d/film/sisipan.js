@@ -141,15 +141,15 @@ function penutup1(g, t) {
   pop(g, t, 0.6, 540, 1120, () => pil(g, 'FOLLOW', 80, '#e0303a'));
   pop(g, t, 0.8, 540, 1290, () => teks(g, 'biar nggak ketinggalan', 62, '#ffffff', 800));
 }
-function penutup2(g, t) {
+function penutup2(g, t, dur, kepada = 'kakak / adikmu') {
   latar(g, t);
   pop(g, t, 0.05, 540, 560, () => { g.fillStyle = '#ff5a6e'; hati(g, 0, -110, 220); });
   pop(g, t, 0.3, 540, 820, () => teks(g, 'Kirim ke', 110, '#ffffff'));
-  pop(g, t, 0.4, 540, 950, () => teks(g, 'kakak / adikmu', 120, '#FFDC2E'));
+  pop(g, t, 0.4, 540, 950, () => teks(g, kepada, kepada.length > 12 ? 96 : 120, '#FFDC2E'));
   pop(g, t, 0.7, 540, 1190, () => pil(g, 'FOLLOW', 80, '#e0303a'));
   pop(g, t, 0.9, 540, 1360, () => teks(g, 'buat cerita berikutnya', 62, '#ffffff', 800));
 }
-const KHUSUS = { intip, penutup1, penutup2 };
+const KHUSUS = { intip, penutup1, penutup2, penutup3: (g, t, d) => penutup2(g, t, d, 'orang tersayang') };   // penutup3: ep03
 export function draw(nama, g, t, dur) {
   if (KHUSUS[nama]) { g.save(); KHUSUS[nama](g, t, dur); g.restore(); return; }
   const base = nama.startsWith('kertas') ? 'kertas' : nama;

@@ -157,6 +157,17 @@ window.renderFrame = (idx, t) => {
   renderer.setRenderTarget(rtColor); renderer.render(scene, camera);
   renderer.setRenderTarget(rtDepth); renderer.render(scene, camera);
   renderer.setRenderTarget(null); renderer.render(qs, qc);
+  if (S.fx?.includes('kenang')) return kenang(renderer.domElement, t);   // kilas balik: sepia + bingkai gelap + bintik film
   return renderer.domElement.toDataURL('image/jpeg', 0.93);
 };
+const kc = document.createElement('canvas'); kc.width = W; kc.height = H; const kx = kc.getContext('2d');
+function kenang(src, t) {
+  kx.filter = 'sepia(0.85) saturate(0.9) contrast(1.06) brightness(1.03)'; kx.drawImage(src, 0, 0); kx.filter = 'none';
+  const v = kx.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.62);
+  v.addColorStop(0, 'rgba(40,22,8,0)'); v.addColorStop(1, 'rgba(40,22,8,0.72)'); kx.fillStyle = v; kx.fillRect(0, 0, W, H);
+  let r = Math.floor(t * 24) * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 70; i++) { kx.fillStyle = `rgba(${rnd() < 0.5 ? '255,240,210' : '30,18,6'},${0.08 + rnd() * 0.14})`; kx.fillRect(rnd() * W, rnd() * H, 1.5 + rnd() * 2.5, 1.5 + rnd() * 2.5); }
+  if (rnd() < 0.5) { kx.fillStyle = 'rgba(255,240,210,0.07)'; kx.fillRect(rnd() * W, 0, 2, H); }
+  return kc.toDataURL('image/jpeg', 0.93);
+}
 window.__ready = true;
