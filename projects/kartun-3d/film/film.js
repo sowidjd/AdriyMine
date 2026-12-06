@@ -2,13 +2,14 @@
 import * as THREE from 'three';
 import { buildWorld } from './world.js';
 import { draw as drawSisipan } from './sisipan.js';
+import { drawHUD, hudState } from './hud.js';
 import { makeCharacter, clearTextureCache, UMUR, tinggiPapan, setGaya } from '../pustaka/tokoh2d.js';
 import { KARAKTER } from '../pustaka/karakter.js';
 
 const W = 1080, H = 1920;
 const q = new URLSearchParams(location.search);
 const EP = q.get('ep'), WAKTU = q.get('waktu') || 'sore', TEMPAT = q.get('tempat') || 'gang';
-const DALAM = ['rumah', 'kamar'].includes(TEMPAT);
+const DALAM = ['rumah', 'kamar', 'dalam13'].includes(TEMPAT);
 await document.fonts.load('40px "Patrick Hand"'); await document.fonts.load('900 40px Inter');
 const { SHOTS, CAST, POS, SET } = await import(`../cerita/${EP}/shots.js`);
 if (SET?.gaya) setGaya(SET.gaya);
@@ -107,7 +108,7 @@ const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 const kanvas2d = document.createElement('canvas'); kanvas2d.width = W; kanvas2d.height = H;
 window.renderFrame = (idx, t) => {
   const S = SHOTS[idx], info = TL.shots[idx], T = info.start + t;
-  if (S.sisipan) { drawSisipan(S.sisipan, kanvas2d.getContext('2d'), t, info.dur); return kanvas2d.toDataURL('image/jpeg', 0.93); }
+  if (S.sisipan) { drawSisipan(S.sisipan, kanvas2d.getContext('2d'), t, info.dur, S); return kanvas2d.toDataURL('image/jpeg', 0.93); }
   if (curShot !== idx) { clearTextureCache(); curShot = idx; }
   const base = POS[S.pos];
   // posisi tokoh (dengan gerakan masuk/keluar/lari)
@@ -158,7 +159,9 @@ window.renderFrame = (idx, t) => {
   renderer.setRenderTarget(rtColor); renderer.render(scene, camera);
   renderer.setRenderTarget(rtDepth); renderer.render(scene, camera);
   renderer.setRenderTarget(null); renderer.render(qs, qc);
+  const hs = hudState(SHOTS, TL, idx, t);
   if (S.fx?.includes('kenang')) return kenang(renderer.domElement, t);   // kilas balik: sepia + bingkai gelap + bintik film
+  if (hs) { kx.drawImage(renderer.domElement, 0, 0); drawHUD(kx, hs); return kc.toDataURL('image/jpeg', 0.93); }   // tampilan layar (tawaran, jam, cap)
   return renderer.domElement.toDataURL('image/jpeg', 0.93);
 };
 const kc = document.createElement('canvas'); kc.width = W; kc.height = H; const kx = kc.getContext('2d');

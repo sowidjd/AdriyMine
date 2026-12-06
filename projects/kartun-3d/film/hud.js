@@ -1,0 +1,164 @@
+// TAMPILAN LAYAR (HUD) episode 04 ke atas, digambar di atas gambar 3D, plus sisipan layar HP, koran, dan kartu pilihan A/B.
+// Di shots.js: hud: { tawaran: 100000000, jam: 3501 (detik tersisa), cap: 'DITOLAK', capT: 0.3 } atau hud: false (sembunyikan).
+// tawaran & jam terbawa ke shot berikutnya; jam terus berdetak. Area aman TikTok: atas >= 200 px, kanan <= 950 px.
+const W = 1080, H = 1920, INK = '#111';
+const ez = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
+const rp = (n) => 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const dua = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+function kotak(g, x, y, w, h, r, isi, garis = INK, lw = 6) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = isi; g.fill(); g.lineWidth = lw; g.strokeStyle = garis; g.stroke(); }
+function tulis(g, s, x, y, size, warna, { w = 900, align = 'center', garis = 0, font = 'Inter, sans-serif' } = {}) {
+  g.font = `${w} ${size}px ${font}`; g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (garis) { g.lineWidth = garis; g.strokeStyle = INK; g.strokeText(s, x, y); }
+  g.fillStyle = warna; g.fillText(s, x, y);
+}
+function pas(g, s, size, maks, w = 900) { g.font = `${w} ${size}px Inter, sans-serif`; const l = g.measureText(s).width; return l > maks ? size * maks / l : size; }
+
+// ---------- HUD di atas adegan ----------
+// st = { tawaran, tawaranLama, tawaranT (detik sejak tawaran berubah), jam (detik tersisa saat ini), cap, capT, t }
+export function drawHUD(g, st) {
+  const { t } = st;
+  if (st.tawaran != null) {   // kotak TAWARAN TERTINGGI (kiri atas)
+    const naik = st.tawaranT != null && st.tawaranT < 0.9, e = naik ? ez(st.tawaranT / 0.7) : 1;
+    const nilai = naik ? (st.tawaranLama || 0) + (st.tawaran - (st.tawaranLama || 0)) * e : st.tawaran;
+    const s = naik ? 1 + 0.12 * Math.sin(Math.min(1, st.tawaranT / 0.35) * Math.PI) : 1;
+    g.save(); g.translate(60, 236); g.scale(s, s);
+    kotak(g, 0, 0, 560, 156, 22, 'rgba(14,14,18,0.86)', '#f5c542', 5);
+    kotak(g, 22, -24, 380, 50, 25, '#f5c542', INK, 5);
+    tulis(g, 'TAWARAN TERTINGGI', 212, 2, 30, INK, { w: 900 });
+    const teks = rp(nilai); tulis(g, teks, 280, 94, pas(g, teks, 72, 510), naik ? '#7dff8a' : '#ffffff', { w: 900 });
+    if (naik && st.tawaranT < 0.7) { g.globalAlpha = 1 - st.tawaranT / 0.7; tulis(g, '▲ NAIK!', 470, -2, 30, '#7dff8a', { garis: 8 }); }
+    g.restore();
+  }
+  if (st.jam != null) {       // jam hitung mundur (kanan atas)
+    const sisa = Math.max(0, st.jam), kritis = sisa <= 60, kedip = kritis && (t % 1) < 0.5;
+    g.save(); g.translate(650, 236);
+    kotak(g, 0, 0, 330, 156, 22, kritis ? (kedip ? 'rgba(150,10,20,0.92)' : 'rgba(60,6,10,0.9)') : 'rgba(14,14,18,0.86)', '#ff4a4a', 5);
+    tulis(g, '⏰ MENUJU JAM 5 SORE', 165, 36, 26, '#ffb3b3', { w: 800 });
+    const s = `${dua(sisa / 3600)}:${dua((sisa % 3600) / 60)}:${dua(sisa % 60)}`;
+    tulis(g, s, 165, 102, 66, '#ff5a5a', { w: 900, font: 'DejaVu Sans Mono, monospace' });
+    g.restore();
+  }
+  if (st.cap && st.capT != null && t >= st.capT) {   // cap stempel menghantam layar
+    const u = t - st.capT, e = Math.min(1, u / 0.16), s = 2.4 - 1.4 * e;
+    const warna = st.capWarna || '#e0202e';
+    g.save(); g.translate(540 + (u < 0.3 ? Math.sin(u * 90) * 10 * (1 - u / 0.3) : 0), 820); g.rotate(-0.17); g.scale(s, s); g.globalAlpha = Math.min(1, e * 1.3);
+    g.font = '900 150px Inter, sans-serif'; const lw = g.measureText(st.cap).width + 90;
+    g.lineWidth = 16; g.strokeStyle = warna; g.beginPath(); g.roundRect(-lw / 2, -110, lw, 220, 26); g.stroke();
+    g.lineWidth = 6; g.beginPath(); g.roundRect(-lw / 2 + 18, -92, lw - 36, 184, 16); g.stroke();
+    tulis(g, st.cap, 0, 8, 150, warna, { w: 900 });
+    g.globalCompositeOperation = 'destination-out';   // tekstur tinta stempel (bintik bolong)
+    let r = 7; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(0,0,0,${0.2 + rnd() * 0.5})`; g.beginPath(); g.arc((rnd() - 0.5) * lw, (rnd() - 0.5) * 220, 1.5 + rnd() * 3.5, 0, 7); g.fill(); }
+    g.restore();
+  }
+}
+
+// keadaan HUD untuk shot idx pada detik t: membaca shot-shot sebelumnya (tawaran & jam terbawa)
+export function hudState(SHOTS, TL, idx, t) {
+  const S = SHOTS[idx]; if (S.hud === false || S.sisipan) return null;
+  const st = { t }; let ada = false;
+  for (let i = 0; i <= idx; i++) {
+    const h = SHOTS[i].hud; if (h === false || !h) continue;
+    const t0 = TL.shots[i].start, now = TL.shots[idx].start + t;
+    if (h.tawaran != null) { st.tawaranLama = st.tawaran; st.tawaran = h.tawaran; st.tawaranT = i === idx ? t : null; ada = true; }
+    if (h.jam != null) { st.jam = h.jam - (now - t0); ada = true; }
+    if (h.sembunyi) { st.tawaran = st.jam = null; }
+    if (i === idx && h.cap) { st.cap = h.cap; st.capT = h.capT ?? 0.25; st.capWarna = h.capWarna; ada = true; }
+  }
+  if (st.tawaranT != null && st.tawaranLama === st.tawaran) st.tawaranT = null;
+  return ada ? st : null;
+}
+
+// ================= SISIPAN (layar penuh) =================
+function latarGelap(g) { const r = g.createRadialGradient(540, 900, 60, 540, 960, 1250); r.addColorStop(0, '#2b2f3a'); r.addColorStop(1, '#07080b'); g.fillStyle = r; g.fillRect(0, 0, W, H); }
+// HP di tangan: badan, layar (dipanggil isi(g, x, y, w, h) dengan klip), jari
+function hp(g, t, isi, { getar = false } = {}) {
+  latarGelap(g);
+  const x = 250, y = 330, w = 580, h = 1180, gx = getar ? Math.sin(t * 70) * 6 : 0;
+  g.save(); g.translate(gx, 0);
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(560, 1580, 360, 60, 0, 0, 7); g.fill();          // bayangan
+  kotak(g, x - 22, y - 22, w + 44, h + 44, 80, '#1b1d22', INK, 8);
+  g.save(); g.beginPath(); g.roundRect(x, y, w, h, 60); g.clip(); isi(g, x, y, w, h); g.restore();
+  kotak(g, x + w / 2 - 70, y + 16, 140, 34, 17, '#000', '#000', 1);                                  // poni kamera
+  g.restore();
+}
+function batangStatus(g, x, y, w, persen, putih = true) {
+  const c = putih ? '#fff' : '#111'; tulis(g, '17:00', x + 40, y + 34, 26, c, { w: 700, align: 'left' });
+  g.lineWidth = 3; g.strokeStyle = c; g.strokeRect(x + w - 92, y + 22, 50, 24); g.fillStyle = persen < 15 ? '#ff3b30' : '#34c759'; g.fillRect(x + w - 89, y + 25, 44 * persen / 100, 18);
+  g.fillStyle = c; g.fillRect(x + w - 40, y + 29, 5, 10);
+}
+const LAYAR = {
+  // HP mati, ikon baterai kosong berkedip
+  'hp-mati': (g, t) => hp(g, t, (g, x, y, w, h) => {
+    g.fillStyle = '#000'; g.fillRect(x, y, w, h);
+    if ((t % 1) < 0.6) { const bx = x + w / 2 - 110, by = y + h / 2 - 55; g.lineWidth = 12; g.strokeStyle = '#e8e8e8'; g.beginPath(); g.roundRect(bx, by, 220, 110, 16); g.stroke(); g.fillStyle = '#e8e8e8'; g.fillRect(bx + 220, by + 34, 18, 42); g.fillStyle = '#ff3b30'; g.fillRect(bx + 14, by + 14, 16, 82); }
+    tulis(g, '0%', x + w / 2, y + h / 2 + 140, 84, '#ff3b30', { w: 900 });
+  }),
+  // HP menyala: 312 panggilan tak terjawab + notifikasi video viral
+  'hp-nyala': (g, t) => hp(g, t, (g, x, y, w, h) => {
+    const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#3a4a7a'); gr.addColorStop(1, '#1a1f33'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+    batangStatus(g, x, y + 20, w, 8);
+    tulis(g, '17:00', x + w / 2, y + 190, 130, '#fff', { w: 300 });
+    const notif = [['📞', 'Panggilan tak terjawab', '312 panggilan tak terjawab', '#ff3b30'], ['💬', 'WhatsApp', '1.204 pesan baru', '#25d366'], ['🔥', 'Video kamu viral!', 'Kucing bawa 5.000 · 10 jt ditonton', '#ff2a6a'], ['📰', 'Berita', 'Nomor seri uang kucing cocok dengan…', '#4a8cff']];
+    notif.forEach(([ik, jud, isi, c], i) => {
+      const a = ez((t - 0.2 - i * 0.35) / 0.25); if (a <= 0) return;
+      const ny = y + 330 + i * 165 + (1 - a) * 40; g.globalAlpha = a;
+      kotak(g, x + 24, ny, w - 48, 145, 28, 'rgba(255,255,255,0.93)', 'rgba(0,0,0,0)', 1);
+      kotak(g, x + 44, ny + 30, 70, 70, 18, c, 'rgba(0,0,0,0)', 1); tulis(g, ik, x + 79, ny + 66, 40, '#fff');
+      tulis(g, jud, x + 132, ny + 46, 26, '#666', { w: 700, align: 'left' });
+      tulis(g, isi, x + 132, ny + 96, pas(g, isi, i === 0 ? 34 : 28, w - 175, 800), i === 0 ? '#d00' : '#111', { w: 800, align: 'left' });
+      g.globalAlpha = 1;
+    });
+  }, { getar: (t % 0.8) < 0.25 }),
+  // berita di HP: foto uang + nomor seri, potongan koran lama
+  'hp-berita': (g, t) => hp(g, t, (g, x, y, w, h) => {
+    g.fillStyle = '#f6f6f4'; g.fillRect(x, y, w, h); batangStatus(g, x, y + 20, w, 9, false);
+    g.fillStyle = '#c81e28'; g.fillRect(x, y + 80, w, 90); tulis(g, 'BERITA TERKINI', x + w / 2, y + 126, 40, '#fff');
+    tulis(g, 'Uang Kucing Viral', x + 34, y + 222, 40, '#111', { align: 'left' }); tulis(g, 'Ternyata Uang Rampokan!', x + 34, y + 272, 40, '#c81e28', { align: 'left' });
+    // foto uang 5.000 + lingkaran nomor seri
+    const fx = x + 40, fy = y + 320; kotak(g, fx, fy, w - 80, 300, 12, '#8a6a4a', '#333', 3);
+    g.save(); g.translate(fx + (w - 80) / 2, fy + 150); g.rotate(-0.06); kotak(g, -200, -95, 400, 190, 10, '#d8c27a', '#5a4a2a', 4);
+    tulis(g, '5000', -110, -40, 52, '#6a4a1a'); g.globalAlpha = 0.35; g.fillStyle = '#6a4a1a'; g.beginPath(); g.arc(90, 0, 60, 0, 7); g.fill(); g.globalAlpha = 1;
+    tulis(g, 'BPX 041977', 0, 58, 34, '#3a2a10', { font: 'DejaVu Sans Mono, monospace' });
+    const a = ez((t - 0.4) / 0.3); g.lineWidth = 8; g.strokeStyle = '#ff2a2a'; g.beginPath(); g.ellipse(0, 58, 140, 40, 0, 0, 6.29 * a); g.stroke(); g.restore();
+    // koran lama
+    const kx = x + 40, ky = y + 650, kw = w - 80; g.save(); g.translate(kx + kw / 2, ky + 210); g.rotate(0.03);
+    g.fillStyle = '#e6d9b4'; g.fillRect(-kw / 2, -200, kw, 420); tulis(g, 'HARIAN KOTA · 2006', 0, -168, 24, '#5a4a30', { w: 700 });
+    g.fillStyle = '#2a2218'; g.fillRect(-kw / 2 + 20, -146, kw - 40, 4);
+    tulis(g, 'BANK PASAR', 0, -100, 56, '#1a140e'); tulis(g, 'DIRAMPOK Rp2 MILIAR', 0, -40, pas(g, 'DIRAMPOK Rp2 MILIAR', 50, kw - 40), '#1a140e');
+    g.fillStyle = '#9a8a6a'; g.fillRect(-kw / 2 + 20, 0, 190, 150); for (let i = 0; i < 9; i++) g.fillRect(-kw / 2 + 230, 6 + i * 17, kw - 270 - (i % 3) * 30, 6);
+    g.globalAlpha = 0.18; g.fillStyle = '#5a3a10'; g.fillRect(-kw / 2, -200, kw, 420); g.globalAlpha = 1; g.restore();
+  }),
+  // koran lama satpam ditangkap (layar penuh, kamera pelan mendekat)
+  'koran-satpam': (g, t, dur) => {
+    latarGelap(g); const s = 1 + 0.08 * t / Math.max(dur, 0.1);
+    g.save(); g.translate(540, 960); g.scale(s, s); g.rotate(-0.04);
+    g.fillStyle = '#e6d9b4'; g.fillRect(-440, -640, 880, 1280);
+    tulis(g, 'HARIAN KOTA', 0, -570, 70, '#1a140e', { font: 'DejaVu Serif, serif' }); tulis(g, 'Selasa, 14 Maret 2006', 0, -505, 28, '#5a4a30', { w: 600 });
+    g.fillStyle = '#2a2218'; g.fillRect(-400, -478, 800, 6);
+    tulis(g, 'SATPAM BANK PASAR', 0, -400, 74, '#1a140e'); tulis(g, 'DITANGKAP', 0, -310, 110, '#8a1010');
+    // foto hitam putih: satpam diborgol diapit dua petugas
+    g.fillStyle = '#6e6658'; g.fillRect(-380, -230, 760, 520); g.fillStyle = '#3a352e';
+    for (const dx of [-220, 0, 220]) { g.beginPath(); g.arc(dx, -60, 58, 0, 7); g.fill(); g.beginPath(); g.roundRect(dx - 95, 10, 190, 280, 40); g.fill(); }
+    g.fillStyle = '#c8c0b0'; g.beginPath(); g.arc(0, -60, 48, 0, 7); g.fill(); g.fillRect(-12, 150, 24, 30);   // wajah satpam lebih terang
+    g.lineWidth = 6; g.strokeStyle = '#d8d8d8'; for (const dx of [-22, 22]) { g.beginPath(); g.arc(dx, 165, 18, 0, 7); g.stroke(); }
+    tulis(g, 'Karto (45), satpam, digiring petugas.', 0, 330, 30, '#3a3020', { w: 600 });
+    g.fillStyle = '#7a6a50'; for (let i = 0; i < 9; i++) g.fillRect(-400, 380 + i * 26, 800 - (i % 4) * 60, 9);
+    g.globalAlpha = 0.22; g.fillStyle = '#6a4a14'; g.fillRect(-440, -640, 880, 1280); g.globalAlpha = 1; g.restore();
+  },
+  // kartu pilihan A/B (S.pilihan = { a: 'JUAL Rp1 MILIAR', b: 'IKUTIN OYEN' })
+  pilihan: (g, t, dur, S) => {
+    const P = S?.pilihan || { a: 'PILIHAN A', b: 'PILIHAN B' };
+    const r = g.createLinearGradient(0, 0, 0, H); r.addColorStop(0, '#1b1030'); r.addColorStop(1, '#09060f'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    const a1 = ez(t / 0.3); g.globalAlpha = a1; tulis(g, 'KAMU PILIH MANA?', 540, 470, 86, '#fff', { garis: 14 }); g.globalAlpha = 1;
+    [['A', P.a, '#ff4a5a', 0.25], ['B', P.b, '#3a8cff', 0.5]].forEach(([h, s, c, t0], i) => {
+      const e = ez((t - t0) / 0.3); if (e <= 0) return; const y = 640 + i * 360, dx = (1 - e) * (i ? 700 : -700);
+      g.save(); g.translate(dx, 0);
+      kotak(g, 90, y, 900, 290, 46, c, INK, 10); kotak(g, 130, y + 55, 180, 180, 90, '#fff', INK, 8);
+      tulis(g, h, 220, y + 150, 120, c); tulis(g, s, 640, y + 145, pas(g, s, 78, 600), '#fff', { garis: 12 });
+      g.restore();
+    });
+    if (t > 0.8) { const p = 1 + 0.05 * Math.sin(t * 8); g.save(); g.translate(540, 1460); g.scale(p, p); kotak(g, -360, -70, 720, 140, 70, '#ffd34a', INK, 8); tulis(g, '💬 KOMEN A ATAU B!', 0, 4, 64, INK); g.restore(); }
+  },
+};
+export { LAYAR };

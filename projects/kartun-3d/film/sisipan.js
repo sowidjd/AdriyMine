@@ -149,9 +149,10 @@ function penutup2(g, t, dur, kepada = 'kakak / adikmu') {
   pop(g, t, 0.7, 540, 1190, () => pil(g, 'FOLLOW', 80, '#e0303a'));
   pop(g, t, 0.9, 540, 1360, () => teks(g, 'buat cerita berikutnya', 62, '#ffffff', 800));
 }
-const KHUSUS = { intip, penutup1, penutup2, penutup3: (g, t, d) => penutup2(g, t, d, 'orang tersayang') };   // penutup3: ep03
-export function draw(nama, g, t, dur) {
-  if (KHUSUS[nama]) { g.save(); KHUSUS[nama](g, t, dur); g.restore(); return; }
+import { LAYAR } from './hud.js';
+const KHUSUS = { ...LAYAR, intip, penutup1, penutup2, penutup3: (g, t, d) => penutup2(g, t, d, 'orang tersayang') };   // penutup3: ep03
+export function draw(nama, g, t, dur, S) {
+  if (KHUSUS[nama]) { g.save(); KHUSUS[nama](g, t, dur, S); g.restore(); return; }
   const base = nama.startsWith('kertas') ? 'kertas' : nama;
   if (!cache[base]) { const c = document.createElement('canvas'); c.width = W; c.height = H; GAMBAR[base](c.getContext('2d')); cache[base] = c; }
   const [fx, fy, s0, s1] = FOKUS[nama]; const e = t / Math.max(dur, 0.1), s = s0 + (s1 - s0) * e;
