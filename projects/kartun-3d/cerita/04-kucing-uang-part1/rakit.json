@@ -1,5 +1,6 @@
 {
  "pojok": "PART 1",
+ "pojok_pos": [64, 418],
  "ejaan": {"...": "…", "empat puluh tujuh": "47", "lima ribu": "5.000", "Lima juta": "5 juta", "Dua puluh juta": "20 juta", "Seratus juta": "100 juta", "sepuluh orang": "10 orang", "Satu miliar": "1 miliar", "satu miliar": "1 miliar", "jam lima": "jam 5", "Jam empat lewat lima puluh sembilan": "Jam 4 lewat 59", "hape": "HP", "Hape-mu": "HP-mu", "Be,": "B,", "atau Be": "atau B"},
  "kunci": ["lima ribu", "5.000", "5 juta", "20 juta", "100 juta", "1 miliar", "jam 5", "mati", "nggak pernah telat", "Kejar", "Komen A atau B"],
  "teks": [

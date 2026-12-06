@@ -150,15 +150,15 @@ const LAYAR = {
   pilihan: (g, t, dur, S) => {
     const P = S?.pilihan || { a: 'PILIHAN A', b: 'PILIHAN B' };
     const r = g.createLinearGradient(0, 0, 0, H); r.addColorStop(0, '#1b1030'); r.addColorStop(1, '#09060f'); g.fillStyle = r; g.fillRect(0, 0, W, H);
-    const a1 = ez(t / 0.3); g.globalAlpha = a1; tulis(g, 'KAMU PILIH MANA?', 540, 470, 86, '#fff', { garis: 14 }); g.globalAlpha = 1;
+    const a1 = ez(t / 0.3); g.globalAlpha = a1; tulis(g, 'KAMU PILIH MANA?', 540, 330, 86, '#fff', { garis: 14 }); g.globalAlpha = 1;
     [['A', P.a, '#ff4a5a', 0.25], ['B', P.b, '#3a8cff', 0.5]].forEach(([h, s, c, t0], i) => {
-      const e = ez((t - t0) / 0.3); if (e <= 0) return; const y = 640 + i * 360, dx = (1 - e) * (i ? 700 : -700);
+      const e = ez((t - t0) / 0.3); if (e <= 0) return; const y = 470 + i * 340, dx = (1 - e) * (i ? 700 : -700);
       g.save(); g.translate(dx, 0);
       kotak(g, 90, y, 900, 290, 46, c, INK, 10); kotak(g, 130, y + 55, 180, 180, 90, '#fff', INK, 8);
       tulis(g, h, 220, y + 150, 120, c); tulis(g, s, 640, y + 145, pas(g, s, 78, 600), '#fff', { garis: 12 });
       g.restore();
     });
-    if (t > 0.8) { const p = 1 + 0.05 * Math.sin(t * 8); g.save(); g.translate(540, 1460); g.scale(p, p); kotak(g, -360, -70, 720, 140, 70, '#ffd34a', INK, 8); tulis(g, '💬 KOMEN A ATAU B!', 0, 4, 64, INK); g.restore(); }
+    if (t > 0.8) { const p = 1 + 0.05 * Math.sin(t * 8); g.save(); g.translate(540, 1220); g.scale(p, p); kotak(g, -360, -70, 720, 140, 70, '#ffd34a', INK, 8); tulis(g, '💬 KOMEN A ATAU B!', 0, 4, 64, INK); g.restore(); }
   },
 };
 export { LAYAR };

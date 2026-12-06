@@ -85,7 +85,7 @@ for L in TL['lines']:
             ev.append((1, t0, t1, 'Sub', ' '.join(parts)))
 json.dump(cache, open(cache_f, 'w'))
 
-if cfg.get('pojok'): ev.append((2, 0, total, 'Pojok', cfg['pojok']))   # label tetap di pojok kiri atas, mis. PART 1
+if cfg.get('pojok'): ev.append((2, 0, total, 'Pojok', (r'{\an7\pos(%d,%d)}' % tuple(cfg['pojok_pos']) if cfg.get('pojok_pos') else '') + cfg['pojok']))   # pojok_pos [x, y]: geser bila bertabrakan dengan tampilan layar   # label tetap di pojok kiri atas, mis. PART 1
 
 # penghitung "Pokoknya ×n"
 for sid, n in TL['pokoknya'].items():
