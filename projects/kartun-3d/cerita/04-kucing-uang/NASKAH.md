@@ -23,12 +23,12 @@
 
 | Tokoh | ID tokoh | Sifat di cerita | Suara | Posisi (aturan 180°) |
 |---|---|---|---|---|
-| **Nisa** (pencerita, 19 th, mahasiswi) | `mahasiswi` (pustaka) | penasaran, keras kepala, menyimpan luka ditinggal Bapak | `fira` (**suara utama baru**) | kanan layar |
+| **Nisa** (pencerita, 19 th, mahasiswi) | **baru:** `nisa` (kuncir kuda + pita kuning, bulu mata lentik, kemeja merah muda, rok biru) | penasaran, keras kepala, menyimpan luka ditinggal Bapak | `fira` (**suara utama baru**) | kanan layar |
 | **Oyen** (kucing oren) | **baru:** `kucing-oyen` | kucing gendut, kalung merah, kalem | tanpa dialog, efek "meong" | dekat kaki Nisa |
 | **Ibu Nisa** (Bu Wati) | **baru:** `bu-wati` (rambut bob + jepit kuning, kacamata, daster merah bunga) | tegas, kerja keras, tidak mau Nisa dianggap mencuri | `lastri` | kiri layar |
 | **Mbak Warung** | `mbak-warung` (pustaka) | ramah, tahu semua yang lewat gang | `ririn` | kiri, di warung |
 | **Bapak** (Pak Darto, tukang parkir) | **baru:** `pak-parkir` (rompi oranye, peluit, topi lusuh, kumis tipis) | pendiam, malu, sayang tapi ngeyel | `emran` (tempo 0,93) | kiri layar |
-| **Nisa kecil** (kilas balik, 9 th) | **baru:** `nisa-kecil` (bando kuning sama seperti Nisa dewasa) | ceria | tanpa dialog | kanan |
+| **Nisa kecil** (kilas balik, 9 th) | **baru:** `nisa-kecil` (kuncir kuda + pita kuning, sama seperti Nisa dewasa) | ceria | tanpa dialog | kanan |
 
 Suara utama: **fira** (episode 02 dan 03 memakai dimas, jadi sesuai aturan rotasi diganti).
 
