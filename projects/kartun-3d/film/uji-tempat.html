@@ -11,7 +11,7 @@ const q = new URLSearchParams(location.search), W = 1080, H = 1920;
 const waktu = q.get('waktu') || 'sore';
 const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; document.getElementById('wrap').append(r.domElement);
-const scene = new THREE.Scene(); const { sun, exposure } = buildWorld(scene, { waktu, tempat: q.get('tempat') || 'gang' }); r.toneMappingExposure = exposure;
+const scene = new THREE.Scene(); const { sun, exposure } = buildWorld(scene, { waktu, tempat: q.get('tempat') || 'gang', opsi: q.get('opsi') ? JSON.parse(q.get('opsi')) : {} }); r.toneMappingExposure = exposure;
 const chars = [];
 const TINT = { sore: '#fff3e6', pagi: '#fffaf3', malam: '#aab3d8' }[waktu];
 for (const s of (q.get('t') || '').split(',').filter(Boolean)) {

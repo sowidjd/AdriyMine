@@ -202,7 +202,30 @@ export function ruangan(T, jenis) {
       g.fillStyle = '#d8d4cc'; g.fillRect(w / 2 - 44, h * 0.37, 7, 16); g.fillRect(w / 2 + 37, h * 0.37, 7, 16);   // uban di samping
       g.fillStyle = '#151515'; g.beginPath(); g.moveTo(w - 70, 0); g.lineTo(w, 0); g.lineTo(w, 70); g.closePath(); g.fill();   // pita duka di pojok
     });
-    box(0.62, 0.78, 0.04, mat('#5a3a22'), -1.3, 2.35, -4.58); box(0.5, 0.64, 0.02, mat('#ffffff', { map: foto }), -1.3, 2.35, -4.55);
+    if (T.opsi?.foto === 'keluarga') {   // foto keluarga lama: Bapak (topi), Ibu (rambut bob), anak kuncir kuda, tanpa pita duka
+      const fk = tex(320, 240, (g, w, h) => {
+        g.fillStyle = '#efe2c4'; g.fillRect(0, 0, w, h); g.fillStyle = '#9fc3d8'; g.fillRect(14, 14, w - 28, h - 28);
+        const org = (x, y, r, rambut, baju, topi) => { g.fillStyle = baju; g.beginPath(); g.ellipse(x, y + r * 2.2, r * 1.2, r * 1.1, 0, Math.PI, 0); g.fill();
+          g.fillStyle = '#f1dcc0'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = '#2a1f18'; g.lineWidth = 3; g.stroke();
+          g.fillStyle = rambut; g.beginPath(); g.arc(x, y - r * 0.25, r * 1.02, Math.PI * 1.05, Math.PI * 1.95); g.fill();
+          if (topi) { g.fillStyle = topi; g.beginPath(); g.arc(x, y - r * 0.35, r * 1.02, Math.PI, 0); g.fill(); g.fillRect(x, y - r * 0.42, r * 1.5, r * 0.22); }
+          g.fillStyle = '#2a1f18'; for (const dx of [-r * 0.35, r * 0.35]) g.fillRect(x + dx - 2, y, 4, 5); g.beginPath(); g.arc(x, y + r * 0.35, r * 0.3, 0.2, Math.PI - 0.2); g.lineWidth = 2.5; g.stroke(); };
+        org(95, 95, 34, '#2e2420', '#f07a1e', '#6b6f5a'); org(225, 98, 32, '#3a2a22', '#c8453c'); org(160, 140, 24, '#2b1d16', '#f2a7bd');
+        g.fillStyle = '#2b1d16'; g.beginPath(); g.ellipse(184, 128, 8, 20, 0.5, 0, 7); g.fill(); g.fillStyle = '#f2c14e'; g.fillRect(170, 112, 14, 9);
+      });
+      box(0.86, 0.68, 0.04, mat('#5a3a22'), -1.3, 2.35, -4.58); box(0.74, 0.56, 0.02, mat('#ffffff', { map: fk }), -1.3, 2.35, -4.55);
+    } else { box(0.62, 0.78, 0.04, mat('#5a3a22'), -1.3, 2.35, -4.58); box(0.5, 0.64, 0.02, mat('#ffffff', { map: foto }), -1.3, 2.35, -4.55); }
+    if (T.opsi?.pintu) {   // pintu depan kayu di dinding belakang (antara lemari dan foto)
+      box(1.12, 2.22, 0.08, mat('#5a3a22'), -2.45, 1.21, -4.58);
+      box(0.96, 2.1, 0.06, mat('#ffffff', { map: T.doorTex }), -2.45, 1.15, -4.53);
+      cyl(0.035, 0.035, 0.08, mat('#e8c77a', { metalness: 0.7 }), -2.08, 1.15, -4.47).rotation.x = Math.PI / 2;
+      box(0.6, 0.02, 0.4, mat('#7a5a3a'), -2.45, 0.215, -4.15);   // keset
+    }
+    if (T.opsi?.toples) {   // toples kaca berisi uang lipat segitiga di meja
+      const ut = tex(128, 128, (g, w, h) => { g.fillStyle = 'rgba(220,240,245,1)'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = rnd() * w, y = 30 + rnd() * (h - 30); g.fillStyle = ['#c9a274', '#b88f60', '#d8b88c'][i % 3]; g.beginPath(); g.moveTo(x - 9, y + 6); g.lineTo(x + 9, y + 6); g.lineTo(x, y - 9); g.closePath(); g.fill(); g.strokeStyle = '#5a4026'; g.lineWidth = 1.5; g.stroke(); } });
+      cyl(0.11, 0.11, 0.26, mat('#ffffff', { map: ut, roughness: 0.15, transparent: true, opacity: 0.95 }), 0.95, 0.69, -3.6);
+      cyl(0.12, 0.12, 0.05, mat('#d9483b'), 0.95, 0.845, -3.6);
+    }
     const jam = tex(128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#2a2a2a'; g.lineWidth = 8; g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 26); g.moveTo(64, 64); g.lineTo(92, 72); g.stroke(); });
     const j = cyl(0.22, 0.22, 0.04, mat('#ffffff', { map: jam }), 0.9, 2.75, -4.56, scene, 24); j.rotation.x = Math.PI / 2;
     box(0.4, 0.55, 0.02, mat('#ffffff', { map: papan(T, '2026', '#d9483b', '#ffffff', { w: 128, h: 176, size: 40 }) }), 3.8, 2.4, -4.58);
@@ -275,18 +298,7 @@ export function ruangan(T, jenis) {
 export function halte(T) {
   const { box, cyl, mat, tex, rnd, plaster, waktu, scene } = T;
   const X = 0, Z = -2.75;
-  // ---- deretan ruko di belakang (toko tutup sore, papan nama) ----
-  const zF = -5.4;
-  const toko = [['WARTEG BAHARI', '#d9483b'], ['TOKO BANGUNAN', '#2f6fd0'], ['PULSA & KUOTA', '#f0a321'], ['BENGKEL MOTOR', '#3a3a44'], ['JAMU GENDONG', '#5f9a3a']];
-  toko.forEach(([nama, warna], i) => {
-    const x = (i - 2) * 5.2;
-    box(5.2, 4.6, 3, mat(['#efe3cf', '#e4d6c0', '#ece1d2', '#e0d2bc', '#efe6d6'][i], { map: plaster }), x, 2.3, zF - 1.5);
-    box(5.0, 0.7, 0.1, mat('#ffffff', { map: papan(T, nama, warna, '#ffffff', { w: 768, h: 112, size: 64 }), ...(waktu === 'malam' ? { emissive: '#ffffff', emissiveIntensity: 0.35 } : {}) }), x, 3.35, zF + 0.06);
-    box(5.2, 0.1, 1.2, mat('#c9583a'), x, 2.95, zF + 0.6);                                    // kanopi
-    box(4.2, 2.3, 0.05, mat('#ffffff', { map: shutterTex(T), metalness: 0.35, roughness: 0.5 }), x, 1.35, zF + 0.04);   // rolling door
-    for (const dx of [-1.2, 1.2]) box(1.2, 0.8, 0.05, mat('#ffffff', { map: T.windowTex, roughness: 0.4 }), x + dx, 4.0, zF + 0.04);
-  });
-  box(26, 0.22, 1.3, mat('#d8d0c0'), 0, 0.11, zF + 0.65);   // teras ruko
+  deretanRuko(T, [['WARTEG BAHARI', '#d9483b'], ['TOKO BANGUNAN', '#2f6fd0'], ['PULSA & KUOTA', '#f0a321'], ['BENGKEL MOTOR', '#3a3a44'], ['JAMU GENDONG', '#5f9a3a']]);
   // ---- halte: atap seng melengkung, tiang hijau, papan iklan belakang, bangku besi ----
   const hijau = mat('#2f7d5a', { metalness: 0.4, roughness: 0.45 });
   for (const dx of [-2.3, 2.3]) for (const dz of [-0.45, 0.55]) cyl(0.06, 0.06, 2.55, hijau, X + dx, 1.47, Z + dz);
@@ -328,3 +340,67 @@ export function halte(T) {
   }
 }
 function shutterTex(T) { return T.tex(256, 256, (g, w, h) => { g.fillStyle = '#b9bcbf'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 10) { g.fillStyle = 'rgba(60,60,60,0.35)'; g.fillRect(0, y, w, 3); } g.fillStyle = 'rgba(255,255,255,0.15)'; g.fillRect(0, 0, w, h / 3); }); }
+
+// deretan 5 ruko (papan nama, kanopi, rolling door) + teras; buka = rolling door terangkat (toko buka)
+function deretanRuko(T, toko, { buka = [] } = {}) {
+  const { box, mat, plaster, waktu } = T;
+  const zF = -5.4;
+  toko.forEach(([nama, warna], i) => {
+    const x = (i - 2) * 5.2;
+    box(5.2, 4.6, 3, mat(['#efe3cf', '#e4d6c0', '#ece1d2', '#e0d2bc', '#efe6d6'][i], { map: plaster }), x, 2.3, zF - 1.5);
+    box(5.0, 0.7, 0.1, mat('#ffffff', { map: papan(T, nama, warna, '#ffffff', { w: 768, h: 112, size: 64 }), ...(waktu === 'malam' ? { emissive: '#ffffff', emissiveIntensity: 0.35 } : {}) }), x, 3.35, zF + 0.06);
+    box(5.2, 0.1, 1.2, mat('#c9583a'), x, 2.95, zF + 0.6);
+    if (buka.includes(i)) {   // toko buka: ruang dalam terang + rak barang
+      box(4.2, 2.3, 0.05, mat('#f4ead2', { emissive: '#ffe7b0', emissiveIntensity: 0.25 }), x, 1.35, zF + 0.03);
+      for (let r = 0; r < 3; r++) { box(3.9, 0.04, 0.3, mat('#9a7a55'), x, 0.52 + r * 0.55, zF + 0.17); for (let k = 0; k < 11; k++) { const hh = 0.16 + ((k * 7 + r * 3) % 5) * 0.04; box(0.24, hh, 0.16, mat(['#e8792f', '#2f6fd0', '#f0c24b', '#d9483b', '#5fb37a', '#f4f1ea'][(k + r * 2) % 6]), x - 1.75 + k * 0.35, 0.54 + r * 0.55 + hh / 2, zF + 0.16); } }
+      box(4.4, 0.08, 0.08, mat('#9aa3aa', { metalness: 0.5 }), x, 2.45, zF + 0.05);
+    } else box(4.2, 2.3, 0.05, mat('#ffffff', { map: shutterTex(T), metalness: 0.35, roughness: 0.5 }), x, 1.35, zF + 0.04);
+    for (const dx of [-1.2, 1.2]) box(1.2, 0.8, 0.05, mat('#ffffff', { map: T.windowTex, roughness: 0.4 }), x + dx, 4.0, zF + 0.04);
+  });
+  box(26, 0.22, 1.3, mat('#d8d0c0'), 0, 0.11, zF + 0.65);
+}
+
+// motor matik sederhana (kartunis): roda, dek, jok, setang, lampu. rot = arah hadap (radian)
+function motor(T, x, z, rot, warna) {
+  const { box, cyl, mat, scene } = T;
+  const g = new THREE.Group(); g.position.set(x, 0.2, z); g.rotation.y = rot; scene.add(g);
+  const ban = mat('#222222', { roughness: 0.9 }), velg = mat('#b9bec4', { metalness: 0.6 }), cat = mat(warna, { roughness: 0.35, metalness: 0.2 }), hitam = mat('#2a2a2e');
+  for (const dx of [-0.62, 0.62]) { const w = cyl(0.23, 0.23, 0.11, ban, dx, 0.23, 0, g, 20); w.rotation.x = Math.PI / 2; const v = cyl(0.12, 0.12, 0.12, velg, dx, 0.23, 0, g, 12); v.rotation.x = Math.PI / 2; }
+  box(0.8, 0.12, 0.34, hitam, 0, 0.36, 0, g);                       // dek kaki
+  box(0.62, 0.36, 0.38, cat, -0.38, 0.56, 0, g);                    // bodi belakang
+  box(0.66, 0.1, 0.32, mat('#1e1e22', { roughness: 0.8 }), -0.36, 0.79, 0, g);   // jok
+  const tameng = box(0.14, 0.62, 0.36, cat, 0.47, 0.66, 0, g); tameng.rotation.z = -0.25;   // tameng depan
+  box(0.08, 0.5, 0.08, hitam, 0.6, 0.62, 0, g);                     // garpu depan
+  const st = cyl(0.025, 0.025, 0.62, hitam, 0.58, 1.02, 0, g); st.rotation.x = Math.PI / 2;   // setang
+  box(0.16, 0.12, 0.3, cat, 0.6, 1.0, 0, g);                         // batok lampu
+  box(0.04, 0.08, 0.14, mat('#fff7d6', { emissive: '#fff0b0', emissiveIntensity: 0.4 }), 0.69, 1.0, 0, g);
+  box(0.1, 0.06, 0.2, mat('#d9483b', { emissive: '#ff3a2a', emissiveIntensity: 0.2 }), -0.7, 0.66, 0, g);   // lampu belakang
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+
+// PARKIRAN RUKO (episode 04): deretan ruko, motor berjajar, kursi plastik & payung tukang parkir, papan P
+export function parkiran(T) {
+  const { box, cyl, mat, tex } = T;
+  deretanRuko(T, [['FOTOKOPI JAYA', '#d9483b'], ['TOKO SERBA ADA', '#2f6fd0'], ['MIE AYAM PAK NO', '#f0a321'], ['APOTEK SEHAT', '#3a9a5a'], ['SALON AYU', '#c04a8a']], { buka: [1, 2, 3] });
+  // garis parkir putih di aspal depan ruko
+  for (let i = 0; i < 16; i++) box(0.06, 0.012, 1.4, mat('#f2efe6'), -7.5 + i * 1.0, 0.215, -3.4);
+  // motor berjajar miring (celah di x 1..3 untuk tukang parkir)
+  const warna = ['#d9483b', '#2f6fd0', '#f4f1ea', '#2a2a2e', '#f0a321', '#5fb37a', '#8a5ab5', '#d9483b', '#3a3a44', '#f4f1ea'];
+  let k = 0; for (const x of [-7, -6, -5, -4, -3, -2, -1, 4, 5, 6, 7]) motor(T, x, -3.5, Math.PI / 2 + 0.95, warna[k++ % warna.length]);
+  // kursi plastik biru + payung pantai tukang parkir
+  const plastik = mat('#2f6fd0', { roughness: 0.4 });
+  box(0.42, 0.05, 0.42, plastik, 2.6, 0.65, -3.3);
+  for (const [dx, dz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) box(0.04, 0.45, 0.04, plastik, 2.6 + dx, 0.42, -3.3 + dz);
+  box(0.42, 0.4, 0.04, plastik, 2.6, 0.88, -3.5);
+  cyl(0.03, 0.03, 2.4, mat('#d8d8d8', { metalness: 0.5 }), 2.95, 1.4, -3.55);
+  const pay = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.5, 8, 1, true), mat('#ffffff', { side: THREE.DoubleSide, map: tex(256, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f4efe4' : '#e8792f'; g.fillRect(i * 32, 0, 32, h); } }) }));
+  pay.position.set(2.95, 2.7, -3.55); pay.castShadow = true; T.scene.add(pay);
+  // papan parkir biru "P"
+  cyl(0.045, 0.045, 2.3, mat('#9aa3aa', { metalness: 0.5 }), 3.9, 1.35, -2.45);
+  const P = tex(256, 256, (g, w, h) => { g.fillStyle = '#1f5fae'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 12; g.strokeRect(14, 14, w - 28, h - 28); g.fillStyle = '#ffffff'; g.font = '900 170px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', w / 2, h / 2 + 10); });
+  box(0.6, 0.6, 0.04, mat('#ffffff', { map: P }), 3.9, 2.45, -2.42);
+  // tong sampah + pohon peneduh
+  cyl(0.22, 0.2, 0.6, mat('#2f7d4f'), -8.2, 0.5, -2.6);
+  T.tree(-9.5, -3.4, 1.0); T.tree(9.0, -3.5, 1.05, '#62904a');
+}

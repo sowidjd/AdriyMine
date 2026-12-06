@@ -10,7 +10,7 @@ const q = new URLSearchParams(location.search);
 const EP = q.get('ep'), WAKTU = q.get('waktu') || 'sore', TEMPAT = q.get('tempat') || 'gang';
 const DALAM = ['rumah', 'kamar'].includes(TEMPAT);
 await document.fonts.load('40px "Patrick Hand"'); await document.fonts.load('900 40px Inter');
-const { SHOTS, CAST, POS } = await import(`../cerita/${EP}/shots.js`);
+const { SHOTS, CAST, POS, SET } = await import(`../cerita/${EP}/shots.js`);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H);
@@ -18,7 +18,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.append(renderer.domElement);
 const scene = new THREE.Scene();
-const { sun, exposure } = buildWorld(scene, { waktu: WAKTU, tempat: TEMPAT });
+const { sun, exposure } = buildWorld(scene, { waktu: WAKTU, tempat: TEMPAT, opsi: SET || {} });
 renderer.toneMappingExposure = exposure;
 
 // ---------- tokoh ----------
