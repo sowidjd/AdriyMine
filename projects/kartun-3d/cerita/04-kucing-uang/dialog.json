@@ -159,5 +159,141 @@
   "naik": 6,
   "takes": 1,
   "teks": "Meooong."
+ },
+ {
+  "id": "h1",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Ada orang mau beli kucing kampungmu satu miliar. Harus sebelum jam lima sore."
+ },
+ {
+  "id": "h2",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Dan kamu satu-satunya orang yang nggak tahu kenapa."
+ },
+ {
+  "id": "b1",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Semua mulai empat puluh tujuh hari lalu. Oyen pulang bawa uang lima ribu. Dilipat segitiga."
+ },
+ {
+  "id": "b2",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Ya ampun, Oyen! Kamu nemu di mana?"
+ },
+ {
+  "id": "b3",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Besoknya, dia bawa lagi. Lusanya, lagi. Selalu lima ribu. Selalu pulang lewat jam lima."
+ },
+ {
+  "id": "b4",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kamu simpan semuanya di toples. Udah empat puluh enam lembar."
+ },
+ {
+  "id": "b5a",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Bu, Oyen kerja di mana sih? Masa tiap hari gajian?"
+ },
+ {
+  "id": "b5b",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 0.98,
+  "takes": 2,
+  "teks": "Simpan aja. Jangan dibelanjain. Jangan cerita ke siapa-siapa."
+ },
+ {
+  "id": "b6",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Anehnya, ibumu nggak pernah kaget."
+ },
+ {
+  "id": "b7",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Tapi kemarin, kamu iseng upload video Oyen. Terus hape-mu mati."
+ },
+ {
+  "id": "e1",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Kenapa harus sebelum jam lima, Pak?"
+ },
+ {
+  "id": "e2",
+  "suara": "gading",
+  "tokoh": "bram",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Itu urusan saya. Kamu cukup tanda tangan."
+ },
+ {
+  "id": "e3",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Satu miliar. Utang ibumu lunas. Kamu bisa kuliah tanpa kerja sambilan."
+ },
+ {
+  "id": "e4",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Tanganmu udah hampir nyentuh pulpennya..."
+ },
+ {
+  "id": "f1",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Ibumu tahu sesuatu. Dan dia nggak mau cerita."
+ },
+ {
+  "id": "g1",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Sepuluh orang asing lari ngejar kucingmu."
+ },
+ {
+  "id": "g2",
+  "suara": "gading",
+  "tokoh": "bram",
+  "tempo": 0.92,
+  "takes": 2,
+  "teks": "Tanda tangan sekarang... atau kucingmu nggak akan pulang lagi."
  }
 ]

@@ -4,20 +4,40 @@ export const CAST = {
   nisa: 'nisa', oyen: 'kucing-oyen', wati: 'bu-wati', asing: 'mas-gondrong', warung: 'mbak-warung', pemburu: 'kurir', pemuda: 'pemuda', bram: 'pria-berjas',
   e1: 'mas-kantoran', e2: 'satpam', e3: 'remaja', e4: 'tante', e5: 'bapak', e6: 'ibu-muda',
 };
-export const SET = { gaya: 2, mobil: [6.4, 1.4, 0], motor: [[2.9, 1.0, 0.25, '#d9483b']] };
+export const SET = { gaya: 2, toples: true, foto: 'keluarga', mobil: [6.4, 1.4, 0], motor: [[2.9, 1.0, 0.25, '#d9483b']] };
 const P = {
   nisa: [-0.4, -2.3], oyen: [0.35, -2.0], wati: [-1.35, -2.45], asing: [1.6, -1.6], warung: [-2.3, -1.5], pemburu: [2.9, -1.0], pemuda: [3.7, -1.35],
   bram: [0.9, -0.75], e1: [-2.2, -0.6], e2: [-3.0, -1.25], e3: [3.0, -1.95], e4: [-1.5, -0.15], e5: [1.9, -0.1], e6: [3.4, -0.6],
 };
-export const POS = { gang: P };
+export const POS = { gang: P, rumah: { nisa: [0.1, -2.4], wati: [-1.1, -2.55], oyen: [0.95, -2.1] } };
+const R = { waktu: 'sore', tempat: 'rumah', pos: 'rumah' };
+const TOPLES = [0.6, 0.95, -2.2, 0.95, 0.72, -3.6, 30, 1.0];   // kamera mendekat ke toples di meja
 const G = { waktu: 'sore', tempat: 'gang', pos: 'gang' };
 const EKSTRA = { e1: { expr: 'curiga', pegang: 'uang', pose: 'angkat' }, e2: { expr: 'gugup' }, e3: { expr: 'curiga', look: -0.6 }, e4: { expr: 'curiga', pose: 'pinggang' }, e5: { expr: 'kesal', pose: 'tunjuk', look: -0.5 }, e6: { expr: 'gugup', look: -0.6 } };
 export const SHOTS = [
-  { id: '1', ...G, lines: ['n1'], kamera: ['bebas'], cam: [0.5, 1.05, 3.4, 0.1, 0.75, -2.1, 42, 0.5], pre: 0.5, sfx: [['meong', 1.6]],
-    gerak: { oyen: { dari: [3.2, -1.3], t: [0, 1.8] } },
-    tokoh: { nisa: { expr: 'senang', look: 0.5, lookY: 0.6 }, oyen: { expr: 'senang', pegang: 'segitiga', look: -0.6 } } },
-  { id: '2', ...G, lines: ['n2'], kamera: ['mw', 'nisa', 'asing'],
-    tokoh: { nisa: { expr: 'bingung', look: 0.6 }, oyen: { expr: 'gugup', look: 0.6 }, asing: { expr: 'curiga', look: -0.6 } } },
+  // ---- pembuka: kilasan ke depan ----
+  { id: 'h1', ...G, lines: ['h1'], kamera: ['closeup', 'bram'], fx: ['zoom'], pre: 0.2, hud: { tawaran: 1000000000 }, sfx: [['kaching', 0.3], ['dum', 0.3]],
+    tokoh: { bram: { expr: 'curiga', pose: 'pegang', pegang: 'uang', look: -0.4 } } },
+  { id: 'h2', ...G, lines: ['h2'], kamera: ['closeup', 'nisa'], hud: { sembunyi: true }, post: 0.5, sfx: [['detak', 0.0]],
+    tokoh: { nisa: { expr: 'bingung', look: 0.3 } } },
+  // ---- kilas balik 47 hari ----
+  { id: 'b1', ...R, lines: ['b1'], kamera: ['bebas'], cam: [0.5, 1.2, 3.2, 0.4, 0.8, -2.3, 44, 0.5], pre: 0.4, hud: false, sfx: [['whoosh', 0.0], ['meong', 2.0]],
+    gerak: { oyen: { dari: [2.8, -1.4], t: [0.3, 2.2] } },
+    tokoh: { nisa: { expr: 'terkejut', look: 0.6, lookY: 0.5 }, oyen: { expr: 'senang', pegang: 'segitiga', look: -0.6 } } },
+  { id: 'b2', ...R, lines: ['b2'], kamera: ['closeup', 'nisa'], hud: false,
+    tokoh: { nisa: { expr: 'senang', pose: 'pegang', pegang: 'segitiga', look: 0.4 } } },
+  { id: 'b3', ...R, lines: ['b3'], kamera: ['medium', 'oyen'], hud: false, sfx: [['meong', 0.4], ['meong', 3.0]],
+    tokoh: { oyen: { expr: 'senang', pegang: 'segitiga', look: -0.5 } } },
+  { id: 'b4', ...R, lines: ['b4'], kamera: ['bebas'], cam: TOPLES, hud: false, sfx: [['koin', 0.5]], tokoh: {} },
+  { id: 'b5', ...R, lines: ['b5a', 'b5b'], kamera: ['mw', 'wati', 'nisa'], hud: false,
+    tokoh: { nisa: { expr: 'bingung', pose: 'pegang', pegang: 'toples', look: -0.6 }, wati: { expr: 'gugup', look: 0.5 } } },
+  { id: 'b6', ...R, lines: ['b6'], kamera: ['closeup', 'wati'], hud: false, post: 0.5,
+    tokoh: { wati: { expr: 'curiga', look: -0.8 } } },
+  { id: 'b7', ...R, lines: ['b7'], sisipan: 'hp-upload', kamera: ['closeup', 'nisa'], tokoh: {}, post: 1.2 },
+  // ---- hari ke-47 ----
+  { id: '2', ...G, lines: ['n2'], kamera: ['mw', 'nisa', 'asing'], pre: 0.4, sfx: [['meong', 0.4]],
+    gerak: { oyen: { dari: [-3.4, -1.2], t: [0, 1.6] } },
+    tokoh: { nisa: { expr: 'bingung', look: 0.6 }, oyen: { expr: 'gugup', pegang: 'segitiga', look: 0.6 }, asing: { expr: 'curiga', look: -0.6 } } },
   { id: '3', ...G, lines: ['d3'], kamera: ['closeup', 'asing'], hud: { tawaran: 5000000 }, sfx: [['kaching', 1.0]],
     tokoh: { asing: { expr: 'curiga', pose: 'pegang', pegang: 'uang', look: -0.5 } } },
   { id: '4', ...G, lines: ['n4'], kamera: ['closeup', 'nisa'],
@@ -38,6 +58,14 @@ export const SHOTS = [
   { id: '10', ...G, lines: ['d10'], kamera: ['closeup', 'bram'], hud: { tawaran: 1000000000 }, sfx: [['kaching', 0.5], ['dum', 0.5]],
     tokoh: { bram: { expr: 'curiga', pose: 'beri', pegang: 'koran', look: -0.4 } } },
   { id: '11', ...G, lines: ['n11'], sisipan: 'hp-mati', kamera: ['closeup', 'nisa'], tokoh: {} },
+  { id: 'e1', ...G, lines: ['e1'], kamera: ['ots', 'nisa', 'bram'],
+    tokoh: { nisa: { expr: 'curiga', look: 0.6 }, bram: { expr: 'curiga', look: -0.6 } } },
+  { id: 'e2', ...G, lines: ['e2'], kamera: ['closeup', 'bram'],
+    tokoh: { bram: { expr: 'curiga', pose: 'beri', pegang: 'koran', look: -0.5 } } },
+  { id: 'e3', ...G, lines: ['e3'], kamera: ['closeup', 'nisa'], post: 0.4,
+    tokoh: { nisa: { expr: 'gugup', lookY: 0.4, look: 0.4 } } },
+  { id: 'e4', ...G, lines: ['e4'], kamera: ['mw', 'nisa', 'bram'], fx: ['zoom'], post: 0.3, sfx: [['detak', 0.0]],
+    tokoh: { nisa: { expr: 'gugup', pose: 'beri', look: 0.6 }, bram: { expr: 'senang', pose: 'beri', pegang: 'koran', look: -0.6 } } },
   { id: '12', ...G, lines: ['d12'], kamera: ['mw', 'wati', 'nisa'], pre: 0.3, sfx: [['whoosh', 0.0]],
     gerak: { wati: { dari: [-2.2, -2.7], t: [0, 0.5], lari: true } },
     tokoh: { wati: { expr: 'marah', pose: 'beri', look: 0.6 }, nisa: { expr: 'terkejut', look: -0.6 }, oyen: { expr: 'gugup', look: -0.6 } } },
@@ -45,11 +73,18 @@ export const SHOTS = [
     tokoh: { nisa: { expr: 'bingung', pose: 'garuk', look: -0.5 } } },
   { id: '14', ...G, lines: ['d14'], kamera: ['closeup', 'wati'], post: 0.5,
     tokoh: { wati: { expr: 'kesal', pose: 'tunjuk', look: 0.7 } } },
+  { id: 'f1', ...G, lines: ['f1'], kamera: ['reaction', 'wati'], post: 0.4,
+    tokoh: { wati: { expr: 'takut', look: 0.7 } } },
   { id: '15', ...G, lines: ['n15'], kamera: ['bebas'], cam: [-0.6, 1.4, 5.4, -0.7, 0.8, -1.8, 48, 0.4], hud: { jam: 60 }, sfx: [['detak', 0.0], ['meong', 0.6]], pre: 0.4,
     gerak: { oyen: { ke: [-5.8, -1.3], t: [1.6, 6.5] } },
     tokoh: { oyen: { expr: 'senang', look: -0.6 }, nisa: { expr: 'terkejut', look: -0.6 }, wati: { expr: 'curiga', look: 0.5 }, asing: { expr: 'terkejut', look: -0.6 }, warung: { expr: 'terkejut', look: 0.4 } } },
   { id: '16', ...G, lines: ['d16'], kamera: ['closeup', 'bram'], fx: ['goyang'], sfx: [['dum', 0.0]],
     tokoh: { bram: { expr: 'marah', pose: 'tunjuk', look: -0.7 } } },
+  { id: 'g1', ...G, lines: ['g1'], kamera: ['bebas'], cam: [-1.0, 2.6, 9.5, -1.6, 1.0, -1.2, 52, 0.2], sfx: [['langkah', 0.0], ['langkah', 1.0]],
+    gerak: { asing: { ke: [-7.0, -0.8], t: [0, 3], lari: true }, warung: { ke: [-7.5, -1.2], t: [0.2, 3], lari: true }, pemburu: { ke: [-6.5, -0.5], t: [0, 2.6], lari: true }, pemuda: { ke: [-7.2, -0.3], t: [0.1, 2.8], lari: true }, e1: { ke: [-8, -0.6], t: [0.3, 3], lari: true }, e3: { ke: [-6.8, -1.6], t: [0.2, 3], lari: true }, e5: { ke: [-7.6, 0.1], t: [0, 2.9], lari: true } },
+    tokoh: { nisa: { expr: 'takut', look: -0.6 }, wati: { expr: 'takut', look: -0.6 }, asing: { expr: 'marah', look: -0.8 }, warung: { expr: 'takut', look: -0.8 }, pemburu: { expr: 'marah', pegang: 'uang', pose: 'angkat', look: -0.8 }, pemuda: { expr: 'marah', look: -0.8 }, e1: { expr: 'marah', look: -0.8 }, e3: { expr: 'takut', look: -0.8 }, e5: { expr: 'marah', pose: 'tunjuk', look: -0.8 } } },
+  { id: 'g2', ...G, lines: ['g2'], kamera: ['closeup', 'bram'], post: 0.5, sfx: [['dum', 0.2]],
+    tokoh: { bram: { expr: 'marah', pose: 'beri', pegang: 'koran', look: -0.4 } } },
   { id: '17', ...G, lines: ['n17'], kamera: ['closeup', 'nisa'], fx: ['zoom'], post: 0.6, sfx: [['detak', 0.0]],
     tokoh: { nisa: { expr: 'gugup', look: -0.3 } } },
   { id: '18', ...G, lines: ['n18'], sisipan: 'pilihan', pilihan: { a: 'JUAL Rp1 MILIAR', b: 'IKUTIN OYEN' }, kamera: ['closeup', 'nisa'], tokoh: {}, post: 1.0, sfx: [['whoosh', 0.25], ['whoosh', 0.5]] },
