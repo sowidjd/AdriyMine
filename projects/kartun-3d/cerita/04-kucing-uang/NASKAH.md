@@ -1,102 +1,122 @@
-# Naskah 04: Kucing Gue Tiap Hari Pulang Bawa Uang 5.000
+# Naskah 04: Kucingmu Ditawar 1 Miliar (Oyen)
 
-- **Durasi:** ±3:30, video tegak 1080 × 1920, dibagi **2 part** (Part 1 ±1:40, Part 2 ±1:50). Part 1 berakhir menggantung, Part 2 dibuka dengan rangkuman.
-- **Status:** naskah, **menunggu oke pemilik**. Video belum dibuat.
-- **Jenis cerita:** misteri yang bikin heran → drama keluarga yang mengharukan (ATURAN-GAYA §13). Diceritakan Nisa sebagai pencerita ("gue").
-- **Logline:** Setiap jam lima sore, kucing oren Nisa pulang membawa uang Rp5.000, selalu dilipat segitiga. Tidak ada yang kehilangan uang. Waktu Oyen dikurung, ada yang mengetuk pintu dan meninggalkan uang plus tulisan "OYEN MANA?", dengan tulisan tangan yang Nisa kenal. Ternyata uang itu dari Bapak, yang menghilang sepuluh tahun lalu, sekarang jadi tukang parkir dan terlalu malu untuk pulang.
-
-## Kenapa penonton bertahan sampai habis
-
-| Teknik | Di naskah ini |
-|---|---|
-| **Pembuka yang mustahil** | "Kucing gue tiap sore pulang bawa uang lima ribu. Udah 47 hari." Penonton langsung bertanya: dari mana? |
-| **Janji di detik 5** | "Dan pas gue tahu dari mana uangnya… gue nangis tiga hari." |
-| **Penghitung hari & uang di layar** | Teks "HARI KE-1", "HARI KE-2", "HARI KE-30" dan isi toples "Rp150.000". Penonton merasa ceritanya terus bergerak |
-| **Petunjuk yang dikumpulkan bersama penonton** | Selalu Rp5.000, selalu jam 5 sore, selalu dilipat segitiga, bau bensin. Penonton ikut menebak dan berkomentar |
-| **Keanehan yang terus naik** | Uang datang → tidak ada yang kehilangan → Oyen dikunci tapi uang tetap datang → ada yang mengetuk pintu → tulisan "OYEN MANA?" → tulisan tangannya dikenal |
-| **Akhir Part 1 menggantung** | "Tulisan tangan itu… gue kenal." Lalu ajakan: "Menurut kalian siapa yang nulis?" |
-| **Petunjuk yang dibayar di akhir** | Lipatan segitiga = cara Bapak dulu melipat uang jajan Nisa. Bau bensin = Bapak tukang parkir. Oyen = kucing yang Bapak bawa pulang sehari sebelum pergi (makanya Oyen tahu jalan ke Bapak) |
-| **Tokoh ngeyel** | Bapak tetap mengirim uang walau Nisa menolak: "Aku nggak butuh uang Bapak!" / "Tapi Bapak butuh ngasih." |
-| **Penutup yang memancing debat** | "Kalau kalian jadi gue… maafin Bapak nggak?" Penonton akan terbelah, jadi komentar ramai |
+- **Format:** 3 part bersambung, ±60–75 detik per part, video tegak 1080 × 1920.
+- **Status:** naskah versi 2 (gaya video rujukan pemilik), **menunggu oke pemilik**.
+- **Gaya cerita (meniru POLA video rujukan, bukan ceritanya):**
+  - Narasi orang kedua: **"kamu"**. Penonton = tokoh utama (Nisa).
+  - Taruhan naik terus setiap beberapa detik (tawaran 5 juta → 20 juta → 100 juta → 1 miliar → 10 miliar).
+  - **Tampilan angka di layar (HUD)**: kotak **TAWARAN TERTINGGI Rp…**, jam **MENUJU JAM 5 SORE 00:58:21**, cap **DITOLAK**, baterai HP **0%**.
+  - Batas waktu (jam 5 sore). Hanya "kamu" yang tidak tahu alasannya.
+  - Kalimat sangat pendek, potongan gambar cepat (±2 detik), subtitle besar dengan **kata kunci kuning**.
+  - Setiap part ditutup dengan **pilihan A/B → "Komen A atau B!"**. Part berikutnya melanjutkan pilihan yang paling seru.
+- **Logline:** Kucing oren kampungmu tiap sore pulang bawa Rp5.000. Hari ke-47, satu kampung tiba-tiba berebut membeli kucingmu sampai 1 miliar, harus sebelum jam 5 sore. Ternyata uang yang dibawa Oyen adalah uang perampokan bank 20 tahun lalu, yang dikirim satu lembar per hari oleh orang yang dulu dipenjara karena dituduh merampoknya.
 
 ## Pemeran
 
-| Tokoh | ID tokoh | Sifat di cerita | Suara | Posisi (aturan 180°) |
-|---|---|---|---|---|
-| **Nisa** (pencerita, 19 th, mahasiswi) | **baru:** `nisa` (kuncir kuda + pita kuning, bulu mata lentik, kemeja merah muda, rok biru) | penasaran, keras kepala, menyimpan luka ditinggal Bapak | `fira` (**suara utama baru**) | kanan layar |
-| **Oyen** (kucing oren) | **baru:** `kucing-oyen` | kucing gendut, kalung merah, kalem | tanpa dialog, efek "meong" | dekat kaki Nisa |
-| **Ibu Nisa** (Bu Wati) | **baru:** `bu-wati` (rambut bob + jepit kuning, kacamata, daster merah bunga) | tegas, kerja keras, tidak mau Nisa dianggap mencuri | `lastri` | kiri layar |
-| **Mbak Warung** | `mbak-warung` (pustaka) | ramah, tahu semua yang lewat gang | `ririn` | kiri, di warung |
-| **Bapak** (Pak Darto, tukang parkir) | **baru:** `pak-parkir` (rompi oranye, peluit, topi lusuh, kumis tipis) | pendiam, malu, sayang tapi ngeyel | `emran` (tempo 0,93) | kiri layar |
-| **Nisa kecil** (kilas balik, 9 th) | **baru:** `nisa-kecil` (kuncir kuda + pita kuning, sama seperti Nisa dewasa) | ceria | tanpa dialog | kanan |
-
-Suara utama: **fira** (episode 02 dan 03 memakai dimas, jadi sesuai aturan rotasi diganti).
-
-## Properti & lingkungan
-
-- **Rumah Nisa:** teras + ruang tengah (sudah ada).
-- **Gang + warung** (sudah ada).
-- **Deretan ruko** (dari episode 03): area parkir depan ruko, kursi plastik tukang parkir, motor-motor parkir.
-- **Benda baru:** uang Rp5.000 dilipat segitiga, toples kaca berisi uang, kertas catatan Nisa, kertas kecil "OYEN MANA?", kartu ulang tahun lama, peluit parkir.
-- **Sisipan (gambar dekat):** uang lipat segitiga di lantai, catatan petunjuk, kertas "OYEN MANA?", kartu ulang tahun "Selamat ulang tahun Nisa ke-9 — Bapak".
-- **Kilas balik** pakai efek sepia (sudah ada dari episode 03).
-
-## Adegan per shot
-
-Keterangan: **N** = narasi Nisa (suara fira, mulut tidak bergerak).
-
-### Part 1: Uang dari mana? (±1:40)
-
-| # | Shot | Suara & kalimat | Ekspresi & pose |
+| Tokoh | ID tokoh | Peran | Suara |
 |---|---|---|---|
-| 1 | **Wide** teras sore, Oyen duduk dengan uang di mulut, Nisa jongkok. Teks: **"Kucing gue pulang bawa duit tiap hari 😳"** | **N:** "Kucing gue tiap sore pulang bawa uang lima ribu. Udah empat puluh tujuh hari." | Nisa `bingung` |
-| 2 | **Close-up** Nisa | **N:** "Dan pas gue tahu dari mana uangnya… gue nangis tiga hari." | Nisa `sedih` |
-| 3 | **Wide** ruang tengah. Teks **"HARI KE-1"** | **N:** "Gue Nisa. Ini Oyen, kucing oren yang udah ikut gue dari kecil." | Nisa `senang` |
-| 4 | **Sisipan** uang Rp5.000 dilipat segitiga di lantai, di depan kaki Oyen | **N:** "Sore itu, Oyen pulang… terus naruh ini di kaki gue." + "meong" | — |
-| 5 | **Close-up** Nisa | **Nisa:** "Hah? Oyen… kamu dapet dari mana?" | Nisa `terkejut` |
-| 6 | **Medium** Oyen di pintu, uang di mulut. Teks **"HARI KE-2"**, lalu **"HARI KE-3"** | **N:** "Besoknya… lima ribu lagi. Besoknya lagi… lima ribu lagi." | — |
-| 7 | **Medium wide** Ibu & Nisa | **Ibu:** "Nis! Itu pasti nyolong! Balikin!" | Ibu `marah` `tunjuk`, Nisa `gugup` |
-| 8 | **Reaction** Nisa | **Nisa:** "Balikin ke siapa, Bu? Nggak ada yang ngaku!" → **N:** "Gue udah tanya satu gang. Nggak ada yang kehilangan uang." | Nisa `kesal` |
-| 9 | **Medium wide** warung, Mbak Warung & Nisa | **Mbak Warung:** "Oyen? Tiap sore lewat sini kok. Tapi dia nggak pernah nyolong, Nis." | Mbak Warung `curiga`, Nisa `bingung` |
-| 10 | **Sisipan** catatan Nisa berisi 4 petunjuk (dicentang satu per satu) | **N:** "Gue mulai nyatet. Selalu lima ribu. Selalu jam lima sore. Selalu dilipat segitiga. Dan… baunya kayak bensin." | — |
-| 11 | **Close-up** Nisa | **N:** "Lipatan segitiga itu… kayak pernah gue lihat. Tapi gue lupa di mana." | Nisa `curiga` |
-| 12 | **Wide** ruang tengah, toples uang di meja. Teks **"HARI KE-30 · Rp150.000"** | **N:** "Hari ketiga puluh, gue nekat. Oyen gue kunci di kamar." | Nisa `kesal` |
-| 13 | **Medium** Nisa di depan pintu, menunggu | **N:** "Jam lima kurang satu menit… gue nunggu di balik pintu." | Nisa `gugup` |
-| 14 | **Close-up** Nisa + suara ketukan "tok, tok, tok" | **Nisa:** "S-siapa?" | Nisa `takut` |
-| 15 | **Sisipan** di depan pintu: uang segitiga + kertas kecil **"OYEN MANA?"** | **N:** "Nggak ada siapa-siapa. Cuma uang lima ribu… sama kertas kecil." | — |
-| 16 | **Close-up** Nisa, kamera mendekat cepat. Musik berhenti, detak jantung | **N:** "Dan tulisan tangan itu… gue kenal." | Nisa `terkejut` |
-| 17 | **Close-up** Nisa menatap penonton. Teks **"Siapa yang nulis? Tebak di komentar ↓"** | **N:** "Tulisan dari orang yang udah sepuluh tahun nggak pernah gue lihat. Menurut kalian… siapa? Tulis di komentar." | Nisa `sedih` |
-| 18 | **Layar penutup** | **PART 2 → CEK PROFIL · FOLLOW** + "ting" | — |
+| **Narator** ("kamu") | — | pencerita, suara di luar adegan | `bima` (**suara utama baru**) |
+| **Nisa** (= "kamu") | `nisa` | pemilik Oyen, mahasiswi | `fira` |
+| **Oyen** | `kucing-oyen` | kucing oren berkalung merah | efek "meong" |
+| **Bu Wati** | `bu-wati` | ibu Nisa, ngeyel "jangan dijual sebelum jam lima!" | `lastri` |
+| **Mbak Warung** | `mbak-warung` | ikut menawar 20 juta | `ririn` |
+| **Orang asing** (penawar pertama) | `mas-gondrong` | penawar 5 juta | `dimas` |
+| **Dua pemburu** | `kurir` + `pemuda` | datang naik motor, 100 juta | `abas` (yang bicara) |
+| **Pak Bram** (pria berjas) | **baru:** `pria-berjas` (jas hitam, kacamata hitam, rambut klimis, tas kerja) | penawar 1 miliar, penjahat sebenarnya | `gading` |
+| **Pak Polisi** | **baru:** `polisi` (seragam cokelat, topi polisi) | datang di Part 2 | `emran` |
+| **Pak Karto** | **baru:** `pak-karto` (kakek kurus, seragam satpam lama yang pudar, jenggot putih tipis) | mantan satpam bank, tinggal di rumah kosong | `kakek-steven` |
+| Kerumunan | tokoh pustaka (ibu, bapak, tante, pemuda, satpam, dll.) | figuran | — |
 
-### Part 2: Kurir Uang Jajan (±1:50)
+## Tempat & properti
 
-| # | Shot | Suara & kalimat | Ekspresi & pose |
+- **Depan rumah Nisa (gang)**: halaman & pagar rumah biru no. 7 (sudah ada). Mobil hitam (**baru**), motor (sudah ada dari parkiran).
+- **Ujung gang: rumah kosong no. 13** (**baru**): rumah tua, cat mengelupas, jendela papan, pintu kayu tergembok, rumput liar.
+- **Dalam rumah kosong** (**baru**): gelap, cahaya dari celah papan, tumpukan karung & koper tua berisi uang, kasur tipis, foto koran lama di dinding.
+- **Ruang tengah rumah Nisa** (sudah ada): colokan untuk mengecas HP.
+- **HUD / grafis** (**baru**): kotak "TAWARAN TERTINGGI", jam hitung mundur, cap "DITOLAK", baterai HP, layar HP (notifikasi, berita), kartu pilihan A/B.
+- **Benda**: uang 5.000 segitiga, toples, HP, kontrak + pena, koran lama "BANK PASAR DIRAMPOK Rp2 MILIAR".
+
+---
+
+## PART 1: "Kucingmu ditawar 1 miliar" (±65 dtk)
+
+HUD aktif: TAWARAN TERTINGGI (kiri atas), jam MENUJU JAM 5 SORE (muncul dari shot 9).
+
+| # | Gambar | Suara | HUD / teks |
 |---|---|---|---|
-| R1–R3 | **Rangkuman** (Oyen bawa uang, kertas "OYEN MANA?", Nisa terkejut). Teks **"Sebelumnya…"**, lalu **"PART 2 (TERAKHIR)"** | **N:** "Kucing gue tiap sore pulang bawa lima ribu." → "Pas gue kurung, ada yang nganter sendiri… dan nanyain Oyen." → "Tulisannya… dari orang yang udah sepuluh tahun hilang." | — |
-| 19 | **Sisipan** kotak lama dibuka, kartu ulang tahun **"Selamat ulang tahun Nisa ke-9 — Bapak"** | **N:** "Malam itu gue bongkar kotak lama. Kartu ulang tahun ke-9… dari Bapak. Tulisannya sama persis." | — |
-| 20 | **Close-up** Nisa | **N:** "Bapak berangkat kerja ke luar negeri waktu gue sembilan tahun. Terus… nggak pernah ada kabar." | Nisa `sedih` |
-| 21 | **Kilas balik (sepia)**, **medium wide** teras pagi: Bapak memberi uang lipat segitiga ke Nisa kecil | **Bapak:** "Nih, jajan buat putri Bapak." → **N:** "Dan dulu… tiap pagi Bapak ngasih gue lima ribu. Dilipat segitiga." | Bapak `senang` `beri`, Nisa kecil `senang` |
-| 22 | **Kilas balik (sepia)**, Bapak menggendong anak kucing oren | **N:** "Dan gue baru inget… Oyen itu kucing yang Bapak bawa pulang, sehari sebelum dia pergi." | Bapak `senang` |
-| 23 | **Wide** gang sore, Oyen berjalan, Nisa mengendap di belakang. Teks **"Jam 5 sore"** | **N:** "Besoknya, Oyen gue lepas. Dan gue ikutin." | Nisa `curiga` |
-| 24 | **Medium wide** warung, Oyen lewat, Mbak Warung melambai | **N:** "Lewat warung… lewat pos ronda… nyebrang ke deretan ruko." | — |
-| 25 | **Wide** parkiran ruko: tukang parkir duduk di kursi plastik, Oyen mendekat, dielus | **N:** "Oyen berhenti di depan tukang parkir. Dan orang itu ngelus kepalanya… kayak udah kenal lama." | Bapak `senang` |
-| 26 | **Medium** Bapak melipat uang jadi segitiga, memberikannya ke Oyen | **Bapak:** "Kasih ke Nisa, ya, Yen. Jangan bilang dari Bapak." | Bapak `sedih` `beri` |
-| 27 | **Close-up** Nisa, kamera mendekat | **N:** "Suara itu… suara yang sepuluh tahun gue tunggu." | Nisa `menangis` |
-| 28 | **Medium wide** Nisa keluar dari persembunyian, Bapak berdiri kaget | **Nisa:** "Sepuluh tahun, Pak! Nggak ada kabar… terus Bapak kirim lima ribu lewat kucing?!" | Nisa `marah` menangis, Bapak `terkejut` |
-| 29 | **Close-up** Bapak | **Bapak:** "Bapak ditipu agen, Nis. Pulang nggak bawa apa-apa… Bapak malu ketemu kalian." | Bapak `sedih` |
-| 30 | **OTS** (bahu Bapak → Nisa) | **Nisa:** "Aku nggak butuh uang Bapak!" | Nisa `marah` |
-| 31 | **Close-up** Bapak, jeda sebelum bicara | **Bapak:** "Tapi Bapak butuh ngasih, Nis. Cuma itu yang Bapak bisa." | Bapak `menangis` |
-| 32 | **Medium wide** Nisa menyodorkan toples uang | **N:** "Gue bawa toples itu. Dua ratus tiga puluh lima ribu. Nggak pernah gue pakai sepeser pun." → **Nisa:** "Pakai buat ongkos pulang, Pak. Ke rumah." | Nisa `menangis` `beri`, Bapak `menangis` |
-| 33 | **Wide** teras rumah sore: Ibu, Bapak, Nisa, Oyen. Teks **"Seminggu kemudian…"** | **N:** "Sekarang tiap jam lima sore, Oyen masih pulang. Tapi bukan bawa uang lagi… dia pulang bareng Bapak." | semua `senang` |
-| 34 | **Close-up** Nisa menatap penonton. Teks **"Kalau kamu jadi Nisa, maafin Bapak nggak? ↓"** | **N:** "Kalau kalian jadi gue… kalian maafin Bapak nggak? Tulis di komentar." | Nisa `senang` haru |
-| 35 | **Wide** teras, kamera mundur pelan | **N:** "Kirim video ini ke ayah kalian. Dan follow, biar nggak ketinggalan cerita berikutnya." | — |
-| 36 | **Layar penutup** | **❤️ Kirim ke ayahmu · FOLLOW** + "ting" | — |
+| 1 | **Wide** depan rumah sore, Oyen datang menggigit uang segitiga, menaruhnya di kaki Nisa | **N:** "Kucingmu tiap sore pulang bawa uang lima ribu." | Teks besar: **"HARI KE-47"** |
+| 2 | **Medium** pria gondrong berdiri di depan pagar, Nisa menoleh | **N:** "Hari ke-47, orang asing udah nunggu di depan pagarmu." | |
+| 3 | **Close-up** pria gondrong | **Orang asing:** "Saya beli kucingnya. Lima juta." | TAWARAN: **Rp5.000.000** |
+| 4 | **Close-up** Nisa tertawa | **N:** "Kamu ketawa. Oyen kucing kampung. Kamu mungut dia dari got." | |
+| 5 | **Reaction** pria gondrong serius | **N:** "Tapi dia nggak bercanda." | |
+| 6 | **Medium wide** Mbak Warung lari menyeberang | **Mbak Warung:** "Dua puluh juta! Saya jual warung saya!" | TAWARAN: **Rp20.000.000** |
+| 7 | **Wide** dua orang turun dari motor sambil mengibaskan uang | **N:** "Motor berhenti. Dua orang loncat turun." → **Pemburu:** "Seratus juta! Tunai!" | TAWARAN: **Rp100.000.000** |
+| 8 | **Wide** halaman penuh 10 orang asing, semua melihat HP lalu jam tangan | **N:** "Nggak lama, sepuluh orang asing ada di halamanmu. Semuanya ngecek HP… terus ngecek jam." | |
+| 9 | **Wide** mobil hitam berhenti, pria berjas turun membawa map | **N:** "Lalu mobil hitam berhenti." | Jam muncul: **MENUJU JAM 5 SORE 00:58:21** |
+| 10 | **Close-up** Pak Bram, kacamata hitam | **Pak Bram:** "Satu miliar. Tapi kucingnya saya bawa sebelum jam lima." | TAWARAN: **Rp1.000.000.000** |
+| 11 | **Sisipan** HP Nisa layar hitam, baterai kosong | **N:** "HP-mu mati sejak pagi. Jadi cuma kamu yang nggak tahu kenapa." | Ikon baterai **0%** |
+| 12 | **Medium wide** Bu Wati menarik tangan Nisa | **Bu Wati:** "Jangan dijual sebelum jam lima!" | |
+| 13 | **Close-up** Nisa bingung | **Nisa:** "Emang ada apa jam lima, Bu?" | |
+| 14 | **Close-up** Bu Wati, menoleh ke Oyen | **Bu Wati:** "Pokoknya jangan! Oyen nggak pernah telat." | |
+| 15 | **Medium** Oyen berdiri, meregangkan badan. Semua kepala menoleh | **N:** "Jam empat lewat lima puluh sembilan. Oyen berdiri… dan jalan ke ujung gang. Kayak tiap sore." | Jam: **00:01:00** |
+| 16 | **Close-up** Pak Bram melepas kacamata | **Pak Bram:** "Kejar kucing itu!" | |
+| 17 | **Close-up** Nisa (kamera mendekat cepat) | **N:** "Kamu yang nentuin." | |
+| 18 | **Kartu pilihan** (sisipan): **A — JUAL Rp1 MILIAR** / **B — IKUTIN OYEN** | **N:** "A, jual satu miliar. B, ikutin Oyen. Komen A atau B!" | **KOMEN A ATAU B** |
+| 19 | Layar penutup | **PART 2 → CEK PROFIL · FOLLOW** + "ting" | |
+
+## PART 2: "Ke mana Oyen tiap sore?" (±70 dtk)
+
+Melanjutkan pilihan **B** (ikutin Oyen) sambil tetap membuat penonton penasaran soal A.
+
+| # | Gambar | Suara | HUD / teks |
+|---|---|---|---|
+| R1 | Potongan cepat: tawaran naik, mobil hitam, Oyen berjalan | **N:** "Kucingmu ditawar satu miliar. Dan semua orang ngejar dia." | **"Sebelumnya…"** lalu **"PART 2"** |
+| 20 | **Wide** gang, Nisa lari di belakang Oyen, kerumunan menyusul | **N:** "Kamu pilih ngikutin Oyen. Sepuluh orang asing lari di belakangmu." | Jam: **00:00:45** |
+| 21 | **Medium** Pak Bram menyodorkan kontrak + pena sambil jalan cepat | **Pak Bram:** "Dua miliar. Tanda tangan sekarang!" | TAWARAN: **Rp2.000.000.000** |
+| 22 | **Close-up** Nisa, menggeleng | **N:** "Kamu nolak." | Cap merah **DITOLAK** |
+| 23 | **Wide** ujung gang: rumah kosong no. 13, cat mengelupas, jendela dipaku papan | **N:** "Oyen berhenti di rumah kosong nomor tiga belas. Rumah yang udah dua puluh tahun nggak ada penghuninya." | |
+| 24 | **Medium** Oyen menyelinap lewat lubang kecil di bawah pintu | **N:** "Dan dia masuk lewat lubang di bawah pintu." | Jam: **00:00:20** |
+| 25 | **Medium wide** polisi datang berlari, kerumunan menyembunyikan HP | **N:** "Mobil polisi berhenti. Semua orang asing langsung nyembunyiin HP di balik punggung." | |
+| 26 | **Medium** Bu Wati menyerahkan powerbank | **Bu Wati:** "Nis! Cas HP-mu. Kamu harus lihat sendiri." | |
+| 27 | **Sisipan** HP menyala: **312 panggilan tak terjawab**, video Nisa trending | **N:** "HP-mu nyala. Tiga ratus dua belas panggilan tak terjawab. Dan video Oyen bawa uang… ditonton sepuluh juta orang." | |
+| 28 | **Sisipan** berita di HP: foto uang + nomor seri, koran lama **"BANK PASAR DIRAMPOK Rp2 MILIAR"** | **N:** "Ada yang ngecek nomor seri uangnya. Semuanya uang dari perampokan Bank Pasar, dua puluh tahun lalu. Dua miliar. Nggak pernah ketemu." | Teks: **"20 TAHUN HILANG"** |
+| 29 | **Close-up** Nisa terkejut | **N:** "Siapa pun yang nemu sisanya… dapat hadiah dari bank." | |
+| 30 | **Close-up** Pak Bram, berkeringat | **Pak Bram:** "Sepuluh miliar. Kasih kucingnya, kamu pulang." | TAWARAN: **Rp10.000.000.000** |
+| 31 | **Wide** pintu rumah kosong. Jam berdetak | **N:** "Jam lima tepat." | Jam: **00:00:00** |
+| 32 | **Close-up** pintu, dari dalam terdengar **tok, tok, tok** | **N:** "Lalu ada yang ngetuk… dari dalam." | |
+| 33 | **Close-up** Bu Wati tersenyum kecil | **Bu Wati:** "Dia datang tepat waktu." | |
+| 34 | **Kartu pilihan**: **A — AMBIL Rp10 MILIAR** / **B — BUKA PINTUNYA** | **N:** "A, ambil sepuluh miliar. B, buka pintunya. Komen A atau B!" | **KOMEN A ATAU B** |
+| 35 | Layar penutup | **PART 3 → CEK PROFIL · FOLLOW** | |
+
+## PART 3: "Yang tinggal di rumah nomor 13" (±75 dtk)
+
+| # | Gambar | Suara | HUD / teks |
+|---|---|---|---|
+| R2 | Potongan cepat: Oyen masuk rumah kosong, tok tok tok | **N:** "Oyen masuk rumah kosong. Dan ada yang ngetuk dari dalam." | **"Sebelumnya…"**, **"PART 3 (TERAKHIR)"** |
+| 36 | **Medium** pintu terbuka dari dalam: kakek kurus berseragam satpam pudar, memeluk Oyen | **N:** "Pintunya kebuka dari dalam. Yang keluar kakek kurus pakai seragam satpam lama." | |
+| 37 | **Wide** dalam rumah: karung & koper tua penuh uang, cahaya dari celah papan | **N:** "Di belakangnya… karung-karung uang. Nggak pernah disentuh." | Teks: **"Rp2.000.000.000"** |
+| 38 | **Close-up** polisi kaget | **Polisi:** "Pak Karto?! Satpam Bank Pasar?" | |
+| 39 | **Sisipan** koran lama: foto Pak Karto diborgol, **"SATPAM DITANGKAP"** | **N:** "Dua puluh tahun lalu, Pak Karto dipenjara. Dituduh ngerampok bank tempat dia jaga." | |
+| 40 | **Close-up** Pak Karto | **Pak Karto:** "Lima belas tahun saya dipenjara… buat uang yang nggak pernah saya ambil." | |
+| 41 | **Close-up** Pak Karto | **Pak Karto:** "Keluar penjara, saya tidur di rumah kosong ini. Dan saya nemu uangnya… di balik tembok." | |
+| 42 | **Medium** Pak Karto melipat uang jadi segitiga, memasukkan ke mulut Oyen | **N:** "Dia nggak berani ke polisi. Siapa yang mau percaya sama mantan napi? Jadi tiap sore, dia kirim satu lembar lewat Oyen." | |
+| 43 | **Close-up** Pak Karto | **Pak Karto:** "Saya berharap suatu hari… ada yang ngecek nomor serinya." | |
+| 44 | **Close-up** Nisa | **N:** "Dan hari ini, sepuluh juta orang ngeceknya." | |
+| 45 | **Medium wide** Bu Wati di samping Pak Karto | **Bu Wati:** "Ibu udah tahu dari dulu, Nis. Tiap malam Ibu nganter nasi ke sini." | |
+| 46 | **Close-up** Pak Bram mundur pelan-pelan | **Pak Bram:** "Itu… uang itu punya saya! Dua miliar itu hak saya!" | |
+| 47 | **Close-up** Nisa, mata menyipit | **Nisa:** "Kok Bapak tahu uangnya dua miliar? Beritanya baru keluar lima menit lalu… dan HP Bapak dari tadi di saku." | |
+| 48 | **Medium wide** semua menoleh ke Pak Bram, polisi mendekat | **N:** "Semua orang noleh. Pak Bram… anak pemilik Bank Pasar." | |
+| 49 | **Close-up** Pak Bram pucat | **Pak Bram:** "Saya cuma… nyembunyiin di gudang ayah saya… terus rumahnya disita…" | |
+| 50 | **Medium** polisi memborgol Pak Bram, cap merah **DITANGKAP** | **N:** "Dua puluh tahun dia nyari uangnya. Dan yang nemu duluan… kucingmu." | Cap **DITANGKAP** |
+| 51 | **Medium wide** pegawai bank menyerahkan amplop hadiah ke Nisa | **N:** "Bank ngasih hadiah buat yang nemuin uangnya. Dua ratus juta. Buat kamu." | Teks **"HADIAH Rp200.000.000"** |
+| 52 | **Close-up** Pak Karto memeluk Oyen | **N:** "Tapi Pak Karto masih tinggal di rumah kosong. Nggak punya apa-apa." | |
+| 53 | **Kartu pilihan**: **A — SIMPAN Rp200 JUTA** / **B — KASIH KE PAK KARTO** | **N:** "Kalau kamu jadi Nisa… A, simpan dua ratus juta. B, kasih ke Pak Karto. Komen A atau B!" | **KOMEN A ATAU B** |
+| 54 | Layar penutup | **❤️ FOLLOW buat cerita berikutnya** | |
 
 ## Musik & suara
 
-- Part 1: misterius ringan dan penasaran, makin tegang menjelang ketukan pintu. Hening + detak jantung di shot 16.
-- Part 2: sendu (kartu ulang tahun, kilas balik), tegang (membuntuti Oyen), lalu haru dan hangat di akhir.
-- Efek: "meong" Oyen, kertas uang, ketukan pintu, langkah mengendap, peluit parkir, motor lewat, "ting" di layar penutup.
+- Musik tegang dan cepat (detak jam, string tegang) yang makin naik setiap tawaran baru. Hening + detak jam menjelang jam 5.
+- Efek: "ka-ching" setiap tawaran naik, "dug" untuk cap DITOLAK/DITANGKAP, detak jam, langkah lari, motor & mobil berhenti, "meong", ketukan pintu dari dalam, getar HP (notifikasi).
 
 ## Judul & tag (siap salin, total ≤ 98 huruf)
 
