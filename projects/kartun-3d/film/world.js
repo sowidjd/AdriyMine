@@ -2,14 +2,14 @@
 // tempat: 'gang' (bawaan) | 'sekolah' | 'apotek' | 'rumah' (ruang tengah) | 'kamar'. Semua memakai koordinat yang sama: tokoh berdiri di z -1..-3, kamera di z positif.
 // Disalin dari uji-gaya/scene.js (gaya yang sudah disetujui) + rumah bisa diatur (warna, nomor, jemuran, kandang), warung, dan 3 suasana cahaya.
 import * as THREE from 'three';
-import { sekolah, apotek, ruangan, DALAM, halte, parkiran } from './tempat.js';
+import { sekolah, apotek, ruangan, DALAM, halte, parkiran, mobil, rumah13, dalam13 } from './tempat.js';
 const SKY = {
   sore:  [[0, '#79a9d8'], [0.5, '#b9d3ea'], [0.85, '#f1d9c0'], [1, '#f7cfa8']],
   pagi:  [[0, '#6fb2e6'], [0.5, '#a9d4f0'], [0.85, '#e4f0f2'], [1, '#f4ecd8']],
   malam: [[0, '#0d1633'], [0.5, '#1c2a52'], [0.85, '#33406a'], [1, '#4a4a6a']],
 };
 export function buildWorld(scene, { waktu = 'sore', tempat = 'gang', opsi = {} } = {}) {   // opsi: pengaturan per episode (export SET di shots.js)
-  const luar = !['rumah', 'kamar'].includes(tempat);
+  const luar = !['rumah', 'kamar', 'dalam13'].includes(tempat);
   // ================= helper =================
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   function tex(w, h, draw, repeat) {
@@ -269,12 +269,14 @@ export function buildWorld(scene, { waktu = 'sore', tempat = 'gang', opsi = {} }
     for (let i = 0; i < 6; i++) box(0.16, 0.24, 0.12, mat(['#e8792f', '#2f6fd0', '#f0c24b'][i % 3]), wx - 0.6 + i * 0.24, 1.27, wz - 0.1);
   }
   }
-  const T = { scene, tex, mat, box, cyl, rnd, noise, plaster, ceramic, roofTile, doorTex, windowTex, stoneWall, leafTex, tree, waktu, opsi };
+  const T = { scene, tex, mat, box, cyl, rnd, noise, plaster, ceramic, roofTile, doorTex, windowTex, stoneWall, leafTex, tree, house, waktu, opsi };
   if (tempat === 'sekolah') sekolah(T);
   if (tempat === 'apotek') apotek(T);
   if (tempat === 'halte') halte(T);
   if (tempat === 'parkiran') parkiran(T);
-  if (!luar) ruangan(T, tempat);
+  if (tempat === 'rumah13') rumah13(T);
+  if (opsi.mobil) mobil(T, ...opsi.mobil);   // opsi.mobil = [x, z, rot]
+  if (tempat === 'dalam13') dalam13(T); else if (!luar) ruangan(T, tempat);
 
   // ================= cahaya =================
   const L = {
@@ -283,6 +285,7 @@ export function buildWorld(scene, { waktu = 'sore', tempat = 'gang', opsi = {} }
     malam: { hemi: ['#4a5c96', '#1c1828', 0.32], sun: ['#8fa6ff', 0.55], fill: 0.08, fog: '#141a32', exp: 1.05 },
   }[waktu];
   if (!luar) { Object.assign(L, DALAM[waktu]); scene.background = new THREE.Color('#2a2420'); }
+  if (tempat === 'dalam13') Object.assign(L, { hemi: ['#b8a890', '#2a2018', 0.85], sun: ['#ffd49a', waktu === 'malam' ? 0.2 : 4.2], fill: 0.12, exp: 1.12 });
   scene.fog = new THREE.Fog(L.fog, 22, 60);
   scene.add(new THREE.HemisphereLight(...L.hemi));
   const sun = new THREE.DirectionalLight(...L.sun);
@@ -292,6 +295,7 @@ export function buildWorld(scene, { waktu = 'sore', tempat = 'gang', opsi = {} }
   scene.add(sun, sun.target);
   const fill = new THREE.DirectionalLight('#9fb8ff', L.fill); fill.position.set(8, 4, 6); scene.add(fill);
   if (waktu === 'malam' && luar) { const st = new THREE.PointLight('#ffe0a0', 10, 12, 1.4); st.position.set(-3.6, 6.4, -0.3); scene.add(st); }
-  if (!luar) sun.position.set(-4, 6, 6);   // cahaya dari jendela/pintu depan (di belakang kamera)
+  if (!luar) sun.position.set(-4, 6, 6);
+  if (tempat === 'dalam13') { sun.position.set(-14, 6.5, -0.9); sun.target.position.set(0, 0, -1.5); }   // cahaya dari jendela/pintu depan (di belakang kamera)
   return { sun, exposure: L.exp };
 }

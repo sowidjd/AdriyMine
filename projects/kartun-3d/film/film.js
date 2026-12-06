@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { buildWorld } from './world.js';
 import { draw as drawSisipan } from './sisipan.js';
-import { makeCharacter, clearTextureCache, UMUR, tinggiPapan } from '../pustaka/tokoh2d.js';
+import { makeCharacter, clearTextureCache, UMUR, tinggiPapan, setGaya } from '../pustaka/tokoh2d.js';
 import { KARAKTER } from '../pustaka/karakter.js';
 
 const W = 1080, H = 1920;
@@ -11,6 +11,7 @@ const EP = q.get('ep'), WAKTU = q.get('waktu') || 'sore', TEMPAT = q.get('tempat
 const DALAM = ['rumah', 'kamar'].includes(TEMPAT);
 await document.fonts.load('40px "Patrick Hand"'); await document.fonts.load('900 40px Inter');
 const { SHOTS, CAST, POS, SET } = await import(`../cerita/${EP}/shots.js`);
+if (SET?.gaya) setGaya(SET.gaya);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H);

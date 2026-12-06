@@ -5,10 +5,11 @@
 <body><div id="wrap"></div><script type="module">
 import * as THREE from 'three';
 import { buildWorld } from './world.js';
-import { makeCharacter } from '../pustaka/tokoh2d.js';
+import { makeCharacter, setGaya } from '../pustaka/tokoh2d.js';
 await document.fonts.load('900 100px Inter');
 const q = new URLSearchParams(location.search), W = 1080, H = 1920;
 const waktu = q.get('waktu') || 'sore';
+if (q.get('gaya')) setGaya(+q.get('gaya'));
 const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; document.getElementById('wrap').append(r.domElement);
 const scene = new THREE.Scene(); const { sun, exposure } = buildWorld(scene, { waktu, tempat: q.get('tempat') || 'gang', opsi: q.get('opsi') ? JSON.parse(q.get('opsi')) : {} }); r.toneMappingExposure = exposure;

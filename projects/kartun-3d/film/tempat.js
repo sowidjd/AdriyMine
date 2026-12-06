@@ -404,3 +404,129 @@ export function parkiran(T) {
   cyl(0.22, 0.2, 0.6, mat('#2f7d4f'), -8.2, 0.5, -2.6);
   T.tree(-9.5, -3.4, 1.0); T.tree(9.0, -3.5, 1.05, '#62904a');
 }
+
+// MOBIL SEDAN HITAM (episode 04: mobil Pak Bram). rot 0 = moncong ke +x
+export function mobil(T, x, z, rot = 0, warna = '#3a404c') {
+  const { box, cyl, mat, scene } = T;
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g);
+  const cat = mat(warna, { roughness: 0.3, metalness: 0.25 }), kaca = mat('#5a6b7a', { roughness: 0.1, metalness: 0.3 }), krom = mat('#c9ced6', { roughness: 0.25, metalness: 0.9 }), ban = mat('#1a1a1a', { roughness: 0.9 });
+  box(4.6, 0.62, 1.8, cat, 0, 0.62, 0, g);                                   // badan bawah
+  const atap = new THREE.Shape(); atap.moveTo(-1.5, 0); atap.lineTo(1.25, 0); atap.lineTo(0.55, 0.6); atap.lineTo(-1.05, 0.6); atap.closePath();
+  const kab = new THREE.Mesh(new THREE.ExtrudeGeometry(atap, { depth: 1.56, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04 }), cat); kab.position.set(-0.15, 0.92, -0.78); g.add(kab);
+  const kc = new THREE.Shape(); kc.moveTo(-1.4, 0.04); kc.lineTo(1.12, 0.04); kc.lineTo(0.5, 0.54); kc.lineTo(-0.98, 0.54); kc.closePath();
+  for (const s of [-1, 1]) { const k = new THREE.Mesh(new THREE.ShapeGeometry(kc), kaca); k.position.set(-0.15, 0.92, s * 0.83); if (s < 0) k.rotation.y = Math.PI, k.scale.x = -1; g.add(k); }
+  box(0.04, 0.5, 1.5, kaca, 1.02, 1.2, 0, g).rotation.z = 0.85;              // kaca depan
+  box(0.04, 0.46, 1.5, kaca, -1.42, 1.2, 0, g).rotation.z = -0.75;           // kaca belakang
+  box(0.06, 0.16, 1.6, krom, 2.31, 0.6, 0, g);                               // gril
+  for (const s of [-1, 1]) {
+    box(0.06, 0.13, 0.36, mat('#fff8e0', { emissive: '#fff2c0', emissiveIntensity: T.waktu === 'malam' ? 1.6 : 0.3 }), 2.31, 0.78, s * 0.62, g);   // lampu depan
+    box(0.06, 0.13, 0.4, mat('#c0262a', { emissive: '#ff2a2a', emissiveIntensity: 0.4 }), -2.31, 0.8, s * 0.6, g);      // lampu belakang
+    box(4.0, 0.03, 0.02, krom, 0, 0.95, s * 0.91, g);                         // list krom
+    for (const dx of [-1.45, 1.45]) { const w = cyl(0.36, 0.36, 0.26, ban, dx, 0.36, s * 0.82, g, 24); w.rotation.x = Math.PI / 2; const v = cyl(0.22, 0.22, 0.28, krom, dx, 0.36, s * 0.83, g, 12); v.rotation.x = Math.PI / 2; }
+    box(0.18, 0.08, 0.06, cat, 0.75, 1.1, s * 0.95, g);                       // spion
+  }
+  box(0.36, 0.12, 0.02, mat('#f4f4f0'), 2.34, 0.45, 0, g);                   // plat nomor
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+
+// tekstur cat mengelupas / noda lumut (dipasang sebagai lapisan transparan di depan dinding)
+function kusamTex(T, seed = 1) {
+  return T.tex(512, 512, (g, w, h) => {
+    const r = T.rnd;
+    for (let i = 0; i < 12; i++) { const x = r() * w, y = r() * h, rr = 14 + r() * 40; g.fillStyle = `rgba(${200 + r() * 20},${195 + r() * 15},${180 + r() * 15},0.6)`; g.beginPath(); for (let k = 0; k < 9; k++) { const a = k / 9 * 6.28, d = rr * (0.5 + r() * 0.6); g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.7); } g.fill(); g.strokeStyle = 'rgba(70,55,40,0.35)'; g.lineWidth = 2; g.stroke(); }
+    for (let i = 0; i < 14; i++) { const x = r() * w; const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(60,50,35,0.35)'); gr.addColorStop(1, 'rgba(60,50,35,0)'); g.fillStyle = gr; g.fillRect(x, 0, 6 + r() * 14, h * (0.3 + r() * 0.6)); }   // bekas air hujan
+    const gb = g.createLinearGradient(0, h * 0.7, 0, h); gb.addColorStop(0, 'rgba(70,90,40,0)'); gb.addColorStop(1, 'rgba(70,90,40,0.55)'); g.fillStyle = gb; g.fillRect(0, 0, w, h);   // lumut bawah
+    g.strokeStyle = 'rgba(40,30,20,0.6)'; g.lineWidth = 2; for (let k = 0; k < 5; k++) { let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let i = 0; i < 6; i++) { x += (r() - 0.5) * 40; y += r() * 30; g.lineTo(x, y); } g.stroke(); }   // retak
+  });
+}
+function papanKayu(T, x, y, z, w, rotZ, parent) { const b = T.box(w, 0.16, 0.04, T.mat('#8a6a48', { roughness: 0.95 }), x, y, z, parent); b.rotation.z = rotZ; return b; }
+function rumput(T, x, z, n = 9, s = 1) {   // rumpun rumput liar
+  const m = [T.mat('#5f7f34'), T.mat('#7a9440'), T.mat('#4c6a2c')];
+  for (let i = 0; i < n; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.035 * s, (0.35 + T.rnd() * 0.5) * s, 4), m[i % 3]); c.position.set(x + (T.rnd() - 0.5) * 0.5 * s, 0.2 + c.geometry.parameters.height / 2, z + (T.rnd() - 0.5) * 0.4 * s); c.rotation.z = (T.rnd() - 0.5) * 0.6; c.rotation.x = (T.rnd() - 0.5) * 0.4; c.castShadow = true; T.scene.add(c); }
+}
+
+// UJUNG GANG: RUMAH KOSONG NO. 13 (episode 04). Rumah tua di tengah, tetangga kiri biasa, kanan tanah kosong bertembok.
+export function rumah13(T) {
+  const { box, cyl, mat, house, tree, scene } = T;
+  house(-6.7, { wall: '#e8cfae', lower: '#a9705a', roof: '#d97d52', pillar: '#eadbc4', pots: [[-2.3, 1]], nyala: true });
+  const g = house(0, { wall: '#bdb4a0', lower: '#6f6658', roof: '#9a6a4c', pillar: '#a9a290', besi: '#6a4632', nomor: '13' });
+  const zF = -5.2;
+  // lapisan kusam di dinding, tiang, pagar
+  const ku = mat('#ffffff', { map: kusamTex(T), transparent: true, depthWrite: false, roughness: 1 });
+  box(6.2, 3.3, 0.01, ku, 0, 1.85, zF + 0.075, g).castShadow = false;
+  box(6.4, 0.6, 0.01, ku, 0, 0.5, -3.15, g).castShadow = false;
+  // jendela ditutup papan silang, pintu digembok rantai
+  box(1.6, 1.4, 0.02, mat('#2a2622'), 1.55, 2.0, zF + 0.16, g);
+  for (const [dy, r] of [[0.45, 0.05], [0.1, -0.08], [-0.25, 0.04], [-0.5, -0.03]]) papanKayu(T, 1.55, 2.0 + dy, zF + 0.2, 1.85, r, g);
+  papanKayu(T, 1.55, 2.0, zF + 0.23, 1.9, 0.62, g); papanKayu(T, 1.55, 2.0, zF + 0.24, 1.9, -0.62, g);
+  const rantai = mat('#6d6a66', { metalness: 0.7, roughness: 0.45 });
+  for (let i = 0; i < 9; i++) { const l = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.012, 6, 10), rantai); l.position.set(-1.75 + i * 0.075, 1.45 + Math.sin(i / 8 * Math.PI) * -0.08, zF + 0.12); l.rotation.y = i % 2 ? Math.PI / 2 : 0; g.add(l); }
+  box(0.12, 0.15, 0.06, mat('#8a6a2a', { metalness: 0.6, roughness: 0.4 }), -1.4, 1.32, zF + 0.14, g);   // gembok
+  // lubang kecil di bawah dinding (jalan masuk Oyen)
+  const lub = new THREE.Mesh(new THREE.CircleGeometry(0.2, 20, 0, Math.PI), mat('#0d0b0a', { roughness: 1 })); lub.position.set(-0.45, 0.43, zF + 0.09); g.add(lub);
+  for (let i = 0; i < 6; i++) box(0.09, 0.06, 0.05, mat('#a39a88'), -0.45 + Math.cos(i / 5 * Math.PI) * 0.24, 0.43 + Math.sin(i / 5 * Math.PI) * 0.22, zF + 0.1, g);
+  // daun kering, sampah, rumput liar, tanaman merambat
+  for (let i = 0; i < 70; i++) { const d = box(0.07, 0.008, 0.05, mat(['#9a6a3a', '#b98a4a', '#6f5a3a'][i % 3]), (T.rnd() - 0.5) * 6, 0.43, zF + 0.2 + T.rnd() * 1.4, g); d.rotation.y = T.rnd() * 3; d.castShadow = false; }
+  for (let i = 0; i < 14; i++) rumput(T, -3 + i * 0.45 + T.rnd() * 0.2, -3.55 - T.rnd() * 0.5, 7, 1.2);
+  for (const [x, z] of [[-2.8, -4.8], [2.9, -4.6], [2.2, -3.9], [-2.2, -4.2]]) rumput(T, x, z, 10, 1.6);
+  const daun = mat('#4e7a32', { map: T.leafTex });
+  for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12 + T.rnd() * 0.1, 1), daun); const t = i / 25; m.position.set(2.95 + (T.rnd() - 0.5) * 0.3, 0.4 + t * 3.1, zF + 1.5); m.castShadow = true; scene.add(m); }   // merambat di tiang
+  for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1 + T.rnd() * 0.08, 1), daun); m.position.set(2.95 - i * 0.28, 3.42 + Math.sin(i) * 0.06, zF + 1.55); scene.add(m); }
+  // genteng melorot/bolong: beberapa kotak gelap di atap depan
+  for (const [x, y] of [[-1.8, 4.2], [0.9, 4.6], [2.3, 3.95]]) { const b = box(0.5, 0.02, 0.35, mat('#2a1d16'), x, y, zF - 0.6 + (4.6 - y) * 2.2, g); b.rotation.x = 0.39; b.castShadow = false; }
+  // kanan: tanah kosong bertembok + papan "DIJUAL" pudar
+  box(6.2, 2.2, 0.25, mat('#cfc6b4', { map: kusamTex(T) }), 6.7, 1.3, -4.6);
+  box(6.2, 0.2, 3.1, mat('#7a6a4c'), 6.7, 0.21, -3.1);
+  for (let i = 0; i < 26; i++) rumput(T, 4 + T.rnd() * 5.4, -2.4 - T.rnd() * 2, 8, 1.4);
+  tree(8.6, -5.6, 1.15, '#4f7a38'); tree(-10.2, -4.5, 0.95);
+}
+
+// DALAM RUMAH KOSONG NO. 13 (episode 04): gelap, sinar lewat celah papan jendela kiri, tempat tinggal Pak Karto
+export function dalam13(T) {
+  const { box, cyl, mat, tex, rnd, noise, scene } = T;
+  const lantai = tex(512, 512, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = `rgb(${110 + rnd() * 20},${80 + rnd() * 14},${55 + rnd() * 10})`; g.fillRect(0, i * 64, w, 64); g.fillStyle = 'rgba(30,20,10,0.6)'; g.fillRect(0, i * 64, w, 3); g.fillRect(rnd() * w, i * 64, 3, 64); } noise(g, w, h, 9000, 0.25); noise(g, w, h, 3000, 0.15, false); }, [5, 4]);
+  box(12, 0.2, 10, mat('#ffffff', { map: lantai, roughness: 0.95 }), 0, 0.1, -0.5);
+  const dTex = tex(512, 512, (g, w, h) => {
+    g.fillStyle = '#d8cbb0'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 30; i++) { const x = rnd() * w, y = rnd() * h, r = 30 + rnd() * 90; const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(90,70,45,0.3)'); c.addColorStop(1, 'rgba(90,70,45,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    for (let i = 0; i < 4; i++) { const x = rnd() * w, y = rnd() * h * 0.8; g.fillStyle = '#8f5a44'; g.fillRect(x, y, 60 + rnd() * 50, 40 + rnd() * 40); g.strokeStyle = 'rgba(60,30,20,0.6)'; g.lineWidth = 2; for (let r = 0; r < 4; r++) { g.beginPath(); g.moveTo(x, y + r * 14); g.lineTo(x + 110, y + r * 14); g.stroke(); } }   // plester lepas, bata kelihatan
+    noise(g, w, h, 10000, 0.2);
+  }, [3, 1]);
+  const dm = mat('#ffffff', { map: dTex, roughness: 1 });
+  box(12, 3.4, 0.2, dm, 0, 1.9, -4.7);
+  box(0.2, 3.4, 10, dm, 5.2, 1.9, -0.5);
+  // dinding kiri dengan jendela berpapan (celah-celah tempat sinar masuk)
+  box(0.2, 3.4, 4.6, dm, -5.2, 1.9, 2.0); box(0.2, 3.4, 2.4, dm, -5.2, 1.9, -3.6);
+  box(0.2, 1.0, 3.0, dm, -5.2, 0.7, -0.9); box(0.2, 0.9, 3.0, dm, -5.2, 3.15, -0.9);
+  for (let i = 0; i < 6; i++) box(0.06, 0.2, 3.0, mat('#7a5a3a'), -5.18, 1.32 + i * 0.27, -0.9);   // papan dengan celah 7 cm
+  box(12, 0.12, 10, mat('#5a4a3a'), 0, 3.6, -0.5);                                             // plafon kusam
+  // sinar matahari berdebu (bidang tembus pandang, tambah cahaya)
+  const sinar = mat('#ffe2a8', { transparent: true, opacity: 0.09, depthWrite: false, emissive: '#ffd590', emissiveIntensity: 0.6, side: THREE.DoubleSide });
+  for (let i = 0; i < 5; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(7, 0.08), sinar); p.position.set(-1.8, 1.3 + i * 0.27 - 0.9, -0.9); p.rotation.set(0, 0, -0.42); p.scale.y = 1; p.rotation.x = 0; const q = p.clone(); q.rotation.x = Math.PI / 2; p.castShadow = q.castShadow = false; scene.add(p, q); }
+  for (let i = 0; i < 60; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.008, 4, 4), mat('#fff1c8', { emissive: '#fff1c8', emissiveIntensity: 1.5 })); d.position.set(-4.5 + rnd() * 4.5, 0.6 + rnd() * 2.2, -2 + rnd() * 2.2); scene.add(d); }   // debu melayang
+  // kasur tipis + bantal + selimut sarung (kanan)
+  box(1.0, 0.1, 2.0, mat('#b9a88a'), 3.4, 0.25, -3.3);
+  box(0.6, 0.12, 0.35, mat('#d8cdb6'), 3.4, 0.35, -4.05);
+  box(1.02, 0.05, 1.1, mat('#2f6b4f'), 3.4, 0.33, -2.9);
+  // tikar, piring nasi bungkus, gelas, pelita
+  box(1.6, 0.02, 1.2, mat('#c9a86a'), 1.4, 0.21, -3.6);
+  cyl(0.16, 0.14, 0.03, mat('#f2f0ea'), 1.2, 0.24, -3.5); box(0.18, 0.07, 0.14, mat('#c9874f'), 1.2, 0.29, -3.5);
+  cyl(0.05, 0.045, 0.12, mat('#cfe3e8', { transparent: true, opacity: 0.7 }), 1.6, 0.28, -3.4);
+  cyl(0.07, 0.08, 0.12, mat('#6a4a2a', { metalness: 0.4 }), 2.0, 0.28, -3.9);
+  const api = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.08, 8), mat('#ffcf5a', { emissive: '#ffb030', emissiveIntensity: 3 })); api.position.set(2.0, 0.4, -3.9); scene.add(api);
+  const pl = new THREE.PointLight('#ffb35a', 5, 6, 1.4); pl.position.set(2.0, 0.6, -3.6); scene.add(pl);
+  // tumpukan karung + koper tua terbuka berisi uang (kiri belakang), lubang di dinding tempat uang disembunyikan
+  for (const [x, y, z, r] of [[-3.9, 0.42, -4.1, 0.1], [-3.2, 0.42, -4.2, -0.15], [-3.6, 0.82, -4.15, 0.05], [-4.4, 0.42, -3.5, 0.3]]) { const k = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), mat('#cbb68a', { roughness: 1 })); k.scale.set(1, 0.55, 0.75); k.position.set(x, y, z); k.rotation.y = r; k.castShadow = true; scene.add(k); }
+  box(0.9, 0.3, 0.6, mat('#8a5a34'), -2.2, 0.36, -3.4);
+  const tutup = box(0.9, 0.06, 0.6, mat('#7a4c2a'), -2.2, 0.72, -3.72); tutup.rotation.x = -1.2;
+  for (let i = 0; i < 12; i++) box(0.17, 0.05 + (i % 3) * 0.02, 0.08, mat(['#6fa8d6', '#9ac46a', '#e7a35a'][i % 3]), -2.55 + (i % 4) * 0.22, 0.53 + Math.floor(i / 4) * 0.02, -3.55 + Math.floor(i / 4) * 0.15);
+  box(1.0, 0.8, 0.05, mat('#120d0a'), -1.0, 0.8, -4.58);    // lubang dinding gelap
+  for (let i = 0; i < 9; i++) box(0.22, 0.1, 0.18, mat('#b4573e'), -1.6 + (i % 5) * 0.28, 0.22 + Math.floor(i / 5) * 0.11, -4.3 + rnd() * 0.2);   // bata berserakan
+  // kliping koran di dinding
+  const koran = (judul) => tex(256, 320, (g, w, h) => { g.fillStyle = '#e8dcbc'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2420'; g.font = '900 30px Inter, sans-serif'; g.textAlign = 'center'; const kata = judul.split(' '); g.fillText(kata.slice(0, 2).join(' '), w / 2, 44); g.fillText(kata.slice(2).join(' '), w / 2, 78); g.fillStyle = '#8a7e6a'; g.fillRect(24, 96, w - 48, 110); for (let i = 0; i < 9; i++) g.fillRect(24, 222 + i * 10, w - 48 - (i % 3) * 30, 4); noise(g, w, h, 1500, 0.2); });
+  for (const [x, y, r, j] of [[0.6, 2.3, 0.06, 'SATPAM DITANGKAP'], [1.35, 2.15, -0.08, 'BANK PASAR DIRAMPOK'], [0.95, 1.55, 0.03, 'Rp2 MILIAR HILANG']]) { const k = box(0.55, 0.69, 0.01, mat('#ffffff', { map: koran(j) }), x, y, -4.58); k.rotation.z = r; }
+  // jaring laba-laba di pojok
+  const jl = tex(256, 256, (g, w, h) => { g.strokeStyle = 'rgba(240,240,240,0.7)'; g.lineWidth = 2; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(i / 6 * 1.57) * 256, Math.sin(i / 6 * 1.57) * 256); g.stroke(); } for (let r = 40; r < 256; r += 40) { g.beginPath(); g.arc(0, 0, r, 0, 1.57); g.stroke(); } });
+  const jm = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat('#ffffff', { map: jl, transparent: true, depthWrite: false })); jm.position.set(4.6, 3.0, -4.58); jm.rotation.z = Math.PI / 2; scene.add(jm);
+}
