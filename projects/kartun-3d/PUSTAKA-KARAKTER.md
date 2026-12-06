@@ -79,3 +79,8 @@ Lansia (nenek, kakek) memakai `tinggi: 1.75` agar sedikit lebih pendek.
 6. Kirim ke pemilik. Setelah pemilik bilang **oke**, tambahkan baris ke tabel di atas dan buat ulang `lembar-pustaka.png` (`?mode=pustaka`).
 
 Bila butuh bagian yang belum ada (misalnya tas, topi bayi, kerudung bayi), tambahkan pilihan baru di `tokoh2d.js` dengan gaya garis yang sama, lalu tulis pilihannya di komentar bagian atas `karakter.js`.
+| pria-berjas | Pak Bram, orang kaya berjas, kacamata hitam (ep04) |
+| polisi | Pak Polisi, seragam cokelat, topi polisi (ep04) |
+| pak-karto | Pak Karto, kakek kurus bekas satpam, jenggot putih (ep04) |
+
+**Gaya 2 (mulai episode 04):** tokoh proporsi manusia, digambar `pustaka/tokoh2d-v2.js`. Pilih lewat `setGaya(2)` (lembar: `&gaya=2`) atau `gaya: 2` di resep.

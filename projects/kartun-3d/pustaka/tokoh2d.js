@@ -786,10 +786,16 @@ function drawCat(g, K, { expr = 'senang', look = 0.4, lookY = 0, mulut = 0, kedi
 
 // ================= PUSTAKA & 3D =================
 import { KARAKTER } from './karakter.js';
+import { drawPerson2 } from './tokoh2d-v2.js';
+export { symbols as tandaEkspresi, pattern as polaBaju, TANGAN, benda };
+// gaya gambar tokoh: 1 = gaya lama (badan telur), 2 = proporsi manusia (episode 04 ke atas). Diatur per episode lewat SET.gaya
+export let GAYA = 1;
+export function setGaya(n) { GAYA = n || 1; clearTextureCache(); }
 const cache = new Map();
 export function drawCharacter(g, id, opts) {
   const K = KARAKTER[id]; if (!K) throw new Error('Tokoh tidak ada di pustaka: ' + id);
   if (K.jenis === 'kucing') return drawCat(g, K, opts);
+  if ((K.gaya || GAYA) === 2) return drawPerson2(g, K, opts || {});
   drawPerson(g, K, opts);
 }
 export function clearTextureCache() { for (const t of cache.values()) t.dispose(); cache.clear(); }

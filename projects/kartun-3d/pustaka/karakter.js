@@ -287,4 +287,26 @@ export const KARAKTER = {
     bawah: { jenis: 'rok', warna: '#4a6fb5' },
     kulit: '#f6e3d0', wajah: { pipi: '#ff7f9a', bulumata: true },
   },
+  'pria-berjas': {
+    nama: 'Pak Bram', peran: 'orang kaya misterius berjas, penawar uang (episode 04)',
+    rambut: { gaya: 'klimis', warna: '#17120f' },
+    wajah: { kacamataHitam: '#0d0d10', alisTebal: true },
+    baju: { warna: '#22252b', detail: 'jas', dalam: '#f4f4f0', dasi: '#8a1f2a' },
+    kaki: '#22252b', sepatu: '#101012', kulit: '#e6c29c',
+  },
+  polisi: {
+    nama: 'Pak Polisi', peran: 'polisi, petugas (episode 04)',
+    penutup: { jenis: 'polisi', warna: '#5a4632', lidah: '#1d1a18' },
+    rambut: { gaya: 'cepak', warna: '#1d1712' },
+    wajah: { kumis: '#2a1f1a' },
+    baju: { warna: '#8a6e4b', detail: 'seragam', aksen: '#977a55', lencana: '#e8c45a', papanNama: true, sabuk: '#1d1a18' },
+    kaki: '#5a4632', sepatu: '#141210', kulit: '#d4a376',
+  },
+  'pak-karto': {
+    nama: 'Pak Karto', peran: 'kakek kurus, bekas satpam yang dipenjara (episode 04)',
+    rambut: { gaya: 'uban', warna: '#e4e0d8' },
+    wajah: { kerutan: true, jenggot: '#e6e2da', alisUban: true },
+    baju: { warna: '#6f7a86', detail: 'seragam', aksen: '#7d8894', papanNama: true },
+    kaki: '#4c4f55', sepatu: '#3a2e26', kulit: '#c99a6e', kurus: true,
+  },
 };
