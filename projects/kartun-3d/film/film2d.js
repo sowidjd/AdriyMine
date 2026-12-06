@@ -21,6 +21,7 @@ let TL = null;
 window.setTimeline = (tl) => { TL = tl; };
 const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 const seedOf = (k) => [...k].reduce((a, c) => a + c.charCodeAt(0), 0);
+function bicara(k, T) { for (const L of TL.lines) if (L.char === k && T >= L.start - 0.1 && T < L.start + L.env.length / TL.fps + 0.15) return (T - L.start); return null; }
 function mouthAt(k, T) { for (const L of TL.lines) if (L.char === k && T >= L.start && T < L.start + L.env.length / TL.fps) return L.env[Math.floor((T - L.start) * TL.fps)] || 0; return 0; }
 const tinggi = (k) => tinggiPapan(KARAKTER[CAST[k]]);
 const kucing = (k) => KARAKTER[CAST[k]].jenis === 'kucing';
@@ -41,7 +42,7 @@ function camFor(S, at) {
     case 'medium':   return { x: A[0] + 0.15, h: hy - 0.3, z: A[1] + 2.9, f: 1500, hy: 760, blur: 1.5 };
     case 'ots': {
       const B = at[b];
-      if (B && B[1] < A[1] - 0.3) { const s = Math.sign(B[0] - A[0]) || 1; return { x: A[0] + s * 0.25, h: kepala(b) - 0.15, z: A[1] + 1.1, f: 1350, hy: 820, blur: 1.5, punggung: a }; }
+      if (B && B[1] < A[1] - 0.3) { const s = Math.sign(B[0] - A[0]) || 1; return { x: A[0] + s * 0.25, h: kucing(b) ? kepala(a) - 0.2 : kepala(b) - 0.15, z: A[1] + 1.1, f: 1350, hy: 820, blur: 1.5, punggung: a }; }
     } // jatuh ke mw bila b tidak di belakang a
     case 'mw': {
       const B = at[b] || A, mx = (A[0] + B[0]) / 2, d = Math.max(4.0, Math.abs(A[0] - B[0]) * 1.9 + 2.6);
@@ -76,17 +77,17 @@ window.renderFrame = (idx, t) => {
     const A = base[ka], B = base[kb];
     if (B[1] > A[1] - 1.2) { const s = Math.sign(B[0] - A[0]) || 1; base[kb] = [A[0] + s * 0.95, A[1] - 1.7]; }
   }
-  const at = {}, hop = {}, wob = {};
+  const at = {}, hop = {}, wob = {}, jln = {};
   for (const k of Object.keys(tokoh)) {
-    let [x, z] = base[k]; let h = 0, w = 0; const gr = S.gerak?.[k];
+    let [x, z] = base[k]; let h = 0, w = 0, lk = null; const gr = S.gerak?.[k];
     if (gr) {
       const [t0, t1] = gr.t, e = ease((t - t0) / Math.max(0.01, Math.min(t1, info.dur) - t0));
       const jalan = t >= t0 && t <= Math.min(t1, info.dur);
       if (gr.dari) { x = gr.dari[0] + (x - gr.dari[0]) * e; z = gr.dari[1] + (z - gr.dari[1]) * e; }
       if (gr.ke) { x = x + (gr.ke[0] - x) * e; z = z + (gr.ke[1] - z) * e; }
-      if (jalan) { const f = gr.lari ? 9 : 6; h = Math.abs(Math.sin(t * f)) * (gr.lari ? 0.09 : 0.04); w = Math.sin(t * f) * (gr.lari ? 0.07 : 0.04); }
+      if (jalan) { const f = gr.lari ? 9 : 6; h = Math.abs(Math.sin(t * f)) * (gr.lari ? 0.07 : 0.035); w = Math.sin(t * f) * (gr.lari ? 0.05 : 0.025); lk = t * f; }
     }
-    at[k] = [x, z]; hop[k] = h; wob[k] = w;
+    at[k] = [x, z]; hop[k] = h; wob[k] = w; jln[k] = lk;
   }
   const cam = camFor(S, { ...base, ...at });
   cam.f *= 1 + 0.04 * (t / Math.max(info.dur, 0.1));                       // dorong pelan
@@ -104,9 +105,15 @@ window.renderFrame = (idx, t) => {
     const st = tokoh[k];
     let look = st.look; if (look === undefined) { const spk = info.speaker, sp = spk && spk !== k && at[spk] ? at[spk] : null; look = sp ? Math.sign(sp[0] - at[k][0]) * 0.6 : 0.3; }
     const m = S.diam ? 0 : mouthAt(k, T), sd = seedOf(k), blink = !st.kedip && ((T + sd * 0.37) % 3.4) < 0.13;
-    const opts = { expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt: st.tilt || 0, back: !!st.back || cam.punggung === k, mulut: m, kedip: st.kedip || blink, ...(st.pegang ? { pegang: st.pegang } : {}) };
+    const tb = S.diam ? null : bicara(k, T);
+    let gestur = 0, tilt = st.tilt || 0;
+    if (tb != null) { gestur = st.tangan === false ? 0 : Math.max(0, Math.sin(tb * 2.2 + sd) * 0.6 + 0.35) * Math.min(1, tb * 3); tilt += Math.sin(tb * 6.5) * 3.2; }
+    else tilt += Math.sin(T * 0.9 + sd) * 1.6;
+    if (st.look === undefined && tb == null) look += Math.sin(T * 0.5 + sd) * 0.15;   // melirik pelan
+    const opts = { langkah: jln[k], gestur, expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt, back: !!st.back || cam.punggung === k, mulut: m, kedip: st.kedip || blink, ...(st.pegang ? { pegang: st.pegang } : {}) };
     const napas = Math.sin(T * 2.1 + sd) * 0.006;
-    isi.push([at[k][1], () => gambarTokoh(P, k, at[k][0], at[k][1], opts, hop[k] + napas, wob[k])]);
+    const goy = wob[k] + (jln[k] == null ? Math.sin(T * 1.3 + sd) * 0.012 + (tb != null ? Math.sin(tb * 3.1) * 0.015 : 0) : 0);
+    isi.push([at[k][1], () => gambarTokoh(P, k, at[k][0], at[k][1], opts, hop[k] + napas, goy)]);
   }
   isi.sort((a, b) => a[0] - b[0]).forEach(([, f]) => f());
   // warna senja + sudut gelap halus

@@ -264,11 +264,13 @@ function badan(g, K, cewek, duduk) {
   g.restore(); garis(g, t);
   return { bahu, yB, pinggang, yP };
 }
+let GERAK = { langkah: null, gestur: 0 };   // diisi drawPerson2 tiap gambar
+const angkatKaki = (s) => GERAK.langkah == null ? 0 : Math.max(0, Math.sin(GERAK.langkah) * s) * 46;
 function bawahan(g, K, cewek, duduk) {
   const b = K.bawah, kulit = K.kulit || '#f1d7bd', yP = 712, kaki = K.kaki || '#3b4254', sepatu = K.sepatu || '#2a2220';
-  const yA = duduk ? 960 : 1150;
-  const tungkai = (warna, dari, sampai, lebarAtas = 50, lebarBawah = 34) => { for (const s of [-1, 1]) { const p = new Path2D(); const xa = HX + s * 54, xb = HX + s * 50; p.moveTo(xa - lebarAtas, dari); p.lineTo(xa + lebarAtas, dari); p.lineTo(xb + lebarBawah, sampai); p.lineTo(xb - lebarBawah, sampai); p.closePath(); isi(g, p, warna, { x0: HX - 120, x1: HX + 120, w: 6 }); } };
-  const sepatuGbr = () => { for (const s of [-1, 1]) { const p = new Path2D(); p.moveTo(HX + s * 50 - 36, yA - 6); p.lineTo(HX + s * 50 + 36, yA - 6); p.quadraticCurveTo(HX + s * 50 + s * 62, yA + 4, HX + s * 50 + s * 58, yA + 36); p.lineTo(HX + s * 50 - s * 40, yA + 36); p.closePath(); isi(g, p, sepatu, { x0: HX - 120, x1: HX + 120, w: 6 }); } };
+  const yA0 = duduk ? 960 : 1150, yA = yA0;
+  const tungkai = (warna, dari, sampai, lebarAtas = 50, lebarBawah = 34) => { for (const s of [-1, 1]) { const p = new Path2D(); const xa = HX + s * 54, xb = HX + s * 50, sp = sampai - angkatKaki(s); p.moveTo(xa - lebarAtas, dari); p.lineTo(xa + lebarAtas, dari); p.lineTo(xb + lebarBawah, sp); p.lineTo(xb - lebarBawah, sp); p.closePath(); isi(g, p, warna, { x0: HX - 120, x1: HX + 120, w: 6 }); } };
+  const sepatuGbr = () => { for (const s of [-1, 1]) { const yA = yA0 - angkatKaki(s); const p = new Path2D(); p.moveTo(HX + s * 50 - 36, yA - 6); p.lineTo(HX + s * 50 + 36, yA - 6); p.quadraticCurveTo(HX + s * 50 + s * 62, yA + 4, HX + s * 50 + s * 58, yA + 36); p.lineTo(HX + s * 50 - s * 40, yA + 36); p.closePath(); isi(g, p, sepatu, { x0: HX - 120, x1: HX + 120, w: 6 }); } };
   const jenis = b?.jenis;
   if (jenis === 'rok' || jenis === 'celana') {
     tungkai(kulit, 860, yA - 4, 36, 28); sepatuGbr();
@@ -310,7 +312,12 @@ function lengan(g, K, pose, d, info) {
   };
   TANGAN.length = 0;
   for (const s of [-1, 1]) {
-    const S = sh(s), [E, H0] = pos(s), H = [cl(H0[0]), H0[1]];
+    const S = sh(s); let [E, H0] = pos(s);
+    if (pose === 'diam' || pose === 'bicara') {
+      if (GERAK.langkah != null) { const a = Math.sin(GERAK.langkah) * -s * 0.32; const r = (P, ang) => { const dx = P[0] - S[0], dy = P[1] - S[1]; return [S[0] + dx * Math.cos(ang) - dy * Math.sin(ang) * 0.4, S[1] + dx * Math.sin(ang) * 0.4 + dy * Math.cos(ang)]; }; E = r(E, a * 0.6); H0 = r(H0, a); }
+      else if (GERAK.gestur > 0 && s === d) { const k = GERAK.gestur; E = [E[0] + s * 70 * k, E[1] - 30 * k]; H0 = [H0[0] + s * (150 * k), H0[1] - 190 * k]; }
+    }
+    const H = [cl(H0[0]), H0[1]];
     if (jil && ['diam', 'pinggang'].includes(pose) && s !== d) { /* tetap digambar */ }
     // lengan baju (garis tebal bertepi)
     const p = new Path2D(); p.moveTo(...S); p.lineTo(...E);
@@ -332,7 +339,8 @@ function lengan(g, K, pose, d, info) {
 
 // ---------------- gambar tokoh lengkap ----------------
 export function drawPerson2(g, K, o = {}) {
-  const { expr = 'gugup', look = 0.5, lookY = 0, pose = 'diam', tilt = 0, back = false, mulut = 0, kedip = false, pegang = null, duduk = false } = o;
+  const { expr = 'gugup', look = 0.5, lookY = 0, pose = 'diam', tilt = 0, back = false, mulut = 0, kedip = false, pegang = null, duduk = false, langkah = null, gestur = 0 } = o;
+  GERAK = { langkah, gestur };
   const R = K.rambut, jil = K.penutup?.jenis === 'jilbab';
   const cewek = jil || (R && PEREMPUAN.includes(R.gaya)) || !!K.perempuan;
   const d = look < 0 ? -1 : 1, lx = back ? 0 : look * 16;

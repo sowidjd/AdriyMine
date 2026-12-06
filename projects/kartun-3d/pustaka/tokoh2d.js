@@ -598,12 +598,16 @@ function withBenda(g, K, o) {
 }
 // benda kecil di tangan, digambar bergaris tebal seperti tokoh
 function benda(g, jenis, x, y) {
-  const BESAR = { bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
+  const BESAR = { hp: 1.3, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
   if (BESAR) { g.save(); g.translate(x, y); g.scale(BESAR, BESAR); g.translate(-x, -y); bendaAsli(g, jenis, x, y); g.restore(); return; }
   bendaAsli(g, jenis, x, y);
 }
 function bendaAsli(g, jenis, x, y) {
   const garis = (p, w = 7) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(p); };
+  if (jenis === 'hp') {   // ponsel
+    const b = new Path2D(); b.roundRect(x - 26, y - 50, 52, 96, 10); g.fillStyle = '#23252b'; g.fill(b); garis(b, 6);
+    g.fillStyle = '#7fc4e8'; g.fillRect(x - 18, y - 40, 36, 70); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x - 14, y - 34, 8, 30); return;
+  }
   if (jenis === 'nampan') {
     const p = new Path2D(); p.ellipse(x, y - 8, 150, 34, 0, 0, 7); g.fillStyle = '#c9cdd2'; g.fill(p); garis(p);
     const cols = ['#e8792f', '#5fb37a', '#f0c24b', '#d9483b', '#b07cc6', '#f6d1dc'];

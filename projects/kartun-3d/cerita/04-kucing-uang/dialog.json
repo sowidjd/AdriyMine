@@ -295,5 +295,101 @@
   "tempo": 0.92,
   "takes": 2,
   "teks": "Tanda tangan sekarang... atau kucingmu nggak akan pulang lagi."
+ },
+ {
+  "id": "b3b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kamu pernah coba buntutin dia. Tapi tiap sampai ujung gang... Oyen selalu hilang."
+ },
+ {
+  "id": "b4b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Empat puluh enam hari. Dua ratus tiga puluh ribu. Dan kamu masih nggak tahu uang itu dari mana."
+ },
+ {
+  "id": "b6b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Dia cuma bilang satu hal. Oyen itu titipan."
+ },
+ {
+  "id": "n2b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Bajunya lusuh. Tapi sepatunya mahal. Dan matanya nggak lepas dari Oyen."
+ },
+ {
+  "id": "d4b",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Mas, ini kucing kampung. Nggak dijual."
+ },
+ {
+  "id": "n6b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Mbak warung sebelah. Yang kemarin nagih utang ibumu dua ratus ribu... sekarang mau bayar dua puluh juta."
+ },
+ {
+  "id": "n8b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Ada yang nelpon sambil bisik-bisik. Ada yang motret Oyen diam-diam. Tapi nggak ada satu pun yang mau bilang kenapa."
+ },
+ {
+  "id": "e3b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Semua itu cuma buat kucing yang kamu pungut dari got."
+ },
+ {
+  "id": "f1b",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Jarum jam terus jalan. Orang-orang makin gelisah. Oyen malah duduk santai, jilatin kakinya."
+ },
+ {
+  "id": "f1c",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Satu menit lagi jam lima."
+ },
+ {
+  "id": "g0",
+  "suara": "abas",
+  "tokoh": "pemburu",
+  "tempo": 1.05,
+  "takes": 2,
+  "teks": "Jangan sampai lolos!"
+ },
+ {
+  "id": "n17a",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Di ujung gang, Oyen berhenti. Noleh ke kamu. Kayak lagi nungguin."
  }
 ]
