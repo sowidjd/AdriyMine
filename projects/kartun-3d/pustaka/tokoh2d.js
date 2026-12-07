@@ -11,7 +11,7 @@ import * as THREE from 'three';
 
 export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup', 'menangis'];
 export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk', 'pegang', 'beri'];
-export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing'];   // benda di tangan (opsi pegang)
+export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing', 'tas', 'hp'];   // benda di tangan (opsi pegang)
 
 const INK = '#161414';
 const LW = 11;               // tebal garis tepi (satuan desain)
@@ -598,7 +598,7 @@ function withBenda(g, K, o) {
 }
 // benda kecil di tangan, digambar bergaris tebal seperti tokoh
 function benda(g, jenis, x, y) {
-  const BESAR = { hp: 1.3, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
+  const BESAR = { hp: 1.3, tas: 1.3, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
   if (BESAR) { g.save(); g.translate(x, y); g.scale(BESAR, BESAR); g.translate(-x, -y); bendaAsli(g, jenis, x, y); g.restore(); return; }
   bendaAsli(g, jenis, x, y);
 }
@@ -607,6 +607,11 @@ function bendaAsli(g, jenis, x, y) {
   if (jenis === 'hp') {   // ponsel
     const b = new Path2D(); b.roundRect(x - 26, y - 50, 52, 96, 10); g.fillStyle = '#23252b'; g.fill(b); garis(b, 6);
     g.fillStyle = '#7fc4e8'; g.fillRect(x - 18, y - 40, 36, 70); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x - 14, y - 34, 8, 30); return;
+  }
+  if (jenis === 'tas') {   // tas kerja jinjing (pulang kerja)
+    const t = new Path2D(); t.moveTo(x - 30, y - 50); t.quadraticCurveTo(x, y - 96, x + 30, y - 50); g.lineWidth = 11; g.strokeStyle = INK; g.stroke(t); g.lineWidth = 5; g.strokeStyle = '#6b3f26'; g.stroke(t);
+    const b = new Path2D(); b.roundRect(x - 66, y - 54, 132, 92, 14); g.fillStyle = '#8a5434'; g.fill(b); garis(b, 6);
+    g.fillStyle = '#6b3f26'; g.fillRect(x - 62, y - 30, 124, 8); g.fillStyle = '#e8c45a'; g.fillRect(x - 8, y - 36, 16, 18); return;
   }
   if (jenis === 'nampan') {
     const p = new Path2D(); p.ellipse(x, y - 8, 150, 34, 0, 0, 7); g.fillStyle = '#c9cdd2'; g.fill(p); garis(p);

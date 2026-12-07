@@ -168,6 +168,20 @@ window.renderFrame = (idx, t) => {
     g.save(); g.fillStyle = '#ff2d55'; g.beginPath(); g.roundRect(x, y, 150, 64, 14); g.fill(); g.fillStyle = 'rgba(0,0,0,0.6)'; g.beginPath(); g.roundRect(x + 160, y, 260, 64, 14); g.fill();
     g.fillStyle = '#fff'; g.font = '900 38px Inter, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('● LIVE', x + 75, y + 33); g.fillText('👁 ' + n.toLocaleString('id-ID'), x + 290, y + 33); g.restore();
   }
+  if (S.komentar) {   // komentar live/video muncul satu per satu (kiri, di atas subtitle): [mulai, nama, isi, sorot]
+    const tampil = S.komentar.filter((c) => t >= c[0]).slice(-4);
+    tampil.forEach(([t0, nama, isi, sorot], i) => {
+      const a = Math.min(1, (t - t0) / 0.25), y = 1180 - (tampil.length - 1 - i) * 118 + (1 - a) * 30;
+      g.save(); g.globalAlpha = a; g.font = '800 32px Inter, sans-serif'; const w = Math.min(820, Math.max(g.measureText(isi).width, 200) + 130);
+      g.fillStyle = sorot ? 'rgba(255,214,60,0.96)' : 'rgba(0,0,0,0.55)'; g.beginPath(); g.roundRect(50, y, w, 100, 50); g.fill();
+      if (sorot) { g.lineWidth = 6; g.strokeStyle = '#111'; g.stroke(); }
+      g.fillStyle = ['#ff6fa8', '#5fa8d3', '#f08a24', '#7dcf7d'][i % 4]; g.beginPath(); g.arc(100, y + 50, 32, 0, 7); g.fill();
+      g.textBaseline = 'middle'; g.textAlign = 'left';
+      g.fillStyle = sorot ? '#5a3a00' : '#ffd34a'; g.font = '700 24px Inter, sans-serif'; g.fillText(nama, 148, y + 30);
+      g.fillStyle = sorot ? '#111' : '#fff'; g.font = `800 ${sorot ? 32 : 30}px Inter, sans-serif`; g.fillText(isi, 148, y + 68, w - 170);
+      g.restore();
+    });
+  }
   const hs = hudState(SHOTS, TL, idx, t); if (hs) drawHUD(g, hs);
   return kanvas.toDataURL('image/jpeg', 0.92);
 };

@@ -1,7 +1,7 @@
 # Naskah 04: Kucingmu Ditawar 1 Miliar (Oyen)
 
 - **Format:** 3 part bersambung, ±60–75 detik per part, video tegak 1080 × 1920.
-- **Status:** Part 1 **versi 3** (mengikuti `SUTRADARA.md`), menunggu oke pemilik. Part 2–3 masih versi 2 dan akan disesuaikan setelah pilihan penonton.
+- **Status:** Part 1 **versi 4** (masukan pemilik 7 Des: narator lebih muda, orang asing jelas laki-laki, alasan tiap penawar datang, alasan Bu Wati, akhir menggantung + CTA). Part 2–3 masih versi 2 dan akan disesuaikan setelah pilihan penonton.
 - **Gaya cerita (meniru POLA video rujukan, bukan ceritanya):**
   - Narasi orang kedua: **"kamu"**. Penonton = tokoh utama (Nisa).
   - Taruhan naik terus setiap beberapa detik (tawaran 5 juta → 20 juta → 100 juta → 1 miliar → 10 miliar).
@@ -15,14 +15,14 @@
 
 | Tokoh | ID tokoh | Peran | Suara |
 |---|---|---|---|
-| **Narator** ("kamu") | — | pencerita, suara di luar adegan | `bima` (**suara utama baru**) |
+| **Narator** ("kamu") | — | pencerita, suara di luar adegan | `gading` (v4; `bima` terdengar terlalu tua) |
 | **Nisa** (= "kamu") | `nisa` | pemilik Oyen, mahasiswi | `fira` |
 | **Oyen** | `kucing-oyen` | kucing oren berkalung merah | efek "meong" |
 | **Bu Wati** | `bu-wati` | ibu Nisa, ngeyel "jangan dijual sebelum jam lima!" | `lastri` |
 | **Mbak Warung** | `mbak-warung` | ikut menawar 20 juta | `ririn` |
-| **Orang asing** (penawar pertama) | `mas-gondrong` | penawar 5 juta | `dimas` |
+| **Orang asing** (penawar pertama) | **baru:** `pemburu-hadiah` (topi, rambut jabrik, kumis & jenggot, jaket; v3 `mas-gondrong` terlihat seperti perempuan) | penawar 5 juta | `dimas` |
 | **Dua pemburu** | `kurir` + `pemuda` | datang naik motor, 100 juta | `abas` (yang bicara) |
-| **Pak Bram** (pria berjas) | **baru:** `pria-berjas` (jas hitam, kacamata hitam, rambut klimis, tas kerja) | penawar 1 miliar, penjahat sebenarnya | `gading` |
+| **Pak Bram** (pria berjas) | **baru:** `pria-berjas` (jas hitam, kacamata hitam, rambut klimis, tas kerja) | penawar 1 miliar, penjahat sebenarnya | `emran` (datar, dingin) |
 | **Pak Polisi** | **baru:** `polisi` (seragam cokelat, topi polisi) | datang di Part 2 | `emran` |
 | **Pak Karto** | **baru:** `pak-karto` (kakek kurus, seragam satpam lama yang pudar, jenggot putih tipis) | mantan satpam bank, tinggal di rumah kosong | `kakek-steven` |
 | Kerumunan | tokoh pustaka (ibu, bapak, tante, pemuda, satpam, dll.) | figuran | — |
@@ -74,7 +74,19 @@ Video Oyen yang diunggah Nisa kemarin **viral**. Di kolom komentar, orang menemu
 | Klimaks | Kurang | Keputusan Nisa terburu-buru, tidak ada momen emosional dengan Oyen | Oyen menggosok kaki Nisa sebelum pergi. Nisa ribut dengan ibunya soal utang |
 | Akhir | Lemah | Pilihan A/B formalitas; Part 2 tetap berjalan seperti pilihan B | Pilihan punya harga jelas, dan Part 2 dibuat dalam dua versi (lihat Konsekuensi pilihan) |
 
-## PART 1 — versi 3 (BERLAKU, disetujui pemilik 7 Des, video 2:58) "Kucingmu ditawar 1 miliar" (±2:50)
+## PART 1 — perubahan versi 4 (BERLAKU, dari masukan pemilik 7 Des)
+
+| Masalah v3 | Perbaikan v4 |
+|---|---|
+| Suara narator terlalu tua, tidak menarik | Narator `gading` (nada lebih tinggi, tempo lebih cepat). Pak Bram pindah ke `emran`. |
+| Orang asing bersuara laki-laki tapi terlihat perempuan (rambut gondrong) | Tokoh baru `pemburu-hadiah`: topi, rambut jabrik, kumis + jenggot, jaket. |
+| Penawar muncul tiba-tiba | Rantai sebab: M8 video memperlihatkan **pagar No. 7** → K1 "videonya ditonton dua juta orang" → Orang asing: "Saya lihat videomu" → Mbak Warung: "Videomu masuk grup WA RT" (datang sambil memegang HP) → dua pemburu "nemu videomu di FYP, datang sambil live" → K11 komentar live muncul di layar ("ini rumah no. 7 kan?", "KUCINGNYA SELALU PERGI JAM 5. IKUTIN DIA!!") → halaman penuh → Pak Bram "juga lihat videonya, tapi dia nggak kaget sama sekali" (petunjuk dia sudah tahu soal uang itu). |
+| Bu Wati datang tiba-tiba dan larangannya aneh | Shot baru **W1**: Bu Wati pulang kerja menjinjing tas, melihat mobil hitam, mukanya pucat (N: "Ibumu pulang kerja. Dia lihat mobil hitam itu… dan mukanya langsung pucat."). B8 kini menjelaskan: "Oyen harus pergi jam lima, Nis. Ada yang nungguin dia… tiap hari." (sesuai Part 3: Pak Karto menunggu). |
+| Akhir terlalu panjang (narasi pilihan 10 dtk) | Urutan akhir: C1 jam → C2 Oyen pamit & pergi → C3 "Kejar kucing itu!" → C4 kerumunan lari → C6 Oyen menunggu di ujung gang → **C5 Pak Bram: "Tanda tangan sekarang… atau kucingmu nggak akan pulang lagi."** → **potong keras** → C7 CTA: kartu "KALAU KAMU JADI NISA…" A/B + "PART 2 IKUT PILIHAN TERBANYAK" + tombol FOLLOW (N: "Kalau kamu jadi Nisa… tanda tangan, atau kejar Oyen? Komen A atau B. Part dua ikut pilihan terbanyak.") → C8 penutup. |
+
+Tabel di bawah adalah versi 3; baris yang berubah mengikuti tabel perubahan di atas.
+
+## PART 1 — versi 3 (dasar versi 4) "Kucingmu ditawar 1 miliar" (±2:50)
 
 **Musik per babak:** pembuka = denting tegang → montase = ringan dan lucu (ukulele/pizzicato) → hari ke-47 = makin tegang setiap babak → hening total saat 1 miliar dan saat jam 16.59 → detak jam + dentum di klimaks.
 **Suara lingkungan sore:** ayam, motor lewat di kejauhan, anak-anak main. Suara ini mengecil ketika kerumunan datang.

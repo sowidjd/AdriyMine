@@ -6,9 +6,9 @@ Untuk setiap suara: `rekaman/<id>.wav` + teks rekaman `rekaman/<id>.txt`.
 
 | ID | Nama | Jenis | Rekaman | Cocok untuk |
 |---|---|---|---|---|
-| `bima` | Bima | laki-laki | 25 dtk (`bima-25s.wav`/`.txt`, kalimat terakhir dipotong) | pemuda, remaja, anak sekolah |
+| `bima` | Bima | laki-laki | 25 dtk (`bima-25s.wav`/`.txt`, kalimat terakhir dipotong) | nada rendah (±88 Hz) & pelan: terdengar dewasa/tua; **jangan untuk narator** (masukan pemilik) |
 | `dimas` | Dimas | laki-laki | 11 dtk | kurir, karyawan, mas-mas |
-| `gading` | Gading | laki-laki | 14 dtk | pemuda, remaja, teman nongkrong |
+| `gading` | Gading | laki-laki | 14 dtk | pemuda, remaja, teman nongkrong; **narator muda yang enak didengar** (±132 Hz, cepat) |
 | `abas` | Abas | laki-laki | 11 dtk | bapak, Pak RT (nada kesal/menegur) |
 | `emran` | Emran | laki-laki | 14 dtk | penengah yang tenang, ustadz, bapak bijak |
 | `kakek-steven` | Kakek Steven | laki-laki, lansia | 27 dtk | kakek, tetua kampung |
@@ -42,4 +42,4 @@ Isi setiap kali video selesai. Cek sebelum memilih pemeran: satu suara tidak bol
 | 1 | 5 Des 2026 | kartun-3d 01 "Iuran yang Tak Pernah Dibayar" | Pak RT → abas (0,90–1,10); Bu Ani → ririn (0,92–1,05); Riko → gading (1,0–1,08); Mbak Sri → lastri (1,0–1,08); Kakek → kakek-steven (0,92–0,95); ayam → emran (nada +30 %) | abas (Pak RT) |
 | 2 | 5 Des 2026 | kartun-3d 02 "Uang Jajan Adik Gue Hilang Tiap Hari" | Bayu + narator → dimas; Dinda → fira (nada +3); Ibu → ririn; Reza → gading; Mbak apotek → lastri | dimas (Bayu/narator) |
 | 3 | 6 Des 2026 | kartun-3d 03 "Nenek Gue Tiap Hari Nunggu di Halte" (2 part) | Arya + narator → dimas; Nenek → nenek-ulfa; Bu Siti → ririn; Kakek → kakek-steven; Udin tanpa suara | dimas (Arya/narator), **episode 04 wajib ganti** |
-| 4 | 6 Des 2026 | kartun-3d 04 "Kucingmu Ditawar 1 Miliar" (Part 1) | Narator → bima; Nisa → fira; Oyen meong → fira (nada +6); Bu Wati → lastri; Mbak Warung → ririn; Orang asing → dimas; Pemburu → abas; Pak Bram → gading | bima (narator) |
+| 4 | 7 Des 2026 | kartun-3d 04 "Kucingmu Ditawar 1 Miliar" (Part 1 v4) | Narator → gading (1,02–1,05; v3 pakai bima, kata pemilik "terlalu tua"); Nisa → fira; Oyen meong → fira (nada +6); Bu Wati → lastri; Mbak Warung → ririn; Orang asing → dimas; Pemburu → abas; Pak Bram → emran (0,95–1,05) | gading (narator) |

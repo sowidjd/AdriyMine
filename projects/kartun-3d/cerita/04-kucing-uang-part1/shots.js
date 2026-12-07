@@ -1,7 +1,8 @@
 // PART 1 episode 04 "Kucingmu Ditawar 1 Miliar" (lihat ../04-kucing-uang/NASKAH.md). Gaya tokoh 2, tampilan layar (hud) dari film/hud.js.
+// Versi 4: narator baru, alasan tiap penawar datang (video viral, nomor rumah, grup WA, FYP, komentar jam 5), Bu Wati pulang kerja, akhir menggantung + CTA.
 // Versi 3 (SUTRADARA.md): babak pengait, montase 47 hari, tawaran bertahap dengan motivasi berbeda, godaan, klimaks. Lihat NASKAH.md.
 export const CAST = {
-  nisa: 'nisa', oyen: 'kucing-oyen', wati: 'bu-wati', asing: 'mas-gondrong', warung: 'mbak-warung', pemburu: 'kurir', pemuda: 'pemuda', bram: 'pria-berjas',
+  nisa: 'nisa', oyen: 'kucing-oyen', wati: 'bu-wati', asing: 'pemburu-hadiah', warung: 'mbak-warung', pemburu: 'kurir', pemuda: 'pemuda', bram: 'pria-berjas',
   e1: 'mas-kantoran', e2: 'satpam', e3: 'remaja', e4: 'tante', e5: 'bapak', e6: 'ibu-muda',
 };
 export const SET = { mode: '2d', gaya: 2, toples: true, foto: 'keluarga', mobil: null, motor: [] };
@@ -60,7 +61,7 @@ export const SHOTS = [
   { id: 'K6', ...G, lines: ['k6'], kamera: ['mw', 'warung', 'nisa'], pre: 0.9, hud: { tawaran: 20000000 }, sfx: [['langkah', 0.0]],
     gerak: { warung: { dari: [-5.5, 0.6], t: [0.1, 1.0], lari: true } },
     kunci: { warung: [[1.0, { pose: 'angkat' }]], nisa: [[0.6, { expr: 'terkejut', look: -0.6 }]], oyen: [[0.5, { pose: 'takut', look: -0.6 }]] },
-    tokoh: { warung: { expr: 'gugup', pose: 'diam', pegang: 'koran', look: 0.6 }, nisa: { expr: 'curiga', look: 0.5 }, oyen: { expr: 'bingung' } } },
+    tokoh: { warung: { expr: 'gugup', pose: 'pegang', pegang: 'hp', look: 0.6 }, nisa: { expr: 'curiga', look: 0.5 }, oyen: { expr: 'bingung' } } },
   { id: 'K7', ...G, lines: ['k7'], kamera: ['closeup', 'nisa'], post: 0.6,
     kunci: { nisa: [[0, { expr: 'terkejut', look: -0.6 }], [2.4, { expr: 'sedih', look: -0.4, lookY: 0.3 }]] },
     tokoh: { nisa: { expr: 'terkejut' } } },
@@ -76,7 +77,8 @@ export const SHOTS = [
     gerak: { oyen: { ke: [-0.75, -2.45], t: [0, 0.01] } },
     kunci: { nisa: [[0, { expr: 'kesal', pose: 'pinggang', look: 0.6 }], [1.2, { pose: 'angkat', expr: 'marah' }]] },
     tokoh: { nisa: { expr: 'kesal' }, oyen: { pose: 'takut', expr: 'takut', look: 0.6 } } },
-  { id: 'K11', ...G, motor: [[4.6, 3.5, '#d9483b', -1]], lines: ['n8'], kamera: ['bebas'], cam: [0.4, 3.4, 11.5, 0.4, 0.9, -1.0, 54, 0.15], pre: 0.3, sfx: [['getar', 0.4], ['getar', 1.6]],
+  { id: 'K11', ...G, motor: [[4.6, 3.5, '#d9483b', -1]], lines: ['n8'], kamera: ['bebas'], cam: [0.4, 3.4, 11.5, 0.4, 0.9, -1.0, 54, 0.15], pre: 0.3,
+    komentar: [[0.3, 'rinaa_', 'ini rumah no. 7 kan? deket pasar 😱'], [1.2, 'bang.jek', 'uangnya kok uang lama? cek nomor serinya'], [2.1, 'mas_tono', 'KUCINGNYA SELALU PERGI JAM 5. IKUTIN DIA!!', 1], [3.4, 'dewi.ka', 'otw kesana 🏃']], sfx: [['getar', 0.4], ['getar', 1.6]],
     kunci: Object.fromEntries(['asing', 'warung', 'pemburu', 'pemuda', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6'].map((k, i) => [k, [[3.3 + i * 0.07, { pose: 'diam', pegang: undefined, lookY: 0.5, look: 0.1, expr: 'curiga' }]]])),
     tokoh: { nisa: { expr: 'takut', look: 0.3 }, oyen: { pose: 'takut', expr: 'gugup' }, asing: { expr: 'curiga', pose: 'pegang', pegang: 'hp', lookY: 0.4 }, warung: { expr: 'gugup', pose: 'pegang', pegang: 'hp', lookY: 0.4 }, pemburu: { expr: 'senang', pose: 'angkat', pegang: 'hp' }, pemuda: { expr: 'curiga', pose: 'pegang', pegang: 'hp' },
       e1: { expr: 'curiga', pose: 'pegang', pegang: 'hp' }, e2: { expr: 'gugup', pose: 'pegang', pegang: 'hp' }, e3: { expr: 'curiga', pose: 'pegang', pegang: 'hp' }, e4: { expr: 'curiga', pose: 'pegang', pegang: 'hp' }, e5: { expr: 'kesal', pose: 'pegang', pegang: 'hp' }, e6: { expr: 'gugup', pose: 'pegang', pegang: 'hp' } } },
@@ -98,6 +100,10 @@ export const SHOTS = [
   { id: 'B5', ...G, lines: ['e3'], kamera: ['closeup', 'nisa'], post: 0.9, fx: [], sfx: [['detak', 0.0]],
     kunci: { nisa: [[0, { expr: 'gugup', look: 0.5, lookY: 0.4 }], [1.4, { look: -0.7, lookY: 0, expr: 'sedih' }], [3.4, { look: 0.4, lookY: 0.5, expr: 'gugup', pose: 'beri', gemetar: true }]] },
     tokoh: { nisa: { expr: 'gugup' } } },
+  { id: 'W1', ...G, mobil: [3.8, 4.0, -1], lines: ['w1'], kamera: ['bebas'], cam2d: { x: -2.6, h: 1.45, z: 4.2, f: 1500, hy: 900 }, pre: 0.4, post: 0.5, sfx: [['langkah', 0.4], ['langkah', 1.2]],
+    gerak: { wati: { dari: [-5.2, -1.4], ke: [-2.7, -2.7], t: [0.2, 2.6] } },
+    kunci: { wati: [[0, { expr: 'sedih', look: -0.3, lookY: -0.2 }], [2.7, { expr: 'terkejut', look: 0.8, lookY: 0, condong: -0.06 }], [3.6, { expr: 'takut', pose: 'dada', condong: 0 }]] },
+    tokoh: { wati: { expr: 'sedih', pose: 'pegang', pegang: 'tas' } } },
   { id: 'B6', ...G, lines: ['d12'], kamera: ['mw', 'wati', 'nisa'], pre: 0.35, sfx: [['whoosh', 0.0]],
     gerak: { wati: { dari: [-2.7, -2.7], t: [0, 0.4], lari: true } },
     kunci: { nisa: [[0.4, { expr: 'terkejut', look: -0.6, pose: 'diam', gemetar: false }]], wati: [[0.4, { pose: 'beri', condong: 0.05 }]] },
@@ -106,7 +112,7 @@ export const SHOTS = [
     kunci: { nisa: [[0, { expr: 'marah', pose: 'angkat', condong: 0.04 }], [2.2, { expr: 'menangis', pose: 'diam', condong: 0 }]] },
     tokoh: { nisa: { expr: 'marah', look: -0.6 }, wati: { expr: 'sedih' } } },
   { id: 'B8', ...G, lines: ['b8'], kamera: ['closeup', 'wati'], pre: 0.6, post: 0.7,
-    kunci: { wati: [[0, { expr: 'sedih', look: 0.5 }], [1.6, { look: -0.9, lookY: -0.1 }]] },
+    kunci: { wati: [[0, { expr: 'sedih', look: 0.5 }], [1.8, { look: -0.9, lookY: -0.1 }], [3.2, { expr: 'gugup', look: 0.4 }]] },
     tokoh: { wati: { expr: 'sedih' } } },
   // ===== BABAK 4: KLIMAKS =====
   { id: 'C1', ...G, subY: 1560, lines: ['c1'], sisipan: 'jam', hud: { jam: 60 }, pre: 0.8, post: 0.8, sfx: [['tik', 0.0]] },
@@ -121,13 +127,14 @@ export const SHOTS = [
   { id: 'C4', ...G, motor: [[7.0, 3.4, '#d9483b', -1]], mobil: [3.8, 4.0, -1], lines: ['g0'], kamera: ['bebas'], cam: [-1.0, 2.6, 9.5, -1.6, 1.0, -1.2, 52, 0.2], post: 1.6, sfx: [['langkah', 0.0], ['langkah', 1.0]],
     gerak: { asing: { ke: [-7.0, -0.8], t: [0.1, 2.8], lari: true }, warung: { ke: [-7.5, -1.2], t: [0.35, 3], lari: true }, pemburu: { ke: [-6.5, -0.5], t: [0, 2.6], lari: true }, pemuda: { ke: [-7.2, -0.3], t: [0.15, 2.8], lari: true }, e1: { ke: [-8, -0.6], t: [0.4, 3], lari: true }, e3: { ke: [-6.8, -1.6], t: [0.3, 3], lari: true }, e5: { ke: [-7.6, 0.1], t: [0.05, 2.9], lari: true } },
     tokoh: { nisa: { expr: 'takut', look: -0.6 }, wati: { expr: 'takut', look: -0.6 }, asing: { expr: 'marah', look: -0.8 }, warung: { expr: 'takut', look: -0.8 }, pemburu: { expr: 'marah', pegang: 'hp', pose: 'angkat', look: -0.8 }, pemuda: { expr: 'marah', look: -0.8 }, e1: { expr: 'marah', look: -0.8 }, e3: { expr: 'takut', look: -0.8 }, e5: { expr: 'marah', pose: 'tunjuk', look: -0.8 } } },
-  { id: 'C5', ...G, lines: ['g2'], kamera: ['closeup', 'bram'], post: 0.6, sfx: [['dum', 0.2]],
-    kunci: { bram: [[0, { condong: 0.05, sq: 0.03 }]] },
-    tokoh: { bram: { expr: 'marah', pose: 'beri', pegang: 'koran', look: -0.4 } } },
   { id: 'C6', ...G, lines: ['n17a'], kamera: ['ots', 'nisa', 'oyen'], pre: 0.4, post: 0.9, sfx: [['meong', 2.4]],
     gerak: { oyen: { ke: [-5.2, -5.0], t: [0, 0.01] }, nisa: { ke: [-3.6, -1.0], t: [0, 0.01] } },
     kunci: { oyen: [[0, { pose: 'berdiri', look: -0.6 }], [1.3, { pose: 'duduk', look: 0.7, ekor: 'goyang' }]] },
     tokoh: { oyen: { expr: 'senang' }, nisa: { expr: 'gugup' } } },
-  { id: 'C7', ...G, lines: ['c7'], sisipan: 'pilihan', pilihan: { a: 'TANDA TANGAN', ka: 'Utang lunas, Oyen jadi milik Pak Bram', b: 'KEJAR OYEN', kb: 'Rp1 miliar hangus, Pak Bram jadi musuh' }, post: 1.0, sfx: [['whoosh', 0.25], ['whoosh', 0.5]] },
+  { id: 'C5', ...G, lines: ['g2'], kamera: ['closeup', 'bram'], pre: 0.3, post: 0.25, sfx: [['dum', 0.2]],
+    kunci: { bram: [[0, { condong: 0.05, sq: 0.03 }]] },
+    tokoh: { bram: { expr: 'marah', pose: 'beri', pegang: 'koran', look: -0.4 } } },
+  { id: 'C7', ...G, subY: 1600, lines: ['cta'], sisipan: 'pilihan', pre: 0.5, post: 1.2, sfx: [['whoosh', 0.55], ['whoosh', 0.8]],
+    pilihan: { judul: 'KALAU KAMU JADI NISA…', a: 'TANDA TANGAN', ka: 'Utang lunas, Oyen milik Pak Bram', b: 'KEJAR OYEN', kb: 'Rp1 miliar hangus, Pak Bram jadi musuh', bawah: 'PART 2 IKUT PILIHAN TERBANYAK' } },
   { id: 'C8', ...G, dur: 2.6, sisipan: 'penutup1' },
 ];

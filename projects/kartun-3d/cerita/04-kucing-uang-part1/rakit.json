@@ -29,7 +29,12 @@
   "Dua ratus tiga puluh ribu": "Rp230 ribu",
   "dua puluh juta": "20 juta",
   "Empat puluh enam hari": "46 hari",
-  "Gaes": "Gaes"
+  "Gaes": "Gaes",
+  "grup we-a erte": "grup WA RT",
+  "ef-ye-pe": "FYP",
+  "dua juta orang": "2 juta orang",
+  "Part dua": "Part 2",
+  "atau Be.": "atau B."
  },
  "kunci": [
   "5.000",
@@ -52,9 +57,16 @@
   "nggak akan pulang lagi",
   "nungguin",
   "Komen A atau B",
-  "Utang ibumu lunas",
   "pamit",
-  "musuhmu"
+  "Nomor rumahmu",
+  "grup WA RT",
+  "FYP",
+  "pergi jam 5",
+  "pucat",
+  "nggak kaget",
+  "Tanda tangan sekarang",
+  "Komen A atau B",
+  "Part 2"
  ],
  "teks": [
   {
@@ -138,7 +150,7 @@
   },
   {
    "dari": "C3",
-   "sampai": "C6",
+   "sampai": "C5",
    "file": "sketchbook-2024-02-14_l03.ogg",
    "gain": -14,
    "offset": 40
@@ -147,7 +159,7 @@
    "dari": "C7",
    "sampai": "C8",
    "file": "sketchbook-2024-07-07.ogg",
-   "gain": -15,
+   "gain": -14,
    "offset": 20
   }
  ],

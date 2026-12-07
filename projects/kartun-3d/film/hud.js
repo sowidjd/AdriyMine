@@ -222,6 +222,8 @@ const LAYAR = {
     // pratinjau video: Oyen membawa uang segitiga
     const vx = x + 40, vy = y + 110, vw = w - 80, vh = 560; const gr = g.createLinearGradient(0, vy, 0, vy + vh); gr.addColorStop(0, '#f2d6a8'); gr.addColorStop(1, '#c99a6a'); g.fillStyle = gr; g.fillRect(vx, vy, vw, vh);
     const cx = vx + vw / 2, cy = vy + 330;
+    g.fillStyle = '#7a5a3a'; g.fillRect(vx, vy + 40, vw, 26); g.fillRect(vx, vy + 150, vw, 26); for (let i = 0; i < 6; i++) g.fillRect(vx + 20 + i * 86, vy + 20, 22, 190);   // pagar
+    kotak(g, vx + vw - 170, vy + 70, 130, 84, 10, '#1f4fa0', '#fff', 5); tulis(g, 'No. 7', vx + vw - 105, vy + 113, 40, '#fff');   // nomor rumah kelihatan
     g.fillStyle = '#f0a040'; g.strokeStyle = INK; g.lineWidth = 6;
     g.beginPath(); g.ellipse(cx, cy + 90, 120, 100, 0, 0, 7); g.fill(); g.stroke();
     g.beginPath(); g.ellipse(cx, cy - 40, 110, 92, 0, 0, 7); g.fill(); g.stroke();
@@ -240,7 +242,7 @@ const LAYAR = {
   pilihan: (g, t, dur, S) => {
     const P = S?.pilihan || { a: 'PILIHAN A', b: 'PILIHAN B' };
     const r = g.createLinearGradient(0, 0, 0, H); r.addColorStop(0, '#1b1030'); r.addColorStop(1, '#09060f'); g.fillStyle = r; g.fillRect(0, 0, W, H);
-    const a1 = ez(t / 0.3); g.globalAlpha = a1; tulis(g, 'KAMU PILIH MANA?', 540, 330, 86, '#fff', { garis: 14 }); g.globalAlpha = 1;
+    const a1 = ez(t / 0.3), jd = P.judul || 'KAMU PILIH MANA?'; g.globalAlpha = a1; tulis(g, jd, 540, 330, pas(g, jd, 86, 900), '#fff', { garis: 14 }); g.globalAlpha = 1;
     [['A', P.a, '#ff4a5a', 0.25], ['B', P.b, '#3a8cff', 0.5]].forEach(([h, s, c, t0], i) => {
       const e = ez((t - t0) / 0.3); if (e <= 0) return; const y = 470 + i * 340, dx = (1 - e) * (i ? 700 : -700);
       g.save(); g.translate(dx, 0);
@@ -249,6 +251,8 @@ const LAYAR = {
       g.restore();
     });
     if (t > 0.8) { const p = 1 + 0.05 * Math.sin(t * 8); g.save(); g.translate(540, 1220); g.scale(p, p); kotak(g, -360, -70, 720, 140, 70, '#ffd34a', INK, 8); tulis(g, '💬 KOMEN A ATAU B!', 0, 4, 64, INK); g.restore(); }
+    if (P.bawah && t > 1.4) { const e = ez((t - 1.4) / 0.3); g.globalAlpha = e; tulis(g, P.bawah, 540, 1360, pas(g, P.bawah, 44, 900), '#ffd34a', { garis: 10 });
+      kotak(g, 300, 1420, 480, 100, 50, '#fe2c55', INK, 7); tulis(g, '➕ FOLLOW', 540, 1472, 56, '#fff'); g.globalAlpha = 1; }
   },
 };
 export { LAYAR };

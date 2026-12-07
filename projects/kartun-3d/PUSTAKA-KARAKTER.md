@@ -45,6 +45,7 @@ Lansia (nenek, kakek) memakai `tinggi: 1.75` agar sedikit lebih pendek.
 | `kakak-berjilbab` | Kakak Berjilbab | kakak perempuan, mbak kos, karyawati muda | Jilbab instan (pendek) kuning mustard, kemeja biru, rok panjang gelap | dewasa |
 | `mas-kantoran` | Mas Kantoran | karyawan, sales, bos muda, suami | Rambut klimis belah samping, kemeja biru muda, dasi merah | dewasa |
 | `mas-gondrong` | Mas Gondrong | anak band, seniman, abang-abang | Rambut gondrong sebahu, bakal janggut, kaos hitam | dewasa |
+| `pemburu-hadiah` | Pemburu Hadiah | orang asing misterius, pemburu hadiah, makelar | Topi hijau tua, rambut jabrik, kumis + jenggot, jaket cokelat | dewasa |
 | `balita-perempuan` | Balita Perempuan | adik kecil, anak TK, cucu | Rambut bob berponi + pita merah muda, gaun merah muda polkadot | balita |
 | `balita-laki` | Balita Laki-laki | adik kecil, anak TK, cucu | Rambut jambul, kaos biru muda bergaris, celana pendek kuning | balita |
 | `anak-berjilbab` | Anak Berjilbab | murid SD, anak mengaji | Jilbab pendek putih, seragam putih, rok panjang merah | anak |

@@ -171,6 +171,14 @@ export const KARAKTER = {
     kaki: '#4a5a7a', kulit: '#e2bf98', wajah: { brewok: '#3a2a20' },
   },
 
+  'pemburu-hadiah': {
+    nama: 'Pemburu Hadiah', peran: 'orang asing misterius, pemburu hadiah, preman kampung, makelar',
+    penutup: { jenis: 'topi', warna: '#3a4a3a' },
+    rambut: { gaya: 'jabrik', warna: '#1f1712' },
+    baju: { warna: '#5a4a3a', detail: 'jaket', dalam: '#2b2b2e' },
+    kaki: '#33363d', kulit: '#d6ad84', wajah: { kumis: '#2a1d16', jenggot: '#2a1d16', alisTebal: true },
+  },
+
   // ---------- BALITA (±5 th) ----------
   'balita-perempuan': {
     nama: 'Balita Perempuan', peran: 'adik kecil, anak TK, cucu',

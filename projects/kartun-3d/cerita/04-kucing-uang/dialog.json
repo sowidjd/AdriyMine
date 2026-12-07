@@ -1,7 +1,7 @@
 [
  {
   "id": "n1",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -9,11 +9,11 @@
  },
  {
   "id": "n2",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
-  "teks": "Hari ke empat puluh tujuh, orang asing udah nunggu di depan pagarmu."
+  "teks": "Pagi ini, videonya ditonton dua juta orang. Dan sorenya, ada laki-laki asing nunggu di depan pagarmu."
  },
  {
   "id": "d3",
@@ -25,7 +25,7 @@
  },
  {
   "id": "n4",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -33,7 +33,7 @@
  },
  {
   "id": "n5",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -49,11 +49,11 @@
  },
  {
   "id": "n7",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
-  "teks": "Motor berhenti. Dua orang loncat turun."
+  "teks": "Dua orang nemu videomu di ef-ye-pe. Mereka datang sambil live."
  },
  {
   "id": "d7",
@@ -65,23 +65,23 @@
  },
  {
   "id": "n8",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
-  "teks": "Nggak lama, sepuluh orang asing ada di halamanmu. Semuanya ngecek hape... terus ngecek jam."
+  "teks": "Ribuan orang nonton live itu. Ada yang komen: kucingnya selalu pergi jam lima, ikutin dia! Nggak lama, halamanmu penuh orang asing."
  },
  {
   "id": "n9",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
-  "teks": "Lalu, mobil hitam berhenti."
+  "teks": "Lalu mobil hitam berhenti. Dia juga lihat videonya. Tapi beda sama yang lain... dia nggak kaget sama sekali."
  },
  {
   "id": "d10",
-  "suara": "gading",
+  "suara": "emran",
   "tokoh": "bram",
   "tempo": 0.95,
   "takes": 2,
@@ -89,7 +89,7 @@
  },
  {
   "id": "n11",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -121,15 +121,15 @@
  },
  {
   "id": "n15",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Jam empat lewat lima puluh sembilan. Oyen berdiri... dan jalan ke ujung gang. Kayak tiap sore."
  },
  {
   "id": "d16",
-  "suara": "gading",
+  "suara": "emran",
   "tokoh": "bram",
   "tempo": 1.05,
   "takes": 2,
@@ -137,15 +137,15 @@
  },
  {
   "id": "n17",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Kamu yang nentuin."
  },
  {
   "id": "n18",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -162,7 +162,7 @@
  },
  {
   "id": "h1",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -170,7 +170,7 @@
  },
  {
   "id": "h2",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -178,7 +178,7 @@
  },
  {
   "id": "b1",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -194,7 +194,7 @@
  },
  {
   "id": "b3",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -202,7 +202,7 @@
  },
  {
   "id": "b4",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -226,7 +226,7 @@
  },
  {
   "id": "b6",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -234,11 +234,11 @@
  },
  {
   "id": "b7",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
-  "teks": "Tapi kemarin, kamu iseng upload video Oyen. Terus hape-mu mati."
+  "teks": "Kemarin kamu iseng upload video Oyen pulang bawa uang. Nomor rumahmu kelihatan di pagar. Terus hape-mu mati."
  },
  {
   "id": "e1",
@@ -250,7 +250,7 @@
  },
  {
   "id": "e2",
-  "suara": "gading",
+  "suara": "emran",
   "tokoh": "bram",
   "tempo": 0.95,
   "takes": 2,
@@ -258,31 +258,31 @@
  },
  {
   "id": "e3",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Satu miliar. Utang ibumu lunas. Kamu bisa kuliah tanpa kerja sambilan."
  },
  {
   "id": "e4",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Tanganmu udah hampir nyentuh pulpennya..."
  },
  {
   "id": "f1",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Ibumu tahu sesuatu. Dan dia nggak mau cerita."
  },
  {
   "id": "g1",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -290,15 +290,15 @@
  },
  {
   "id": "g2",
-  "suara": "gading",
+  "suara": "emran",
   "tokoh": "bram",
-  "tempo": 0.92,
+  "tempo": 0.95,
   "takes": 2,
   "teks": "Tanda tangan sekarang... atau kucingmu nggak akan pulang lagi."
  },
  {
   "id": "b3b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -306,7 +306,7 @@
  },
  {
   "id": "b4b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -314,7 +314,7 @@
  },
  {
   "id": "b6b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -322,7 +322,7 @@
  },
  {
   "id": "n2b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -338,7 +338,7 @@
  },
  {
   "id": "n6b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -346,7 +346,7 @@
  },
  {
   "id": "n8b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -354,7 +354,7 @@
  },
  {
   "id": "e3b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -362,7 +362,7 @@
  },
  {
   "id": "f1b",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -370,7 +370,7 @@
  },
  {
   "id": "f1c",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -386,7 +386,7 @@
  },
  {
   "id": "n17a",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -394,17 +394,17 @@
  },
  {
   "id": "p2",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Dan Oyen... nggak suka orang itu."
  },
  {
   "id": "m7",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Ibumu kerja dari subuh. Utangnya ke rentenir belum lunas juga."
  },
@@ -414,7 +414,7 @@
   "tokoh": "asing",
   "tempo": 1.0,
   "takes": 2,
-  "teks": "Uang yang dibawa kucing itu... dari mana?"
+  "teks": "Saya lihat videomu. Uang yang dibawa kucing itu... dari mana?"
  },
  {
   "id": "k3",
@@ -430,11 +430,11 @@
   "tokoh": "warung",
   "tempo": 1.08,
   "takes": 2,
-  "teks": "Dua puluh juta! Kucing pembawa rezeki, Nis! Utang ibumu juga lunas!"
+  "teks": "Videomu masuk grup we-a erte, Nis! Dua puluh juta! Kucing pembawa rezeki!"
  },
  {
   "id": "k7",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -458,7 +458,7 @@
  },
  {
   "id": "k12",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
@@ -478,30 +478,46 @@
   "tokoh": "wati",
   "tempo": 0.95,
   "takes": 2,
-  "teks": "Oyen nggak pernah telat, Nis."
+  "teks": "Oyen harus pergi jam lima, Nis. Ada yang nungguin dia... tiap hari."
  },
  {
   "id": "c1",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Jam empat lewat lima puluh sembilan."
  },
  {
   "id": "c2",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
-  "tempo": 1.0,
+  "tempo": 1.02,
   "takes": 1,
   "teks": "Oyen berdiri. Gosokin kepalanya ke kakimu... kayak pamit. Terus jalan ke ujung gang."
  },
  {
   "id": "c7",
-  "suara": "bima-25s",
+  "suara": "gading",
   "tokoh": null,
   "tempo": 1.05,
   "takes": 1,
   "teks": "A, tanda tangan. Utang lunas, tapi Oyen jadi punya Pak Bram. Be, kejar Oyen. Satu miliar hangus, dan Pak Bram jadi musuhmu. Komen A atau Be!"
+ },
+ {
+  "id": "w1",
+  "suara": "gading",
+  "tokoh": "narator",
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Ibumu pulang kerja. Dia lihat mobil hitam itu... dan mukanya langsung pucat."
+ },
+ {
+  "id": "cta",
+  "suara": "gading",
+  "tokoh": "narator",
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kalau kamu jadi Nisa... tanda tangan, atau kejar Oyen? Komen A atau Be. Part dua ikut pilihan terbanyak."
  }
 ]
