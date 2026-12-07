@@ -90,7 +90,7 @@ function batangStatus(g, x, y, w, persen, putih = true) {
 function mejaKayu(g, c = '#8a5a36') { g.fillStyle = c; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(40,20,10,0.25)'; g.lineWidth = 5; for (let y = 60; y < H; y += 150) { g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(300, y + 20, 700, y - 20, W, y + 10); g.stroke(); } const v = g.createRadialGradient(540, 960, 400, 540, 960, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
 const LAYAR = {
   // ---- sisipan EXTREME CLOSE-UP benda (SUTRADARA.md §5): latar meja kayu/dinding, garis tebal ----
-  kontrak: (g, t, dur) => {   // pena di atas kontrak, tangan gemetar mendekat lalu berhenti
+  kontrak: (g, t, dur, S, tanpaPena) => {   // pena di atas kontrak, tangan gemetar mendekat lalu berhenti
     mejaKayu(g);
     g.save(); g.translate(540, 980); g.rotate(-0.05);
     kotak(g, -400, -620, 800, 1180, 14, '#fbf7ec', INK, 8);
@@ -99,7 +99,7 @@ const LAYAR = {
     tulis(g, 'HARGA: Rp1.000.000.000', 0, 150, 52, '#b3121f'); tulis(g, 'Diserahkan sebelum pukul 17.00', 0, 220, 34, '#333', { w: 700 });
     g.strokeStyle = INK; g.lineWidth = 4; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(-300, 430); g.lineTo(40, 430); g.stroke(); g.setLineDash([]);
     tulis(g, 'Penjual', -130, 470, 30, '#555', { w: 700 }); tulis(g, 'x', -320, 410, 40, '#b3121f');
-    g.restore();
+    g.restore(); if (tanpaPena) return;
     const maju = ez(t / 1.6), gm = (1 - ez((t - 1.6) / 1.2)) * 0.6 + 0.4, gx = Math.sin(t * 31) * 7 * gm, gy = Math.cos(t * 27) * 5 * gm;
     g.save(); g.translate(430 + 420 * (1 - maju) + gx, 1405 + 330 * (1 - maju) + gy); g.rotate(-0.75);
     kotak(g, -26, -330, 52, 300, 18, '#1d2a4a', INK, 7); kotak(g, -26, -380, 52, 60, 18, '#c9a64a', INK, 6);
@@ -107,6 +107,54 @@ const LAYAR = {
     g.fillStyle = '#f1d7bd'; g.beginPath(); g.ellipse(70, -170, 120, 85, 0.3, 0, 7); g.fill(); g.stroke();   // tangan
     g.beginPath(); g.ellipse(-10, -150, 40, 26, 0.6, 0, 7); g.fill(); g.stroke();
     g.restore();
+  },
+  // kontrak ditandatangani: pena menulis tanda tangan di garis, lalu cap SAH
+  'kontrak-ttd': (g, t, dur) => {
+    LAYAR.kontrak(g, 9, dur, null, true);
+    const p = Math.max(0, Math.min(1, (t - 0.5) / 1.6));
+    g.save(); g.translate(540, 980); g.rotate(-0.05); g.strokeStyle = '#1d2a8a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath();
+    const N = 80; let px = -280, py = 420; for (let i = 0; i <= N * p; i++) { const u = i / N; px = -280 + u * 300; py = 420 - Math.sin(u * 19) * 26 * (1 - u * 0.4) - Math.sin(u * 5) * 10; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); g.restore();
+    const q = [540 + px * Math.cos(-0.05) - (py) * Math.sin(-0.05), 980 + px * Math.sin(-0.05) + py * Math.cos(-0.05)];
+    if (p < 1) { const gx = Math.sin(t * 31) * 5; g.save(); g.translate(q[0] + gx, q[1]); g.rotate(-0.75);
+      kotak(g, -26, -330, 52, 300, 18, '#1d2a4a', INK, 7); kotak(g, -26, -380, 52, 60, 18, '#c9a64a', INK, 6);
+      g.fillStyle = '#c9c9c9'; g.beginPath(); g.moveTo(-22, -30); g.lineTo(22, -30); g.lineTo(0, 30); g.closePath(); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+      g.fillStyle = '#f1d7bd'; g.beginPath(); g.ellipse(70, -170, 120, 85, 0.3, 0, 7); g.fill(); g.stroke(); g.restore(); }
+    const c = t - 2.4; if (c > 0) { const e = Math.min(1, c / 0.16), sc = 2.2 - 1.2 * e; g.save(); g.translate(560, 700); g.rotate(-0.2); g.scale(sc, sc); g.globalAlpha = Math.min(1, e * 1.3);
+      g.lineWidth = 12; g.strokeStyle = '#e0202e'; g.strokeRect(-200, -80, 400, 160); tulis(g, 'TERJUAL', 0, 6, 100, '#e0202e'); g.restore(); }
+  },
+  // hasil pilihan penonton Part 1 (tanpa angka palsu: hanya pilihan yang menang)
+  'hasil-pilihan': (g, t, dur, S) => {
+    const P = S?.hasil || { h: 'A', s: 'TANDA TANGAN', c: '#ff4a5a' };
+    const r = g.createLinearGradient(0, 0, 0, H); r.addColorStop(0, '#1b1030'); r.addColorStop(1, '#09060f'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    g.globalAlpha = ez(t / 0.3); tulis(g, 'PILIHAN TERBANYAK', 540, 560, 70, '#ffd34a', { garis: 12 }); g.globalAlpha = 1;
+    const e = ez((t - 0.25) / 0.35), sc = 1 + 0.25 * (1 - e); if (e > 0) { g.save(); g.translate(540, 860); g.scale(sc, sc); g.globalAlpha = e;
+      kotak(g, -430, -150, 860, 300, 50, P.c, INK, 10); kotak(g, -390, -95, 190, 190, 95, '#fff', INK, 8); tulis(g, P.h, -295, 4, 130, P.c); tulis(g, P.s, 110, 4, pas(g, P.s, 86, 560), '#fff', { garis: 12 }); g.restore(); }
+    if (t > 0.9) { const e2 = ez((t - 0.9) / 0.3); g.globalAlpha = e2; tulis(g, 'PART 2', 540, 1180 + (1 - e2) * 40, 170, '#fff', { garis: 18 }); g.globalAlpha = 1; }
+  },
+  // Oyen di dalam kandang besi, menatap Nisa (close-up)
+  kandang: (g, t, dur) => {
+    const r = g.createRadialGradient(540, 900, 80, 540, 960, 1200); r.addColorStop(0, '#c98e6a'); r.addColorStop(1, '#3a2230'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    const tutup = ez((t - 0.3) / 0.35), cx = 540, cy = 1060, s = 1 + 0.05 * t / Math.max(dur, 0.1);
+    g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-cx, -cy);
+    // Oyen duduk, telinga turun, menatap ke kamera (ke Nisa)
+    g.lineWidth = 9; g.strokeStyle = INK; g.fillStyle = '#f0a040';
+    g.beginPath(); g.ellipse(cx, cy + 200, 230, 210, 0, 0, 7); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(cx, cy - 60, 210, 180, 0, 0, 7); g.fill(); g.stroke();
+    for (const k of [-1, 1]) { g.beginPath(); g.moveTo(cx + k * 150, cy - 160); g.lineTo(cx + k * 250, cy - 170); g.lineTo(cx + k * 180, cy - 80); g.closePath(); g.fill(); g.stroke(); }
+    for (const k of [-1, 1]) { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx + k * 78, cy - 70, 46, 52, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = INK; g.beginPath(); g.ellipse(cx + k * 78, cy - 60, 26, 34, 0, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(cx + k * 78 + 9, cy - 74, 9, 0, 7); g.fill();
+      g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.moveTo(cx + k * 40, cy - 140); g.lineTo(cx + k * 120, cy - 128 + 14); g.stroke(); }
+    const air = Math.max(0, Math.min(1, (t - 1.2) / 0.8)); if (air > 0) { g.fillStyle = 'rgba(140,200,255,0.9)'; g.beginPath(); g.ellipse(cx - 92, cy - 10 + air * 30, 10, 16, 0, 0, 7); g.fill(); }
+    g.fillStyle = '#e8a0a8'; g.beginPath(); g.moveTo(cx - 16, cy + 4); g.lineTo(cx + 16, cy + 4); g.lineTo(cx, cy + 20); g.closePath(); g.fill(); g.lineWidth = 6; g.stroke();
+    g.beginPath(); g.moveTo(cx - 30, cy + 42); g.quadraticCurveTo(cx, cy + 26, cx + 30, cy + 42); g.stroke();
+    g.fillStyle = '#d9483b'; g.fillRect(cx - 150, cy + 60, 300, 34); g.strokeRect(cx - 150, cy + 60, 300, 34);   // kalung merah
+    g.restore();
+    // jeruji kandang (pintu menutup dari kanan)
+    g.strokeStyle = '#2a2a30'; g.lineWidth = 26; for (let x = 120; x <= 960; x += 120) { g.beginPath(); g.moveTo(x, 300); g.lineTo(x, 1700); g.stroke(); }
+    g.strokeStyle = '#9aa0aa'; g.lineWidth = 14; for (let x = 120; x <= 960; x += 120) { g.beginPath(); g.moveTo(x, 300); g.lineTo(x, 1700); g.stroke(); }
+    g.lineWidth = 30; g.strokeStyle = '#2a2a30'; g.beginPath(); g.moveTo(80, 520); g.lineTo(1000, 520); g.moveTo(80, 1520); g.lineTo(1000, 1520); g.stroke();
+    if (tutup < 1) { g.save(); g.translate((1 - tutup) * 0, 0); g.fillStyle = 'rgba(0,0,0,0)'; g.restore(); }
+    g.globalAlpha = 1 - tutup; g.fillStyle = '#000'; g.globalAlpha = 0;
   },
   'foto-uang': (g, t) => {   // cetakan foto uang 5.000, nomor seri dilingkari merah
     mejaKayu(g, '#6d5a4a');

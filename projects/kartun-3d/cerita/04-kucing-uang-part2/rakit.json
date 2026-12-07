@@ -1,0 +1,318 @@
+{
+ "ejaan": {
+  "...": "…",
+  "empat puluh tujuh": "47",
+  "lima ribu": "5.000",
+  "Lima juta": "5 juta",
+  "Dua puluh juta": "20 juta",
+  "Seratus juta": "100 juta",
+  "sepuluh orang": "10 orang",
+  "Satu miliar": "1 miliar",
+  "satu miliar": "1 miliar",
+  "jam lima": "jam 5",
+  "Jam empat lewat lima puluh sembilan": "Jam 4 lewat 59",
+  "hape": "HP",
+  "Hape-mu": "HP-mu",
+  "Be,": "B,",
+  "atau Be": "atau B",
+  "empat puluh tujuh hari": "47 hari",
+  "empat puluh enam": "46",
+  "hape-mu": "HP-mu",
+  "jam lima sore": "jam 5 sore",
+  "Rp1 miliar": "Rp1 miliar",
+  "dua ratus tiga puluh ribu": "Rp230 ribu",
+  "Dua ratus tiga puluh ribu": "Rp230 ribu",
+  "dua puluh juta": "20 juta",
+  "Empat puluh enam hari": "46 hari",
+  "Gaes": "Gaes",
+  "grup we-a erte": "grup WA RT",
+  "ef-ye-pe": "FYP",
+  "dua juta orang": "2 juta orang",
+  "Part dua": "Part 2",
+  "atau Be.": "atau B.",
+  "Tiga ratus dua belas": "312",
+  "nomor tiga belas": "nomor 13",
+  "Nomor tiga belas": "Nomor 13",
+  "dua puluh tahun": "20 tahun",
+  "Dua puluh tahun": "20 tahun",
+  "Dua miliar": "2 miliar",
+  "Sepuluh miliar": "10 miliar",
+  "sepuluh miliar": "10 miliar",
+  "Part tiga": "Part 3",
+  "atau Be,": "atau B,",
+  "pegang hape": "pegang HP",
+  "Jam lima tepat": "Jam 5 tepat"
+ },
+ "kunci": [
+  "1 miliar",
+  "10 miliar",
+  "Tanda tangan",
+  "punya saya",
+  "barusan kamu jual",
+  "nyerahin dia",
+  "nggak pernah telat",
+  "Kejar",
+  "ganti 1 miliar",
+  "nungguin kamu",
+  "masih live",
+  "Nomor 13",
+  "20 tahun",
+  "Karet merah",
+  "pucat",
+  "312",
+  "uang rampokan",
+  "Bank Pasar",
+  "hadiah",
+  "laporan",
+  "nggak kaget",
+  "tahu dari awal",
+  "nggak pernah dibuka",
+  "Dia datang",
+  "Nggak mungkin",
+  "Siapa yang ngetuk",
+  "Part 3",
+  "Komen"
+ ],
+ "teks": [
+  {
+   "shot": "R1",
+   "mulai": 0.0,
+   "sampai": 2.4,
+   "teks": "SEBELUMNYA…"
+  },
+  {
+   "shot": "A7",
+   "mulai": 0.05,
+   "kilat": true
+  },
+  {
+   "shot": "J4",
+   "mulai": 0.0,
+   "kilat": true
+  }
+ ],
+ "musik": [
+  {
+   "dari": "R1",
+   "sampai": "R3",
+   "file": "sketchbook-2024-02-14_l03.ogg",
+   "gain": -16,
+   "offset": 40
+  },
+  {
+   "dari": "A1",
+   "sampai": "A5",
+   "file": "sketchbook-2024-12-18.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "A7",
+   "sampai": "A9",
+   "file": "sketchbook-2024-02-14_l03.ogg",
+   "gain": -14,
+   "offset": 55
+  },
+  {
+   "dari": "G1",
+   "sampai": "G4",
+   "file": "ludum-dare-38-10.ogg",
+   "gain": -14
+  },
+  {
+   "dari": "H1",
+   "sampai": "H6",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -15
+  },
+  {
+   "dari": "I1",
+   "sampai": "I8",
+   "file": "sketchbook-2024-03-30_02.ogg",
+   "gain": -16
+  },
+  {
+   "dari": "J1",
+   "sampai": "J1",
+   "file": "sketchbook-2024-02-14_l03.ogg",
+   "gain": -17,
+   "offset": 20
+  },
+  {
+   "dari": "J3",
+   "sampai": "J4",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -15,
+   "offset": 30
+  },
+  {
+   "dari": "J5",
+   "sampai": "J5",
+   "file": "sketchbook-2024-02-14_l03.ogg",
+   "gain": -14,
+   "offset": 70
+  }
+ ],
+ "efek": {
+  "meong": {
+   "file": "suara:../../../../suara/hasil-tiruan/04-kucing-uang/meong.wav",
+   "gain": -2
+  },
+  "kaching": {
+   "file": "money/money-register.wav",
+   "gain": -7
+  },
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "whoosh": {
+   "file": "whooshes/whoosh-fast-hard.wav",
+   "gain": -8
+  },
+  "langkah": {
+   "file": "impacts/impact-light-soft.wav",
+   "gain": -13,
+   "ulang": 6,
+   "jarak": 0.17
+  },
+  "motor": {
+   "file": "booms-and-bass/bass-rumble-short.wav",
+   "gain": -6
+  },
+  "rem": {
+   "file": "mechanical/mechanical-slider-heavy.wav",
+   "gain": -8
+  },
+  "pintu": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -6
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -6,
+   "ulang": 6,
+   "jarak": 0.8
+  },
+  "ting": {
+   "file": "tones/tone-ding-high.wav",
+   "gain": -8
+  },
+  "koin": {
+   "file": "money/money-coin-drop.wav",
+   "gain": -8
+  },
+  "desis": {
+   "file": "sintesis:desis",
+   "gain": -4
+  },
+  "dengkur": {
+   "file": "sintesis:dengkur",
+   "gain": -6
+  },
+  "jinjit": {
+   "file": "pops/pop-small-in.wav",
+   "gain": -10
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "getar": {
+   "file": "phone/phone-vibrate-hand.wav",
+   "gain": -10
+  },
+  "klik": {
+   "file": "mechanical/mechanical-switch-light.wav",
+   "gain": -8
+  },
+  "tik": {
+   "file": "time/time-clock.wav",
+   "gain": -4
+  },
+  "pena": {
+   "file": "writing-and-drawing/writing-pen-write.wav",
+   "gain": -4
+  },
+  "kandang": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -2
+  },
+  "gigit": {
+   "file": "impacts/impact-medium-hard.wav",
+   "gain": -8
+  },
+  "kain": {
+   "file": "foley/foley-fabric-slide.wav",
+   "gain": -2
+  },
+  "sirene": {
+   "file": "sintesis:sirene",
+   "gain": -8
+  },
+  "ketuk": {
+   "file": "impacts/impact-deep-firm.wav",
+   "gain": -3,
+   "ulang": 3,
+   "jarak": 0.62
+  }
+ },
+ "hening": [
+  "A6",
+  "I9",
+  "J2"
+ ],
+ "suasana": [
+  {
+   "dari": "R1",
+   "sampai": "R2",
+   "jenis": "riuh",
+   "gain": -8
+  },
+  {
+   "dari": "A2",
+   "sampai": "A4",
+   "jenis": "kampung",
+   "gain": -6
+  },
+  {
+   "dari": "A8",
+   "sampai": "A8",
+   "jenis": "riuh",
+   "gain": -3
+  },
+  {
+   "dari": "G1",
+   "sampai": "G4",
+   "jenis": "kampung",
+   "gain": -5
+  },
+  {
+   "dari": "H1",
+   "sampai": "J4",
+   "jenis": "angin",
+   "gain": 0
+  },
+  {
+   "dari": "H4",
+   "sampai": "I8",
+   "jenis": "riuh",
+   "gain": -14
+  }
+ ],
+ "efek_tambahan": [
+  [
+   "ting",
+   "J5",
+   1.5
+  ]
+ ],
+ "pojok": "PART 2",
+ "pojok_pos": [
+  64,
+  418
+ ]
+}

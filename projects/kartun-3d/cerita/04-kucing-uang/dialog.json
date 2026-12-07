@@ -519,5 +519,269 @@
   "tempo": 1.05,
   "takes": 1,
   "teks": "Kalau kamu jadi Nisa... tanda tangan, atau kejar Oyen? Komen A atau Be. Part dua ikut pilihan terbanyak."
+ },
+ {
+  "id": "q_r1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kucingmu ditawar satu miliar. Dan kamu cuma punya beberapa detik buat milih."
+ },
+ {
+  "id": "q_r2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kalian pilih A. Tanda tangan."
+ },
+ {
+  "id": "q_a1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Tanganmu gemetar. Tapi kamu tetap tanda tangan."
+ },
+ {
+  "id": "q_a2",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Mulai detik ini... kucing itu punya saya."
+ },
+ {
+  "id": "q_a3",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Nis... kamu nggak tahu apa yang barusan kamu jual."
+ },
+ {
+  "id": "q_a4",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Oyen... sini. Pulang."
+ },
+ {
+  "id": "q_a5",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Oyen balik karena kamu yang manggil. Dan kamu yang nyerahin dia."
+ },
+ {
+  "id": "q_a6",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Tapi Oyen nggak pernah telat. Jam lima tepat..."
+ },
+ {
+  "id": "q_a7",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 1.08,
+  "takes": 1,
+  "teks": "Aduh! Kucing sialan!"
+ },
+ {
+  "id": "q_a8",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kejar! Itu kucing saya!"
+ },
+ {
+  "id": "q_a9",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kalau dia sampai hilang... kamu ganti satu miliar."
+ },
+ {
+  "id": "q_g1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Oyen nggak lari ke rumah. Dia lari ke ujung gang... ke tempat yang nggak pernah kamu datengin."
+ },
+ {
+  "id": "q_g2",
+  "suara": "abas",
+  "tokoh": "pemburu",
+  "tempo": 1.08,
+  "takes": 1,
+  "teks": "Aduh! Jemuran siapa ini?!"
+ },
+ {
+  "id": "q_g3",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Oyen berhenti. Bukan buat Pak Bram. Dia nungguin kamu."
+ },
+ {
+  "id": "q_g4",
+  "suara": "abas",
+  "tokoh": "pemburu",
+  "tempo": 1.08,
+  "takes": 1,
+  "teks": "Gaes, masih live! Kita ikutin kucing sultan sampai ujung!"
+ },
+ {
+  "id": "q_h1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Ujung gang buntu. Cuma ada satu rumah. Nomor tiga belas. Udah dua puluh tahun kosong."
+ },
+ {
+  "id": "q_h2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dan Oyen masuk... lewat lubang di bawah pintu."
+ },
+ {
+  "id": "q_h3",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Karet merah... Ibu selalu pakai karet merah."
+ },
+ {
+  "id": "q_h4",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dari semua rumah di gang ini... cuma rumah ini yang bikin Pak Bram pucat."
+ },
+ {
+  "id": "q_h5",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Singkirin kucing itu."
+ },
+ {
+  "id": "q_i1",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Nis. Cas hape-mu. Kamu harus lihat sendiri."
+ },
+ {
+  "id": "q_i2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Tiga ratus dua belas panggilan nggak terjawab. Dan satu berita."
+ },
+ {
+  "id": "q_i3",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Nomor seri uang yang dibawa Oyen... cocok sama uang rampokan Bank Pasar. Dua puluh tahun lalu. Dua miliar. Nggak pernah ketemu."
+ },
+ {
+  "id": "q_i4",
+  "suara": "dimas",
+  "tokoh": "asing",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Saya bilang juga apa. Bank ngasih hadiah buat yang nemu sisanya."
+ },
+ {
+  "id": "q_i5",
+  "suara": "bima-25s",
+  "tokoh": "polisi",
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Saudari Nisa? Ada laporan. Di rumahmu ada toples isi uang rampokan."
+ },
+ {
+  "id": "q_i6",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Cuma satu orang yang dari tadi pegang hape... dan nggak kaget sama sekali."
+ },
+ {
+  "id": "q_i7",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Pantes... kucingnya bawa uang tiap hari."
+ },
+ {
+  "id": "q_i8",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Bu... Ibu tahu dari awal, kan?"
+ },
+ {
+  "id": "q_j1",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Sepuluh miliar. Saya cabut laporannya. Asal kucing itu keluar... dan pintu ini nggak pernah dibuka."
+ },
+ {
+  "id": "q_j2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Lalu, dari dalam rumah kosong itu..."
+ },
+ {
+  "id": "q_j3",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Dia datang."
+ },
+ {
+  "id": "q_j4",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 0.92,
+  "takes": 1,
+  "teks": "Nggak mungkin... rumah ini udah kosong dua puluh tahun."
+ },
+ {
+  "id": "q_cta",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Siapa yang ngetuk dari dalam? Tebak di komen. A, ambil sepuluh miliar. Atau Be, buka pintunya. Part tiga, yang terakhir, ikut pilihan terbanyak."
  }
 ]

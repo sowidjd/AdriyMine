@@ -182,7 +182,10 @@ HUD aktif: TAWARAN TERTINGGI (kiri atas), jam MENUJU JAM 5 SORE (muncul dari sho
 | 18 | **Kartu pilihan** (sisipan): **A — JUAL Rp1 MILIAR** / **B — IKUTIN OYEN** | **N:** "A, jual satu miliar. B, ikutin Oyen. Komen A atau B!" | **KOMEN A ATAU B** |
 | 19 | Layar penutup | **PART 2 → CEK PROFIL · FOLLOW** + "ting" | |
 
-## PART 2 — ALUR versi 3 (usulan 7 Des, menunggu oke pemilik) "Rumah nomor 13" (target ≤ 2:58)
+## PART 2 — ALUR versi 3 (DIBUAT 7 Des, jalur **A: tanda tangan**, pilihan pemilik) "Rumah nomor 13" (target ≤ 2:58)
+
+**Dibuat:** dialog `q_*` di `dialog.json`, adegan di `cerita/04-kucing-uang-part2/shots.js` (36 shot: R1–R3, A1–A9, G1–G4, H1–H6, I1–I9, J1–J5).
+Tambahan saat dibuat: Oyen kembali karena dipanggil Nisa lalu dimasukkan kandang (sisipan close-up Oyen menangis di balik jeruji); jam 17.00 tepat Oyen menggigit dan kabur; Bu Wati: "Kamu nggak tahu apa yang barusan kamu jual"; polisi bersuara `bima`; Pak Bram memegang **kontrak** (bukan koran).
 
 **Tujuan Part 2:** menjawab satu pertanyaan (uangnya dari mana), lalu membuka tiga pertanyaan baru yang lebih besar untuk Part 3: **siapa di dalam rumah no. 13, kenapa Pak Bram takut rumah itu, dan apa yang Ibu sembunyikan.** Rahasia Part 3 (Pak Karto, Pak Bram anak pemilik bank) **tidak dibuka**, hanya diberi petunjuk.
 

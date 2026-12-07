@@ -11,7 +11,7 @@ import * as THREE from 'three';
 
 export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup', 'menangis'];
 export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk', 'pegang', 'beri'];
-export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing', 'tas', 'hp'];   // benda di tangan (opsi pegang)
+export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing', 'tas', 'hp', 'kandang', 'powerbank', 'kontrak'];   // benda di tangan (opsi pegang)
 
 const INK = '#161414';
 const LW = 11;               // tebal garis tepi (satuan desain)
@@ -598,7 +598,7 @@ function withBenda(g, K, o) {
 }
 // benda kecil di tangan, digambar bergaris tebal seperti tokoh
 function benda(g, jenis, x, y) {
-  const BESAR = { hp: 1.3, tas: 1.3, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
+  const BESAR = { hp: 1.3, tas: 1.3, powerbank: 1.4, kandang: 1.25, kontrak: 1.5, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
   if (BESAR) { g.save(); g.translate(x, y); g.scale(BESAR, BESAR); g.translate(-x, -y); bendaAsli(g, jenis, x, y); g.restore(); return; }
   bendaAsli(g, jenis, x, y);
 }
@@ -607,6 +607,23 @@ function bendaAsli(g, jenis, x, y) {
   if (jenis === 'hp') {   // ponsel
     const b = new Path2D(); b.roundRect(x - 26, y - 50, 52, 96, 10); g.fillStyle = '#23252b'; g.fill(b); garis(b, 6);
     g.fillStyle = '#7fc4e8'; g.fillRect(x - 18, y - 40, 36, 70); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x - 14, y - 34, 8, 30); return;
+  }
+  if (jenis === 'kontrak') {   // map kontrak putih + pena
+    const b = new Path2D(); b.rect(x - 56, y - 92, 112, 84); g.fillStyle = '#fbf7ec'; g.fill(b); garis(b, 6);
+    g.fillStyle = '#9a9488'; for (let i = 0; i < 4; i++) g.fillRect(x - 44, y - 80 + i * 14, 88 - (i % 2) * 24, 5);
+    g.fillStyle = '#b3121f'; g.fillRect(x - 44, y - 24, 60, 7); g.fillStyle = '#1d2a4a'; g.save(); g.translate(x + 40, y - 30); g.rotate(-0.6); g.fillRect(-5, -40, 10, 56); g.restore(); return;
+  }
+  if (jenis === 'kandang') {   // kandang besi berisi Oyen
+    const b = new Path2D(); b.roundRect(x - 95, y - 150, 190, 150, 12); g.fillStyle = '#3a3330'; g.fill(b);
+    g.fillStyle = '#f0a040'; g.beginPath(); g.ellipse(x, y - 50, 62, 46, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x - 22, y - 92, 40, 34, 0, 0, 7); g.fill();
+    g.fillStyle = INK; for (const k of [-1, 1]) { g.beginPath(); g.arc(x - 22 + k * 14, y - 96, 5, 0, 7); g.fill(); }
+    g.strokeStyle = '#9aa0aa'; g.lineWidth = 7; for (let k = -75; k <= 75; k += 25) { g.beginPath(); g.moveTo(x + k, y - 148); g.lineTo(x + k, y - 2); g.stroke(); }
+    garis(b, 7); const h = new Path2D(); h.moveTo(x - 30, y - 150); h.quadraticCurveTo(x, y - 200, x + 30, y - 150); garis(h, 8); return;
+  }
+  if (jenis === 'powerbank') {
+    const b = new Path2D(); b.roundRect(x - 22, y - 60, 44, 80, 8); g.fillStyle = '#e8e8ea'; g.fill(b); garis(b, 6);
+    g.fillStyle = '#34c759'; for (let i = 0; i < 4; i++) g.fillRect(x - 12 + i * 7, y - 46, 4, 6);
+    g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(x, y + 20); g.quadraticCurveTo(x + 30, y + 60, x + 10, y + 90); g.stroke(); return;
   }
   if (jenis === 'tas') {   // tas kerja jinjing (pulang kerja)
     const t = new Path2D(); t.moveTo(x - 30, y - 50); t.quadraticCurveTo(x, y - 96, x + 30, y - 50); g.lineWidth = 11; g.strokeStyle = INK; g.stroke(t); g.lineWidth = 5; g.strokeStyle = '#6b3f26'; g.stroke(t);

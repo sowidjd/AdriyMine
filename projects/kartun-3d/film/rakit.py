@@ -197,6 +197,11 @@ def sintesis(nama, dur=None):
             tt += r.uniform(0.5, 1.6)
     elif nama == 'riuh':      # gumam kerumunan
         n = int(dur * SR); t = np.arange(n) / SR; a = _bp(r.standard_normal(n), 250, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t) * np.sin(2 * np.pi * 1.9 * t + 1)) * 0.12
+    elif nama == 'sirene':    # sirene polisi dua nada dari kejauhan, makin dekat
+        n = int(3.2 * SR); t = np.arange(n) / SR; f = np.where((t * 1.6) % 1 < 0.5, 660, 880); ph = 2 * np.pi * np.cumsum(f) / SR
+        a = _bp(np.sign(np.sin(ph)) * 0.5 + np.sin(ph), 400, 2500) * np.minimum(1, t / 1.8) * np.minimum(1, (3.2 - t) / 0.4) * 0.22
+    elif nama == 'angin':     # desir angin sepi (rumah kosong)
+        n = int(dur * SR); t = np.arange(n) / SR; a = _bp(r.standard_normal(n), 180, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.13 * t) ** 2) * 0.06
     else: raise KeyError(nama)
     return np.stack([a, a], 1).astype('float32')
 for B in cfg.get('suasana', []):   # {dari, sampai, jenis: kampung|riuh, gain}

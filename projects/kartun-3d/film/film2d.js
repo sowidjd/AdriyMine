@@ -2,7 +2,7 @@
 // (window.setTimeline, window.renderFrame), jadi render-film.mjs & rakit.py tetap dipakai.
 // Shot: latar: 'halaman' | 'ruang' | ... (lihat dunia2d.js LATAR), kamera: ['wide'|'mw'|'medium'|'closeup'|'reaction'|'ots'|'bebas', a, b],
 // cam2d: { x, h, z, f, hy } untuk 'bebas'. Benda depan: mobil: [x, z, arah], motor: [[x, z, warna, arah], ...] (di SET atau shot).
-import { proyektor, LATAR, mobil, motor, W, H } from './dunia2d.js';
+import { proyektor, LATAR, mobil, motor, DEPAN, W, H } from './dunia2d.js';
 import { draw as drawSisipan } from './sisipan.js';
 import { drawHUD, hudState } from './hud.js';
 import { drawCharacter, tinggiPapan, setGaya } from '../pustaka/tokoh2d.js';
@@ -123,16 +123,18 @@ window.renderFrame = (idx, t) => {
   cam.f *= 1 + 0.04 * (t / Math.max(info.dur, 0.1));                       // dorong pelan
   if (S.fx?.includes('zoom')) cam.f *= 1 + 0.22 * ease(t / 0.22);
   if (S.fx?.includes('goyang')) { const s = 0.02 * Math.max(0, 1 - t / 0.9); cam.x += Math.sin(t * 61) * s; cam.h += Math.cos(t * 53) * s; }
-  const Pl = proyektor(gl, cam); Pl.opsi = SET || {};
+  const Pl = proyektor(gl, cam); Pl.opsi = { ...(SET || {}), ...(S.opsi || {}) };
   LATAR[latarOf(S)](Pl, S.waktu || 'sore');
   g.filter = cam.blur ? `blur(${cam.blur}px)` : 'none'; g.drawImage(lapis, 0, 0); g.filter = 'none';
   const P = proyektor(g, cam); const isi = [];
   const mb = S.mobil ?? SET.mobil; if (mb && latarOf(S) === 'halaman') isi.push([mb[1], () => mobil(P, mb[0], mb[1], mb[2] ?? 1)]);
   for (const m of S.motor ?? SET.motor ?? []) if (latarOf(S) === 'halaman') isi.push([m[1], () => motor(P, m[0], m[1], m[2], m[3] ?? 1)]);
+  for (const [jenis, ...arg] of S.depan || []) isi.push([arg[jenis === 'jemuran' ? 2 : 1], () => DEPAN[jenis](P, ...arg)]);   // benda yang bisa menutupi tokoh
   const spk = info.speaker;
   for (const k of Object.keys(at)) {
     if (k.includes(':')) continue;
     const [st, sejak] = keadaan(S, k, t, tokoh[k]), sd = seedOf(k), kc = kucing(k);
+    if (st.hilang) continue;   // tokoh keluar bingkai / masuk lubang
     let look = st.look; if (look === undefined) { const sp = spk && spk !== k && at[spk] ? at[spk] : null; look = sp ? Math.sign(sp[0] - at[k][0]) * 0.6 : 0.3; }
     const m = S.diam ? 0 : mouthAt(k, T), blink = !st.kedip && ((T + sd * 0.37) % 3.4) < 0.13;
     const tb = S.diam ? null : bicara(k, T), en = tb != null ? tenaga(k, T) : 0, en2 = tb != null ? tenaga(k, T, 0.12) : 0;

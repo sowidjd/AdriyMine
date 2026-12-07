@@ -94,7 +94,7 @@ export const SHOTS = [
     kunci: { oyen: [[0.25, { desis: true, pose: 'takut', ekor: 'kembang' }]] },
     tokoh: { oyen: { expr: 'curiga', look: 0.5, ekor: 'kibas' } } },
   { id: 'B4', ...G, lines: ['e1', 'e2'], kamera: ['ots', 'bram', 'nisa'], post: 0.4, sfx: [['kertas', 2.3]],
-    kunci: { nisa: [[0, { expr: 'curiga', look: 0.5 }], [2.3, { expr: 'gugup', lookY: 0.4 }]], bram: [[2.0, { pose: 'beri', pegang: 'koran' }]] },
+    kunci: { nisa: [[0, { expr: 'curiga', look: 0.5 }], [2.3, { expr: 'gugup', lookY: 0.4 }]], bram: [[2.0, { pose: 'beri', pegang: 'kontrak' }]] },
     tokoh: { nisa: { expr: 'curiga' }, bram: { pose: 'diam' } } },
   { id: 'B5', ...G, lines: ['e3'], kamera: ['closeup', 'nisa'], post: 0.9, fx: [], sfx: [['detak', 0.0]],
     kunci: { nisa: [[0, { expr: 'gugup', look: 0.5, lookY: 0.4 }], [1.4, { look: -0.7, lookY: 0, expr: 'sedih' }], [3.4, { look: 0.4, lookY: 0.5, expr: 'gugup', pose: 'beri', gemetar: true }]] },
@@ -132,7 +132,7 @@ export const SHOTS = [
     tokoh: { oyen: { expr: 'senang' }, nisa: { expr: 'gugup' } } },
   { id: 'C5', ...G, lines: ['g2'], kamera: ['closeup', 'bram'], pre: 0.3, post: 0.25, sfx: [['dum', 0.2]],
     kunci: { bram: [[0, { condong: 0.05, sq: 0.03 }]] },
-    tokoh: { bram: { expr: 'marah', pose: 'beri', pegang: 'koran', look: -0.4 } } },
+    tokoh: { bram: { expr: 'marah', pose: 'beri', pegang: 'kontrak', look: -0.4 } } },
   { id: 'C7', ...G, subY: 1600, lines: ['cta'], sisipan: 'pilihan', pre: 0.4, post: 1.6, sfx: [['whoosh', 0.45], ['whoosh', 0.7]],
     pilihan: { judul: 'KALAU KAMU JADI NISA…', a: 'TANDA TANGAN', ka: 'Utang lunas, Oyen milik Pak Bram', b: 'KEJAR OYEN', kb: 'Rp1 miliar hangus, Pak Bram jadi musuh', bawah: 'PART 2 IKUT PILIHAN TERBANYAK' } },
 ];
