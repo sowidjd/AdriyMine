@@ -5,6 +5,7 @@ Pedoman tetap dari pemilik (7 Des 2026) untuk semua serial di `projects/kartun-3
 **Prinsip utama:** kualitas cerita dan akting tokoh lebih penting daripada mempercantik gambar. Setiap dialog, gerakan, suara, dan sudut kamera harus punya fungsi. **Jangan mengubah konsep utama** hanya supaya cerita terlihat rumit. Jangan menambah adegan tanpa tujuan, dan jangan memperpanjang durasi kalau tidak memberi nilai tambah.
 
 ## 1. Cerita
+- **Kalau pemilik sudah menulis cerita/susunan adegan, ikuti persis.** Jangan menambah tokoh, kejadian, aturan, atau kalimat yang tidak ada di tulisan pemilik (pemilik, 7 Des 2026). Narasi "gue" hanya menceritakan ulang yang ada di tulisan pemilik. Kalau ada bagian yang tidak jelas atau bertentangan, **tanya dulu**, jangan mengarang. Saran perbaikan boleh disampaikan, tapi baru dipakai setelah pemilik setuju.
 - Ada **pembukaan → konflik berkembang → klimaks → penyelesaian/pengait** part berikutnya.
 - Setiap adegan punya tujuan. **Tidak mengulang informasi** yang sudah disampaikan.
 - Konflik naik **bertahap dan masuk akal**. Setiap perubahan situasi ada alasannya. Kejutan masuk akal, tidak dipaksakan.

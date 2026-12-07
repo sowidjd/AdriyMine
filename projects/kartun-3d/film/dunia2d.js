@@ -750,3 +750,9 @@ Object.assign(LATAR, {
     g.fillStyle = 'rgba(10,12,30,0.22)'; g.fillRect(0, 0, W, H);
   },
 });
+// kasur Raka (benda depan, ep07): sisi depan kasur + selimut, menutupi kaki tokoh yang duduk di kasur. z = tepi depan kasur
+DEPAN.kasur07 = (P, x, z) => {
+  P.poly([[1.2, 0.55, z], [3.8, 0.55, z], [3.8, 0.84, z - 0.75], [1.2, 0.84, z - 0.75]], '#5f8ac4', { z });
+  P.rect(1.2, 3.8, 0.36, 0.56, z + 0.01, '#4f7ab4'); P.rect(1.1, 3.9, 0, 0.36, z + 0.02, '#4a5a6a');
+  for (const k of [1.7, 2.4, 3.1]) P.poly([[k, 0.56, z + 0.012], [k + 0.04, 0.56, z + 0.012], [k + 0.25, 0.84, z - 0.74], [k + 0.21, 0.84, z - 0.74]], 'rgba(255,255,255,0.18)', { garis: false });
+};
