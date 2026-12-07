@@ -225,6 +225,23 @@ Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: s
 - Boleh dibagi **3 bagian bersambung** (±1 menit per bagian), dan setiap bagian berakhir menggantung.
 - Cari dulu contoh cerita yang sedang viral sebelum menulis naskah baru. Tiru **polanya**, jangan tiru ceritanya.
 
+## 14. Gaya 3D penuh (tokoh manusia 3D) — wajah & tangan
+
+Berlaku bila video memakai tokoh 3D penuh (uji: `uji3d/`, kode: `uji3d/rapi.js`).
+
+**Wajah**
+- **Tidak boleh seram.** Mata hitam kosong bawaan model dilarang. Wajah wajib memakai mata kartun yang ramah: putih mata, iris berwarna, pupil, kilau putih, kelopak, dan alis tebal.
+- **Wajib berekspresi.** Tiap kalimat/adegan memilih ekspresi yang sesuai cerita: senang, datar, sedih, kaget, curiga, takut, cemas. Alis, kelopak, dan mulut harus ikut berubah, bukan hanya mulut.
+- **Mulut bergerak saat bicara** (sinkron dengan suara). Tokoh yang diam tetap berkedip sesekali (tiap 2–5 dtk).
+- Cahaya wajah: selalu ada cahaya depan lembut dari arah kamera. Wajah tidak boleh gelap separuh atau bayangan tajam menutup mata, kecuali adegan itu memang sengaja gelap.
+- Tokoh tua dibedakan dengan kerutan tipis (dahi, ujung mata, pipi), rambut/alis abu-abu. Kerutan tidak boleh membuat wajah menakutkan.
+
+**Tangan & jari**
+- Tangan "sarung" bawaan model (tanpa jari) dilarang. Pakai tangan dengan **5 jari**: telapak, buku jari, jari yang menyambung halus (bukan ruas manik-manik), kuku, dan jempol.
+- Pose jari mengikuti kegiatan: santai (menggantung), genggam, tunjuk, pegang (HP/benda), buka. Tangan yang memegang benda harus benar-benar melingkari benda itu.
+- Tangan menggantung wajar: telapak menghadap paha, jempol di depan. Cek dari depan dan samping sebelum render.
+- Saat shot dekat tangan, periksa: jari tidak menembus benda/badan, tidak ada sambungan pergelangan yang bolong.
+
 ## Catatan teknis (pelajaran dari uji gaya, supaya tidak terulang)
 
 - **Bayangan tokoh 2D:** papan tokoh menghadap kamera, sehingga sering hampir sejajar dengan sinar matahari dan bayangannya hanya garis tipis. Karena itu dipakai papan kedua (`caster`) yang tidak terlihat dan selalu menghadap matahari (`faceSun`).
@@ -250,3 +267,4 @@ Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: s
 | 5 | 5 Des 2026 | Aturan suara supaya tidak itu-itu saja dan tidak membosankan: casting kontras, rotasi antar video, akting suara per kalimat, irama percakapan | §12, §10, §11, `projects/suara/DAFTAR-SUARA.md` |
 | 6 | 5 Des 2026 | Bukan cerita lucu: ikuti pola cerita viral TikTok. Tambah suara pembawa acara dan perbanyak narasi supaya video tidak kosong | §12 (Pembawa acara), §13, §11 |
 | 7 | 7 Des 2026 | Mixkit boleh dipakai; efek suara menyesuaikan kebutuhan dan adegan | §12 (Efek suara) |
+| 8 | 7 Des 2026 | Gaya 3D: wajah jangan seram, harus ada ekspresi; jari dan tangan harus bagus | §14 |

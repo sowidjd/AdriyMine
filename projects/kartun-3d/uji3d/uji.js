@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { pasangWajah, pasangTangan } from './rapi.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 const W = 1080, H = 1920, q = new URLSearchParams(location.search);
 const ren = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); ren.setSize(W, H); ren.setPixelRatio(1);
@@ -60,16 +61,31 @@ function tokoh(warna, x, z, rotY, anim, G = gl) {
 }
 const raka = tokoh({ Shirt: '#8fb8d8', Pants: '#3a3f4a', Hair: '#1f1712', Skin: '#d2a274', TieTexture: 'sembunyi', Socks: '#2a2a2a' }, -0.1, -0.7, 2.75, 'Man_Idle', glK);
 const tua = tokoh({ Shirt: '#4a4f45', Pants: '#2a2e36', Hair: '#9a948c', Skin: '#c09060', TieTexture: 'sembunyi', Details: '#3a3e36' }, PX, -3.0, -0.4, 'Man_Idle');
+for (const k of [raka, tua]) { k.mix.setTime(0.5); k.o.updateMatrixWorld(true); }
+raka.wajah = pasangWajah(raka.o, { kulit: '#d2a274', alis: '#1f1712', iris: '#4a2e1a' }); raka.tangan = pasangTangan(raka.o, { kulit: '#d2a274' });
+tua.wajah = pasangWajah(tua.o, { kulit: '#c09060', alis: '#8a847c', iris: '#4a3a2a', tua: true }); tua.tangan = pasangTangan(tua.o, { kulit: '#c09060' });
+raka.wajah.atur({ ekspresi: 'senang' }); tua.wajah.atur({ ekspresi: 'sedih' });
+// cahaya depan lembut khusus wajah (tanpa bayangan) supaya wajah tidak seram
+const wajahL = new THREE.DirectionalLight('#fff0e0', 0.9); wajahL.position.set(0.5, 1.6, 2.5); scene.add(wajahL);
+const ikutKamera = () => { const d = new THREE.Vector3(); cam.getWorldDirection(d); wajahL.position.copy(cam.position).addScaledVector(d, -1).add(new THREE.Vector3(0.4, 0.6, 0)); wajahL.target.position.copy(cam.position).addScaledVector(d, 3); wajahL.target.updateMatrixWorld(); };
 const SHOT = {
   wide: [[0.2, 1.5, 4.6], [0.3, 1.1, -1.6], 38],
   pintu: [[-0.6, 1.55, 0.9], [PX, 1.45, -3.0], 30],
   dekat: [[0.45, 1.62, -1.85], [-0.1, 1.55, -0.7], 30],
   tua: [[0.1, 1.6, -1.3], [PX, 1.58, -3.0], 24],
+  badan: [[0.51, 1.15, -2.17], [-0.1, 1.0, -0.7], 38],
+  tangandepan: [[0.45, 0.95, -2.3], [-0.1, 0.85, -0.7], 34],
   samping: [[3.0, 1.5, 0.8], [0.3, 1.1, -1.9], 40],
 };
+const EKS = ['senang', 'datar', 'sedih', 'kaget', 'curiga', 'takut', 'cemas'];
 window.renderFrame = (shot, t) => {
-  const [p, l, fov] = SHOT[shot] || SHOT.wide; cam.position.set(...p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...l);
+  if (shot.startsWith('eks-')) { const e = shot.slice(4).split('+'); raka.wajah.atur({ ekspresi: e[0], buka: e[1] ? +e[1] : 0 }); shot = e[2] || 'dekat'; }
+  if (shot.startsWith('pose-')) { const ps = shot.slice(5); raka.tangan.R.atur(ps); raka.tangan.L.atur(ps); shot = 'tangan'; }
+  for (const k of [raka, tua]) { k.mix.setTime(t); k.o.updateMatrixWorld(true); }
+  if (shot === 'tangan') { const b = raka.o.getObjectByName('FingersR'), v = new THREE.Vector3(); b.getWorldPosition(v); const off = new THREE.Vector3(-0.42, 0.12, 0.3).applyQuaternion(raka.o.quaternion); cam.position.copy(v).add(off); cam.fov = 30; cam.updateProjectionMatrix(); cam.lookAt(v); ikutKamera(); ren.render(scene, cam); return ren.domElement.toDataURL('image/jpeg', 0.92); }
+  const [p, l, fov] = SHOT[shot] || SHOT.wide; cam.position.set(...p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...l); ikutKamera();
   for (const k of [raka, tua]) k.mix.setTime(t);
   ren.render(scene, cam); return ren.domElement.toDataURL('image/jpeg', 0.92);
 };
 window.__ready = true;
+window.__kanvas = (e) => { raka.wajah.atur(e); return raka.wajah.kanvas.toDataURL(); };
