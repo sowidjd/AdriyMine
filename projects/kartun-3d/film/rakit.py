@@ -218,7 +218,9 @@ def efek(nama, t):
     E = EF[nama]; f = E['file']
     if f.startswith('sintesis:'):
         a = sintesis(f[9:]) * 10 ** (E.get('gain', 0) / 20); taruh(a, t); return
-    a = muat(f if f.startswith('/') else (f'{SFXDIR}/{f}' if not f.startswith('suara:') else f'{hasil}/{f[6:]}'), E.get('gain', 0))
+    a = muat(f if f.startswith('/') else (f'{repo}/projects/sfx-saya/mixkit/normal/{f[7:]}.wav' if f.startswith('mixkit:') else f'{SFXDIR}/{f}' if not f.startswith('suara:') else f'{hasil}/{f[6:]}'), E.get('gain', 0))
+    if E.get('maks'):   # potong efek panjang (suasana) dan pudarkan ujungnya
+        a = a[:int(E['maks'] * SR)].copy(); f = min(len(a), int(0.6 * SR)); a[-f:] *= np.linspace(1, 0, f)[:, None]
     for r in range(E.get('ulang', 1)): taruh(a * (1 - 0.15 * r if E.get('turun') else 1), t + r * E.get('jarak', 0))
 for s in TL['shots']:
     for nama, dt in SH[s['id']].get('sfx', []): efek(nama, s['start'] + dt)

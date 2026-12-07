@@ -121,8 +121,8 @@
    "jarak": 0.45
   },
   "ting": {
-   "file": "tones/tone-ding-high.wav",
-   "gain": -8
+   "file": "mixkit:message-pop-alert",
+   "gain": -6
   },
   "kilau": {
    "file": "shimmers/shimmer-long-soft.wav",
@@ -139,6 +139,47 @@
    "gain": -2,
    "ulang": 3,
    "jarak": 0.28
+  },
+  "getar": {
+   "file": "phone/phone-vibrate-hand.wav",
+   "gain": -4
+  },
+  "ketik": {
+   "file": "mixkit:smartphone-typing",
+   "gain": -8,
+   "maks": 1.5
+  },
+  "jalan": {
+   "file": "mixkit:street-ambience-with-walking-people",
+   "gain": -16,
+   "maks": 24
+  },
+  "pintubus": {
+   "file": "mixkit:hydraulic-bus-door",
+   "gain": -6
+  },
+  "buspergi": {
+   "file": "mixkit:bus-passing-by-in-a-city",
+   "gain": -10,
+   "maks": 6
+  },
+  "sirene": {
+   "file": "mixkit:city-alert-siren-loop",
+   "gain": -22,
+   "maks": 5
+  },
+  "ruang": {
+   "file": "mixkit:cinematic-room-tone-loop",
+   "gain": -12,
+   "maks": 12
+  },
+  "jantung": {
+   "file": "mixkit:hard-horror-hit-drum",
+   "gain": -6
+  },
+  "gemuruh": {
+   "file": "mixkit:bass-rumble-hum",
+   "gain": -8
   }
  },
  "hening": [
