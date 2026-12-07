@@ -327,4 +327,8 @@ Melanjutkan pilihan **B** (ikutin Oyen) sambil tetap membuat penonton penasaran 
 
 ## Judul & tag (siap salin, total ≤ 98 huruf)
 
-Dibuat setelah video jadi.
+Judul mengikuti `aturan.md` §2: momen spesifik, ≤ 10 kata (di luar emoji & label Part), bahasa santai, janji judul dibayar di video.
+
+- **Part 1:** `Kucing kampungku ditawar 1 miliar, harus sebelum jam 5 😱 Part 1` + `#kucing #misteri #fyp` (85)
+- **Part 2:** `Kucingku masuk rumah kosong 20 tahun… lalu ada yang ngetuk 😨 Part 2` + `#kucing #misteri #fyp` (89)
+- **Part 3:** `Yang ngetuk dari rumah kosong itu ternyata… 😭 Part 3 (End)` + `#kucing #ceritasedih #fyp` (84)
