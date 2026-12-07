@@ -1,0 +1,371 @@
+[
+ {
+  "id": "a1",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiap jam sebelas lewat sebelas malam, ada yang ngirim pesan ke HP gue."
+ },
+ {
+  "id": "a2",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 3,
+  "teks": "Dan pengirimnya ngaku... sebagai gue. Sepuluh tahun dari sekarang."
+ },
+ {
+  "id": "a3",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue Raka. Dua puluh dua tahun. Kerja admin di kantor ekspedisi."
+ },
+ {
+  "id": "a4",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tinggal berdua sama Ayah. Ayah satpam, sering jaga malam."
+ },
+ {
+  "id": "a5",
+  "suara": "emran",
+  "tokoh": "ayah",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Ka, Ayah berangkat, ya. Pintu dikunci."
+ },
+ {
+  "id": "a6",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Hidup gue biasa banget. Bangun, naik bus yang sama, kerja, pulang, tidur."
+ },
+ {
+  "id": "a7",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Sampai malam itu. Jam sebelas lewat sebelas."
+ },
+ {
+  "id": "a8",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Besok jam delapan lima belas, jangan naik bus yang biasa kamu naiki.",
+  "naik": -2
+ },
+ {
+  "id": "a9",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Jangan naik bus? Hmm... orang iseng."
+ },
+ {
+  "id": "a10",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue hapus pesannya. Terus tidur."
+ },
+ {
+  "id": "a11",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Paginya, gue kesiangan."
+ },
+ {
+  "id": "a12",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue lari ke halte. Bus gue masih di situ. Pintunya masih kebuka."
+ },
+ {
+  "id": "a13",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.04,
+  "takes": 1,
+  "teks": "Kurang dua langkah lagi... pintunya ketutup. Tepat di depan muka gue."
+ },
+ {
+  "id": "a14",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.08,
+  "takes": 1,
+  "teks": "Woi! Pak! Tunggu!"
+ },
+ {
+  "id": "a15",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Sepuluh menit kemudian, orang-orang di halte heboh lihat HP."
+ },
+ {
+  "id": "a16",
+  "suara": "lastri",
+  "tokoh": "org",
+  "tempo": 1.08,
+  "takes": 1,
+  "teks": "Astaga! Bus yang barusan kecelakaan di flyover!"
+ },
+ {
+  "id": "a17",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Bus yang harusnya gue naikin. Kursi yang biasa gue dudukin... ringsek."
+ },
+ {
+  "id": "a18",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Gue selamat bukan karena percaya. Gue cuma... telat."
+ },
+ {
+  "id": "a19",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Malamnya, gue nungguin. Jam sebelas lewat sebelas. Tepat."
+ },
+ {
+  "id": "a20",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Untung kamu telat. Lain kali, dengerin aku.",
+  "naik": -2
+ },
+ {
+  "id": "a21",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Siapa kamu sebenarnya?"
+ },
+ {
+  "id": "a22",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Aku kamu. Sepuluh tahun dari sekarang.",
+  "naik": -2
+ },
+ {
+  "id": "a23",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Hah. Lucu. Kalau kamu itu aku, tebak... aku lagi mikirin apa?"
+ },
+ {
+  "id": "a24",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 3,
+  "teks": "Kamu lagi lihat foto Ibu di meja. Dan kamu masih nyalahin diri sendiri soal malam itu.",
+  "naik": -2
+ },
+ {
+  "id": "a25",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Senyum gue hilang. Foto Ibu memang ada di meja."
+ },
+ {
+  "id": "a26",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.96,
+  "takes": 1,
+  "teks": "Tapi soal malam itu... nggak ada yang tahu. Bahkan Ayah."
+ },
+ {
+  "id": "a27",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kenapa selalu jam sebelas lewat sebelas?"
+ },
+ {
+  "id": "a28",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 3,
+  "teks": "Kamu tahu jam itu.",
+  "naik": -2
+ },
+ {
+  "id": "a29",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Gue tahu. Dan gue nggak mau ingat."
+ },
+ {
+  "id": "a30",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiga hari berikutnya, semua pesannya kejadian. Hujan, macet, gelas pecah di kantor. Semuanya."
+ },
+ {
+  "id": "a31",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Sampai pesan yang keempat."
+ },
+ {
+  "id": "a32",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Besok jam tujuh tiga puluh malam, jangan percaya siapa pun yang datang ke rumahmu.",
+  "naik": -2
+ },
+ {
+  "id": "a33",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kenapa? Apa yang bakal terjadi?"
+ },
+ {
+  "id": "a34",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Karena mereka akan mencarimu.",
+  "naik": -2
+ },
+ {
+  "id": "a35",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Besok malamnya, Ayah berangkat jaga jam tujuh. Gue sendirian."
+ },
+ {
+  "id": "a36",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Jam tujuh lewat dua puluh sembilan. Gue ngelihatin jam terus."
+ },
+ {
+  "id": "a37",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Yah? Ayah ketinggalan sesuatu?"
+ },
+ {
+  "id": "a38",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Nggak ada jawaban. Dan Ayah... selalu bawa kunci sendiri."
+ },
+ {
+  "id": "a39",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue ngintip dari jendela. Ada laki-laki berdiri di teras. Jaketnya lusuh."
+ },
+ {
+  "id": "a40",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Terus dia ngangkat mukanya."
+ },
+ {
+  "id": "a41",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 3,
+  "teks": "Itu muka gue. Tapi tua. Jauh lebih tua dari sepuluh tahun."
+ },
+ {
+  "id": "a42",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 3,
+  "teks": "S-siapa kamu?"
+ },
+ {
+  "id": "a43",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Aku udah bilang lewat pesan, Raka. Aku kamu.",
+  "naik": -2
+ },
+ {
+  "id": "a44",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 3,
+  "teks": "Sepuluh tahun dari sekarang... kamu akan melakukan sesuatu yang menghancurkan hidup kita.",
+  "naik": -2
+ },
+ {
+  "id": "a45",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Pesannya bilang, jangan percaya siapa pun yang datang. Terus... gue harus percaya sama diri gue sendiri? Lanjut part dua."
+ }
+]

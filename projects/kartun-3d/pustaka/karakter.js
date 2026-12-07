@@ -437,4 +437,31 @@ export const KARAKTER = {
     bawah: { jenis: 'celana', warna: '#5a8a6a' },
     kulit: '#e2b68a', umur: 'balita',
   },
+  // ===== episode 07 "Pesan dari Masa Depan" =====
+  raka7: {
+    nama: 'Raka (22 th)', peran: 'admin kantor ekspedisi, pencerita episode 07',
+    rambut: { gaya: 'belah', warna: '#1f1712' },
+    baju: { warna: '#8fb8d8', detail: 'kemeja', aksen: '#8fb8d8', lencana: '#d9483b' },
+    kaki: '#3a3f4a', sepatu: '#2a2420', kulit: '#d2a274',
+  },
+  'raka-tua': {
+    nama: 'Raka masa depan', peran: 'Raka dari 10 tahun lagi, tampak jauh lebih tua (episode 07)',
+    rambut: { gaya: 'belah', warna: '#8a847c' },
+    wajah: { brewok: '#6a645c', kerutan: true, alisTebal: true },
+    baju: { warna: '#4a4f45', detail: 'jaket', aksen: '#3a3e36' },
+    kaki: '#2a2e36', sepatu: '#2a2420', kulit: '#c9986a',
+  },
+  ayah7: {
+    nama: 'Ayah Raka (ep07)', peran: 'satpam 55 th, sering jaga malam (episode 07)',
+    rambut: { gaya: 'samping', warna: '#6a645e' },
+    wajah: { kumis: '#4a4440', kerutan: true },
+    baju: { warna: '#2f3a5a', detail: 'seragam', aksen: '#2f3a5a', lencana: '#e8c45a' },
+    kaki: '#2a2e3e', kulit: '#c4945f',
+  },
+  ibu7: {
+    nama: 'Ibu Raka (ep07)', peran: 'almarhumah ibu Raka, hanya di foto (episode 07)',
+    penutup: { jenis: 'jilbab', model: 'pendek', warna: '#c47a8a' },
+    baju: { warna: '#f2e6c8', detail: 'kemeja', aksen: '#f2e6c8' },
+    kulit: '#e2b68a', wajah: { pipi: '#ff9a8a' },
+  },
 };

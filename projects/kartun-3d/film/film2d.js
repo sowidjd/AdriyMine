@@ -123,7 +123,7 @@ window.renderFrame = (idx, t) => {
   cam.f *= 1 + 0.04 * (t / Math.max(info.dur, 0.1));                       // dorong pelan
   if (S.fx?.includes('zoom')) cam.f *= 1 + 0.22 * ease(t / 0.22);
   if (S.fx?.includes('goyang')) { const s = 0.02 * Math.max(0, 1 - t / 0.9); cam.x += Math.sin(t * 61) * s; cam.h += Math.cos(t * 53) * s; }
-  const Pl = proyektor(gl, cam); Pl.opsi = { ...(SET || {}), ...(S.opsi || {}) };
+  const Pl = proyektor(gl, cam); Pl.opsi = { ...(SET || {}), ...(S.opsi || {}) }; Pl.t = t; Pl.dur = info.dur;
   LATAR[latarOf(S)](Pl, S.waktu || 'sore');
   g.filter = cam.blur ? `blur(${cam.blur}px)` : 'none'; g.drawImage(lapis, 0, 0); g.filter = 'none';
   const P = proyektor(g, cam); const isi = [];
