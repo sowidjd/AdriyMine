@@ -208,6 +208,13 @@ Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: s
 - Setiap hasil dicek dengan Whisper: semua kata harus terbaca benar. Kalau ada kata salah, suara robot, atau bunyi aneh, buat ulang.
 - Semua kalimat diseragamkan kerasnya (sekitar −16 LUFS) supaya tidak ada tokoh yang terlalu pelan atau terlalu keras.
 
+### Efek suara (SFX)
+
+- **Mixkit boleh dipakai** (dikonfirmasi pemilik, 7 Des 2026; lisensi Mixkit Sound Effects Free License: boleh untuk video komersial tanpa kredit). Daftar: `projects/sfx-saya/mixkit/KATALOG.md`, pakai versi rapi di `normal/`. **File audionya tidak boleh diunggah ke GitHub publik**; kalau belum ada di sesi, minta pemilik mengirimnya.
+- Urutan sumber: Mixkit → efek ElevenLabs milik pemilik (`projects/sfx-saya/`) → `repos/sfx-kit` (CC0).
+- **Efek dipilih menyesuaikan kebutuhan dan adegan**, bukan hiasan: bunyi benda yang terlihat di layar (HP bergetar, notifikasi, ketukan pintu, bus, langkah), suasana tempat (jalan raya, kamar malam, hujan), dan penekanan emosi (kejutan, tegang). Setiap efek harus jelas sumbernya di adegan atau fungsinya untuk emosi.
+- Waktu efek pas dengan gerakan/kejadian di layar, kerasnya di bawah suara dialog, dan jangan menumpuk banyak efek sekaligus.
+
 ---
 
 ## 13. Jenis cerita
@@ -242,3 +249,4 @@ Daftar suara dan cara membuatnya: `projects/suara/DAFTAR-SUARA.md`. Tujuannya: s
 | 4 | 4 Des 2026 | Jangan terlalu terpaku pada pustaka: kalau skrip butuh, buat tokoh sendiri | §1 (Tokoh mengikuti skrip), §11 |
 | 5 | 5 Des 2026 | Aturan suara supaya tidak itu-itu saja dan tidak membosankan: casting kontras, rotasi antar video, akting suara per kalimat, irama percakapan | §12, §10, §11, `projects/suara/DAFTAR-SUARA.md` |
 | 6 | 5 Des 2026 | Bukan cerita lucu: ikuti pola cerita viral TikTok. Tambah suara pembawa acara dan perbanyak narasi supaya video tidak kosong | §12 (Pembawa acara), §13, §11 |
+| 7 | 7 Des 2026 | Mixkit boleh dipakai; efek suara menyesuaikan kebutuhan dan adegan | §12 (Efek suara) |
