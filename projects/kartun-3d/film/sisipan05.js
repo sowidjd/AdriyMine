@@ -63,7 +63,7 @@ export const SISIPAN05 = {
     g.save(); g.translate(540, 900); g.scale(s * Math.max(0.02, Math.abs(sx)), s); g.rotate(-0.03);
     const w = 820, h = 615; g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(-w / 2 - 20, -h / 2 - 10, w + 60, h + 60);
     if (sx >= 0) { g.fillStyle = '#efe4c8'; g.fillRect(-w / 2 - 30, -h / 2 - 30, w + 60, h + 100); g.drawImage(fotoKelompok('aril-1931', 'sepia', 820, 615), -w / 2, -h / 2, w, h); g.lineWidth = 5; g.strokeStyle = INK; g.strokeRect(-w / 2 - 30, -h / 2 - 30, w + 60, h + 100); }
-    else { g.scale(-1, 1); g.fillStyle = '#e8dcc0'; g.fillRect(-w / 2 - 30, -h / 2 - 30, w + 60, h + 100); seed(9); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(120,90,50,${rnd() * 0.2})`; g.fillRect(-w / 2 + rnd() * w, -h / 2 + rnd() * h, 2 + rnd() * 5, 2 + rnd() * 5); }
+    else { g.fillStyle = '#e8dcc0'; g.fillRect(-w / 2 - 30, -h / 2 - 30, w + 60, h + 100); seed(9); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(120,90,50,${rnd() * 0.2})`; g.fillRect(-w / 2 + rnd() * w, -h / 2 + rnd() * h, 2 + rnd() * 5, 2 + rnd() * 5); }
       g.lineWidth = 5; g.strokeStyle = INK; g.strokeRect(-w / 2 - 30, -h / 2 - 30, w + 60, h + 100);
       const a = ez((t - tb - 0.5) / 0.6); g.globalAlpha = a; g.rotate(-0.06); tulis(g, 'Aril', -40, -90, 130, '#2a2a5a', { w: 700, font: TANGAN }); tulis(g, '1931', 60, 90, 150, '#2a2a5a', { w: 700, font: TANGAN });
       g.strokeStyle = '#2a2a5a'; g.lineWidth = 6; g.beginPath(); g.moveTo(-200, 200); g.quadraticCurveTo(0, 230, 230, 190); g.stroke(); }
