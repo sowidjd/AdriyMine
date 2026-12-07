@@ -371,7 +371,7 @@ export function drawPerson2(g, K, o = {}) {
   }
   g.restore();
   lengan(g, K, back ? 'diam' : pose, d, info);
-  if (pegang && TANGAN.length) {
+  if (pegang && TANGAN.length && !back) {
     if (pose === 'pegang') benda(g, pegang, (TANGAN[0][0] + TANGAN[1][0]) / 2, (TANGAN[0][1] + TANGAN[1][1]) / 2 + 10);
     else { const h = pose === 'beri' || pose === 'tunjuk' ? TANGAN[d > 0 ? 1 : 0] : TANGAN.reduce((a, b) => (b[1] < a[1] ? b : a)); benda(g, pegang, h[0], h[1] + 18); }
   }

@@ -391,5 +391,117 @@
   "tempo": 1.05,
   "takes": 1,
   "teks": "Di ujung gang, Oyen berhenti. Noleh ke kamu. Kayak lagi nungguin."
+ },
+ {
+  "id": "p2",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dan Oyen... nggak suka orang itu."
+ },
+ {
+  "id": "m7",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Ibumu kerja dari subuh. Utangnya ke rentenir belum lunas juga."
+ },
+ {
+  "id": "k2",
+  "suara": "dimas",
+  "tokoh": "asing",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Uang yang dibawa kucing itu... dari mana?"
+ },
+ {
+  "id": "k3",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Mas, ini kucing kampung. Saya mungut dari got."
+ },
+ {
+  "id": "k6",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.08,
+  "takes": 2,
+  "teks": "Dua puluh juta! Kucing pembawa rezeki, Nis! Utang ibumu juga lunas!"
+ },
+ {
+  "id": "k7",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Orang yang tiap minggu nagih utang ibumu... sekarang mau bayar dua puluh juta."
+ },
+ {
+  "id": "k8",
+  "suara": "abas",
+  "tokoh": "pemburu",
+  "tempo": 1.05,
+  "takes": 2,
+  "teks": "Seratus juta! Gaes, ini dia kucing sultannya!"
+ },
+ {
+  "id": "k10",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Kenapa semua orang tiba-tiba mau Oyen?!"
+ },
+ {
+  "id": "k12",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Dan hape-mu mati. Cuma kamu yang nggak tahu apa yang mereka baca."
+ },
+ {
+  "id": "b7n",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Bu, ini satu miliar! Utang kita lunas!"
+ },
+ {
+  "id": "b8",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Oyen nggak pernah telat, Nis."
+ },
+ {
+  "id": "c1",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Jam empat lewat lima puluh sembilan."
+ },
+ {
+  "id": "c2",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Oyen berdiri. Gosokin kepalanya ke kakimu... kayak pamit. Terus jalan ke ujung gang."
+ },
+ {
+  "id": "c7",
+  "suara": "bima-25s",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "A, tanda tangan. Utang lunas, tapi Oyen jadi punya Pak Bram. Be, kejar Oyen. Satu miliar hangus, dan Pak Bram jadi musuhmu. Komen A atau Be!"
  }
 ]

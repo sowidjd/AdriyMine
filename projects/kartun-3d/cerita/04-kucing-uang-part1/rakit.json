@@ -23,120 +23,140 @@
   "empat puluh tujuh hari": "47 hari",
   "empat puluh enam": "46",
   "hape-mu": "HP-mu",
-  "jam lima sore": "jam 5 sore"
+  "jam lima sore": "jam 5 sore",
+  "Rp1 miliar": "Rp1 miliar",
+  "dua ratus tiga puluh ribu": "Rp230 ribu",
+  "Dua ratus tiga puluh ribu": "Rp230 ribu",
+  "dua puluh juta": "20 juta",
+  "Empat puluh enam hari": "46 hari",
+  "Gaes": "Gaes"
  },
  "kunci": [
-  "lima ribu",
   "5.000",
   "5 juta",
   "20 juta",
   "100 juta",
   "1 miliar",
   "jam 5",
+  "nggak suka",
+  "hilang",
+  "dari mana",
+  "nggak bercanda",
+  "pembawa rezeki",
+  "nagih utang",
+  "kucing sultannya",
+  "Kenapa",
   "mati",
   "nggak pernah telat",
   "Kejar",
-  "Komen A atau B",
-  "1 miliar",
-  "satu-satunya",
-  "toples",
-  "Jangan cerita",
-  "Utang ibumu lunas",
   "nggak akan pulang lagi",
-  "tahu sesuatu"
+  "nungguin",
+  "Komen A atau B",
+  "Utang ibumu lunas",
+  "pamit",
+  "musuhmu"
  ],
  "teks": [
   {
-   "shot": "b1",
+   "shot": "M1",
    "mulai": 0.0,
-   "sampai": 2.5,
+   "sampai": 2.2,
    "teks": "47 HARI SEBELUMNYA…"
   },
   {
-   "shot": "b1",
-   "mulai": 2.5,
+   "shot": "M1",
+   "mulai": 2.2,
    "teks": "HARI KE-1"
   },
   {
-   "shot": "b3",
+   "shot": "M3",
    "mulai": 0.0,
-   "sampai": 1.6,
+   "sampai": 2.4,
    "teks": "HARI KE-2"
   },
   {
-   "shot": "b3",
-   "mulai": 1.6,
-   "sampai": 3.0,
+   "shot": "M3",
+   "mulai": 2.4,
    "teks": "HARI KE-3"
   },
   {
-   "shot": "b3",
-   "mulai": 3.0,
-   "teks": "HARI KE-…"
-  },
-  {
-   "shot": "2",
+   "shot": "K1",
    "mulai": 0.0,
+   "sampai": 2.6,
    "teks": "HARI KE-47"
   },
   {
-   "shot": "5",
-   "mulai": 0.1,
+   "shot": "B2",
+   "mulai": 0.15,
    "kilat": true
   },
   {
-   "shot": "16",
-   "mulai": 0.1,
-   "kilat": true
-  },
-  {
-   "shot": "g2",
-   "mulai": 0.1,
+   "shot": "C3",
+   "mulai": 0.3,
    "kilat": true
   }
  ],
  "musik": [
   {
-   "dari": "h1",
-   "sampai": "h2",
+   "dari": "P1",
+   "sampai": "P2",
    "file": "sketchbook-2024-02-14_l03.ogg",
-   "gain": -15
+   "gain": -16
   },
   {
-   "dari": "b1",
-   "sampai": "b7",
+   "dari": "M1",
+   "sampai": "M8",
    "file": "sketchbook-2024-07-07.ogg",
-   "gain": -15
+   "gain": -16
   },
   {
-   "dari": "2",
-   "sampai": "5",
+   "dari": "K1",
+   "sampai": "K5",
    "file": "sketchbook-2024-07-07.ogg",
-   "gain": -14,
+   "gain": -18,
    "offset": 25
   },
   {
-   "dari": "6",
-   "sampai": "14",
+   "dari": "K6",
+   "sampai": "K12",
    "file": "sketchbook-2024-02-14_l03.ogg",
-   "gain": -14
+   "gain": -15
   },
   {
-   "dari": "f1",
-   "sampai": "17",
+   "dari": "B4",
+   "sampai": "B8",
    "file": "sketchbook-2024-02-14_l03.ogg",
-   "gain": -16,
+   "gain": -19,
+   "offset": 60
+  },
+  {
+   "dari": "C2",
+   "sampai": "C2",
+   "file": "sketchbook-2024-07-07.ogg",
+   "gain": -20,
+   "offset": 50
+  },
+  {
+   "dari": "C3",
+   "sampai": "C6",
+   "file": "sketchbook-2024-02-14_l03.ogg",
+   "gain": -14,
    "offset": 40
   },
   {
-   "dari": "18",
-   "sampai": "19",
+   "dari": "C7",
+   "sampai": "C8",
    "file": "sketchbook-2024-07-07.ogg",
    "gain": -15,
    "offset": 20
   }
  ],
- "hening": [],
+ "hening": [
+  "B1",
+  "B2",
+  "B3",
+  "C1"
+ ],
  "efek": {
   "meong": {
    "file": "suara:../../../../suara/hasil-tiruan/04-kucing-uang/meong.wav",
@@ -156,13 +176,13 @@
   },
   "langkah": {
    "file": "impacts/impact-light-soft.wav",
-   "gain": -14,
-   "ulang": 5,
-   "jarak": 0.2
+   "gain": -13,
+   "ulang": 6,
+   "jarak": 0.17
   },
   "motor": {
-   "file": "mechanical/mechanical-ratchet-heavy.wav",
-   "gain": -10
+   "file": "booms-and-bass/bass-rumble-short.wav",
+   "gain": -6
   },
   "rem": {
    "file": "mechanical/mechanical-slider-heavy.wav",
@@ -171,12 +191,6 @@
   "pintu": {
    "file": "mechanical/mechanical-latch-heavy.wav",
    "gain": -6
-  },
-  "ramai": {
-   "file": "phone/phone-vibrate-hand.wav",
-   "gain": -10,
-   "ulang": 3,
-   "jarak": 0.6
   },
   "detak": {
    "file": "booms-and-bass/boom-hit-soft.wav",
@@ -191,18 +205,94 @@
   "koin": {
    "file": "money/money-coin-drop.wav",
    "gain": -8
+  },
+  "desis": {
+   "file": "sintesis:desis",
+   "gain": -4
+  },
+  "dengkur": {
+   "file": "sintesis:dengkur",
+   "gain": -6
+  },
+  "jinjit": {
+   "file": "pops/pop-small-in.wav",
+   "gain": -10
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "getar": {
+   "file": "phone/phone-vibrate-hand.wav",
+   "gain": -10
+  },
+  "klik": {
+   "file": "mechanical/mechanical-switch-light.wav",
+   "gain": -8
+  },
+  "tik": {
+   "file": "time/time-clock.wav",
+   "gain": -4
   }
  },
  "efek_tambahan": [
   [
    "ting",
-   "19",
+   "C8",
    0.05
   ],
   [
    "ting",
-   "19",
+   "C8",
    0.65
   ]
+ ],
+ "suasana": [
+  {
+   "dari": "M1",
+   "sampai": "M2",
+   "jenis": "kampung",
+   "gain": -2
+  },
+  {
+   "dari": "M4",
+   "sampai": "M4",
+   "jenis": "kampung",
+   "gain": -2
+  },
+  {
+   "dari": "K1",
+   "sampai": "K5",
+   "jenis": "kampung",
+   "gain": -3
+  },
+  {
+   "dari": "K6",
+   "sampai": "K10",
+   "jenis": "kampung",
+   "gain": -9
+  },
+  {
+   "dari": "K11",
+   "sampai": "K11",
+   "jenis": "riuh",
+   "gain": -4
+  },
+  {
+   "dari": "B4",
+   "sampai": "B8",
+   "jenis": "riuh",
+   "gain": -14
+  },
+  {
+   "dari": "C4",
+   "sampai": "C4",
+   "jenis": "riuh",
+   "gain": -2
+  }
  ]
 }

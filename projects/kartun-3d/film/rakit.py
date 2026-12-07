@@ -7,7 +7,7 @@ Hasil: cerita/<ep>/hasil/<ep>.mp4 (+ subtitle.ass, suara.wav).
 """
 import sys, os, json, re, subprocess
 import numpy as np, soundfile as sf
-from scipy.signal import resample_poly
+from scipy.signal import resample_poly, butter, sosfilt
 
 ep = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here); repo = os.path.dirname(os.path.dirname(root))
@@ -82,7 +82,8 @@ for L in TL['lines']:
                 col = KUNING if hit[k] else PUTIH
                 a = '&H00&' if k <= i else '&HFF&'
                 parts.append(f'{{\\alpha{a}\\1c{col}}}{words[k]}')
-            ev.append((1, t0, t1, 'Sub', ' '.join(parts)))
+            subY = SH[L['shot']].get('subY')   # posisi subtitle per shot (supaya tidak menutupi wajah/benda penting)
+            ev.append((1, t0, t1, 'Sub', (r'{\an8\pos(540,%d)}' % subY if subY else '') + ' '.join(parts)))
 json.dump(cache, open(cache_f, 'w'))
 
 if cfg.get('pojok'): ev.append((2, 0, total, 'Pojok', (r'{\an7\pos(%d,%d)}' % tuple(cfg['pojok_pos']) if cfg.get('pojok_pos') else '') + cfg['pojok']))   # pojok_pos [x, y]: geser bila bertabrakan dengan tampilan layar   # label tetap di pojok kiri atas, mis. PART 1
@@ -177,10 +178,38 @@ def jangkrik(dur):
 for s in TL['shots']:
     if s['waktu'] == 'malam': taruh(jangkrik(s['dur']), s['start'])
 
+# ---- suara sintesis (pustaka efek tidak punya): desis & dengkur kucing, suasana kampung sore, riuh kerumunan
+def _bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], 'bandpass', fs=SR, output='sos'), x)
+def _lp(x, hi): return sosfilt(butter(2, hi, 'lowpass', fs=SR, output='sos'), x)
+def sintesis(nama, dur=None):
+    r = np.random.default_rng(abs(hash(nama)) % 999)
+    if nama == 'desis':
+        n = int(1.0 * SR); t = np.arange(n) / SR; x = _bp(r.standard_normal(n), 2500, 9000) * np.minimum(1, t / 0.04) * np.exp(-t * 2.2); a = x * 0.35
+    elif nama == 'dengkur':
+        n = int(2.4 * SR); t = np.arange(n) / SR; x = _lp(r.standard_normal(n), 260) * (0.55 + 0.45 * np.sin(2 * np.pi * 26 * t)) * (0.4 + 0.6 * np.abs(np.sin(np.pi * t / 1.2))); a = x * 0.9
+    elif nama == 'kampung':   # kicau burung acak + desir angin pelan
+        n = int(dur * SR); a = _lp(r.standard_normal(n), 400) * 0.02
+        tt = 0.3
+        while tt < dur - 0.3:
+            m = int(r.uniform(0.06, 0.12) * SR); t = np.arange(m) / SR; f0 = r.uniform(2600, 4200); f = f0 + r.uniform(-900, 900) * t / t[-1]
+            ch = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1]) * r.uniform(0.02, 0.05)
+            for k in range(r.integers(1, 4)): i = int((tt + k * 0.13) * SR); a[i:i + m] += ch[:max(0, min(m, n - i))]
+            tt += r.uniform(0.5, 1.6)
+    elif nama == 'riuh':      # gumam kerumunan
+        n = int(dur * SR); t = np.arange(n) / SR; a = _bp(r.standard_normal(n), 250, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t) * np.sin(2 * np.pi * 1.9 * t + 1)) * 0.12
+    else: raise KeyError(nama)
+    return np.stack([a, a], 1).astype('float32')
+for B in cfg.get('suasana', []):   # {dari, sampai, jenis: kampung|riuh, gain}
+    a0, b0 = shot_at[B['dari']], shot_at[B['sampai']]; t0, t1 = a0['start'], b0['start'] + b0['dur']
+    x = sintesis(B['jenis'], t1 - t0) * 10 ** (B.get('gain', 0) / 20); f = int(0.5 * SR); x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]; taruh(x, t0)
+
 # efek suara: rakit.json "efek": {nama: {file, gain, ulang, jarak}} ; dipasang dari shots.js sfx + daftar tambahan
 EF = cfg['efek']
 def efek(nama, t):
-    E = EF[nama]; f = E['file']; a = muat(f if f.startswith('/') else (f'{SFXDIR}/{f}' if not f.startswith('suara:') else f'{hasil}/{f[6:]}'), E.get('gain', 0))
+    E = EF[nama]; f = E['file']
+    if f.startswith('sintesis:'):
+        a = sintesis(f[9:]) * 10 ** (E.get('gain', 0) / 20); taruh(a, t); return
+    a = muat(f if f.startswith('/') else (f'{SFXDIR}/{f}' if not f.startswith('suara:') else f'{hasil}/{f[6:]}'), E.get('gain', 0))
     for r in range(E.get('ulang', 1)): taruh(a * (1 - 0.15 * r if E.get('turun') else 1), t + r * E.get('jarak', 0))
 for s in TL['shots']:
     for nama, dt in SH[s['id']].get('sfx', []): efek(nama, s['start'] + dt)
