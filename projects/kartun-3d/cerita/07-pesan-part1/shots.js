@@ -1,16 +1,18 @@
 // PART 1 episode 07 "Dia Menerima Pesan dari Dirinya Sendiri 10 Tahun ke Depan!". Naskah: ../07-pesan-masa-depan/NASKAH.md
 // Mengikuti susunan adegan dari pemilik apa adanya. Latar: kamar7 (malam) → halte (pagi) → ruangdepan (malam, 19.30).
-export const CAST = { raka: 'raka7', tua: 'raka-tua' };
+export const CAST = { raka: 'raka7', tua: 'raka-tua', p1: 'ibu', p2: 'bapak' };   // p1, p2: orang menunggu di halte (figuran, tanpa dialog)
 export const SET = { mode: '2d', gaya: 2, toples: false, mobil: null, motor: [] };
 export const POS = {
   kamar: { raka: [2.2, -2.0] },
-  halte: { raka: [-0.6, 0.3] },
+  halte: { raka: [-0.6, 0.3], p1: [-2.7, -0.4], p2: [-1.7, -0.6] },
   rumah: { raka: [-0.2, 0.0], tua: [0.7, -3.0] },
   jendela: { raka: [-1.6, -2.3] },
   pintu: { raka: [0.2, -1.5], tua: [0.7, -3.0] },
 };
 const KASUR = { duduk: true, turun: -0.06, pose: 'pegang', pegang: 'hp' };
 const KM = { waktu: 'malam', tempat: 'rumah', pos: 'kamar', latar: 'kamar7', depan: [['kasur07', 0, -1.2]] };
+const ORANG = { p1: { expr: 'bingung', look: 0.6 }, p2: { expr: 'curiga', look: 0.4, pose: 'pegang', pegang: 'koran' } };
+const ORANG_HP = { p1: { expr: 'terkejut', look: 0.2, pose: 'pegang', pegang: 'hp' }, p2: { expr: 'takut', look: 0.3, pose: 'pegang', pegang: 'hp' } };
 const HL = { waktu: 'pagi', tempat: 'jalan', pos: 'halte', latar: 'halte' };
 const RD = { waktu: 'malam', tempat: 'rumah', pos: 'rumah', latar: 'ruangdepan', opsi: { jam: [19, 30] } };
 const PT = { ...RD, pos: 'pintu', opsi: { jam: [19, 31], buka: 1 } };
@@ -36,15 +38,15 @@ export const SHOTS = [
   // ===== PAGI: HALTE =====
   { id: 'B1', ...HL, lines: ['a7'], opsi: { bus: 3.6, busBuka: 1 }, kamera: ['bebas'], cam2d: { x: 0.6, h: 1.5, z: 6.5, f: 1100, hy: 980 }, pre: 0.2, post: 0.3,
     gerak: { raka: { dari: [-6.5, 0.6], t: [0, 2.6], lari: true } }, sfx: [['langkah', 0.1]],
-    tokoh: { raka: { expr: 'gugup', look: 0.8, pose: 'pegang', pegang: 'tas' } } },
-  { id: 'B2', ...HL, lines: ['a8'], opsi: { bus: 3.6, busBuka: 1 }, kamera: ['bebas'], cam2d: { x: 0.9, h: 1.45, z: 4.2, f: 1200, hy: 960 }, pre: 0.2, post: 0.3,
-    tokoh: { raka: { expr: 'senang', look: 0.9, pose: 'pegang', pegang: 'tas' } } },
+    tokoh: { ...ORANG, raka: { expr: 'gugup', look: 0.8, pose: 'pegang', pegang: 'tas' } } },
+  { id: 'B2', ...HL, lines: ['a8'], opsi: { bus: 3.6, busBuka: 1 }, kamera: ['bebas'], cam2d: { x: -0.2, h: 1.45, z: 5.0, f: 1150, hy: 960 }, pre: 0.2, post: 0.3,
+    tokoh: { ...ORANG, raka: { expr: 'senang', look: 0.9, pose: 'pegang', pegang: 'tas' } } },
   { id: 'B3', ...HL, lines: ['a9'], opsi: { bus: 3.6, busBuka: 1 }, kamera: ['closeup', 'raka'], pre: 0.2, post: 0.4, sfx: [['tegang', 0]],
     kunci: { raka: [[0, { expr: 'senang', look: 0.8 }], [0.4, { expr: 'bingung', look: 0.2, lookY: 0.3 }]] }, tokoh: { raka: { pose: 'pegang', pegang: 'tas' } } },
   { id: 'B4', ...HL, lines: ['a10'], opsi: { bus: 3.6, busBuka: 1, tutupT: 1.0, pergiT: 1.6 }, kamera: ['bebas'], cam2d: { x: 0.9, h: 1.45, z: 5.2, f: 1150, hy: 960 }, pre: 0.2, post: 1.2,
-    gerak: { raka: { ke: [-1.1, 0.5], t: [0.2, 0.9] } }, tokoh: { raka: { expr: 'gugup', look: 0.8, pose: 'pegang', pegang: 'tas' } } },
+    gerak: { raka: { ke: [-1.1, 0.5], t: [0.2, 0.9] } }, tokoh: { ...ORANG, raka: { expr: 'gugup', look: 0.8, pose: 'pegang', pegang: 'tas' } } },
   { id: 'B5', ...HL, lines: ['a11'], kamera: ['bebas'], cam2d: { x: -0.4, h: 1.45, z: 4.0, f: 1200, hy: 960 }, pre: 0.3, post: 0.2, sfx: [['ting', 0.2]],
-    kunci: { raka: [[0, { expr: 'senang', look: 0.8, pose: 'diam' }], [0.3, { expr: 'bingung', pose: 'pegang', pegang: 'hp', lookY: 0.5, look: 0.2 }]] }, tokoh: { raka: { pegang: 'tas' } } },
+    kunci: { raka: [[0, { expr: 'senang', look: 0.8, pose: 'diam' }], [0.3, { expr: 'bingung', pose: 'pegang', pegang: 'hp', lookY: 0.5, look: 0.2 }]] }, tokoh: { ...ORANG_HP, raka: { pegang: 'tas' } } },
   { id: 'B6', ...HL, lines: ['a12'], sisipan: 'berita07', pre: 0.3, post: 0.4, sfx: [['dum', 0.3]] },
   { id: 'B7', ...HL, lines: ['a13'], kamera: ['closeup', 'raka'], pre: 0.2, post: 1.0, fx: ['zoom'],
     tokoh: { raka: { expr: 'tidak-percaya', look: 0.1, lookY: 0.2, pose: 'pegang', pegang: 'hp', gemetar: true } } },
@@ -61,7 +63,7 @@ export const SHOTS = [
     kunci: { raka: [[0, { ...KASUR, expr: 'senang', lookY: 0.5 }], [0.5, { expr: 'sedih', lookY: 0.4 }], [1.8, { look: -0.9, lookY: 0.1 }]] }, tokoh: { raka: { ...KASUR } } },
   { id: 'M9', ...KM, lines: ['a22'], sisipan: 'fotoibu07', pre: 0.3, post: 0.8, sfx: [['kilau', 0.2]] },
   { id: 'M10', ...HL, lines: ['a23'], kamera: ['bebas'], cam2d: { x: -0.4, h: 1.45, z: 4.0, f: 1200, hy: 960 }, pre: 0.2, post: 0.2,
-    tokoh: { raka: { expr: 'curiga', pose: 'pegang', pegang: 'hp', lookY: 0.5, look: 0.2 } } },
+    tokoh: { ...ORANG, raka: { expr: 'curiga', pose: 'pegang', pegang: 'hp', lookY: 0.5, look: 0.2 } } },
   { id: 'M11', ...KM, lines: ['a24'], kamera: ['bebas'], cam2d: { x: 2.0, h: 1.3, z: 1.4, f: 1150, hy: 960 }, pre: 0.3, post: 0.2, sfx: [['ting', 1.3]],
     tokoh: { raka: { ...KASUR, expr: 'gugup', lookY: 0.5 } } },
   { id: 'M12', ...KM, lines: ['a25'], sisipan: 'chat07', chat: [dia(C7, 0.2)], pre: 0.6, post: 0.4, sfx: [['tegang', 0.2]] },
