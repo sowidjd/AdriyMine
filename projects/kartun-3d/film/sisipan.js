@@ -151,7 +151,8 @@ function penutup2(g, t, dur, kepada = 'kakak / adikmu') {
 }
 import { LAYAR } from './hud.js';
 import { SISIPAN05 } from './sisipan05.js';
-const KHUSUS = { ...LAYAR, ...SISIPAN05, intip, penutup1, penutup2, penutup3: (g, t, d) => penutup2(g, t, d, 'orang tersayang') };   // penutup3: ep03
+import { SISIPAN06 } from './sisipan06.js';
+const KHUSUS = { ...LAYAR, ...SISIPAN05, ...SISIPAN06, intip, penutup1, penutup2, penutup3: (g, t, d) => penutup2(g, t, d, 'orang tersayang') };   // penutup3: ep03
 export function draw(nama, g, t, dur, S) {
   if (KHUSUS[nama]) { g.save(); KHUSUS[nama](g, t, dur, S); g.restore(); return; }
   const base = nama.startsWith('kertas') ? 'kertas' : nama;

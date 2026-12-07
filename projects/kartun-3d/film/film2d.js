@@ -158,7 +158,9 @@ window.renderFrame = (idx, t) => {
     }
     const napas = Math.sin(T * 2.1 + sd) * 0.006;
     const goy = wob[k] + (st.condong || 0) + (jln[k] == null ? Math.sin(T * 1.3 + sd) * 0.01 : 0) + (st.gemetar ? Math.sin(T * 47) * 0.012 : 0);
-    isi.push([at[k][1], () => gambarTokoh(P, k, at[k][0], at[k][1], opts, hop[k] + napas, goy, sq + (st.sq && !kc ? st.sq : 0))]);
+    const alfa = st.alpha;   // tokoh samar (bayangan/arwah)
+    const turun = st.turun || 0;
+    isi.push([at[k][1], () => { g.save(); if (alfa != null) g.globalAlpha = alfa; if (turun) { const q0 = P.pt(at[k][0], 0, at[k][1]); if (q0) { g.beginPath(); g.rect(0, 0, W, q0[1] + 6); g.clip(); } } gambarTokoh(P, k, at[k][0], at[k][1], opts, hop[k] + napas - (st.turun || 0) * tinggi(k), goy, sq + (st.sq && !kc ? st.sq : 0)); g.restore(); }]);
   }
   isi.sort((a, b) => a[0] - b[0]).forEach(([, f]) => f());
   if ((S.waktu || 'sore') === 'sore') { g.fillStyle = 'rgba(255,150,90,0.06)'; g.fillRect(0, 0, W, H); }

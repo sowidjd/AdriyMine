@@ -1,0 +1,172 @@
+{
+ "ejaan": {
+  "part dua": "Part 2",
+  "part tiga": "Part 3",
+  "Tujuh belas tahun": "17 tahun",
+  "tujuh tahun": "7 tahun",
+  "dua belas tahun": "12 tahun",
+  "tiga pintu": "3 pintu",
+  "dua ribu empat belas": "2014",
+  "ke sepuluh": "ke-10",
+  "lima tahun": "5 tahun",
+  "...": "…"
+ },
+ "pojok": "PART 2",
+ "pojok_pos": [
+  64,
+  418
+ ],
+ "kunci": [
+  "satu ruangan",
+  "Arka",
+  "hijau",
+  "diam",
+  "Kuitansi rumah sakit",
+  "12 tahun lalu",
+  "dijual",
+  "utang",
+  "Keluar",
+  "gemetar",
+  "merah muda",
+  "baju anak",
+  "ke-10",
+  "belum pernah dipakai",
+  "nggak sempat",
+  "nangis",
+  "pindah",
+  "nambah panjang",
+  "Jam tiga pagi",
+  "ketawa",
+  "pintu terakhir",
+  "Dikunci dari dalam",
+  "lubang kunci",
+  "Persis rumah kami",
+  "nengok",
+  "Dek Raka",
+  "tahu nama gue"
+ ],
+ "teks": [
+  {
+   "shot": "B1",
+   "mulai": 0.0,
+   "sampai": 2.2,
+   "teks": "MALAM KETIGA"
+  },
+  {
+   "shot": "D1",
+   "mulai": 0.0,
+   "sampai": 2.0,
+   "teks": "03.00"
+  }
+ ],
+ "musik": [
+  {
+   "dari": "S1",
+   "sampai": "A1",
+   "file": "vgma-challenge-30.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "A2",
+   "sampai": "A8",
+   "file": "sketchbook-2024-02-14_l02.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "B1",
+   "sampai": "B8",
+   "file": "sketchbook-2024-12-18.ogg",
+   "gain": -18
+  },
+  {
+   "dari": "B9",
+   "sampai": "C2",
+   "file": "sketchbook-2024-02-14_l02.ogg",
+   "gain": -16
+  },
+  {
+   "dari": "D3",
+   "sampai": "D6",
+   "file": "vgma-challenge-05.ogg",
+   "gain": -16
+  },
+  {
+   "dari": "D8",
+   "sampai": "D8",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -16
+  }
+ ],
+ "efek": {
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "langkah": {
+   "file": "impacts/impact-light-soft.wav",
+   "gain": -13,
+   "ulang": 6,
+   "jarak": 0.3
+  },
+  "jam": {
+   "file": "time/time-clock.wav",
+   "gain": -8
+  },
+  "pintu": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -6,
+   "ulang": 3,
+   "jarak": 0.45
+  },
+  "ting": {
+   "file": "tones/tone-ding-high.wav",
+   "gain": -8
+  },
+  "kilau": {
+   "file": "shimmers/shimmer-long-soft.wav",
+   "gain": -8
+  },
+  "palu": {
+   "file": "impacts/impact-medium-hard.wav",
+   "gain": -8,
+   "ulang": 4,
+   "jarak": 0.42
+  }
+ },
+ "hening": [
+  "D7"
+ ],
+ "suasana": [
+  {
+   "dari": "S1",
+   "sampai": "A8",
+   "jenis": "dengung",
+   "gain": 0
+  },
+  {
+   "dari": "C1",
+   "sampai": "C2",
+   "jenis": "dengung",
+   "gain": 0
+  },
+  {
+   "dari": "D3",
+   "sampai": "D6",
+   "jenis": "dengung",
+   "gain": 0
+  }
+ ],
+ "efek_tambahan": []
+}

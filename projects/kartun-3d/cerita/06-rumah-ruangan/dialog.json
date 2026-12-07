@@ -1,0 +1,689 @@
+[
+ {
+  "id": "a1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Rumah gue cuma punya tiga pintu. Malam ini... ada empat."
+ },
+ {
+  "id": "a2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dan besok malam... ada lima."
+ },
+ {
+  "id": "a3",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue Raka. Tujuh belas tahun. Tinggal di rumah kontrakan kecil."
+ },
+ {
+  "id": "a4",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ayah sopir truk. Ibu penjahit. Adik gue, Nayla, tujuh tahun."
+ },
+ {
+  "id": "a5",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lorong rumah kami pendek banget. Kamar gue, kamar Ayah Ibu, kamar mandi. Udah."
+ },
+ {
+  "id": "a6",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Sampai malam itu."
+ },
+ {
+  "id": "a7",
+  "suara": "fira",
+  "tokoh": "nayla",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kak Raka... itu pintu siapa?",
+  "naik": 3
+ },
+ {
+  "id": "a8",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di ujung lorong. Tempat yang tadi pagi masih tembok."
+ },
+ {
+  "id": "a9",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Sekarang ada pintu kayu. Catnya biru, udah ngelupas. Kayak udah ada dari dulu."
+ },
+ {
+  "id": "a10",
+  "suara": "abas",
+  "tokoh": "ayah",
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Paling tukangnya salah bangun. Besok Ayah bongkar."
+ },
+ {
+  "id": "a11",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Salah bangun? Kami tinggal di sini dua belas tahun."
+ },
+ {
+  "id": "a12",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Udah. Jangan dibuka. Tidur sana."
+ },
+ {
+  "id": "a13",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tapi tengah malam, gue nggak bisa tidur."
+ },
+ {
+  "id": "a14",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue buka pintunya. Pelan-pelan."
+ },
+ {
+  "id": "a15",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Kamar anak-anak. Debunya tebel. Kayak udah ditutup bertahun-tahun."
+ },
+ {
+  "id": "a16",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ada bola. Mobil-mobilan. Seragam SD ukuran kecil."
+ },
+ {
+  "id": "a17",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dan di dinding... ada gambar krayon."
+ },
+ {
+  "id": "a18",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dua anak gandengan tangan. Tulisannya... Raka. Dan Arka."
+ },
+ {
+  "id": "a19",
+  "suara": "gading",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Arka? Siapa Arka?"
+ },
+ {
+  "id": "a20",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Terus ada suara di belakang gue."
+ },
+ {
+  "id": "a21",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Raka. Keluar dari situ."
+ },
+ {
+  "id": "a22",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Muka Ibu pucat. Dia ngelihatin gambar itu... lama banget."
+ },
+ {
+  "id": "a23",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Tutup pintunya. Jangan pernah dibuka lagi."
+ },
+ {
+  "id": "a24",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Paginya, Ayah beneran ngebongkar pintu itu. Di baliknya cuma tembok."
+ },
+ {
+  "id": "a25",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tapi malamnya..."
+ },
+ {
+  "id": "a26",
+  "suara": "fira",
+  "tokoh": "nayla",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kak... pintunya nambah.",
+  "naik": 3
+ },
+ {
+  "id": "a27",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Pintu biru itu balik lagi. Lorongnya jadi lebih panjang. Dan di sebelahnya... ada pintu baru."
+ },
+ {
+  "id": "a28",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Siapa Arka? Dan kenapa Ibu takut sama kamar itu? Lanjut part dua. Follow, biar nggak ketinggalan."
+ },
+ {
+  "id": "b1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiap malam, rumah gue nambah satu ruangan. Ruangan pertama, isinya barang anak bernama Arka."
+ },
+ {
+  "id": "b2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Pintu kedua warnanya hijau. Ayah yang buka duluan."
+ },
+ {
+  "id": "b3",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dan Ayah langsung diam."
+ },
+ {
+  "id": "b4",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dindingnya penuh kertas. Kuitansi rumah sakit. Semuanya dari dua belas tahun lalu."
+ },
+ {
+  "id": "b5",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Atas nama... Arka."
+ },
+ {
+  "id": "b6",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ada foto truk Ayah. Ditempel tulisan: dijual."
+ },
+ {
+  "id": "b7",
+  "suara": "gading",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Yah, ini apa? Ayah punya utang?"
+ },
+ {
+  "id": "b8",
+  "suara": "abas",
+  "tokoh": "ayah",
+  "tempo": 1.06,
+  "takes": 1,
+  "teks": "Bukan urusanmu. Keluar."
+ },
+ {
+  "id": "b9",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ayah ngunci pintu itu. Tangannya gemetar."
+ },
+ {
+  "id": "b10",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Malam ketiga, pintunya warna merah muda."
+ },
+ {
+  "id": "b11",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Kali ini Ibu yang masuk. Gue ngintip dari belakang."
+ },
+ {
+  "id": "b12",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Isinya mesin jahit. Sama satu baju anak, digantung di tengah ruangan."
+ },
+ {
+  "id": "b13",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ada bordirannya. Arka. Ulang tahun ke sepuluh."
+ },
+ {
+  "id": "b14",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Bajunya masih baru. Kayak belum pernah dipakai."
+ },
+ {
+  "id": "b15",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Ibu jahit ini semalaman... tapi nggak sempat Ibu kasih."
+ },
+ {
+  "id": "b16",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Ibu nangis. Gue belum pernah lihat Ibu nangis kayak gitu."
+ },
+ {
+  "id": "b17",
+  "suara": "gading",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Bu... Arka itu siapa?"
+ },
+ {
+  "id": "b18",
+  "suara": "abas",
+  "tokoh": "ayah",
+  "tempo": 1.06,
+  "takes": 1,
+  "teks": "Udah! Besok kita pindah. Rumah ini nggak bener."
+ },
+ {
+  "id": "b19",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Malam itu, Ayah maku semua pintu baru. Satu-satu."
+ },
+ {
+  "id": "b20",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tapi tiap satu pintu dipaku... lorongnya nambah panjang."
+ },
+ {
+  "id": "b21",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Jam tiga pagi, Nayla bangunin gue."
+ },
+ {
+  "id": "b22",
+  "suara": "fira",
+  "tokoh": "nayla",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kak... ada yang ketawa di ujung lorong.",
+  "naik": 3
+ },
+ {
+  "id": "b23",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di paling ujung, ada pintu terakhir. Pintu cokelat. Dikunci dari dalam."
+ },
+ {
+  "id": "b24",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue ngintip lewat lubang kuncinya."
+ },
+ {
+  "id": "b25",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di dalamnya... ruang tengah. Persis rumah kami. Ada keluarga lagi makan malam."
+ },
+ {
+  "id": "b26",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ada bapak. Ada ibu. Ada balita. Dan satu anak laki-laki."
+ },
+ {
+  "id": "b27",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Terus anak itu nengok. Lurus ke lubang kunci."
+ },
+ {
+  "id": "b28",
+  "suara": "gading",
+  "tokoh": "arka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dek Raka?",
+  "naik": 4
+ },
+ {
+  "id": "b29",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dia tahu nama gue. Siapa keluarga di balik pintu itu? Lanjut part tiga."
+ },
+ {
+  "id": "c1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di balik pintu terakhir, ada keluarga yang tinggal di rumah persis kayak rumah gue. Dan anak itu manggil nama gue."
+ },
+ {
+  "id": "c2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Pintunya kebuka sendiri. Ayah sama Ibu nyusul... terus mereka berhenti."
+ },
+ {
+  "id": "c3",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue lihat lagi keluarga itu. Bapaknya... Ayah. Waktu masih muda."
+ },
+ {
+  "id": "c4",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ibunya... Ibu. Dan balita yang lagi disuapin... itu gue."
+ },
+ {
+  "id": "c5",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Kalender di dindingnya: tahun dua ribu empat belas."
+ },
+ {
+  "id": "c6",
+  "suara": "gading",
+  "tokoh": "arka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dek, sini. Kakak suapin. Aaa...",
+  "naik": 4
+ },
+ {
+  "id": "c7",
+  "suara": "gading",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kakak?"
+ },
+ {
+  "id": "c8",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Namanya Arka. Kakakmu."
+ },
+ {
+  "id": "c9",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Ibu akhirnya ngomong. Suaranya pecah."
+ },
+ {
+  "id": "c10",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Dia sakit. Demam tinggi. Ayah jual truknya buat biaya rumah sakit... tapi dia nggak ketolong."
+ },
+ {
+  "id": "c11",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kamu masih lima tahun. Kamu nggak ingat apa-apa."
+ },
+ {
+  "id": "c12",
+  "suara": "abas",
+  "tokoh": "ayah",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Ayah sama Ibu nggak kuat. Semua barangnya kami kunci. Namanya nggak pernah kami sebut lagi."
+ },
+ {
+  "id": "c13",
+  "suara": "abas",
+  "tokoh": "ayah",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Kami pikir... kalau nggak diomongin, sakitnya hilang."
+ },
+ {
+  "id": "c14",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Ternyata nggak hilang. Cuma disimpan."
+ },
+ {
+  "id": "c15",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Dua belas tahun, semua yang nggak pernah diomongin... numpuk di rumah ini. Satu ruangan tiap malam."
+ },
+ {
+  "id": "c16",
+  "suara": "fira",
+  "tokoh": "nayla",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kak Arka itu kakaknya Nayla juga?",
+  "naik": 3
+ },
+ {
+  "id": "c17",
+  "suara": "lastri",
+  "tokoh": "ibu",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Iya, Nak. Kakakmu juga."
+ },
+ {
+  "id": "c18",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Malam itu kami duduk di lorong. Untuk pertama kalinya, Ayah cerita soal Arka."
+ },
+ {
+  "id": "c19",
+  "suara": "abas",
+  "tokoh": "ayah",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Dia yang ngajarin kamu jalan, Ka. Tiap sore. Di lorong ini."
+ },
+ {
+  "id": "c20",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Gue ketawa. Terus nangis. Terus ketawa lagi."
+ },
+ {
+  "id": "c21",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiap satu cerita selesai... satu pintu hilang."
+ },
+ {
+  "id": "c22",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Pintu hijau. Pintu merah muda. Pintu biru."
+ },
+ {
+  "id": "c23",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Sampai lorong kami pendek lagi. Tiga pintu. Kayak dulu."
+ },
+ {
+  "id": "c24",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tapi paginya, ada satu pintu kecil. Cuma setinggi pinggang."
+ },
+ {
+  "id": "c25",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Isinya kosong. Cuma ada secarik kertas. Tulisan anak-anak."
+ },
+ {
+  "id": "c26",
+  "suara": "gading",
+  "tokoh": "arka",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Makasih udah inget aku. Jangan dikunci lagi, ya.",
+  "naik": 4
+ },
+ {
+  "id": "c27",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Gue nggak pernah ngunci pintu itu. Sampai sekarang."
+ },
+ {
+  "id": "c28",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Kalau di rumahmu ada nama yang nggak pernah disebut lagi... mungkin udah waktunya disebut."
+ }
+]
