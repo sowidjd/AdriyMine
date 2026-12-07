@@ -23,7 +23,7 @@
 | **Orang asing** (penawar pertama) | **baru:** `pemburu-hadiah` (topi, rambut jabrik, kumis & jenggot, jaket; v3 `mas-gondrong` terlihat seperti perempuan) | penawar 5 juta | `dimas` |
 | **Dua pemburu** | `kurir` + `pemuda` | datang naik motor, 100 juta | `abas` (yang bicara) |
 | **Pak Bram** (pria berjas) | **baru:** `pria-berjas` (jas hitam, kacamata hitam, rambut klimis, tas kerja) | penawar 1 miliar, penjahat sebenarnya | `emran` (datar, dingin) |
-| **Pak Polisi** | **baru:** `polisi` (seragam cokelat, topi polisi) | datang di Part 2 | `emran` |
+| **Pak Polisi** | **baru:** `polisi` (seragam cokelat, topi polisi) | datang di Part 2 | `abas` (emran dipakai Pak Bram) |
 | **Pak Karto** | **baru:** `pak-karto` (kakek kurus, seragam satpam lama yang pudar, jenggot putih tipis) | mantan satpam bank, tinggal di rumah kosong | `kakek-steven` |
 | Kerumunan | tokoh pustaka (ibu, bapak, tante, pemuda, satpam, dll.) | figuran | — |
 
@@ -182,7 +182,81 @@ HUD aktif: TAWARAN TERTINGGI (kiri atas), jam MENUJU JAM 5 SORE (muncul dari sho
 | 18 | **Kartu pilihan** (sisipan): **A — JUAL Rp1 MILIAR** / **B — IKUTIN OYEN** | **N:** "A, jual satu miliar. B, ikutin Oyen. Komen A atau B!" | **KOMEN A ATAU B** |
 | 19 | Layar penutup | **PART 2 → CEK PROFIL · FOLLOW** + "ting" | |
 
-## PART 2: "Ke mana Oyen tiap sore?" (±70 dtk)
+## PART 2 — ALUR versi 3 (usulan 7 Des, menunggu oke pemilik) "Rumah nomor 13" (target ≤ 2:58)
+
+**Tujuan Part 2:** menjawab satu pertanyaan (uangnya dari mana), lalu membuka tiga pertanyaan baru yang lebih besar untuk Part 3: **siapa di dalam rumah no. 13, kenapa Pak Bram takut rumah itu, dan apa yang Ibu sembunyikan.** Rahasia Part 3 (Pak Karto, Pak Bram anak pemilik bank) **tidak dibuka**, hanya diberi petunjuk.
+
+**Tekanan baru:** uang di toples Nisa ternyata uang rampokan. Nisa yang tadinya "orang yang ditawar" berubah jadi **tersangka**. Ini konsekuensi menolak (atau menipu) Pak Bram.
+
+### Babak 0 — Pengait & "Sebelumnya…" (0–12 dtk)
+| # | Isi | Fungsi |
+|---|---|---|
+| R1 | Potongan cepat Part 1: tawaran naik → Oyen pergi → Pak Bram: "Tanda tangan sekarang… atau kucingmu nggak akan pulang lagi." | Penonton baru langsung paham |
+| R2 | Kartu: **"Kalian pilih: A/B (sekian %)"** lalu **PART 2** | Penonton merasa pilihannya dipakai |
+
+### Babak 1 — Akibat pilihan (12–35 dtk). Dibuat **satu versi saja**, sesuai komentar terbanyak
+- **Jika B menang (kejar Oyen):** Nisa menepis pena, kontrak jatuh. Pak Bram merobek kontrak pelan-pelan, menelepon: "Tutup ujung gang." Narator: "Kamu baru aja buang satu miliar. Dan bikin orang ini jadi musuhmu." Nisa lari.
+- **Jika A menang (tanda tangan):** Tangan Nisa gemetar, tanda tangan. Pak Bram memasukkan Oyen ke kandang; Oyen mendesis dan **menggigit tangannya**, kandang jatuh, Oyen kabur. Pak Bram: "Kucing itu sekarang punya saya. Kalau hilang, kamu ganti satu miliar." Nisa lari mengejar **dengan rasa bersalah**.
+- Kedua versi bertemu di babak 2.
+
+### Babak 2 — Kejar-kejaran di gang (35–60 dtk)
+| Momen | Isi | Fungsi |
+|---|---|---|
+| Montase kejar | Oyen melompati pagar, menyelinap di bawah jemuran; Pemburu tersangkut jemuran, Mas Pemburu Hadiah terpeleset ke got (lucu sebentar) | Jeda komedi sebelum tegang; Oyen terlihat cerdik |
+| Oyen menunggu | Oyen berhenti, **hanya menunggu Nisa**, lalu jalan lagi | Oyen memilih Nisa (ikatan emosional) |
+| Live masih jalan | Lencana LIVE 48.000 penonton di HP pemuda | **Ditanam untuk Part 3** (siaran ini nanti merekam kesalahan ucap Pak Bram) |
+
+### Babak 3 — Rumah no. 13 (60–95 dtk)
+| Momen | Isi | Petunjuk untuk Part 3 |
+|---|---|---|
+| Rumah kosong | Ujung gang buntu: rumah tua no. 13, jendela dipaku papan, papan pengumuman pudar **"DISITA – BANK PASAR"** | Rumah itu dulu milik keluarga Pak Bram (belum dijelaskan) |
+| Oyen masuk | Oyen menyelinap lewat lubang di bawah pintu | |
+| Benda di depan pintu | Nasi bungkus dengan **karet merah**. Nisa: "Karet merah… Ibu selalu pakai karet merah." | Ibu tiap malam ke sini |
+| Pak Bram berubah | Pak Bram datang, melihat rumah itu dan **berhenti**. Pertama kalinya dia tidak tenang. Narator: "Dari semua rumah di gang ini… cuma rumah ini yang bikin dia pucat." | Pak Bram kenal rumah itu |
+| Oyen menjaga | Pak Bram mendekati lubang; Oyen menjulurkan kepala dan **mendesis**, menghalangi | Oyen melindungi orang di dalam |
+
+### Babak 4 — Uangnya dari mana & Nisa jadi tersangka (95–140 dtk)
+| Momen | Isi |
+|---|---|
+| Ibu datang | Bu Wati menyerahkan powerbank: "Nis. Cas HP-mu. Kamu harus lihat sendiri." |
+| HP menyala | 312 panggilan tak terjawab; video Oyen ditonton 10 juta |
+| Berita | Nomor seri uang = **perampokan Bank Pasar 20 tahun lalu, Rp2 miliar, tidak pernah ketemu**. Bank memberi hadiah bagi yang menemukannya. Mas Pemburu Hadiah tersenyum: dugaannya benar |
+| Polisi datang | Polisi: "Saudari Nisa? Ada laporan… di rumahmu ada toples berisi uang rampokan." |
+| Siapa yang lapor? | Potongan ke Pak Bram menyimpan HP ke saku, tersenyum tipis |
+| Tetangga berbalik | Mbak Warung mundur: "Pantes… kucingnya bawa uang tiap hari." Kerumunan berbisik |
+| Nisa ke Ibu | Nisa: "Bu… Ibu tahu dari awal, kan?" Bu Wati diam, menatap pintu rumah no. 13 |
+
+### Babak 5 — Klimaks & penutup (140–170 dtk)
+| Momen | Isi |
+|---|---|
+| Tawaran terakhir | Pak Bram: "Sepuluh miliar. Saya cabut laporannya. Kasih kucingnya… dan jangan pernah buka pintu itu." (dia sendiri yang menyebut pintu itu: petunjuk) |
+| Hitung mundur | Jam 16.59.55… hening, hanya detak |
+| Jam 5 tepat | Dari dalam rumah kosong: **"Meong."** Lalu **tok… tok… tok**, ada yang mengetuk dari dalam |
+| Reaksi | Bu Wati tersenyum kecil: "Dia datang." Pak Bram mundur selangkah, berbisik: "Nggak mungkin… rumah ini udah kosong dua puluh tahun." |
+| Potong keras | Hitam |
+| CTA | Kartu: **"SIAPA YANG NGETUK DARI DALAM?"** Tebak di komen. Pilihan: **A: AMBIL 10 MILIAR** (laporan dicabut, tapi pintu tak pernah dibuka) / **B: BUKA PINTUNYA** (kamu tetap tersangka). "PART 3 (TERAKHIR) ikut pilihan terbanyak" + FOLLOW |
+
+### Konsekuensi pilihan Part 2 → Part 3
+- **A:** Nisa mengambil 10 miliar. Saat Pak Bram menggembok pintu, siaran LIVE menangkap suaranya dari dalam rumah… Pintu tetap terbuka di Part 3, tapi Nisa harus menolak uangnya di depan polisi (harga: kehilangan 10 miliar dan malu).
+- **B:** Pintu dibuka: Pak Karto. Nisa tetap tersangka sampai bukti di Part 3 membersihkan namanya.
+- Kedua jalan berakhir sama: Pak Karto terungkap, Pak Bram tertangkap (rahasia Part 3 tidak berubah).
+
+### Motivasi tokoh di Part 2 (berbeda-beda)
+| Tokoh | Yang dia mau di Part 2 |
+|---|---|
+| Pak Bram | Menjauhkan semua orang dari rumah no. 13; memakai polisi untuk menekan Nisa |
+| Mas Pemburu Hadiah | Hadiah dari bank. Dia mulai **berpihak ke Nisa** karena butuh pintu itu dibuka |
+| Mbak Warung | Takut terseret kasus, jadi berbalik dari Nisa |
+| Dua pemuda live | Konten. Siaran mereka jadi bukti di Part 3 |
+| Bu Wati | Melindungi seseorang di dalam rumah; belum siap cerita |
+| Oyen | Menjaga pintu rumah no. 13 dan memilih Nisa |
+
+### Yang perlu dibangun
+Latar baru **rumah kosong no. 13** (jendela papan, papan "DISITA – BANK PASAR", lubang di bawah pintu), **jalan gang dengan jemuran & got** untuk kejar-kejaran, tokoh **polisi** (resep sudah ada), benda **kandang**, **powerbank**, **nasi bungkus karet merah** (sudah ada `bungkus`), layar HP berita (sudah ada `hp-nyala`, `hp-berita`), kartu "Kalian pilih" dan kartu CTA Part 2. Suara: narator gading, Pak Bram emran, polisi **abas** (emran sudah dipakai Pak Bram).
+
+---
+
+## PART 2 — versi 2 (DIGANTI oleh alur versi 3 di atas) "Ke mana Oyen tiap sore?" (±70 dtk)
 
 Melanjutkan pilihan **B** (ikutin Oyen) sambil tetap membuat penonton penasaran soal A.
 
