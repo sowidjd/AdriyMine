@@ -37,7 +37,7 @@ export const SHOTS = [
   { id: 'P16', ...RD, lines: ['b17'], kamera: ['sedang', 'tua', null, { jarak: 1.9 }], pre: 0.2, post: 0.4, tokoh: DUA({}, { eks: 'sedih' }) },
   { id: 'P17', ...RD, lines: ['b18'], kamera: ['dekat', 'tua', null, { jarak: 1.0 }], pre: 0.3, post: 0.8, fx: ['zoom'], tokoh: DUA({}, { eks: 'curiga' }) },
   // ===== PESAN MASUK =====
-  { id: 'P18', ...RD, lines: ['b19'], kamera: ['sedang', 'raka'], pre: 0.2, post: 0.3, tokoh: DUA({ eks: 'kaget', hp: true, tunduk: 0.3, gemetar: true }) },
+  { id: 'P18', ...RD, lines: ['b19'], kamera: ['sedang', 'raka', null, { sisi: -0.3 }], pre: 0.2, post: 0.3, tokoh: DUA({ eks: 'kaget', hp: true, tunduk: 0.3, gemetar: true }) },
   { id: 'P19', ...RD, lines: ['b20'], sisipan: 'chat07', chat: [dia(P1, 0.3)], pre: 0.6, post: 0.6 },
   { id: 'P20', ...RD, lines: ['b21'], kamera: ['dekat', 'raka', null, { sisi: -0.25 }], pre: 0.2, post: 0.3, tokoh: DUA({ eks: 'curiga', hp: true, tunduk: 0.35 }), kunci: { raka: [[1.0, { tunduk: 0.15 }], [1.6, { tunduk: 0 }]] } },
   { id: 'P21', ...RD, lines: ['b22'], kamera: OTS_R, pre: 0.2, post: 0.3, tokoh: DUA({ eks: 'curiga', hp: true }) },
@@ -57,7 +57,7 @@ export const SHOTS = [
   { id: 'P31', ...RD, lines: ['b32'], ...LEBAR, opsi: { pintu: -1.42, redup: 0.85 }, pre: 0.4, post: 0.4, tokoh: { raka: { pos: RK2, eks: 'takut', hp: true, tunduk: 0.2 } } },
   { id: 'P32', ...RD, lines: ['b33'], kamera: ['dekat', 'raka', null, { sisi: -0.25 }], pre: 0.2, post: 0.2, tokoh: { raka: { pos: RK2, eks: 'cemas', hp: true, tunduk: 0.3 } } },
   { id: 'P33', ...RD, lines: ['b34'], sisipan: 'chat07', chat: [dia(P1), dia(P2, 0.3)], pre: 0.6, post: 0.4 },
-  { id: 'P34', ...RD, lines: ['b35'], kamera: ['sedang', 'raka'], pre: 0.2, post: 0.2, tokoh: { raka: { pos: RK2, eks: 'takut', hp: true, tunduk: 0.3, gemetar: true } } },
+  { id: 'P34', ...RD, lines: ['b35'], kamera: ['sedang', 'raka', null, { sisi: -0.3 }], pre: 0.2, post: 0.2, tokoh: { raka: { pos: RK2, eks: 'takut', hp: true, tunduk: 0.3, gemetar: true } } },
   { id: 'P35', ...RD, lines: ['b36'], sisipan: 'chat07', chat: [dia(P1), dia(P2), aku(P3, 0.1)], pre: 0.2, post: 0.3 },
   { id: 'P36', ...RD, lines: ['b37'], sisipan: 'chat07', chat: [dia(P2), aku(P3), dia(P4, 0.3)], pre: 0.6, post: 0.4 },
   { id: 'P37', ...RD, lines: ['b38'], kamera: ['dekat', 'raka', null, { sisi: -0.25 }], pre: 0.2, post: 0.2, tokoh: { raka: { pos: RK2, eks: 'takut', hp: true, tunduk: 0.3 } } },
