@@ -60,3 +60,11 @@
 **PART 3 (±2:05):** rumah Mbah, dinding ribuan garis kapur → penjelasan kampung singgah → kotak barang dari hidup-hidup lain: selalu meninggal karena menolong orang → kuda-kudaan kayu: "Waktu itu… Mbah ini ibumu." → alasan menunggu → gapura menyala, waktunya lahir lagi → "Ikut aku, Mbah." "Kalau Mbah ikut, Mbah lupa sama kamu." → Lala: "Nanti pulang lagi, ya!" → Aril berhenti, berbalik: "Bu." → "Udah lama banget Ibu nunggu kamu manggil itu." → putih → malam: Mbah menambah satu garis: "Satu lagi." → penutup: "Kalau kamu pernah ketemu orang asing tapi rasanya udah kenal lama… mungkin kalian pernah ketemu di sana." → TAMAT.
 
 Dialog lengkap: `dialog.json` (91 kalimat: `a*` Part 1, `b*` Part 2, `c*` Part 3). Shot: `../05-identitas-part1|2|3/shots.js`.
+
+## Judul unggahan (aturan.md §2: ≤10 kata, momen spesifik, janji dibayar di video)
+
+| Part | Judul + tag | Dibayar di |
+|---|---|---|
+| 1 | Bangun di kamar sendiri, tapi semua orang tau rahasiaku (Part 1) #animasi #misteri #fyp | kopi diaduk 3 kali ke kiri, bekas luka |
+| 2 | Nemu rekaman diriku dari tahun 1946. Wajahnya sama persis (Part 2) #animasi #plottwist #fyp | rekaman pejuang 1946 |
+| 3 | Nenek ini nungguin aku lahir lagi lebih dari 1000 kali (Part 3) #animasi #sedih #fyp | dinding garis kapur, "lebih dari seribu kali" |
