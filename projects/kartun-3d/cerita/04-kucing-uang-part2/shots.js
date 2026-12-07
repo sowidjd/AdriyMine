@@ -24,7 +24,7 @@ export const SHOTS = [
   // ===== BABAK 1: AKIBAT PILIHAN A =====
   { id: 'A1', ...H, subY: 1660, lines: ['q_a1'], sisipan: 'kontrak-ttd', pre: 0.4, post: 1.0, sfx: [['pena', 0.5], ['dum', 2.4]] },
   { id: 'A2', ...H, lines: ['q_a2'], kamera: ['ots', 'nisa', 'bram'], post: 0.4, hud: { cap: 'TERJUAL', capT: 2.6 },
-    kunci: { bram: [[0, { expr: 'curiga', pose: 'beri', pegang: 'kontrak' }], [0.8, { expr: 'senang', pose: 'beri', pegang: 'koran', condong: 0.04 }]] },
+    kunci: { bram: [[0, { expr: 'curiga', pose: 'beri', pegang: 'kontrak' }], [0.8, { expr: 'senang', pose: 'beri', pegang: 'kontrak', condong: 0.04 }]] },
     tokoh: { nisa: { expr: 'sedih' }, bram: { expr: 'curiga' } } },
   { id: 'A3', ...H, lines: ['q_a3'], kamera: ['closeup', 'wati'], pre: 0.4, post: 0.6,
     kunci: { wati: [[0, { expr: 'takut', look: 0.5 }], [1.5, { expr: 'sedih', look: -0.8, lookY: 0.1 }]] },
@@ -49,7 +49,7 @@ export const SHOTS = [
     tokoh: { nisa: { expr: 'takut' }, bram: { expr: 'marah', pose: 'tunjuk' } } },
   // ===== BABAK 2: KEJAR-KEJARAN DI GANG =====
   { id: 'G1', ...L, lines: ['q_g1'], kamera: ['bebas'], cam2d: { x: 0.6, h: 1.15, z: 7.0, f: 1350, hy: 1120 }, pre: 0.2, post: 0.3, hud: { sembunyi: true }, sfx: [['whoosh', 0.0], ['langkah', 0.3], ['langkah', 1.5], ['langkah', 2.7]],
-    gerak: { oyen: { dari: [7.0, 0.2], ke: [-7.0, -0.2], t: [0.0, 3.4], lari: true }, nisa: { dari: [9.5, 0.0], ke: [-6.5, -0.6], t: [0.8, 5.2], lari: true }, pemburu: { dari: [11.5, 0.4], ke: [-4.0, 0.2], t: [1.6, 6.2], lari: true }, asing: { dari: [12.5, -1.4], ke: [-2.0, -1.4], t: [1.9, 6.2], lari: true }, pemuda: { dari: [13.5, -0.9], ke: [-1.0, -0.9], t: [2.2, 6.4], lari: true } },
+    gerak: { oyen: { dari: [5.0, 0.2], ke: [-5.0, -0.2], t: [0.2, 2.6], lari: true }, nisa: { dari: [6.5, 0.0], ke: [-5.0, -0.6], t: [1.0, 4.0], lari: true }, pemburu: { dari: [8.0, 0.4], ke: [-1.6, 0.2], t: [2.6, 6.0], lari: true }, asing: { dari: [9.0, -1.4], ke: [-0.4, -1.4], t: [2.9, 6.0], lari: true }, pemuda: { dari: [10.0, -0.9], ke: [1.4, -0.9], t: [3.2, 6.0], lari: true } },
     tokoh: { oyen: { expr: 'senang' }, nisa: { expr: 'takut', look: -0.8 }, pemburu: { expr: 'senang', pegang: 'hp', pose: 'angkat', look: -0.8 }, asing: { expr: 'marah', look: -0.8 }, pemuda: { expr: 'marah', look: -0.8 } } },
   { id: 'G2', ...L, lines: ['q_g2'], kamera: ['bebas'], cam2d: { x: 0.6, h: 1.25, z: 5.2, f: 1400, hy: 1020 }, pre: 1.0, post: 0.5, depan: [['jemuran', -0.9, 2.1, 0.7]], sfx: [['langkah', 0.0], ['kain', 0.95], ['kain', 1.2]],
     gerak: { pemburu: { dari: [5.5, 0.1], ke: [0.6, 0.1], t: [0.0, 1.0], lari: true }, asing: { dari: [7.0, -1.3], ke: [-3.8, -1.3], t: [0.2, 2.6], lari: true } },
