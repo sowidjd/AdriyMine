@@ -91,3 +91,9 @@ Bila butuh bagian yang belum ada (misalnya tas, topi bayi, kerudung bayi), tamba
 | bu-narti | Bu Narti, penjual warung kopi, jilbab merah, baju kuning, celemek (ep05) |
 | darto | Pak Darto, penjaga pos ronda, jaket hijau, sarung kotak merah, kumis (ep05) |
 | dono | Dono, teman tambang Aril, helm putih, jaket biru (ep05) |
+| raka | Raka, remaja 17 th, rambut jabrik, kaos hijau (ep06) |
+| ayah | Ayah sopir truk, kemeja kotak-kotak, kumis (ep06) |
+| ibu-raka | Ibu penjahit, jilbab pendek ungu, kemeja bunga, rok panjang (ep06) |
+| nayla | Nayla, anak 7 th, rambut kuncir pita kuning, baju pink titik, rok biru (ep06) |
+| arka | Arka, anak 10 th, kaos garis merah, celana biru (ep06) |
+| ayah-muda / ibu-muda-raka / raka-balita | keluarga Raka tahun 2014: ayah kaos biru, ibu jilbab oranye, Raka balita kaos kuning (ep06) |

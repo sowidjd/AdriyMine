@@ -44,3 +44,9 @@
 **PART 3:** pintu terbuka: keluarga 2014 (Ayah & Ibu muda, Raka balita, Arka) → Ibu: "Namanya Arka. Kakakmu." → Arka sakit, truk dijual, tidak ketolong; namanya tidak pernah disebut → "Ternyata nggak hilang. Cuma disimpan." → keluarga duduk di lorong, Ayah bercerita → tiap cerita selesai satu pintu hilang → lorong pendek lagi → pagi: pintu kecil, surat "Makasih udah inget aku. Jangan dikunci lagi ya." → bayangan Arka melambai → penutup ajakan komentar → TAMAT.
 
 Dialog: `dialog.json` (85 kalimat: `a*` Part 1, `b*` Part 2, `c*` Part 3). Shot: `../06-rumah-part1|2|3/shots.js`.
+
+## Judul unggahan
+
+- **Part 1 (1:46):** Tiap malam ada pintu baru di rumahku. Isinya kamar siapa? (Part 1) #animasi #misteri #fyp
+- **Part 2 (1:48):** Ayah maku semua pintunya, tapi lorongnya malah makin panjang (Part 2) #animasi #misteri #fyp
+- **Part 3 (2:04):** Di balik pintu terakhir, ada kakak yang nggak pernah diceritain (Part 3) #animasi #misteri #fyp
