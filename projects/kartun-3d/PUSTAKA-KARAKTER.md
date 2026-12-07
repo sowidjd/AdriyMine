@@ -85,3 +85,9 @@ Bila butuh bagian yang belum ada (misalnya tas, topi bayi, kerudung bayi), tamba
 | pak-karto | Pak Karto, kakek kurus bekas satpam, jenggot putih (ep04) |
 
 **Gaya 2 (mulai episode 04):** tokoh proporsi manusia, digambar `pustaka/tokoh2d-v2.js`. Pilih lewat `setGaya(2)` (lembar: `&gaya=2`) atau `gaya: 2` di resep.
+| aril | Aril, pekerja tambang 28 th, helm kuning berlampu, jaket oranye garis reflektif (ep05) |
+| aril-lumpur / aril-nelayan / aril-pejuang / aril-1931 | Aril di rekaman & foto lama: berlumpur helm retak, nelayan 1978, pejuang 1946, foto 1931 (ep05) |
+| mbah-sri | Mbah Sri, nenek sanggul uban, kebaya cokelat bunga, jarik (ep05) |
+| bu-narti | Bu Narti, penjual warung kopi, jilbab merah, baju kuning, celemek (ep05) |
+| darto | Pak Darto, penjaga pos ronda, jaket hijau, sarung kotak merah, kumis (ep05) |
+| dono | Dono, teman tambang Aril, helm putih, jaket biru (ep05) |
