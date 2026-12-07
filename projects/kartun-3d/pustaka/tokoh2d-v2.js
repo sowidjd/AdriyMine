@@ -198,6 +198,14 @@ function penutupKepala(g, K, lx, d) {
   } else if (P.jenis === 'helm') {
     p.moveTo(x - 128, 250); p.bezierCurveTo(x - 140, 40, x + 140, 40, x + 128, 250); p.quadraticCurveTo(x + 90, 200, x + 70, 170); p.lineTo(x - 70, 170); p.quadraticCurveTo(x - 90, 200, x - 128, 250); p.closePath(); isi(g, p, c, { x0: x - 140, x1: x + 140 });
     if (P.garis) { g.save(); g.clip(p); g.fillStyle = P.garis; g.fillRect(x - 14, 40, 28, 220); g.restore(); garis(g, p); }
+    if (P.lampu) {   // helm tambang: pinggiran helm + lampu kepala di dahi
+      const br = new Path2D(); br.moveTo(x - 138, 178); br.quadraticCurveTo(x, 150, x + 138, 178); br.quadraticCurveTo(x + 142, 196, x + 126, 198); br.quadraticCurveTo(x, 172, x - 126, 198); br.quadraticCurveTo(x - 142, 196, x - 138, 178); br.closePath();
+      g.fillStyle = gelap(c, 0.82); g.fill(br); garis(g, br, 6);
+      const lp = new Path2D(); lp.roundRect(x - 34, 96, 68, 52, 14); g.fillStyle = '#3a3a40'; g.fill(lp); garis(g, lp, 6);
+      const nyala = P.lampu === 'mati' ? '#8a8a7a' : '#fff3b0'; const kc = oval(x, 122, 22, 18); g.fillStyle = nyala; g.fill(kc); garis(g, kc, 4);
+      if (P.lampu !== 'mati') { const r = g.createRadialGradient(x, 122, 4, x, 122, 70); r.addColorStop(0, 'rgba(255,244,190,0.55)'); r.addColorStop(1, 'rgba(255,244,190,0)'); g.fillStyle = r; g.fillRect(x - 70, 52, 140, 140); }
+    }
+    if (P.retak) { g.save(); g.clip(p); g.strokeStyle = '#2a1d1a'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - 70, 60); g.lineTo(x - 44, 96); g.lineTo(x - 66, 120); g.lineTo(x - 30, 158); g.lineTo(x - 48, 180); g.stroke(); g.restore(); }
   }
 }
 function jilbab(g, K, lx, belakang) {

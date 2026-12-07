@@ -11,7 +11,7 @@ import * as THREE from 'three';
 
 export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup', 'menangis'];
 export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk', 'pegang', 'beri'];
-export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing', 'tas', 'hp', 'kandang', 'powerbank', 'kontrak', 'kunci'];   // benda di tangan (opsi pegang)
+export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing', 'tas', 'hp', 'kandang', 'powerbank', 'kontrak', 'kunci', 'foto', 'kuda', 'kaset'];   // benda di tangan (opsi pegang)
 
 const INK = '#161414';
 const LW = 11;               // tebal garis tepi (satuan desain)
@@ -598,7 +598,7 @@ function withBenda(g, K, o) {
 }
 // benda kecil di tangan, digambar bergaris tebal seperti tokoh
 function benda(g, jenis, x, y) {
-  const BESAR = { hp: 1.3, tas: 1.3, powerbank: 1.4, kandang: 1.25, kontrak: 1.5, kunci: 1.6, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
+  const BESAR = { kaset: 1.5, foto: 1.5, kuda: 1.5, hp: 1.3, tas: 1.3, powerbank: 1.4, kandang: 1.25, kontrak: 1.5, kunci: 1.6, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
   if (BESAR) { g.save(); g.translate(x, y); g.scale(BESAR, BESAR); g.translate(-x, -y); bendaAsli(g, jenis, x, y); g.restore(); return; }
   bendaAsli(g, jenis, x, y);
 }
@@ -607,6 +607,17 @@ function bendaAsli(g, jenis, x, y) {
   if (jenis === 'hp') {   // ponsel
     const b = new Path2D(); b.roundRect(x - 26, y - 50, 52, 96, 10); g.fillStyle = '#23252b'; g.fill(b); garis(b, 6);
     g.fillStyle = '#7fc4e8'; g.fillRect(x - 18, y - 40, 36, 70); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x - 14, y - 34, 8, 30); return;
+  }
+  if (jenis === 'foto') {   // foto lama sepia bergaris tepi putih (ep05)
+    g.save(); g.translate(x, y - 20); g.rotate(-0.08); const b = new Path2D(); b.rect(-46, -36, 92, 72); g.fillStyle = '#f2ead6'; g.fill(b); garis(b, 6);
+    g.fillStyle = '#a98a5e'; g.fillRect(-38, -28, 76, 50); g.fillStyle = '#5a4026'; for (const dx of [-24, -6, 12, 28]) { g.beginPath(); g.arc(dx, -10, 6, 0, 7); g.fill(); g.fillRect(dx - 6, -4, 12, 18); } g.restore(); return;
+  }
+  if (jenis === 'kaset') {   // kaset video lama berlabel
+    const b = new Path2D(); b.roundRect(x - 40, y - 46, 80, 50, 6); g.fillStyle = '#2a2a2e'; g.fill(b); garis(b, 5); g.fillStyle = '#f2ead6'; g.fillRect(x - 30, y - 38, 60, 18); return;
+  }
+  if (jenis === 'kuda') {   // kuda-kudaan kayu lapuk (ep05)
+    g.save(); g.translate(x, y - 10); const b = new Path2D(); b.moveTo(-40, 10); b.lineTo(-36, -18); b.lineTo(20, -18); b.lineTo(30, -44); b.lineTo(48, -40); b.lineTo(40, -14); b.lineTo(34, 10); b.lineTo(24, 10); b.lineTo(22, -4); b.lineTo(-26, -4); b.lineTo(-28, 10); b.closePath();
+    g.fillStyle = '#9a6a3a'; g.fill(b); garis(b, 6); g.fillStyle = '#2a1d1a'; g.beginPath(); g.arc(38, -34, 3.5, 0, 7); g.fill(); g.strokeStyle = '#5a3a22'; g.lineWidth = 3; g.beginPath(); g.moveTo(-36, -16); g.lineTo(-52, 2); g.stroke(); g.restore(); return;
   }
   if (jenis === 'kunci') {   // kunci tua berkarat dengan tali merah
     g.lineWidth = 6; g.strokeStyle = INK; g.fillStyle = '#c9a64a'; g.beginPath(); g.arc(x, y - 50, 18, 0, 7); g.fill(); g.stroke();

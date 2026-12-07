@@ -202,6 +202,10 @@ def sintesis(nama, dur=None):
         a = _bp(np.sign(np.sin(ph)) * 0.5 + np.sin(ph), 400, 2500) * np.minimum(1, t / 1.8) * np.minimum(1, (3.2 - t) / 0.4) * 0.22
     elif nama == 'angin':     # desir angin sepi (rumah kosong)
         n = int(dur * SR); t = np.arange(n) / SR; a = _bp(r.standard_normal(n), 180, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.13 * t) ** 2) * 0.06
+    elif nama == 'dengung':   # dengung rendah yang janggal (kampung singgah)
+        n = int((dur or 3.0) * SR); t = np.arange(n) / SR; a = (np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 82.4 * t + np.sin(t * 0.7)) * 0.3 + _lp(r.standard_normal(n), 300) * 0.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * t)) * 0.05
+    elif nama == 'statis':    # desis TV tabung / kaset
+        n = int((dur or 1.0) * SR); t = np.arange(n) / SR; a = _bp(r.standard_normal(n), 1500, 7000) * 0.05 * (1 + 0.3 * np.sin(2 * np.pi * 60 * t))
     else: raise KeyError(nama)
     return np.stack([a, a], 1).astype('float32')
 for B in cfg.get('suasana', []):   # {dari, sampai, jenis: kampung|riuh, gain}

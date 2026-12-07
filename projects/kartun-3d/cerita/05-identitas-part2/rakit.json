@@ -1,0 +1,190 @@
+{
+ "ejaan": {
+  "...": "…",
+  "seribu sembilan ratus tiga puluh satu": "1931",
+  "Part tiga": "Part 3",
+  "tujuh puluh delapan": "'78",
+  "empat puluh enam": "'46",
+  "TV": "TV",
+  "Dua belas": "12",
+  "dua belas": "12"
+ },
+ "pojok": "PART 2",
+ "pojok_pos": [
+  64,
+  418
+ ],
+ "kunci": [
+  "1931",
+  "nggak beres",
+  "kabut",
+  "gapura yang sama",
+  "Percuma",
+  "Lihat sendiri",
+  "ditulisi namaku",
+  "semalam",
+  "penuh lumpur",
+  "retak",
+  "malam terakhir",
+  "Malam terakhir?",
+  "tenggelam",
+  "baju pejuang",
+  "persis aku",
+  "ujungnya",
+  "Gemetar",
+  "Matanya basah",
+  "runtuh",
+  "narik temanmu keluar",
+  "Dono",
+  "meninggal",
+  "Iya, Le",
+  "lebih dari seribu kali",
+  "Follow"
+ ],
+ "teks": [
+  {
+   "shot": "R1",
+   "mulai": 0.0,
+   "sampai": 2.4,
+   "teks": "SEBELUMNYA…"
+  }
+ ],
+ "musik": [
+  {
+   "dari": "A1",
+   "sampai": "A3",
+   "file": "sketchbook-2024-02-14_l02.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "A5",
+   "sampai": "P5",
+   "file": "vgma-challenge-30.ogg",
+   "gain": -16
+  },
+  {
+   "dari": "P7",
+   "sampai": "P12",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -15
+  },
+  {
+   "dari": "M1",
+   "sampai": "M5",
+   "file": "vgma-challenge-05.ogg",
+   "gain": -16
+  },
+  {
+   "dari": "M7",
+   "sampai": "M10",
+   "file": "sketchbook-2024-12-18.ogg",
+   "gain": -15
+  },
+  {
+   "dari": "M11",
+   "sampai": "M11",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -16,
+   "offset": 20
+  }
+ ],
+ "efek": {
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "langkah": {
+   "file": "impacts/impact-light-soft.wav",
+   "gain": -13,
+   "ulang": 6,
+   "jarak": 0.17
+  },
+  "jam": {
+   "file": "time/time-clock.wav",
+   "gain": -8
+  },
+  "pintu": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "sendok": {
+   "file": "foley/foley-glass-touch.wav",
+   "gain": -4,
+   "ulang": 3,
+   "jarak": 0.9
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -6,
+   "ulang": 6,
+   "jarak": 0.8
+  },
+  "ting": {
+   "file": "tones/tone-ding-high.wav",
+   "gain": -8
+  },
+  "kaset": {
+   "file": "everyday-props/props-tape.wav",
+   "gain": -4
+  },
+  "statis": {
+   "file": "sintesis:statis",
+   "gain": 0
+  },
+  "runtuh": {
+   "file": "cinematic-hits/cinematic-thunder-big.wav",
+   "gain": -4
+  },
+  "kotak": {
+   "file": "everyday-props/props-box-open.wav",
+   "gain": -5
+  },
+  "kilau": {
+   "file": "shimmers/shimmer-long-soft.wav",
+   "gain": -8
+  },
+  "kapur": {
+   "file": "writing-and-drawing/writing-chalk-draw.wav",
+   "gain": -2
+  }
+ },
+ "hening": [
+  "A4",
+  "P6"
+ ],
+ "suasana": [
+  {
+   "dari": "R1",
+   "sampai": "P2",
+   "jenis": "dengung",
+   "gain": 0
+  },
+  {
+   "dari": "P3",
+   "sampai": "P3",
+   "jenis": "statis",
+   "gain": -6
+  },
+  {
+   "dari": "P7",
+   "sampai": "P8",
+   "jenis": "statis",
+   "gain": -6
+  },
+  {
+   "dari": "M1",
+   "sampai": "M10",
+   "jenis": "angin",
+   "gain": -2
+  }
+ ],
+ "efek_tambahan": []
+}

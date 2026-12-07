@@ -1,0 +1,43 @@
+{
+ "ejaan": {
+  "...": "…",
+  "Dua puluh delapan tahun": "28 tahun",
+  "dua puluh delapan tahun": "28 tahun",
+  "seribu sembilan ratus tiga puluh satu": "1931",
+  "part dua": "Part 2",
+  "tiga kali": "3 kali"
+ },
+ "pojok": "PART 1",
+ "pojok_pos": [64, 418],
+ "kunci": ["nggak kenal satu pun", "pulang lagi", "bukan jalan depan kosanku", "nggak tahu dia siapa", "3 kali ke kiri", "nggak pernah cerita", "Sering banget", "bekas kena kawat", "nggak ada yang tahu", "soal Dono", "pamitan", "lupa lagi", "Lagi?", "foto-foto lama", "ada aku", "paling lama", "1931", "nggak ada satu pun yang tambah tua", "Follow"],
+ "teks": [
+  { "shot": "K1", "mulai": 0.0, "sampai": 2.2, "teks": "07.00 PAGI" }
+ ],
+ "musik": [
+  { "dari": "K1", "sampai": "G2", "file": "sketchbook-2024-03-20_02.ogg", "gain": -19 },
+  { "dari": "W1", "sampai": "W6", "file": "sketchbook-2024-03-30_02.ogg", "gain": -18 },
+  { "dari": "D1", "sampai": "L3", "file": "sketchbook-2024-02-14_l02.ogg", "gain": -17 },
+  { "dari": "F1", "sampai": "F6", "file": "vgma-challenge-30.ogg", "gain": -16 },
+  { "dari": "F7", "sampai": "F7", "file": "ludum-dare-32-05.ogg", "gain": -16 }
+ ],
+ "efek": {
+  "dum": { "file": "booms-and-bass/boom-drop-soft.wav", "gain": -4 },
+  "langkah": { "file": "impacts/impact-light-soft.wav", "gain": -13, "ulang": 6, "jarak": 0.17 },
+  "jam": { "file": "time/time-clock.wav", "gain": -8 },
+  "pintu": { "file": "mechanical/mechanical-latch-heavy.wav", "gain": -6 },
+  "tegang": { "file": "risers-and-fallers/riser-1s-soft.wav", "gain": -12 },
+  "sendok": { "file": "foley/foley-glass-touch.wav", "gain": -4, "ulang": 3, "jarak": 0.9 },
+  "kertas": { "file": "foley/foley-paper-slide.wav", "gain": -6 },
+  "detak": { "file": "booms-and-bass/boom-hit-soft.wav", "gain": -6, "ulang": 6, "jarak": 0.8 },
+  "ting": { "file": "tones/tone-ding-high.wav", "gain": -8 }
+ },
+ "hening": ["L4"],
+ "suasana": [
+  { "dari": "H1", "sampai": "H2", "jenis": "kampung", "gain": -4 },
+  { "dari": "G1", "sampai": "W6", "jenis": "kampung", "gain": -6 },
+  { "dari": "D1", "sampai": "D5", "jenis": "dengung", "gain": 0 },
+  { "dari": "L1", "sampai": "L3", "jenis": "kampung", "gain": -8 },
+  { "dari": "F1", "sampai": "F6", "jenis": "dengung", "gain": 0 }
+ ],
+ "efek_tambahan": []
+}

@@ -154,7 +154,7 @@ window.renderFrame = (idx, t) => {
         miring: tilt * 1.5, angguk: 0, sq: st.sq || 0, mulut: m, kedip: st.kedip || blink, back: !!st.back || cam.punggung === k, ...(st.pegang ? { pegang: st.pegang } : {}) };
       if (st.desis) sq += 0.04 + Math.sin(T * 30) * 0.01;
     } else {
-      opts = { langkah: jln[k], gestur, expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt, back: !!st.back || cam.punggung === k, mulut: m, kedip: st.kedip || blink, ...(st.pegang ? { pegang: st.pegang } : {}) };
+      opts = { langkah: jln[k], gestur, expr: st.expr || 'gugup', pose: st.pose || 'diam', look, lookY: st.lookY || 0, tilt, back: !!st.back || cam.punggung === k, mulut: m, kedip: st.kedip || blink, ...(st.pegang ? { pegang: st.pegang } : {}), ...(st.duduk ? { duduk: true } : {}) };
     }
     const napas = Math.sin(T * 2.1 + sd) * 0.006;
     const goy = wob[k] + (st.condong || 0) + (jln[k] == null ? Math.sin(T * 1.3 + sd) * 0.01 : 0) + (st.gemetar ? Math.sin(T * 47) * 0.012 : 0);
@@ -164,6 +164,7 @@ window.renderFrame = (idx, t) => {
   if ((S.waktu || 'sore') === 'sore') { g.fillStyle = 'rgba(255,150,90,0.06)'; g.fillRect(0, 0, W, H); }
   if (S.waktu === 'malam') { g.fillStyle = 'rgba(30,40,90,0.28)'; g.fillRect(0, 0, W, H); }
   const v = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75); v.addColorStop(0, 'rgba(20,10,20,0)'); v.addColorStop(1, 'rgba(20,10,20,0.35)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  if (S.fx?.includes('putih')) { g.fillStyle = `rgba(255,252,240,${ease((t - (info.dur - 1.6)) / 1.4)})`; g.fillRect(0, 0, W, H); }
   if (S.fx?.includes('kenang')) { g.filter = 'sepia(0.85)'; g.drawImage(kanvas, 0, 0); g.filter = 'none'; }
   if (S.live) {   // siaran langsung pemuda: lencana LIVE + penonton naik (popularitas Oyen)
     const n = Math.round(S.live[0] + (S.live[1] - S.live[0]) * ease(t / info.dur)), x = 600, y = 440;

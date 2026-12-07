@@ -1,0 +1,177 @@
+{
+ "ejaan": {
+  "...": "…",
+  "seribu sembilan ratus tiga puluh satu": "1931",
+  "Part tiga": "Part 3",
+  "tujuh puluh delapan": "'78",
+  "empat puluh enam": "'46",
+  "TV": "TV",
+  "Dua belas": "12",
+  "dua belas": "12"
+ },
+ "pojok": "PART 3",
+ "pojok_pos": [
+  64,
+  418
+ ],
+ "kunci": [
+  "udah meninggal",
+  "lebih dari seribu kali",
+  "matahari terbenam",
+  "garis kapur",
+  "Ribuan",
+  "satu kali kamu pulang",
+  "udah lupa",
+  "mampir ke sini sehari",
+  "lahir lagi",
+  "selalu balik lagi",
+  "barang-barangku",
+  "nolong orang",
+  "Kuda-kudaan kayu",
+  "hidupmu yang pertama",
+  "Mbah ini ibumu",
+  "Mbah nunggu",
+  "nggak ada satu orang pun yang kenal kamu",
+  "ibuku nyeritain aku",
+  "gapuranya udah nyala",
+  "Waktuku habis",
+  "Ikut aku",
+  "siapa yang nunggu kamu",
+  "pulang lagi",
+  "Bu.",
+  "ibu",
+  "Ibu nunggu",
+  "putih",
+  "Satu lagi",
+  "udah kenal lama"
+ ],
+ "teks": [
+  {
+   "shot": "S1",
+   "mulai": 0.0,
+   "sampai": 2.4,
+   "teks": "SEBELUMNYA…"
+  },
+  {
+   "shot": "D1",
+   "mulai": 0.0,
+   "sampai": 2.4,
+   "teks": "MATAHARI TERBENAM"
+  }
+ ],
+ "musik": [
+  {
+   "dari": "S2",
+   "sampai": "B9",
+   "file": "ludum-dare-30-05.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "C1",
+   "sampai": "C8",
+   "file": "sketchbook-2024-12-18.ogg",
+   "gain": -15
+  },
+  {
+   "dari": "D1",
+   "sampai": "D9",
+   "file": "sketchbook-2025-12-11_piano-break.ogg",
+   "gain": -15
+  },
+  {
+   "dari": "E2",
+   "sampai": "E3",
+   "file": "ludum-dare-30-05.ogg",
+   "gain": -15,
+   "offset": 40
+  }
+ ],
+ "efek": {
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "langkah": {
+   "file": "impacts/impact-light-soft.wav",
+   "gain": -13,
+   "ulang": 6,
+   "jarak": 0.17
+  },
+  "jam": {
+   "file": "time/time-clock.wav",
+   "gain": -8
+  },
+  "pintu": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "sendok": {
+   "file": "foley/foley-glass-touch.wav",
+   "gain": -4,
+   "ulang": 3,
+   "jarak": 0.9
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -6,
+   "ulang": 6,
+   "jarak": 0.8
+  },
+  "ting": {
+   "file": "tones/tone-ding-high.wav",
+   "gain": -8
+  },
+  "kaset": {
+   "file": "everyday-props/props-tape.wav",
+   "gain": -4
+  },
+  "statis": {
+   "file": "sintesis:statis",
+   "gain": 0
+  },
+  "runtuh": {
+   "file": "cinematic-hits/cinematic-thunder-big.wav",
+   "gain": -4
+  },
+  "kotak": {
+   "file": "everyday-props/props-box-open.wav",
+   "gain": -5
+  },
+  "kilau": {
+   "file": "shimmers/shimmer-long-soft.wav",
+   "gain": -8
+  },
+  "kapur": {
+   "file": "writing-and-drawing/writing-chalk-draw.wav",
+   "gain": -2
+  }
+ },
+ "hening": [
+  "C3",
+  "D6",
+  "E1"
+ ],
+ "suasana": [
+  {
+   "dari": "B1",
+   "sampai": "C8",
+   "jenis": "angin",
+   "gain": -3
+  },
+  {
+   "dari": "D1",
+   "sampai": "D8",
+   "jenis": "kampung",
+   "gain": -10
+  }
+ ],
+ "efek_tambahan": []
+}

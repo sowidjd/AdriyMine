@@ -150,7 +150,8 @@ function penutup2(g, t, dur, kepada = 'kakak / adikmu') {
   pop(g, t, 0.9, 540, 1360, () => teks(g, 'buat cerita berikutnya', 62, '#ffffff', 800));
 }
 import { LAYAR } from './hud.js';
-const KHUSUS = { ...LAYAR, intip, penutup1, penutup2, penutup3: (g, t, d) => penutup2(g, t, d, 'orang tersayang') };   // penutup3: ep03
+import { SISIPAN05 } from './sisipan05.js';
+const KHUSUS = { ...LAYAR, ...SISIPAN05, intip, penutup1, penutup2, penutup3: (g, t, d) => penutup2(g, t, d, 'orang tersayang') };   // penutup3: ep03
 export function draw(nama, g, t, dur, S) {
   if (KHUSUS[nama]) { g.save(); KHUSUS[nama](g, t, dur, S); g.restore(); return; }
   const base = nama.startsWith('kertas') ? 'kertas' : nama;

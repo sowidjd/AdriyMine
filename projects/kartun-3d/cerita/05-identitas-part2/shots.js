@@ -1,0 +1,78 @@
+// PART 2 episode 05 "Semua Orang Mengenal Saya, Kecuali Saya Sendiri". Naskah: ../05-identitas-hilang/NASKAH.md
+// Latar: gapura (kabut, keluar lewat gapura yang sama) → pos ronda (TV & kaset) → Mbah Sri datang.
+export const CAST = { aril: 'aril', darto: 'darto', mbah: 'mbah-sri' };
+export const SET = { mode: '2d', gaya: 2, toples: false, mobil: null, motor: [] };
+export const POS = {
+  gapura: { aril: [0.1, -2.0], darto: [2.7, -2.2], mbah: [-2.0, -4.7] },
+  pos: { aril: [2.0, -1.2], darto: [3.25, -1.9], mbah: [0.3, -0.9] },
+};
+const GP = { waktu: 'pagi', tempat: 'gang', pos: 'gapura', latar: 'gapura' };
+const PS = { waktu: 'pagi', tempat: 'gang', pos: 'pos', latar: 'gapura', opsi: { tv: true } };
+export const SHOTS = [
+  // ===== SEBELUMNYA =====
+  { id: 'R1', ...GP, lines: ['b1'], sisipan: 'foto-lama', pre: 0.2, post: 0.5, sfx: [['dum', 3.6]] },
+  // ===== BABAK 1: mencoba pulang =====
+  { id: 'A1', ...GP, lines: ['b2'], kamera: ['bebas'], cam2d: { x: 0.3, h: 1.5, z: 2.6, f: 1150, hy: 880 }, pre: 0.3, post: 0.3,
+    gerak: { aril: { dari: [-0.6, 1.4], t: [0.0, 2.4] } },
+    kunci: { aril: [[0, { back: true }]] }, tokoh: { aril: { back: true, expr: 'marah' }, darto: { expr: 'sedih', look: -0.6 }, mbah: { expr: 'sedih', look: 0.7 } } },
+  { id: 'A2', ...GP, lines: ['b3'], kamera: ['bebas'], cam2d: { x: 0.15, h: 1.6, z: -0.2, f: 1250, hy: 860 }, pre: 0.3, post: 0.5, sfx: [['tegang', 1.2]],
+    kunci: { aril: [[0, { back: true }]] }, tokoh: { aril: { back: true } } },
+  { id: 'A3', ...GP, lines: ['b4'], kamera: ['bebas'], cam2d: { x: 0.0, h: 1.5, z: 1.4, f: 1200, hy: 880 }, pre: 0.2, post: 0.6,
+    gerak: { aril: { ke: [0.0, -8.6], t: [0.2, 3.4] } },
+    kunci: { aril: [[0, { back: true }], [3.0, { hilang: true }]] }, tokoh: { aril: { back: true } } },
+  { id: 'A4', ...GP, lines: ['b5'], kamera: ['bebas'], cam2d: { x: 0.0, h: 1.5, z: 1.4, f: 1200, hy: 880 }, pre: 1.2, post: 0.8, sfx: [['dum', 2.2]],
+    gerak: { aril: { dari: [0.0, -7.6], ke: [0.0, -4.2], t: [1.2, 3.6] } },
+    kunci: { aril: [[0, { hilang: true }], [1.2, { hilang: false, expr: 'bingung', look: 0 }], [3.4, { expr: 'terkejut', look: 0.2, lookY: 0.3 }]] }, tokoh: { aril: { expr: 'bingung' } } },
+  { id: 'A5', ...GP, lines: ['b6'], kamera: ['medium', 'darto'], pre: 0.3, post: 0.4,
+    kunci: { darto: [[0, { expr: 'sedih', look: -0.6 }], [1.4, { lookY: -0.3 }]] }, tokoh: { darto: { expr: 'sedih' } } },
+  { id: 'A6', ...GP, lines: ['b7'], kamera: ['closeup', 'aril'], pre: 0.2, post: 0.3,
+    kunci: { aril: [[0, { expr: 'takut', look: 0.6, pose: 'dada' }]] }, tokoh: { aril: { expr: 'takut' } } },
+  { id: 'A7', ...GP, lines: ['b8'], kamera: ['medium', 'darto'], pre: 0.2, post: 0.5,
+    kunci: { darto: [[0, { expr: 'sedih', look: -0.6, pose: 'beri' }], [1.2, { look: 0.6, pose: 'tunjuk' }]] }, tokoh: { darto: { expr: 'sedih' } } },
+  // ===== BABAK 2: kaset-kaset di pos ronda =====
+  { id: 'P1', ...PS, lines: ['b9'], kamera: ['bebas'], cam2d: { x: 2.6, h: 1.35, z: 1.6, f: 1100, hy: 900 }, pre: 0.3, post: 0.4, sfx: [['kaset', 2.6]],
+    gerak: { aril: { dari: [0.6, 0.2], t: [0, 1.4] } },
+    kunci: { aril: [[1.4, { expr: 'curiga', look: 0.6, lookY: -0.2 }]], darto: [[0, { pose: 'beri', pegang: 'kaset', look: -0.5 }]] },
+    tokoh: { aril: { expr: 'bingung', look: 0.6 }, darto: { expr: 'sedih' } } },
+  { id: 'P2', ...PS, lines: ['b10'], kamera: ['mw', 'aril', 'darto'], pre: 0.3, post: 0.3, sfx: [['kaset', 0.5], ['statis', 2.6]],
+    kunci: { darto: [[0, { pose: 'beri', look: 0.4 }], [1.6, { pose: 'diam', look: -0.6 }]], aril: [[0, { expr: 'curiga', look: 0.6 }]] },
+    tokoh: { aril: { expr: 'curiga' }, darto: { expr: 'sedih' } } },
+  { id: 'P3', ...PS, lines: ['b11'], sisipan: 'rekaman', rekaman: { id: 'aril-lumpur', tgl: '07-12-2026', jam: '03:12', label: 'SEMALAM', expr: 'bingung' }, pre: 0.6, post: 0.8, sfx: [['statis', 0.0]] },
+  { id: 'P4', ...PS, lines: ['b12'], kamera: ['closeup', 'aril'], pre: 0.2, post: 0.4,
+    kunci: { aril: [[0, { expr: 'tidak-percaya', look: 0.5 }]] }, tokoh: { aril: { expr: 'tidak-percaya' } } },
+  { id: 'P5', ...PS, lines: ['b13'], kamera: ['closeup', 'darto'], pre: 0.3, post: 0.6,
+    kunci: { darto: [[0, { expr: 'sedih', look: -0.5, lookY: -0.2 }]] }, tokoh: { darto: { expr: 'sedih' } } },
+  { id: 'P6', ...PS, lines: ['b14'], kamera: ['ecu', 'aril'], fx: ['zoom'], pre: 0.4, post: 1.0, sfx: [['dum', 0.3]],
+    kunci: { aril: [[0, { expr: 'takut', look: 0.1 }]] }, tokoh: { aril: { expr: 'takut' } } },
+  { id: 'P7', ...PS, lines: ['b15'], sisipan: 'rekaman', rekaman: { id: 'aril-nelayan', tgl: '14-03-1978', jam: '05:40', label: '1978', expr: 'sedih' }, pre: 0.4, post: 0.5, sfx: [['kaset', 0.0], ['statis', 0.3]] },
+  { id: 'P8', ...PS, lines: ['b16'], sisipan: 'rekaman', rekaman: { id: 'aril-pejuang', tgl: '10-11-1946', jam: '18:05', label: '1946', warna: 'sepia', expr: 'bingung' }, pre: 0.3, post: 0.5, sfx: [['kaset', 0.0], ['statis', 0.3]] },
+  { id: 'P9', ...PS, lines: ['b17'], kamera: ['closeup', 'aril'], pre: 0.2, post: 0.5, sfx: [['detak', 0.4]],
+    kunci: { aril: [[0, { expr: 'takut', look: 0.5, gemetar: true }], [2.6, { pose: 'garuk', expr: 'tidak-percaya' }]] }, tokoh: { aril: { expr: 'takut' } } },
+  { id: 'P10', ...PS, lines: ['b18'], kamera: ['medium', 'aril'], pre: 0.3, post: 0.3,
+    kunci: { aril: [[0, { expr: 'sedih', look: 0.6 }]] }, tokoh: { aril: { expr: 'sedih' } } },
+  { id: 'P11', ...PS, lines: ['b19'], kamera: ['medium', 'darto'], pre: 0.4, post: 0.3,
+    kunci: { darto: [[0, { expr: 'sedih', look: -0.6 }], [0.5, { pose: 'tunjuk', look: 0.8 }]] }, tokoh: { darto: { expr: 'sedih' } } },
+  { id: 'P12', ...PS, lines: ['b20'], sisipan: 'rak-kaset', pre: 0.5, post: 1.0, sfx: [['tegang', 0.6]] },
+  // ===== BABAK 3: Mbah Sri =====
+  { id: 'M1', ...PS, lines: ['b21'], kamera: ['closeup', 'aril'], pre: 0.3, post: 0.3, sfx: [['langkah', 1.2]],
+    kunci: { aril: [[0, { expr: 'takut', look: 0.5 }], [2.0, { expr: 'terkejut', look: -0.8 }]] }, tokoh: { aril: { expr: 'takut' } } },
+  { id: 'M2', ...PS, lines: ['b22'], kamera: ['medium', 'mbah'], pre: 0.6, post: 0.6,
+    kunci: { mbah: [[0, { expr: 'sedih', look: 0.6 }], [1.8, { pose: 'dada' }]] }, tokoh: { mbah: { expr: 'sedih' } } },
+  { id: 'M3', ...PS, lines: ['b23'], kamera: ['bebas'], cam2d: { x: 1.2, h: 1.35, z: 2.4, f: 1350, hy: 880 }, pre: 0.3, post: 0.4,
+    kunci: { mbah: [[0, { expr: 'sedih', look: 0.6 }], [2.6, { expr: 'menangis' }]], aril: [[0, { expr: 'bingung', look: -0.6 }]] },
+    tokoh: { mbah: { expr: 'sedih' }, aril: { expr: 'bingung' }, darto: { expr: 'sedih', look: -0.6 } } },
+  { id: 'M4', ...PS, lines: ['b24'], kamera: ['closeup', 'aril'], pre: 0.3, post: 0.4,
+    kunci: { aril: [[0, { expr: 'sedih', look: -0.6 }]] }, tokoh: { aril: { expr: 'sedih' } } },
+  { id: 'M5', ...PS, lines: ['b25'], kamera: ['closeup', 'mbah'], pre: 0.6, post: 0.5,
+    kunci: { mbah: [[0, { expr: 'sedih', look: 0.6 }], [2.4, { expr: 'menangis' }]] }, tokoh: { mbah: { expr: 'sedih' } } },
+  { id: 'M6', ...PS, lines: ['b26'], sisipan: 'terowongan', pre: 0.3, post: 0.9, sfx: [['runtuh', 2.6]] },
+  { id: 'M7', ...PS, lines: ['b27'], kamera: ['closeup', 'aril'], pre: 0.8, post: 0.5,
+    kunci: { aril: [[0, { expr: 'takut', look: -0.5 }], [2.0, { expr: 'sedih', lookY: -0.3 }]] }, tokoh: { aril: { expr: 'takut' } } },
+  { id: 'M8', ...PS, lines: ['b28'], kamera: ['closeup', 'mbah'], pre: 0.6, post: 0.8,
+    kunci: { mbah: [[0, { expr: 'menangis', look: 0.6 }]] }, tokoh: { mbah: { expr: 'menangis' } } },
+  { id: 'M9', ...PS, lines: ['b29'], kamera: ['medium', 'aril'], pre: 0.4, post: 0.4,
+    kunci: { aril: [[0, { expr: 'marah', look: -0.6, pose: 'angkat' }], [1.6, { expr: 'menangis', pose: 'dada' }]] }, tokoh: { aril: { expr: 'marah' } } },
+  { id: 'M10', ...PS, lines: ['b30'], kamera: ['closeup', 'mbah'], fx: ['zoom'], pre: 0.7, post: 1.2, sfx: [['dum', 2.6]],
+    kunci: { mbah: [[0, { expr: 'sedih', look: 0.6 }], [2.4, { expr: 'menangis' }]] }, tokoh: { mbah: { expr: 'sedih' } } },
+  { id: 'M11', ...PS, lines: ['b31'], sisipan: 'lanjut', part: 'PART 3', pre: 0.3, post: 1.4, sfx: [['ting', 0.4]] },
+];

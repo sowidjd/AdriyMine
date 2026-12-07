@@ -1,0 +1,732 @@
+[
+ {
+  "id": "a1",
+  "suara": "fira",
+  "tokoh": "lala",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Mas Aril! Mas Aril pulang lagi!",
+  "naik": 3
+ },
+ {
+  "id": "a2",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Semua orang di kampung ini kenal aku. Masalahnya... aku nggak kenal satu pun dari mereka."
+ },
+ {
+  "id": "a3",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Namaku Aril. Dua puluh delapan tahun. Kerja di tambang."
+ },
+ {
+  "id": "a4",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Pagi itu aku bangun kayak biasa. Kamar yang sama. Helm yang sama."
+ },
+ {
+  "id": "a5",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Tapi pas aku buka pintu... ini bukan jalan depan kosanku."
+ },
+ {
+  "id": "a6",
+  "suara": "lastri",
+  "tokoh": "tetangga",
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Pagi, Ril! Tumben nggak kesiangan!"
+ },
+ {
+  "id": "a7",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Aku senyum aja. Padahal aku nggak tahu dia siapa."
+ },
+ {
+  "id": "a8",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Sini, Ril, duduk. Kopinya udah Ibu bikinin."
+ },
+ {
+  "id": "a9",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Kopi hitam. Gula setengah sendok."
+ },
+ {
+  "id": "a10",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Diaduk tiga kali ke kiri, kan? Kamu kan nggak mau kalau ke kanan."
+ },
+ {
+  "id": "a11",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Itu kebiasaanku dari kecil. Aku nggak pernah cerita ke siapa pun. Bahkan ke ibuku."
+ },
+ {
+  "id": "a12",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Bu... kita pernah ketemu?"
+ },
+ {
+  "id": "a13",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Sering, Ril. Sering banget."
+ },
+ {
+  "id": "a14",
+  "suara": "abas",
+  "tokoh": "darto",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Ril! Tangan kirimu masih sakit? Yang bekas kena kawat itu?"
+ },
+ {
+  "id": "a15",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Aku langsung nyembunyiin tanganku. Bekas luka itu nggak ada yang tahu."
+ },
+ {
+  "id": "a16",
+  "suara": "abas",
+  "tokoh": "darto",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Oh iya. Makasih ya, soal Dono."
+ },
+ {
+  "id": "a17",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dono? Dono kenapa, Pak?"
+ },
+ {
+  "id": "a18",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Dia nggak jawab. Cuma nepuk pundakku. Kayak orang yang lagi pamitan."
+ },
+ {
+  "id": "a19",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.06,
+  "takes": 1,
+  "teks": "Kalian ini sebenarnya siapa sih?!"
+ },
+ {
+  "id": "a20",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Semua orang berhenti. Saling lihat. Terus ada yang bisik..."
+ },
+ {
+  "id": "a21",
+  "suara": "lastri",
+  "tokoh": "tetangga",
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dia lupa lagi."
+ },
+ {
+  "id": "a22",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Lagi?"
+ },
+ {
+  "id": "a23",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Di dinding warung, ada foto-foto lama."
+ },
+ {
+  "id": "a24",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Tiap kamu ke sini, kita foto bareng. Kamu sendiri yang minta. Biar ada buktinya."
+ },
+ {
+  "id": "a25",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Di setiap foto, ada aku. Senyum. Bareng orang-orang ini."
+ },
+ {
+  "id": "a26",
+  "suara": "ririn",
+  "tokoh": "warung",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Yang ini paling lama."
+ },
+ {
+  "id": "a27",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Di belakangnya ada tulisan. Tahun seribu sembilan ratus tiga puluh satu."
+ },
+ {
+  "id": "a28",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Aku lahir dua puluh delapan tahun lalu. Dan orang-orang di foto itu... nggak ada satu pun yang tambah tua."
+ },
+ {
+  "id": "a29",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Mereka siapa? Dan kenapa aku ada di foto hampir seratus tahun lalu? Lanjut part dua. Follow, biar nggak ketinggalan."
+ },
+ {
+  "id": "b1",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Semua orang di kampung ini kenal aku. Dan aku nemu fotoku dari tahun seribu sembilan ratus tiga puluh satu."
+ },
+ {
+  "id": "b2",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Aku mau pulang. Kampung ini nggak beres."
+ },
+ {
+  "id": "b3",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Di ujung kampung ada gapura. Di luarnya cuma kabut."
+ },
+ {
+  "id": "b4",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Aku jalan lurus. Nggak belok sama sekali."
+ },
+ {
+  "id": "b5",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Terus aku keluar... dari gapura yang sama."
+ },
+ {
+  "id": "b6",
+  "suara": "abas",
+  "tokoh": "darto",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Percuma, Ril. Dari dulu kamu selalu nyoba itu."
+ },
+ {
+  "id": "b7",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Pak, tolong. Ini tempat apa?"
+ },
+ {
+  "id": "b8",
+  "suara": "abas",
+  "tokoh": "darto",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Sini. Lihat sendiri."
+ },
+ {
+  "id": "b9",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Di pos ronda ada TV tua. Sama satu rak kaset. Semuanya ditulisi namaku."
+ },
+ {
+  "id": "b10",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Pak Darto muter kaset yang paling baru. Tanggalnya: semalam."
+ },
+ {
+  "id": "b11",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Itu aku. Jam tiga pagi. Masuk lewat gapura. Bajuku penuh lumpur. Helmku retak."
+ },
+ {
+  "id": "b12",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Aku nggak ingat semalam ke sini."
+ },
+ {
+  "id": "b13",
+  "suara": "abas",
+  "tokoh": "darto",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Nggak ada yang ingat malam terakhirnya, Ril."
+ },
+ {
+  "id": "b14",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Malam terakhir?"
+ },
+ {
+  "id": "b15",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Dia ganti kaset. Tahun tujuh puluh delapan. Aku lagi. Basah kuyup, kayak habis tenggelam."
+ },
+ {
+  "id": "b16",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Tahun empat puluh enam. Aku lagi. Pakai baju pejuang."
+ },
+ {
+  "id": "b17",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Mukanya sama. Jalannya sama. Bahkan cara dia ngucek mata... persis aku."
+ },
+ {
+  "id": "b18",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Berapa kaset semuanya, Pak?"
+ },
+ {
+  "id": "b19",
+  "suara": "abas",
+  "tokoh": "darto",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Lihat aja ke belakang."
+ },
+ {
+  "id": "b20",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Raknya panjang. Masuk ke gelap. Aku nggak bisa lihat ujungnya."
+ },
+ {
+  "id": "b21",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Terus ada suara di belakangku. Pelan. Gemetar."
+ },
+ {
+  "id": "b22",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Le... kamu udah lihat semuanya, ya?"
+ },
+ {
+  "id": "b23",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Nenek ini. Dari pagi dia cuma lihatin aku dari jauh. Matanya basah."
+ },
+ {
+  "id": "b24",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Mbah... semalam aku kenapa?"
+ },
+ {
+  "id": "b25",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Terowongan tiga runtuh, Le. Kamu masuk lagi ke dalam... buat narik temanmu keluar."
+ },
+ {
+  "id": "b26",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Dono. Aku ingat sekarang. Debu. Teriakan. Terus gelap."
+ },
+ {
+  "id": "b27",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Jadi aku udah... meninggal?"
+ },
+ {
+  "id": "b28",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Iya, Le."
+ },
+ {
+  "id": "b29",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Terus kenapa semua orang di sini kenal aku?"
+ },
+ {
+  "id": "b30",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Karena kamu udah ke sini... lebih dari seribu kali."
+ },
+ {
+  "id": "b31",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Siapa nenek ini sebenarnya? Kenapa dia nangis tiap lihat aku? Part tiga, terakhir. Follow, biar nggak ketinggalan."
+ },
+ {
+  "id": "c1",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Aku udah meninggal. Dan ini bukan pertama kalinya aku ke kampung ini. Udah lebih dari seribu kali."
+ },
+ {
+  "id": "c2",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Ayo ke rumah Mbah, Le. Waktumu cuma sampai matahari terbenam."
+ },
+ {
+  "id": "c3",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Rumahnya kecil. Tapi dindingnya... penuh garis kapur. Ribuan. Dari lantai sampai atap."
+ },
+ {
+  "id": "c4",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Satu garis, satu kali kamu pulang."
+ },
+ {
+  "id": "c5",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Ada berapa, Mbah?"
+ },
+ {
+  "id": "c6",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Dulu Mbah hitung. Sekarang Mbah sendiri udah lupa."
+ },
+ {
+  "id": "c7",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Semua orang yang meninggal, mampir ke sini sehari. Bangun di kamarnya sendiri, biar nggak takut. Habis itu lahir lagi. Lupa semuanya."
+ },
+ {
+  "id": "c8",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Orang lain jarang balik. Kamu... selalu balik lagi. Selalu meninggal muda."
+ },
+ {
+  "id": "c9",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Dia buka kotak kayu. Isinya barang-barangku. Dari hidup-hidupku yang lain."
+ },
+ {
+  "id": "c10",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Tenggelam, pas nolong anak hanyut. Ketembak, pas gendong temanmu. Kena wabah, pas ngerawat orang sekampung."
+ },
+ {
+  "id": "c11",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kamu selalu pergi karena nolong orang, Le. Dari dulu."
+ },
+ {
+  "id": "c12",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Terus Mbah? Kenapa Mbah nggak ikut lahir lagi?"
+ },
+ {
+  "id": "c13",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Dia diam lama. Terus dia ambil barang paling tua di kotak itu. Kuda-kudaan kayu. Udah lapuk."
+ },
+ {
+  "id": "c14",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Ini mainanmu. Di hidupmu yang pertama."
+ },
+ {
+  "id": "c15",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Waktu itu... Mbah ini ibumu."
+ },
+ {
+  "id": "c16",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Aku nggak bisa ngomong apa-apa."
+ },
+ {
+  "id": "c17",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Kamu pergi duluan, Le. Umurmu baru dua belas. Waktu Mbah nyusul ke sini, kamu udah lahir lagi. Jadi Mbah nunggu."
+ },
+ {
+  "id": "c18",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Mbah nggak mau... kamu sampai sini, terus nggak ada satu orang pun yang kenal kamu."
+ },
+ {
+  "id": "c19",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Jadi itu alasannya. Semua orang di sini kenal aku, karena ibuku nyeritain aku ke mereka. Ribuan kali."
+ },
+ {
+  "id": "c20",
+  "suara": "abas",
+  "tokoh": "darto",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Mbah... gapuranya udah nyala."
+ },
+ {
+  "id": "c21",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Matahari terbenam. Waktuku habis."
+ },
+ {
+  "id": "c22",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Ikut aku, Mbah. Kita lahir lagi bareng."
+ },
+ {
+  "id": "c23",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Kalau Mbah ikut, Mbah lupa sama kamu. Terus siapa yang nunggu kamu di sini?"
+ },
+ {
+  "id": "c24",
+  "suara": "fira",
+  "tokoh": "lala",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dadah, Mas Aril! Nanti pulang lagi, ya!",
+  "naik": 3
+ },
+ {
+  "id": "c25",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Aku jalan ke cahaya. Terus aku berhenti. Balik badan."
+ },
+ {
+  "id": "c26",
+  "suara": "dimas",
+  "tokoh": "aril",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Bu."
+ },
+ {
+  "id": "c27",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Pertama kalinya, aku manggil dia ibu."
+ },
+ {
+  "id": "c28",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Udah lama banget... Ibu nunggu kamu manggil itu, Le."
+ },
+ {
+  "id": "c29",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Terus semuanya putih."
+ },
+ {
+  "id": "c30",
+  "suara": "nenek-ulfa",
+  "tokoh": "mbah",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Satu lagi."
+ },
+ {
+  "id": "c31",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.03,
+  "takes": 1,
+  "teks": "Kalau kamu pernah ketemu orang asing, tapi rasanya udah kenal lama... mungkin kalian pernah ketemu di sana."
+ }
+]

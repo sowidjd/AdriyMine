@@ -329,3 +329,155 @@ export function motor(P, x, z, warna = '#d9483b', arah = 1) {
     g.strokeStyle = INK; g.lineWidth = 0.05; g.beginPath(); g.moveTo(0.45, 1.05); g.lineTo(0.35, 1.2); g.stroke();
   });
 }
+
+// ---------- episode 05 "Semua Orang Mengenal Saya": kampung singgah ----------
+// etalase warung (benda depan: bisa menutupi badan Bu Narti di belakangnya)
+export function etalase(P, x, z) {
+  const g = P.g;
+  P.rect(x - 1.3, x + 1.3, 0, 0.95, z, '#9a6a3a'); P.rect(x - 1.3, x + 1.3, 0.62, 0.95, z + 0.01, '#c9e4ec', { garis: false });
+  P.rect(x - 1.3, x + 1.3, 0.62, 0.95, z + 0.01, 'rgba(255,255,255,0)');
+  for (let i = 0; i < 6; i++) { const bx = x - 1.1 + i * 0.42; P.rect(bx, bx + 0.3, 0.66, 0.86, z + 0.02, ['#e8792f', '#f2c14e', '#c8453c', '#7dbf5a', '#f2a7bd', '#5fa8d3'][i], { garis: false }); }
+  P.rect(x - 1.38, x + 1.38, 0.95, 1.02, z + 0.02, '#7a4a2a');
+  for (const [dx, c, h] of [[-0.9, '#e8d8a0', 0.34], [-0.35, '#f2c14e', 0.3], [0.3, '#d9a070', 0.36], [0.9, '#efe0b8', 0.28]]) {   // toples kerupuk
+    P.rect(x + dx - 0.15, x + dx + 0.15, 1.02, 1.02 + h, z - 0.05, 'rgba(220,240,248,0.85)'); P.rect(x + dx - 0.12, x + dx + 0.12, 1.04, 1.0 + h * 0.75, z - 0.04, c, { garis: false }); P.rect(x + dx - 0.17, x + dx + 0.17, 1.02 + h, 1.08 + h, z - 0.04, '#d9483b'); }
+  const gx = x - 1.15; P.rect(gx - 0.08, gx + 0.08, 1.02, 1.16, z + 0.05, '#2a1d1a'); P.rect(gx - 0.1, gx + 0.1, 1.15, 1.17, z + 0.05, '#f4efe2', { garis: false });   // gelas kopi
+  if (P.opsi?.uap !== false) { const q = P.pt(gx, 1.22, z + 0.05), s = P.s(z - 0.3); if (q) { g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = Math.max(2, 0.02 * s); for (const o of [-0.03, 0.03]) { g.beginPath(); g.moveTo(q[0] + o * s, q[1]); g.bezierCurveTo(q[0] + (o + 0.04) * s, q[1] - 0.08 * s, q[0] + (o - 0.04) * s, q[1] - 0.14 * s, q[0] + o * s, q[1] - 0.22 * s); g.stroke(); } } }
+}
+// garis kapur turus (|||| / ) tersebar di bidang dinding: n kelompok, rapat (Mbah menghitung ribuan kali Aril pulang)
+function turus(P, x0, x1, y0, y1, z, n, sd = 7, warna = 'rgba(245,240,225,0.78)') {
+  const g = P.g; let r = sd; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  const kol = Math.max(1, Math.round(Math.sqrt(n * (x1 - x0) / (y1 - y0)))), bar = Math.ceil(n / kol), dx = (x1 - x0) / kol, dy = (y1 - y0) / bar;
+  g.strokeStyle = warna; g.lineCap = 'round'; g.lineWidth = Math.max(1, P.s(z) * dx * 0.05); g.beginPath();
+  for (let i = 0; i < n; i++) { const c = i % kol, b = Math.floor(i / kol), bx = x0 + c * dx + dx * 0.12 + rnd() * dx * 0.08, by = y1 - b * dy - dy * 0.15, h = dy * 0.62, w = dx * 0.62;
+    for (let k = 0; k < 4; k++) { const a = P.pt(bx + k * w / 4, by, z), e = P.pt(bx + k * w / 4 + (rnd() - 0.5) * w * 0.05, by - h, z); if (a && e) { g.moveTo(...a); g.lineTo(...e); } }
+    const a = P.pt(bx - w * 0.1, by - h * 0.25, z), e = P.pt(bx + w * 0.85, by - h * 0.8, z); if (a && e) { g.moveTo(...a); g.lineTo(...e); } }
+  g.stroke();
+}
+// pos ronda kecil: tiang kayu, atap seng, bangku, kentongan, TV tabung menyala (opsi.tv)
+function posRonda(P, x, z) {
+  const g = P.g;
+  P.rect(x - 1.25, x + 1.25, 0, 2.2, z - 0.9, '#a7865e');
+  for (const dx of [-1.25, 1.25]) for (const dz of [-0.9, 0.6]) P.rect(x + dx - 0.07, x + dx + 0.07, 0, 2.35, z + dz, '#6a4a32');
+  P.poly([[x - 1.55, 2.3, z + 0.9], [x + 1.55, 2.3, z + 0.9], [x + 1.55, 2.75, z - 1.1], [x - 1.55, 2.75, z - 1.1]], '#8a9098', { z: z + 0.9 });
+  P.rect(x - 1.2, x + 1.2, 0.45, 0.55, z - 0.2, '#8a5a36'); P.rect(x - 1.1, x - 1.0, 0, 0.45, z - 0.2, '#6a4a32'); P.rect(x + 1.0, x + 1.1, 0, 0.45, z - 0.2, '#6a4a32');   // bangku
+  P.rect(x - 0.55, x + 0.15, 0.55, 1.1, z - 0.7, '#3a3a40'); P.rect(x - 0.48, x + 0.08, 0.62, 1.02, z - 0.68, P.opsi?.tv ? '#bfe6f0' : '#26303a', { garis: false });   // TV tabung
+  if (P.opsi?.tv) { const q = P.pt(x - 0.2, 0.82, z - 0.6), s = P.s(z); if (q) { const r = g.createRadialGradient(q[0], q[1], 2, q[0], q[1], 1.6 * s); r.addColorStop(0, 'rgba(170,220,255,0.35)'); r.addColorStop(1, 'rgba(170,220,255,0)'); g.fillStyle = r; g.fillRect(q[0] - 1.6 * s, q[1] - 1.6 * s, 3.2 * s, 3.2 * s); } }
+  for (let i = 0; i < 4; i++) P.rect(x + 0.35 + i * 0.17, x + 0.48 + i * 0.17, 0.55, 0.78, z - 0.7, ['#2a2a2e', '#3a3a40', '#2a2a2e', '#3a3a40'][i]);   // tumpukan kaset
+  P.rect(x + 1.02, x + 1.18, 1.0, 1.75, z + 0.62, '#9a6a3a'); P.rect(x + 1.05, x + 1.15, 1.25, 1.5, z + 0.63, '#2a1d1a', { garis: false });   // kentongan
+}
+Object.assign(LATAR, {
+  // kamar kos Aril: dinding hijau pudar, jendela pagi, kasur, lemari, helm cadangan di paku, kalender, pintu (opsi.pintuBuka = cahaya putih di luar)
+  kamar(P, waktu) {
+    const g = P.g, z0 = -3.4, dind = '#c9d6b8'; g.fillStyle = '#2a2a24'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#b8b0a0'; g.fillRect(0, P.cam.hy, W, H - P.cam.hy);
+    P.poly([[-4, 0, z0], [4, 0, z0], [4, 0, 8], [-4, 0, 8]], '#b8b0a0', { garis: false });
+    for (let x = -4; x <= 4; x += 0.6) P.poly([[x, 0.001, z0], [x + 0.015, 0.001, z0], [x + 0.015, 0.001, 8], [x, 0.001, 8]], 'rgba(90,80,70,0.3)', { garis: false });
+    for (let z = z0; z < 8; z += 0.6) P.poly([[-4, 0.001, z], [4, 0.001, z], [4, 0.001, z + 0.015], [-4, 0.001, z + 0.015]], 'rgba(90,80,70,0.3)', { garis: false });
+    P.poly([[-4, 0, z0], [-4, 0, 8], [-4, 3.0, 8], [-4, 3.0, z0]], shade(dind, 0.85), { z: z0 }); P.poly([[4, 0, z0], [4, 0, 8], [4, 3.0, 8], [4, 3.0, z0]], shade(dind, 0.8), { z: z0 });
+    P.rect(-4, 4, 0, 3.0, z0, dind); P.rect(-4, 4, 0, 0.15, z0 + 0.01, '#8a8270');
+    P.poly([[-4, 3.0, z0], [4, 3.0, z0], [4, 3.0, 8], [-4, 3.0, 8]], '#e6e2d4', { garis: false }); P.rect(-4, 4, 2.9, 3.0, z0 + 0.01, '#d8d2c0');
+    for (const [x, y, w, h] of [[-3.2, 2.2, 0.6, 0.3], [1.0, 0.5, 0.5, 0.4]]) P.rect(x, x + w, y, y + h, z0 + 0.01, shade(dind, 0.9), { garis: false });   // noda dinding
+    // jendela pagi + berkas cahaya
+    const jx = -1.6; P.rect(jx - 0.8, jx + 0.8, 1.1, 2.4, z0 + 0.01, '#f4efe2');
+    const k = P.path([[jx - 0.68, 1.2, z0 + 0.02], [jx + 0.68, 1.2, z0 + 0.02], [jx + 0.68, 2.3, z0 + 0.02], [jx - 0.68, 2.3, z0 + 0.02]]);
+    if (k) { const q0 = P.pt(0, 2.3, z0), q1 = P.pt(0, 1.2, z0); const gr = g.createLinearGradient(0, q0[1], 0, q1[1]); gr.addColorStop(0, '#bfe2f4'); gr.addColorStop(1, '#fff6dc'); g.fillStyle = gr; g.fill(k); }
+    P.rect(jx - 0.02, jx + 0.02, 1.2, 2.3, z0 + 0.03, '#f4efe2', { garis: false }); P.rect(jx - 0.68, jx + 0.68, 1.73, 1.77, z0 + 0.03, '#f4efe2', { garis: false });
+    P.poly([[jx - 1.0, 0.8, z0 + 0.05], [jx - 0.65, 0.8, z0 + 0.05], [jx - 0.6, 2.55, z0 + 0.05], [jx - 0.95, 2.55, z0 + 0.05]], '#e9b04a', { z: z0 });   // gorden
+    g.save(); g.globalCompositeOperation = 'lighter'; { const a = P.pt(jx - 0.68, 2.3, z0), b = P.pt(jx + 0.68, 2.3, z0), c = P.pt(jx + 1.9, 0, 0.6), d = P.pt(jx - 0.2, 0, 0.6);
+      if (a && b && c && d) { const gr = g.createLinearGradient(a[0], a[1], c[0], c[1]); gr.addColorStop(0, 'rgba(255,240,200,0.22)'); gr.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.lineTo(...d); g.closePath(); g.fill(); } } g.restore();
+    // kalender & foto kecil
+    P.rect(2.3, 2.9, 1.6, 2.4, z0 + 0.02, '#ffffff'); P.rect(2.3, 2.9, 2.15, 2.4, z0 + 0.03, '#d9483b'); for (let i = 0; i < 4; i++) P.rect(2.36, 2.84, 1.7 + i * 0.1, 1.73 + i * 0.1, z0 + 0.03, '#bbb', { garis: false });
+    // pintu di dinding belakang kanan
+    const px = 0.55;
+    if (P.opsi?.pintuBuka) { const d = P.path([[px - 0.55, 0, z0 + 0.02], [px + 0.55, 0, z0 + 0.02], [px + 0.55, 2.2, z0 + 0.02], [px - 0.55, 2.2, z0 + 0.02]]);
+      if (d) { const q = P.pt(px, 1.1, z0), r = g.createRadialGradient(q[0], q[1], 5, q[0], q[1], 1.4 * P.s(z0)); r.addColorStop(0, '#ffffff'); r.addColorStop(1, '#f6ecd0'); g.fillStyle = r; g.fill(d); g.lineWidth = P.lw(z0); g.strokeStyle = INK; g.stroke(d); }
+      P.poly([[px + 0.55, 0, z0 + 0.02], [px + 0.55, 2.2, z0 + 0.02], [px + 0.95, 2.15, z0 + 0.85], [px + 0.95, 0.05, z0 + 0.85]], '#8a5a36', { z: z0 + 0.85 }); }
+    else { P.rect(px - 0.55, px + 0.55, 0, 2.2, z0 + 0.02, '#8a5a36'); P.rect(px - 0.42, px + 0.42, 1.25, 2.05, z0 + 0.03, '#9a6a44'); P.rect(px - 0.42, px + 0.42, 0.15, 1.05, z0 + 0.03, '#9a6a44'); P.rect(px + 0.3, px + 0.42, 1.0, 1.08, z0 + 0.04, '#e8c45a'); }
+    // lemari kiri
+    P.rect(-3.9, -2.7, 0, 2.3, z0 + 0.5, '#8a5a36'); P.rect(-3.86, -3.32, 0.15, 2.2, z0 + 0.52, '#9a6a44'); P.rect(-3.28, -2.74, 0.15, 2.2, z0 + 0.52, '#9a6a44');
+    P.rect(-3.4, -3.34, 1.0, 1.3, z0 + 0.53, '#e8c45a'); P.rect(-3.26, -3.2, 1.0, 1.3, z0 + 0.53, '#e8c45a');
+    // kasur besi kanan + bantal + selimut kusut
+    P.rect(1.1, 3.9, 0, 0.55, -1.2, '#4a5a6a'); P.rect(1.1, 1.2, 0, 0.95, -1.2, '#4a5a6a'); P.rect(3.8, 3.9, 0, 0.95, -1.2, '#4a5a6a');
+    P.poly([[1.2, 0.55, -3.2], [3.8, 0.55, -3.2], [3.8, 0.55, -1.2], [1.2, 0.55, -1.2]], '#e8e4d8', { z: -1.2 }); P.rect(1.2, 3.8, 0.4, 0.55, -1.15, '#d8d2c2');
+    P.rect(3.0, 3.7, 0.55, 0.78, -2.8, '#f6f2e8'); P.poly([[1.3, 0.56, -2.2], [2.8, 0.56, -2.4], [2.9, 0.75, -1.5], [1.4, 0.7, -1.3]], '#5f8ac4', { z: -1.3 });
+    // meja kecil + jam weker
+    P.rect(-1.9, -0.9, 0, 0.7, -2.6, '#7a4a2a'); P.rect(-2.0, -0.8, 0.7, 0.78, -2.6, '#9a6a3a'); P.rect(-1.55, -1.25, 0.78, 1.05, -2.65, '#d9483b'); P.rect(-1.5, -1.3, 0.83, 1.0, -2.64, '#fffaf0', { garis: false });
+  },
+  // warung kopi Bu Narti (pagi): fasad papan, atap seng, sachet kopi renteng, dinding foto (kiri), bangku panjang, kampung di belakang
+  warung(P, waktu) {
+    const g = P.g; langit(g, waktu, P.cam.hy);
+    awan(P, -12, 12, -50, 1.5, 'rgba(255,255,255,0.8)'); awan(P, 15, 14, -55, 1.8, 'rgba(255,255,255,0.7)');
+    for (let i = -6; i <= 6; i++) pohon(P, i * 6 + 2, -18, 1.3, '#6f9a58');
+    P.tanah(-60, 60, -60, 16, '#c9b89a'); P.tanah(-60, 60, -1.6, 16, '#bfb3a0');
+    for (let i = -6; i <= 6; i++) { if (Math.abs(i) <= 1) continue; const x = i * 4.4; tembokRumah(P, x - 2.15, x + 2.15, -6.5, { warna: ['#e9d3b0', '#cfe0c4', '#f2c6b4', '#d4dbe8'][(i + 12) % 4], pintu: x - 1.0, jendela: [x + 1.0] }); }
+    // bangunan warung
+    const z = -4.2;
+    P.rect(-3.6, 3.6, 0, 2.9, z, '#b07a4a'); for (let x = -3.6; x < 3.6; x += 0.32) P.rect(x, x + 0.02, 0, 2.9, z + 0.005, 'rgba(70,40,20,0.35)', { garis: false });
+    P.rect(-3.6, 3.6, 2.6, 2.9, z + 0.01, '#8a5a36');
+    // papan nama
+    P.rect(-1.6, 1.6, 3.0, 3.6, z + 0.6, '#2f6b4f'); P.papan(0, 3.3, z + 0.62, (gg, px) => { gg.save(); gg.scale(1, -1); gg.fillStyle = '#ffe9a8'; gg.font = '900 0.36px Inter, sans-serif'; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.fillText('WARUNG KOPI', 0, 0.02); gg.restore(); });
+    // rak + sachet kopi renteng (kanan)
+    for (let k = 0; k < 6; k++) { const x = 1.2 + k * 0.35; for (let j = 0; j < 5; j++) P.rect(x, x + 0.26, 2.45 - j * 0.3, 2.7 - j * 0.3, z + 0.03, ['#2a1d1a', '#c8453c', '#f2c14e', '#7a4a2a', '#e8792f', '#5a3a2a'][k], { w: 1.5 }); }
+    P.rect(2.0, 3.3, 0.9, 0.98, z + 0.05, '#7a4a2a'); for (const [x, c] of [[2.15, '#d9483b'], [2.5, '#5fa8d3'], [2.85, '#7dbf5a'], [3.15, '#f2c14e']]) P.rect(x, x + 0.2, 0.98, 1.35, z + 0.06, c);
+    // dinding foto (kiri): bingkai-bingkai kecil berisi orang-orang yang sama
+    const foto = [[-3.35, 1.95, 0.55, 0.42], [-2.7, 2.05, 0.45, 0.35], [-2.15, 1.9, 0.5, 0.4], [-3.25, 1.4, 0.48, 0.38], [-2.65, 1.35, 0.6, 0.45], [-1.95, 1.45, 0.42, 0.33]];
+    foto.forEach(([x, y, w, h], i) => { P.rect(x, x + w, y, y + h, z + 0.03, '#3a2418'); P.rect(x + 0.04, x + w - 0.04, y + 0.04, y + h - 0.04, z + 0.035, i % 2 ? '#c8b48a' : '#9a9a94', { garis: false });
+      for (let k = 0; k < 4; k++) { const cx = x + 0.1 + k * (w - 0.2) / 3, q = P.pt(cx, y + h * 0.42, z + 0.04), s = P.s(z); if (q) { g.fillStyle = i % 2 ? '#6a5030' : '#4a4a48'; g.beginPath(); g.arc(q[0], q[1] - 0.05 * s, 0.035 * s, 0, 7); g.fill(); g.fillRect(q[0] - 0.035 * s, q[1] - 0.01 * s, 0.07 * s, 0.1 * s); } } });
+    // atap seng menjorok + tiang
+    P.poly([[-3.9, 2.9, z], [3.9, 2.9, z], [3.9, 2.45, -1.1], [-3.9, 2.45, -1.1]], '#9aa0a8', { z: -1.1 });
+    for (let x = -3.9; x < 3.9; x += 0.35) P.poly([[x, 2.9, z], [x + 0.03, 2.9, z], [x + 0.03, 2.45, -1.1], [x, 2.45, -1.1]], 'rgba(60,60,70,0.35)', { garis: false });
+    for (const x of [-3.7, 3.7]) P.rect(x - 0.07, x + 0.07, 0, 2.5, -1.2, '#6a4a32');
+    // bangku panjang (kiri depan)
+    P.rect(-3.3, -1.5, 0.42, 0.5, -1.6, '#8a5a36'); P.rect(-3.2, -3.1, 0, 0.42, -1.6, '#6a4a32'); P.rect(-1.7, -1.6, 0, 0.42, -1.6, '#6a4a32');
+    semak(P, 4.6, -3.6, 1.4); P.rect(-4.5, -4.1, 0, 0.5, -3.0, '#b8643e'); semak(P, -4.3, -3.0, 0.6, '#4f8a3c');
+  },
+  // gapura ujung kampung: tugu bata "RT 00 / RW 00", di luarnya kabut putih; pos ronda di kanan. opsi.cahaya = gapura menyala saat senja
+  gapura(P, waktu) {
+    const g = P.g; langit(g, waktu, P.cam.hy);
+    P.tanah(-60, 60, -60, 16, waktu === 'malam' ? '#3d4a3a' : '#a9a68a');
+    P.poly([[-1.3, 0.001, -9], [1.3, 0.001, -9], [2.0, 0.001, 8], [-2.0, 0.001, 8]], '#cfc6b0', { garis: false });
+    // kabut di balik gapura
+    const zg = -7.0, q0 = P.pt(0, 0, zg - 0.2);
+    if (q0) { const top = P.pt(0, 9, zg - 0.2); const gr = g.createLinearGradient(0, top ? top[1] : 0, 0, q0[1] + 20); gr.addColorStop(0, 'rgba(240,240,236,0)'); gr.addColorStop(0.45, 'rgba(240,240,236,0.92)'); gr.addColorStop(1, 'rgba(250,250,246,1)'); g.fillStyle = gr; g.fillRect(0, 0, W, q0[1] + 4); }
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = s * (3.2 + i * 2.2); tembokRumah(P, x - 1.0, x + 1.0, -5.4 - i * 0.3, { warna: ['#e9d3b0', '#cfe0c4', '#f2c6b4', '#d4dbe8'][i], jendela: [x], tinggi: 2.8 }); }
+    pohon(P, -5.2, -3.4, 1.05); pohon(P, 6.4, -2.4, 1.0, '#4f8f45');
+    // gapura
+    for (const s of [-1, 1]) { const x = s * 1.6; P.rect(x - 0.32, x + 0.32, 0, 3.2, zg, '#b8573f'); for (let y = 0.25; y < 3.2; y += 0.28) P.rect(x - 0.32, x + 0.32, y, y + 0.02, zg + 0.005, 'rgba(70,30,20,0.4)', { garis: false });
+      P.rect(x - 0.42, x + 0.42, 3.2, 3.45, zg + 0.01, '#d8cdb8'); P.poly([[x - 0.3, 3.45, zg], [x + 0.3, 3.45, zg], [x, 3.95, zg]], '#b8573f', { z: zg }); }
+    P.rect(-1.5, 1.5, 2.75, 3.25, zg + 0.02, '#f2ead6');
+    P.papan(0, 3.0, zg + 0.03, (gg) => { gg.save(); gg.scale(1, -1); gg.fillStyle = '#2a1d1a'; gg.font = '900 0.3px Inter, sans-serif'; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.fillText('RT 00 / RW 00', 0, 0.02); gg.restore(); });
+    if (P.opsi?.cahaya) { const a = P.pt(0, 1.4, zg - 0.1), s = P.s(zg); if (a) { g.save(); g.globalCompositeOperation = 'lighter'; const r = g.createRadialGradient(a[0], a[1], 10, a[0], a[1], 4.5 * s); r.addColorStop(0, 'rgba(255,248,215,0.95)'); r.addColorStop(0.35, 'rgba(255,225,160,0.55)'); r.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+      g.fillStyle = 'rgba(255,250,230,0.9)'; const p = P.path([[-1.28, 0, zg], [1.28, 0, zg], [1.28, 2.75, zg], [-1.28, 2.75, zg]]); if (p) g.fill(p); g.restore(); } }
+    posRonda(P, 3.4, -3.0);
+    semak(P, -2.6, -6.6, 1.0, '#556b35'); semak(P, 2.6, -6.6, 1.0, '#556b35');
+  },
+  // rumah Mbah Sri: dinding papan penuh garis kapur turus (ribuan), lampu teplok, meja, kotak kayu, dipan bambu, jendela senja
+  rumahmbah(P, waktu) {
+    const g = P.g, z0 = -3.6; g.fillStyle = '#1c140e'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#6a5038'; g.fillRect(0, P.cam.hy, W, H - P.cam.hy);
+    P.poly([[-4, 0, z0], [4, 0, z0], [4, 0, 8], [-4, 0, 8]], '#6a5038', { garis: false });
+    const papan = (pts, c) => P.poly(pts, c, { z: z0 });
+    papan([[-4, 0, z0], [-4, 0, 8], [-4, 3.2, 8], [-4, 3.2, z0]], '#5e4430'); papan([[4, 0, z0], [4, 0, 8], [4, 3.2, 8], [4, 3.2, z0]], '#56402c');
+    P.poly([[-4, 3.2, z0], [4, 3.2, z0], [4, 3.2, 8], [-4, 3.2, 8]], '#3a2a1c', { garis: false });
+    P.rect(-4, 4, 0, 3.2, z0, '#6e5038'); for (let x = -4; x < 4; x += 0.28) P.rect(x, x + 0.018, 0, 3.2, z0 + 0.003, 'rgba(25,15,8,0.55)', { garis: false });
+    for (let z = z0; z < 6; z += 0.28) { P.poly([[-4, 0, z], [-4, 3.2, z], [-4, 3.2, z + 0.018], [-4, 0, z + 0.018]], 'rgba(25,15,8,0.5)', { garis: false }); P.poly([[4, 0, z], [4, 3.2, z], [4, 3.2, z + 0.018], [4, 0, z + 0.018]], 'rgba(25,15,8,0.5)', { garis: false }); }
+    // jendela kecil senja
+    P.rect(1.6, 2.8, 1.5, 2.4, z0 + 0.01, '#3a2a1e'); P.rect(1.7, 2.7, 1.6, 2.3, z0 + 0.02, waktu === 'malam' ? '#2a3150' : '#f6a86a', { garis: false }); P.rect(2.18, 2.22, 1.6, 2.3, z0 + 0.03, '#3a2a1e', { garis: false });
+    // ribuan garis kapur: dinding belakang (kecuali jendela) & dua dinding samping
+    turus(P, -3.9, 1.45, 0.25, 3.1, z0 + 0.01, 520, 3); turus(P, 2.95, 3.9, 0.25, 3.1, z0 + 0.01, 90, 5); turus(P, 1.6, 2.8, 0.25, 1.4, z0 + 0.01, 40, 6); turus(P, 1.6, 2.8, 2.45, 3.1, z0 + 0.01, 18, 8);
+    for (const s of [-1, 1]) { const X = s * 3.99; let r = s > 0 ? 11 : 13; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280); g.strokeStyle = 'rgba(245,240,225,0.7)'; g.lineCap = 'round'; g.beginPath();
+      for (let i = 0; i < 700; i++) { const z = z0 + 0.1 + (i % 28) * 0.36 + rnd() * 0.05, y = 3.05 - Math.floor(i / 28) * 0.11; if (y < 0.2) break; for (let k = 0; k < 4; k++) { const a = P.pt(X, y, z + k * 0.06), e = P.pt(X, y - 0.07, z + k * 0.06); if (a && e) { g.moveTo(...a); g.lineTo(...e); } } const a = P.pt(X, y - 0.02, z - 0.02), e = P.pt(X, y - 0.06, z + 0.22); if (a && e) { g.moveTo(...a); g.lineTo(...e); } }
+      g.lineWidth = Math.max(1, P.lw(2) * 0.25); g.stroke(); }
+    // dipan bambu kiri + tikar
+    P.rect(-3.9, -1.9, 0, 0.45, -1.6, '#b89a5a'); P.poly([[-3.9, 0.45, -3.4], [-1.9, 0.45, -3.4], [-1.9, 0.45, -1.6], [-3.9, 0.45, -1.6]], '#d8bd7a', { z: -1.6 });
+    for (let x = -3.8; x < -1.9; x += 0.2) P.poly([[x, 0.452, -3.4], [x + 0.02, 0.452, -3.4], [x + 0.02, 0.452, -1.6], [x, 0.452, -1.6]], 'rgba(120,90,40,0.5)', { garis: false });
+    // meja + kotak kayu + lampu teplok
+    P.rect(0.2, 1.8, 0, 0.75, -2.3, '#5a3a24'); P.rect(0.1, 1.9, 0.75, 0.83, -2.3, '#7a4a2a');
+    if (P.opsi?.kotak !== false) { P.rect(0.35, 1.05, 0.83, 1.15, -2.45, '#8a5a36'); P.rect(0.33, 1.07, 1.15, 1.22, -2.5, '#6a4026'); P.rect(0.66, 0.74, 0.95, 1.05, -2.4, '#c9a64a'); }
+    P.rect(1.35, 1.55, 0.83, 0.95, -2.4, '#5a4a30'); P.rect(1.39, 1.51, 0.95, 1.25, -2.42, 'rgba(240,230,200,0.6)');
+    { const q = P.pt(1.45, 1.1, -2.4), s = P.s(-2.4); if (q) { g.save(); g.globalCompositeOperation = 'lighter'; const r = g.createRadialGradient(q[0], q[1], 2, q[0], q[1], 2.6 * s); r.addColorStop(0, 'rgba(255,200,110,0.75)'); r.addColorStop(0.25, 'rgba(255,170,80,0.25)'); r.addColorStop(1, 'rgba(255,150,60,0)'); g.fillStyle = r; g.fillRect(0, 0, W, H); g.restore();
+      g.fillStyle = '#ffd27a'; g.beginPath(); g.ellipse(q[0], q[1], 0.03 * s, 0.06 * s, 0, 0, 7); g.fill(); } }
+    g.fillStyle = 'rgba(20,10,0,0.18)'; g.fillRect(0, 0, W, H);
+  },
+});
+DEPAN.etalase = etalase;
