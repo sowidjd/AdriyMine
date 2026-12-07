@@ -130,7 +130,7 @@
   },
   {
    "dari": "K6",
-   "sampai": "K12",
+   "sampai": "K11",
    "file": "sketchbook-2024-02-14_l03.ogg",
    "gain": -15
   },
@@ -157,7 +157,7 @@
   },
   {
    "dari": "C7",
-   "sampai": "C8",
+   "sampai": "C7",
    "file": "sketchbook-2024-07-07.ogg",
    "gain": -14,
    "offset": 20
@@ -254,13 +254,8 @@
  "efek_tambahan": [
   [
    "ting",
-   "C8",
-   0.05
-  ],
-  [
-   "ting",
-   "C8",
-   0.65
+   "C7",
+   1.5
   ]
  ],
  "suasana": [
