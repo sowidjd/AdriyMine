@@ -783,5 +783,245 @@
   "tempo": 1.05,
   "takes": 1,
   "teks": "Siapa yang ngetuk dari dalam? Tebak di komen. A, ambil sepuluh miliar. Atau Be, buka pintunya. Part tiga, yang terakhir, ikut pilihan terbanyak."
+ },
+ {
+  "id": "p3_r1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Seseorang ngetuk dari dalam rumah yang udah dua puluh tahun kosong."
+ },
+ {
+  "id": "p3_r2",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kalian pilih Be. Buka pintunya."
+ },
+ {
+  "id": "p3_b1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kamu nolak sepuluh miliar."
+ },
+ {
+  "id": "p3_b2",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 0.92,
+  "takes": 1,
+  "teks": "Kamu bakal nyesel, Nisa."
+ },
+ {
+  "id": "p3_b3",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Nis. Pakai ini."
+ },
+ {
+  "id": "p3_b4",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Ibu... punya kuncinya?"
+ },
+ {
+  "id": "p3_b5",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Pintunya kebuka. Yang berdiri di situ, kakek kurus pakai seragam satpam yang udah pudar."
+ },
+ {
+  "id": "p3_b6",
+  "suara": "kakek-steven",
+  "tokoh": "karto",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Jangan takut, Nak. Oyen cuma pulang ke saya... tiap sore."
+ },
+ {
+  "id": "p3_b7",
+  "suara": "bima-25s",
+  "tokoh": "polisi",
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Pak Karto?! Satpam Bank Pasar?"
+ },
+ {
+  "id": "p3_b8",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dua puluh tahun lalu, Pak Karto dipenjara. Dituduh ngerampok bank tempat dia jaga."
+ },
+ {
+  "id": "p3_c1",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Di dalam rumah itu... karung-karung uang. Hampir nggak berkurang."
+ },
+ {
+  "id": "p3_c2",
+  "suara": "kakek-steven",
+  "tokoh": "karto",
+  "tempo": 0.92,
+  "takes": 1,
+  "teks": "Lima belas tahun saya dipenjara... buat uang yang nggak pernah saya ambil."
+ },
+ {
+  "id": "p3_c3",
+  "suara": "kakek-steven",
+  "tokoh": "karto",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Keluar penjara, saya nggak punya rumah. Saya tidur di sini. Terus saya nemu uang itu... di balik tembok."
+ },
+ {
+  "id": "p3_c4",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dia nggak berani lapor polisi. Siapa yang mau percaya sama mantan napi? Jadi tiap sore, dia kirim satu lembar lewat Oyen."
+ },
+ {
+  "id": "p3_c5",
+  "suara": "kakek-steven",
+  "tokoh": "karto",
+  "tempo": 0.92,
+  "takes": 1,
+  "teks": "Saya berharap suatu hari... ada yang ngecek nomor serinya."
+ },
+ {
+  "id": "p3_c6",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dan kemarin, kamu upload videonya."
+ },
+ {
+  "id": "p3_c7",
+  "suara": "lastri",
+  "tokoh": "wati",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Ibu udah tahu dari dulu, Nis. Tiap malam Ibu nganter nasi ke sini. Ibu takut... Pak Karto dipenjara lagi."
+ },
+ {
+  "id": "p3_d1",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 1.08,
+  "takes": 1,
+  "teks": "Jangan sentuh! Masih ada lima koper di loteng! Itu punya saya!"
+ },
+ {
+  "id": "p3_d2",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Loteng? Kok Bapak tahu ada koper di loteng?"
+ },
+ {
+  "id": "p3_d3",
+  "suara": "abas",
+  "tokoh": "pemburu",
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Gaes... semuanya kerekam live."
+ },
+ {
+  "id": "p3_d4",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Rumah nomor tiga belas dulu gudang punya ayahnya. Pemilik Bank Pasar."
+ },
+ {
+  "id": "p3_d5",
+  "suara": "emran",
+  "tokoh": "bram",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Saya cuma... nyembunyiin di sini. Terus rumahnya disita bank... dan saya nggak bisa masuk lagi."
+ },
+ {
+  "id": "p3_d6",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Dua puluh tahun dia nyari uangnya. Dan yang nemu duluan... kucingmu."
+ },
+ {
+  "id": "p3_d7",
+  "suara": "bima-25s",
+  "tokoh": "polisi",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kontrak itu batal. Nggak ada jual beli sama pelaku kejahatan."
+ },
+ {
+  "id": "p3_e1",
+  "suara": "bima-25s",
+  "tokoh": "polisi",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Laporan soal kamu kami cabut. Dan bank kasih hadiah buat yang nemuin uangnya. Dua ratus juta."
+ },
+ {
+  "id": "p3_e2",
+  "suara": "fira",
+  "tokoh": "nisa",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Pak... setengahnya buat Pak Karto."
+ },
+ {
+  "id": "p3_e3",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Utang Ibu lunas. Dan Pak Karto... nggak tidur di rumah kosong lagi."
+ },
+ {
+  "id": "p3_e4",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Seminggu kemudian, jam lima lewat, Oyen pulang bawa kertas segitiga lagi."
+ },
+ {
+  "id": "p3_e5",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Tapi kali ini... bukan uang."
+ },
+ {
+  "id": "p3_e6",
+  "suara": "gading",
+  "tokoh": null,
+  "tempo": 1.05,
+  "takes": 1,
+  "teks": "Kucingmu pernah pulang bawa apa? Ceritain di komen. Follow buat cerita berikutnya."
  }
 ]

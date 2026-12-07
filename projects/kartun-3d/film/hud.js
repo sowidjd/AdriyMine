@@ -129,7 +129,30 @@ const LAYAR = {
     g.globalAlpha = ez(t / 0.3); tulis(g, 'PILIHAN TERBANYAK', 540, 560, 70, '#ffd34a', { garis: 12 }); g.globalAlpha = 1;
     const e = ez((t - 0.25) / 0.35), sc = 1 + 0.25 * (1 - e); if (e > 0) { g.save(); g.translate(540, 860); g.scale(sc, sc); g.globalAlpha = e;
       kotak(g, -430, -150, 860, 300, 50, P.c, INK, 10); kotak(g, -390, -95, 190, 190, 95, '#fff', INK, 8); tulis(g, P.h, -295, 4, 130, P.c); tulis(g, P.s, 110, 4, pas(g, P.s, 86, 560), '#fff', { garis: 12 }); g.restore(); }
-    if (t > 0.9) { const e2 = ez((t - 0.9) / 0.3); g.globalAlpha = e2; tulis(g, 'PART 2', 540, 1180 + (1 - e2) * 40, 170, '#fff', { garis: 18 }); g.globalAlpha = 1; }
+    if (t > 0.9) { const e2 = ez((t - 0.9) / 0.3), jp = P.part || 'PART 2'; g.globalAlpha = e2; tulis(g, jp, 540, 1180 + (1 - e2) * 40, pas(g, jp, 170, 950), '#fff', { garis: 18 }); if (P.sub) tulis(g, P.sub, 540, 1330, 64, '#ffd34a', { garis: 10 }); g.globalAlpha = 1; }
+  },
+  // kertas segitiga dibuka: bukan uang, tapi surat terima kasih Pak Karto
+  'pesan-segitiga': (g, t, dur) => {
+    mejaKayu(g, '#9a6a44'); const e = ez((t - 0.3) / 1.0);
+    g.save(); g.translate(540, 940); g.rotate(-0.04 * (1 - e));
+    if (e < 0.5) { const k = 1 - e * 2; g.scale(0.4 + 0.6 * (1 - k), 0.4 + 0.6 * (1 - k)); g.fillStyle = '#f4ecd6'; g.beginPath(); g.moveTo(-260, 160); g.lineTo(260, 160); g.lineTo(0, -240); g.closePath(); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); }
+    else { const a = (e - 0.5) * 2; g.globalAlpha = 1; kotak(g, -400, -560, 800, 1060, 10, '#f6efd9', INK, 8);
+      g.strokeStyle = 'rgba(120,100,70,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-400, -560); g.lineTo(400, 500); g.moveTo(400, -560); g.lineTo(-400, 500); g.stroke();
+      g.globalAlpha = a; const pena = (s, y, sz) => tulis(g, s, 0, y, sz, '#1d2a6a', { w: 700, font: '"Comic Sans MS", "DejaVu Sans", cursive' });
+      pena('Terima kasih, Nak.', -330, 66); pena('Kamu sudah', -200, 52); pena('mengembalikan', -120, 52); pena('nama baik saya.', -40, 52); pena('— Karto', 120, 56);
+      // gambar kucing kecil
+      g.lineWidth = 6; g.strokeStyle = '#1d2a6a'; g.beginPath(); g.arc(0, 300, 70, 0, 7); g.moveTo(-60, 260); g.lineTo(-50, 200); g.lineTo(-20, 240); g.moveTo(60, 260); g.lineTo(50, 200); g.lineTo(20, 240); g.stroke();
+      g.fillStyle = '#1d2a6a'; g.beginPath(); g.arc(-25, 290, 8, 0, 7); g.arc(25, 290, 8, 0, 7); g.fill(); g.beginPath(); g.arc(0, 315, 22, 0.2, Math.PI - 0.2); g.stroke();
+      tulis(g, '♥', 140, 280, 70, '#d9483b'); g.globalAlpha = 1; }
+    g.restore();
+  },
+  // kartu penutup cerita (TAMAT + ajakan komen & follow)
+  tamat: (g, t, dur) => {
+    const r = g.createLinearGradient(0, 0, 0, H); r.addColorStop(0, '#2a1638'); r.addColorStop(1, '#0b0710'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    const e = ez(t / 0.5); g.globalAlpha = e; tulis(g, 'TAMAT', 540, 560 + (1 - e) * 40, 190, '#ffd34a', { garis: 20 }); g.globalAlpha = 1;
+    if (t > 0.7) { const e2 = ez((t - 0.7) / 0.4); g.globalAlpha = e2; kotak(g, 90, 790, 900, 220, 40, '#fff', INK, 8); tulis(g, '💬 Kucingmu pernah', 540, 860, 60, INK); tulis(g, 'pulang bawa apa?', 540, 945, 60, '#d9483b'); g.globalAlpha = 1; }
+    if (t > 1.4) { const p = 1 + 0.05 * Math.sin(t * 7); g.save(); g.translate(540, 1180); g.scale(p, p); kotak(g, -300, -75, 600, 150, 75, '#fe2c55', INK, 8); tulis(g, '➕ FOLLOW', 0, 4, 76, '#fff'); g.restore();
+      tulis(g, 'buat cerita berikutnya', 540, 1320, 46, '#fff', { w: 800, garis: 8 }); }
   },
   // Oyen di dalam kandang besi, menatap Nisa (close-up)
   kandang: (g, t, dur) => {

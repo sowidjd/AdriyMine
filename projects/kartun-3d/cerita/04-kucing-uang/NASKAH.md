@@ -283,7 +283,19 @@ Melanjutkan pilihan **B** (ikutin Oyen) sambil tetap membuat penonton penasaran 
 | 34 | **Kartu pilihan**: **A — AMBIL Rp10 MILIAR** / **B — BUKA PINTUNYA** | **N:** "A, ambil sepuluh miliar. B, buka pintunya. Komen A atau B!" | **KOMEN A ATAU B** |
 | 35 | Layar penutup | **PART 3 → CEK PROFIL · FOLLOW** | |
 
-## PART 3: "Yang tinggal di rumah nomor 13" (±75 dtk)
+## PART 3 — versi 3 (DIBUAT 7 Des, jalur **B: buka pintunya**, pilihan pemilik) "Yang tinggal di rumah nomor 13" — PENUTUP
+
+**Dibuat:** dialog `p3_*` di `dialog.json`, adegan di `cerita/04-kucing-uang-part3/shots.js` (30 shot). Melanjutkan Part 2 jalur A (kontrak sudah ditandatangani, Nisa tersangka).
+
+| Babak | Isi |
+|---|---|
+| 0 Sebelumnya | Pintu rumah no. 13 diketuk dari dalam → kartu "PILIHAN TERBANYAK: B" + PART 3 TERAKHIR |
+| 1 Pintu dibuka | Nisa menolak 10 miliar (cap DITOLAK). Pak Bram: "Kamu bakal nyesel." **Bu Wati memberi kunci** ("Ibu… punya kuncinya?"). Pintu terbuka: Pak Karto, kakek berseragam satpam pudar, Oyen mendengkur di kakinya. Polisi: "Pak Karto?! Satpam Bank Pasar?" Koran lama SATPAM DITANGKAP |
+| 2 Pengakuan | Dalam rumah: karung & koper uang (latar baru `dalam13`). Pak Karto: 15 tahun dipenjara untuk uang yang tak dia ambil; menemukan uang di balik tembok; mengirim satu lembar tiap sore lewat Oyen supaya ada yang mengecek nomor seri. Bu Wati: tiap malam mengantar nasi, takut Pak Karto dipenjara lagi (menjawab "kenapa Ibu merahasiakan") |
+| 3 Pak Bram terbongkar | Pak Bram keceplosan: "Masih ada lima koper di loteng!" Nisa: "Kok Bapak tahu ada koper di loteng?" Siaran LIVE (ditanam di Part 2) merekamnya. Rumah no. 13 = gudang ayahnya, pemilik Bank Pasar (papan DISITA di Part 2). Cap DITANGKAP. Polisi: kontrak batal → Nisa merobek kontrak (akibat pilihan A di Part 2 selesai) |
+| 4 Penutup | Laporan dicabut, hadiah bank Rp200 juta; Nisa memberi setengahnya ke Pak Karto. Seminggu kemudian Oyen pulang bawa kertas segitiga lagi, **bukan uang**: surat "Terima kasih, Nak… — Karto". Kartu TAMAT + "Kucingmu pernah pulang bawa apa?" + FOLLOW |
+
+## PART 3 — versi 2 (DIGANTI oleh versi 3 di atas) "Yang tinggal di rumah nomor 13" (±75 dtk)
 
 | # | Gambar | Suara | HUD / teks |
 |---|---|---|---|

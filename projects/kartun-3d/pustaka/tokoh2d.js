@@ -11,7 +11,7 @@ import * as THREE from 'three';
 
 export const EKSPRESI = ['senang', 'sedih', 'marah', 'kesal', 'terkejut', 'takut', 'bingung', 'curiga', 'tidak-percaya', 'gugup', 'menangis'];
 export const POSE = ['diam', 'tunjuk', 'pinggang', 'angkat', 'dada', 'garuk', 'pegang', 'beri'];
-export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing', 'tas', 'hp', 'kandang', 'powerbank', 'kontrak'];   // benda di tangan (opsi pegang)
+export const BENDA = ['nampan', 'uang', 'botol', 'kaleng', 'receh', 'bungkus', 'bungkus2', 'koran', 'segitiga', 'toples', 'anakkucing', 'tas', 'hp', 'kandang', 'powerbank', 'kontrak', 'kunci'];   // benda di tangan (opsi pegang)
 
 const INK = '#161414';
 const LW = 11;               // tebal garis tepi (satuan desain)
@@ -598,7 +598,7 @@ function withBenda(g, K, o) {
 }
 // benda kecil di tangan, digambar bergaris tebal seperti tokoh
 function benda(g, jenis, x, y) {
-  const BESAR = { hp: 1.3, tas: 1.3, powerbank: 1.4, kandang: 1.25, kontrak: 1.5, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
+  const BESAR = { hp: 1.3, tas: 1.3, powerbank: 1.4, kandang: 1.25, kontrak: 1.5, kunci: 1.6, bungkus: 1.5, bungkus2: 1.45, koran: 1.7, segitiga: 1.6, toples: 1.5, anakkucing: 1.5 }[jenis];   // benda kecil digambar lebih besar supaya terbaca
   if (BESAR) { g.save(); g.translate(x, y); g.scale(BESAR, BESAR); g.translate(-x, -y); bendaAsli(g, jenis, x, y); g.restore(); return; }
   bendaAsli(g, jenis, x, y);
 }
@@ -607,6 +607,11 @@ function bendaAsli(g, jenis, x, y) {
   if (jenis === 'hp') {   // ponsel
     const b = new Path2D(); b.roundRect(x - 26, y - 50, 52, 96, 10); g.fillStyle = '#23252b'; g.fill(b); garis(b, 6);
     g.fillStyle = '#7fc4e8'; g.fillRect(x - 18, y - 40, 36, 70); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x - 14, y - 34, 8, 30); return;
+  }
+  if (jenis === 'kunci') {   // kunci tua berkarat dengan tali merah
+    g.lineWidth = 6; g.strokeStyle = INK; g.fillStyle = '#c9a64a'; g.beginPath(); g.arc(x, y - 50, 18, 0, 7); g.fill(); g.stroke();
+    const b = new Path2D(); b.rect(x - 5, y - 34, 10, 46); g.fill(b); garis(b, 5); const t = new Path2D(); t.rect(x + 5, y, 14, 7); t.rect(x + 5, y - 12, 10, 6); g.fill(t); garis(t, 4);
+    g.strokeStyle = '#d9483b'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y - 68); g.quadraticCurveTo(x - 20, y - 90, x - 8, y - 104); g.stroke(); return;
   }
   if (jenis === 'kontrak') {   // map kontrak putih + pena
     const b = new Path2D(); b.rect(x - 56, y - 92, 112, 84); g.fillStyle = '#fbf7ec'; g.fill(b); garis(b, 6);
