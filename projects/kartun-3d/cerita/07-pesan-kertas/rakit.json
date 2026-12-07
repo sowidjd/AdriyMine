@@ -1,0 +1,204 @@
+{
+ "ejaan": {
+  "Lanjut Part 2.": "Lanjut Part 2.",
+  "Sepuluh tahun": "10 tahun",
+  "sepuluh tahun": "10 tahun",
+  "delapan lima belas": "08.15",
+  "sembilan belas tiga puluh": "19.30",
+  "jam tujuh tiga puluh": "jam 19.30",
+  "tiga tahun": "3 tahun",
+  "HP": "HP",
+  "...": "…"
+ },
+ "pojok": "PART 1",
+ "pojok_pos": [
+  64,
+  418
+ ],
+ "kunci": [
+  "diri gue sendiri",
+  "10 tahun",
+  "nomor nggak dikenal",
+  "jangan naik bus",
+  "Orang iseng",
+  "bus berikutnya",
+  "kecelakaan",
+  "terdiam",
+  "mulai percaya",
+  "Siapa kamu",
+  "Aku adalah kamu",
+  "foto ibu",
+  "merasa bersalah",
+  "beneran ada",
+  "jangan percaya",
+  "mencarimu",
+  "ngetuk pintu",
+  "familiar",
+  "membeku",
+  "sama persis",
+  "jauh lebih tua",
+  "ikut denganku",
+  "menghancurkan hidup kita",
+  "Part 2"
+ ],
+ "teks": [
+  {
+   "shot": "B1",
+   "mulai": 0.0,
+   "sampai": 2.0,
+   "teks": "PAGINYA"
+  },
+  {
+   "shot": "M1",
+   "mulai": 0.0,
+   "sampai": 2.0,
+   "teks": "MALAM BERIKUTNYA"
+  },
+  {
+   "shot": "R1",
+   "mulai": 0.0,
+   "sampai": 2.4,
+   "teks": "19.30"
+  }
+ ],
+ "musik": [
+  {
+   "dari": "H1",
+   "sampai": "K5",
+   "file": "sketchbook-2024-03-20_02.ogg",
+   "gain": -19
+  },
+  {
+   "dari": "B1",
+   "sampai": "B5",
+   "file": "sketchbook-2024-02-14_l02.ogg",
+   "gain": -19
+  },
+  {
+   "dari": "M1",
+   "sampai": "M15",
+   "file": "vgma-challenge-30.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "R1",
+   "sampai": "R10",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -16
+  }
+ ],
+ "efek": {
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "langkah": {
+   "file": "impacts/impact-light-soft.wav",
+   "gain": -13,
+   "ulang": 8,
+   "jarak": 0.22
+  },
+  "jam": {
+   "file": "time/time-clock.wav",
+   "gain": -8
+  },
+  "pintu": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -6,
+   "ulang": 3,
+   "jarak": 0.45
+  },
+  "ting": {
+   "file": "mixkit:message-pop-alert",
+   "gain": -6
+  },
+  "kilau": {
+   "file": "shimmers/shimmer-long-soft.wav",
+   "gain": -8
+  },
+  "palu": {
+   "file": "impacts/impact-medium-hard.wav",
+   "gain": -8,
+   "ulang": 4,
+   "jarak": 0.42
+  },
+  "ketuk": {
+   "file": "foley/foley-wood-touch.wav",
+   "gain": -2,
+   "ulang": 3,
+   "jarak": 0.28
+  },
+  "getar": {
+   "file": "phone/phone-vibrate-hand.wav",
+   "gain": -4
+  },
+  "ketik": {
+   "file": "mixkit:smartphone-typing",
+   "gain": -8,
+   "maks": 1.5
+  },
+  "jalan": {
+   "file": "mixkit:street-ambience-with-walking-people",
+   "gain": -16,
+   "maks": 24
+  },
+  "pintubus": {
+   "file": "mixkit:hydraulic-bus-door",
+   "gain": -6
+  },
+  "buspergi": {
+   "file": "mixkit:bus-passing-by-in-a-city",
+   "gain": -10,
+   "maks": 6
+  },
+  "sirene": {
+   "file": "mixkit:city-alert-siren-loop",
+   "gain": -22,
+   "maks": 5
+  },
+  "ruang": {
+   "file": "mixkit:cinematic-room-tone-loop",
+   "gain": -12,
+   "maks": 12
+  },
+  "jantung": {
+   "file": "mixkit:hard-horror-hit-drum",
+   "gain": -6
+  },
+  "gemuruh": {
+   "file": "mixkit:bass-rumble-hum",
+   "gain": -8
+  }
+ },
+ "hening": [
+  "B7",
+  "R11"
+ ],
+ "suasana": [
+  {
+   "dari": "M12",
+   "sampai": "M15",
+   "jenis": "dengung",
+   "gain": 0
+  },
+  {
+   "dari": "R2",
+   "sampai": "R11",
+   "jenis": "dengung",
+   "gain": 0
+  }
+ ],
+ "efek_tambahan": []
+}

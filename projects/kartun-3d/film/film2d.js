@@ -2,7 +2,7 @@
 // (window.setTimeline, window.renderFrame), jadi render-film.mjs & rakit.py tetap dipakai.
 // Shot: latar: 'halaman' | 'ruang' | ... (lihat dunia2d.js LATAR), kamera: ['wide'|'mw'|'medium'|'closeup'|'reaction'|'ots'|'bebas', a, b],
 // cam2d: { x, h, z, f, hy } untuk 'bebas'. Benda depan: mobil: [x, z, arah], motor: [[x, z, warna, arah], ...] (di SET atau shot).
-import { proyektor, LATAR, mobil, motor, DEPAN, W, H } from './dunia2d.js';
+import { proyektor, LATAR, mobil, motor, DEPAN, W, H, setKertas } from './dunia2d.js';
 import { draw as drawSisipan } from './sisipan.js';
 import { drawHUD, hudState } from './hud.js';
 import { drawCharacter, tinggiPapan, setGaya } from '../pustaka/tokoh2d.js';
@@ -13,7 +13,19 @@ const EP = q.get('ep');
 await document.fonts.load('900 40px Inter');
 const { SHOTS, CAST, POS, SET } = await import(`../cerita/${EP}/shots.js`);
 setGaya(SET?.gaya || 2);
-const kanvas = document.createElement('canvas'); kanvas.width = W; kanvas.height = H; const g = kanvas.getContext('2d');
+// GAYA KERTAS POTONG (eksperimen): SET.kertas = true atau ?kertas=1. Tokoh berpinggir kertas putih + bayangan,
+// latar berlapis kertas (bayangan tiap bidang, garis tipis), tekstur serat kertas, gerak stop motion 12 gambar/detik.
+const KERTAS = !!(SET?.kertas || q.get('kertas')); setKertas(KERTAS);
+const mkC = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; };
+const [cutC, cutG] = mkC(), [wC, wG] = mkC(), [dilC, dilG] = mkC(), [seratC, seratG] = mkC();
+if (KERTAS) { let r = 7; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  seratG.fillStyle = '#f3ead8'; seratG.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9000; i++) { seratG.fillStyle = `rgba(${120 + rnd() * 60},${100 + rnd() * 50},${70 + rnd() * 40},${0.05 + rnd() * 0.12})`; seratG.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 3); }
+  seratG.lineCap = 'round'; for (let i = 0; i < 700; i++) { const x = rnd() * W, y = rnd() * H, a = rnd() * 6.3, l = 8 + rnd() * 30; seratG.strokeStyle = `rgba(150,125,90,${0.08 + rnd() * 0.12})`; seratG.lineWidth = 0.8 + rnd(); seratG.beginPath(); seratG.moveTo(x, y); seratG.quadraticCurveTo(x + Math.cos(a + 0.5) * l / 2, y + Math.sin(a + 0.5) * l / 2, x + Math.cos(a) * l, y + Math.sin(a) * l); seratG.stroke(); } }
+function seratKertas() { if (!KERTAS) return; g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.8; g.drawImage(seratC, 0, 0); g.restore(); }
+let gc = null;   // kanvas tujuan gambarTokoh (kanvas potongan saat gaya kertas)
+let goyKertas = [0, 0, 0];   // getaran stop motion per gambar
+const kanvas = document.createElement('canvas'); kanvas.width = W; kanvas.height = H; const g = kanvas.getContext('2d'); window.__g = g;
 const lapis = document.createElement('canvas'); lapis.width = W; lapis.height = H; const gl = lapis.getContext('2d');   // latar (untuk diburamkan)
 document.body.append(kanvas);
 
@@ -58,11 +70,11 @@ function camFor(S, at) {
 }
 
 function gambarTokoh(P, k, x, z, opts, naik = 0, goyang = 0, sq = 0) {
-  const q = P.pt(x, 0, z); if (!q) return;
+  const g = gc || window.__g; const q = P.pt(x, 0, z); if (!q) return;
   const h = tinggi(k), s = P.s(z) * h / 1200;   // px layar per px desain
   if (s * 1200 > H * 8) return;
-  g.save(); g.fillStyle = 'rgba(30,20,30,0.28)'; g.beginPath(); g.ellipse(q[0], q[1], 260 * s * (1 + sq), 45 * s, 0, 0, 7); g.fill();
-  g.translate(q[0], q[1] - naik * P.s(z)); g.rotate(goyang); g.scale(s * (1 + sq * 0.5), s * (1 - sq)); g.translate(-350, -1190);   // squash (+) & stretch (-) bertumpu di kaki
+  g.save(); if (!KERTAS) { g.fillStyle = 'rgba(30,20,30,0.28)'; g.beginPath(); g.ellipse(q[0], q[1], 260 * s * (1 + sq), 45 * s, 0, 0, 7); g.fill(); }
+  g.translate(q[0] + goyKertas[0], q[1] - naik * P.s(z) + goyKertas[1]); g.rotate(goyang + goyKertas[2]); g.scale(s * (1 + sq * 0.5), s * (1 - sq)); g.translate(-350, -1190);   // squash (+) & stretch (-) bertumpu di kaki
   drawCharacter(g, CAST[k], opts); g.restore();
 }
 // rata-rata selubung suara tokoh k dalam jendela [T-w, T] (0..1): tenaga bicara untuk gestur & anggukan
@@ -86,8 +98,9 @@ const pegas = (dt, kuat = 1, f = 14, redam = 6) => (dt < 0 || dt > 1.2 ? 0 : Mat
 
 const latarOf = (S) => S.latar || (S.tempat === 'rumah' ? 'ruang' : SET.latar || 'halaman');
 window.renderFrame = (idx, t) => {
+  if (KERTAS) t = Math.floor(t * 12 + 1e-6) / 12;   // stop motion: tiap gambar ditahan 2 frame
   const S = SHOTS[idx], info = TL.shots[idx], T = info.start + t;
-  if (S.sisipan) { drawSisipan(S.sisipan, g, t, info.dur, S); return kanvas.toDataURL('image/jpeg', 0.92); }
+  if (S.sisipan) { drawSisipan(S.sisipan, g, t, info.dur, S); seratKertas(); return kanvas.toDataURL('image/jpeg', 0.92); }
   const base = { ...POS[S.pos] };
   const tokoh = { ...(S.tokoh || {}) };
   const [tipe, ka, kb] = S.kamera || [];
@@ -160,7 +173,18 @@ window.renderFrame = (idx, t) => {
     const goy = wob[k] + (st.condong || 0) + (jln[k] == null ? Math.sin(T * 1.3 + sd) * 0.01 : 0) + (st.gemetar ? Math.sin(T * 47) * 0.012 : 0);
     const alfa = st.alpha;   // tokoh samar (bayangan/arwah)
     const turun = st.turun || 0;
-    isi.push([at[k][1], () => { g.save(); if (alfa != null) g.globalAlpha = alfa; if (turun) { const q0 = P.pt(at[k][0], 0, at[k][1]); if (q0) { g.beginPath(); g.rect(0, 0, W, q0[1] + 6); g.clip(); } } gambarTokoh(P, k, at[k][0], at[k][1], opts, hop[k] + napas - (st.turun || 0) * tinggi(k), goy, sq + (st.sq && !kc ? st.sq : 0)); g.restore(); }]);
+    isi.push([at[k][1], () => {
+      const tg = KERTAS ? cutG : g; if (KERTAS) { cutG.setTransform(1, 0, 0, 1, 0, 0); cutG.clearRect(0, 0, W, H); const n = Math.floor(T * 12) + sd * 7; goyKertas = [Math.sin(n * 12.9898) * 2.2, Math.cos(n * 78.233) * 2.2, Math.sin(n * 3.7) * 0.006]; }
+      gc = tg; tg.save(); if (turun) { const q0 = P.pt(at[k][0], 0, at[k][1]); if (q0) { tg.beginPath(); tg.rect(0, 0, W, q0[1] + 6); tg.clip(); } }
+      if (!KERTAS && alfa != null) tg.globalAlpha = alfa;
+      gambarTokoh(P, k, at[k][0], at[k][1], opts, hop[k] + napas - (st.turun || 0) * tinggi(k), goy, sq + (st.sq && !kc ? st.sq : 0)); tg.restore(); gc = null; goyKertas = [0, 0, 0];
+      if (KERTAS) {   // potongan kertas: siluet putih yang dilebarkan + bayangan jatuh, lalu tokoh di atasnya
+        const sk = Math.max(3, Math.min(10, P.s(at[k][1]) * 0.012));
+        wG.globalCompositeOperation = 'copy'; wG.drawImage(cutC, 0, 0); wG.globalCompositeOperation = 'source-in'; wG.fillStyle = '#fbf6ea'; wG.fillRect(0, 0, W, H); wG.globalCompositeOperation = 'source-over';
+        dilG.clearRect(0, 0, W, H); for (let a = 0; a < 12; a++) dilG.drawImage(wC, Math.cos(a / 12 * 6.283) * sk, Math.sin(a / 12 * 6.283) * sk);
+        g.save(); if (alfa != null) g.globalAlpha = alfa; g.shadowColor = 'rgba(40,25,10,0.45)'; g.shadowBlur = sk * 1.6; g.shadowOffsetX = sk * 1.1; g.shadowOffsetY = sk * 1.6; g.drawImage(dilC, 0, 0); g.shadowColor = 'transparent'; g.drawImage(cutC, 0, 0); g.restore();
+      }
+    }]);
   }
   isi.sort((a, b) => a[0] - b[0]).forEach(([, f]) => f());
   if ((S.waktu || 'sore') === 'sore') { g.fillStyle = 'rgba(255,150,90,0.06)'; g.fillRect(0, 0, W, H); }
@@ -187,6 +211,7 @@ window.renderFrame = (idx, t) => {
       g.restore();
     });
   }
+  seratKertas();
   const hs = hudState(SHOTS, TL, idx, t); if (hs) drawHUD(g, hs);
   return kanvas.toDataURL('image/jpeg', 0.92);
 };

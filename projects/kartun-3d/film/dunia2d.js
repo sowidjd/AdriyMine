@@ -3,6 +3,7 @@
 // jadi kamera bisa dekat, jauh, dari balik bahu, dengan paralaks yang benar.
 // Koordinat: x ke kanan, y ke atas (tanah y = 0), z ke arah kamera (latar belakang z negatif).
 export const W = 1080, H = 1920;
+let KERTAS = false; export const setKertas = (v) => { KERTAS = !!v; };   // gaya kertas potong (lihat film2d.js)
 const INK = '#2a1d1a';
 
 // ---------- kamera & proyeksi ----------
@@ -29,8 +30,8 @@ export function proyektor(g, cam) {
   };
   P.poly = (pts, fill, { garis = true, w, z } = {}) => {
     const p = P.path(pts); if (!p) return null;
-    g.fillStyle = fill; g.fill(p);
-    if (garis) { g.lineJoin = 'round'; g.lineWidth = w ?? P.lw(z ?? Math.max(...pts.map((q) => q[2]))); g.strokeStyle = INK; g.stroke(p); }
+    if (KERTAS && garis) { g.save(); g.shadowColor = 'rgba(45,28,12,0.5)'; g.shadowBlur = 10; g.shadowOffsetX = 5; g.shadowOffsetY = 8; g.fillStyle = fill; g.fill(p); g.restore(); } else { g.fillStyle = fill; g.fill(p); }
+    if (garis) { g.lineJoin = 'round'; g.lineWidth = (w ?? P.lw(z ?? Math.max(...pts.map((q) => q[2])))) * (KERTAS ? 0.45 : 1); g.strokeStyle = KERTAS ? 'rgba(60,40,30,0.5)' : INK; g.stroke(p); }
     return p;
   };
   P.rect = (x0, x1, y0, y1, z, fill, o) => P.poly([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], fill, { z, ...o });
