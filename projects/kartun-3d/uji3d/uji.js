@@ -17,12 +17,13 @@ const box = (w, h, d, c, x, y, z, o = {}) => { const m = new THREE.Mesh(new THRE
 function teksLantai() { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#b89c78'; g.fillRect(0, 0, 512, 512); g.strokeStyle = 'rgba(70,50,30,0.35)'; g.lineWidth = 4; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke(); } for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(90,70,40,${Math.random() * 0.08})`; g.fillRect(Math.random() * 512, Math.random() * 512, 3, 3); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); t.colorSpace = THREE.SRGBColorSpace; return t; }
 const lantai = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ map: teksLantai(), roughness: 0.7 })); lantai.rotation.x = -Math.PI / 2; lantai.receiveShadow = true; scene.add(lantai);
 const dind = '#d8cfae';
-box(8, 2.8, 0.1, dind, 0, 1.4, -3.2, { cast: false }); box(0.1, 2.8, 8, '#cfc6a4', -3.2, 1.4, 0.8, { cast: false }); box(0.1, 2.8, 8, '#cfc6a4', 3.2, 1.4, 0.8, { cast: false });
+{ const kiri = 0.9 - 0.6, kanan = 0.9 + 0.6; box(kiri + 4, 2.8, 0.1, dind, (kiri - 4) / 2, 1.4, -3.2, { cast: false }); box(4 - kanan, 2.8, 0.1, dind, (4 + kanan) / 2, 1.4, -3.2, { cast: false }); box(1.2, 0.6, 0.1, dind, 0.9, 2.5, -3.2, { cast: false }); }   // dinding depan dengan lubang pintu box(0.1, 2.8, 8, '#cfc6a4', -3.2, 1.4, 0.8, { cast: false }); box(0.1, 2.8, 8, '#cfc6a4', 3.2, 1.4, 0.8, { cast: false });
 box(8, 0.1, 8, '#ece6d4', 0, 2.85, 0.8, { cast: false }); box(8, 0.12, 0.02, '#6a5a3a', 0, 0.06, -3.14, { cast: false });
 // pintu depan terbuka ke teras gelap
 const PX = 0.9; box(1.3, 0.1, 0.16, '#5a3a24', PX, 2.25, -3.2); box(0.1, 2.25, 0.16, '#5a3a24', PX - 0.6, 1.12, -3.2); box(0.1, 2.25, 0.16, '#5a3a24', PX + 0.6, 1.12, -3.2);
-const lubang = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.2), new THREE.MeshBasicMaterial({ color: '#0b0d18' })); lubang.position.set(PX, 1.1, -3.14); scene.add(lubang);
-const daun = box(0.05, 2.15, 1.05, '#8a5a36', PX - 0.55, 1.08, -2.65); daun.rotation.y = 0.15;
+const lubang = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.2), new THREE.MeshBasicMaterial({ color: '#0b0d18' })); lubang.position.set(PX, 1.1, -3.14); // lubang pintu dibiarkan terbuka ke teras
+const engsel = new THREE.Group(); engsel.position.set(PX - 0.55, 0, -3.17); scene.add(engsel); const daun = box(1.05, 2.15, 0.05, '#8a5a36', 0, 0, 0); scene.remove(daun); daun.position.set(0.525, 1.08, 0); engsel.add(daun); engsel.rotation.y = -1.42;
+const gagang = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), std('#c8a24a', 0.4)); gagang.position.set(0.44, -0.08, 0.04); daun.add(gagang);
 box(1.6, 3, 0.1, '#16140f', PX, 1.5, -4.4, { cast: false });   // dinding teras jauh
 const lampuTeras = new THREE.PointLight('#ffcf8a', 6, 4, 2); lampuTeras.position.set(PX, 2.3, -3.9); scene.add(lampuTeras);
 // jendela + gorden
@@ -92,3 +93,11 @@ window.renderFrame = (shot, t) => {
 window.__ready = true;
 window.__kanvas = (e) => { raka.wajah.atur(e); return raka.wajah.kanvas.toDataURL(); };
 window.__dbg = () => { const out = []; tua.o.traverse((m) => { if (m.isMesh) out.push((m.isSkinnedMesh ? 'S ' : 'M ') + m.name + ' ' + (m.material.name || m.material.type) + ' vis=' + m.visible + ' tri=' + (m.geometry.index ? m.geometry.index.count / 3 : 0) + ' parent=' + m.parent.name); }); return out.join('\n'); };
+// render satu frame dari spesifikasi (dipakai preview.mjs): { t, cam:[pos,look,fov], pintu, raka:{pos:[x,z,rotY], e:{...}}, tua:{...} }
+window.frame = (S) => {
+  if (S.pintu != null) engsel.rotation.y = S.pintu;
+  for (const [nama, k] of [['raka', raka], ['tua', tua]]) { const o = S[nama]; if (!o) continue; if (o.pos) { k.o.position.set(o.pos[0], 0, o.pos[1]); k.o.rotation.y = o.pos[2]; } if (o.e) k.wajah.atur(o.e); if (o.tangan) { k.tangan.L.atur(o.tangan); k.tangan.R.atur(o.tangan); } k.o.visible = o.sembunyi ? false : true; }
+  for (const k of [raka, tua]) { k.mix.setTime(S.t + (k === tua ? 0.7 : 0)); k.o.updateMatrixWorld(true); }
+  const [p, l, fov] = S.cam; cam.position.set(...p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...l); ikutKamera();
+  ren.render(scene, cam); return ren.domElement.toDataURL('image/jpeg', 0.9);
+};
