@@ -451,13 +451,6 @@ export const KARAKTER = {
     baju: { warna: '#4a4f45', detail: 'jaket', aksen: '#3a3e36' },
     kaki: '#2a2e36', sepatu: '#2a2420', kulit: '#c9986a',
   },
-  ayah7: {
-    nama: 'Ayah Raka (ep07)', peran: 'satpam 55 th, sering jaga malam (episode 07)',
-    rambut: { gaya: 'samping', warna: '#6a645e' },
-    wajah: { kumis: '#4a4440', kerutan: true },
-    baju: { warna: '#2f3a5a', detail: 'seragam', aksen: '#2f3a5a', lencana: '#e8c45a' },
-    kaki: '#2a2e3e', kulit: '#c4945f',
-  },
   ibu7: {
     nama: 'Ibu Raka (ep07)', peran: 'almarhumah ibu Raka, hanya di foto (episode 07)',
     penutup: { jenis: 'jilbab', model: 'pendek', warna: '#c47a8a' },
