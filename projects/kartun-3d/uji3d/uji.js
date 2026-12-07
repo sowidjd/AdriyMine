@@ -62,9 +62,10 @@ function tokoh(warna, x, z, rotY, anim, G = gl) {
 const raka = tokoh({ Shirt: '#8fb8d8', Pants: '#3a3f4a', Hair: '#1f1712', Skin: '#d2a274', TieTexture: 'sembunyi', Socks: '#2a2a2a' }, -0.1, -0.7, 2.75, 'Man_Idle', glK);
 const tua = tokoh({ Shirt: '#4a4f45', Pants: '#2a2e36', Hair: '#9a948c', Skin: '#c09060', TieTexture: 'sembunyi', Details: '#3a3e36' }, PX, -3.0, -0.4, 'Man_Idle');
 for (const k of [raka, tua]) { k.mix.setTime(0.5); k.o.updateMatrixWorld(true); }
+window.__bukaTua = 0;
 raka.wajah = pasangWajah(raka.o, { kulit: '#d2a274', alis: '#1f1712', iris: '#4a2e1a' }); raka.tangan = pasangTangan(raka.o, { kulit: '#d2a274' });
-tua.wajah = pasangWajah(tua.o, { kulit: '#c09060', alis: '#8a847c', iris: '#4a3a2a', tua: true }); tua.tangan = pasangTangan(tua.o, { kulit: '#c09060' });
-raka.wajah.atur({ ekspresi: 'senang' }); tua.wajah.atur({ ekspresi: 'sedih' });
+tua.wajah = pasangWajah(tua.o, { kulit: '#c09060', alis: '#8a847c', iris: '#4a3a2a', tua: true, mulutTempel: true, lebarMulut: 0.042 }); tua.tangan = pasangTangan(tua.o, { kulit: '#c09060' });
+raka.wajah.atur({ ekspresi: 'senang' }); tua.wajah.atur({ ekspresi: 'sedih', buka: window.__bukaTua || 0 });
 // cahaya depan lembut khusus wajah (tanpa bayangan) supaya wajah tidak seram
 const wajahL = new THREE.DirectionalLight('#fff0e0', 0.9); wajahL.position.set(0.5, 1.6, 2.5); scene.add(wajahL);
 const ikutKamera = () => { const d = new THREE.Vector3(); cam.getWorldDirection(d); wajahL.position.copy(cam.position).addScaledVector(d, -1).add(new THREE.Vector3(0.4, 0.6, 0)); wajahL.target.position.copy(cam.position).addScaledVector(d, 3); wajahL.target.updateMatrixWorld(); };
@@ -73,6 +74,7 @@ const SHOT = {
   pintu: [[-0.6, 1.55, 0.9], [PX, 1.45, -3.0], 30],
   dekat: [[0.45, 1.62, -1.85], [-0.1, 1.55, -0.7], 30],
   tua: [[0.1, 1.6, -1.3], [PX, 1.58, -3.0], 24],
+  tuadekat: [[0.55, 1.6, -2.1], [PX, 1.6, -3.0], 22],
   badan: [[0.51, 1.15, -2.17], [-0.1, 1.0, -0.7], 38],
   tangandepan: [[0.45, 0.95, -2.3], [-0.1, 0.85, -0.7], 34],
   samping: [[3.0, 1.5, 0.8], [0.3, 1.1, -1.9], 40],
@@ -89,3 +91,4 @@ window.renderFrame = (shot, t) => {
 };
 window.__ready = true;
 window.__kanvas = (e) => { raka.wajah.atur(e); return raka.wajah.kanvas.toDataURL(); };
+window.__dbg = () => { const out = []; tua.o.traverse((m) => { if (m.isMesh) out.push((m.isSkinnedMesh ? 'S ' : 'M ') + m.name + ' ' + (m.material.name || m.material.type) + ' vis=' + m.visible + ' tri=' + (m.geometry.index ? m.geometry.index.count / 3 : 0) + ' parent=' + m.parent.name); }); return out.join('\n'); };

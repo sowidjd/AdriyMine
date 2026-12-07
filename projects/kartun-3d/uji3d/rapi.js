@@ -29,22 +29,32 @@ export function pasangWajah(o, opsi = {}) {
   const ka = mata.filter((q) => q.clone().sub(tengah).dot(right) > 0), ki = mata.filter((q) => q.clone().sub(tengah).dot(right) <= 0);
   const pusat = (L) => L.reduce((a, b) => a.add(b), v3()).multiplyScalar(1 / L.length);
   const jarakMata = pusat(ka).sub(pusat(ki)).dot(right);
+  // ratakan bibir pahatan bawaan (bentuknya bikin mulut kartun terlihat aneh): haluskan titik di sekitar mulut
+  { const g0 = kulit.geometry.clone(), pa = g0.attributes.position, n = pa.count, idx = g0.index.array, mulut = tengah.clone().addScaledVector(up, -jarakMata * 0.87), w = new Float32Array(n), q = v3();
+    for (let i = 0; i < n; i++) { if (tulangUtama(kulit, i) !== 'Head') continue; const d = posDunia(kulit, i, q).sub(mulut); if (d.dot(fwd) < -0.03) continue;
+      const e = (d.dot(right) / (jarakMata * 0.8)) ** 2 + (d.dot(up) / (jarakMata * 0.34)) ** 2; if (e < 1) w[i] = (1 - e) ** 1.5; }
+    const tetangga = Array.from({ length: n }, () => new Set()); for (let k = 0; k < idx.length; k += 3) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) if (a !== b) tetangga[idx[k + a]].add(idx[k + b]);
+    const P = Float32Array.from(pa.array); for (let it = 0; it < 60; it++) { const B = Float32Array.from(P); for (let i = 0; i < n; i++) { if (!w[i]) continue; let ax = 0, ay = 0, az = 0, c = 0; for (const j of tetangga[i]) { ax += B[j * 3]; ay += B[j * 3 + 1]; az += B[j * 3 + 2]; c++; } if (!c) continue; const f = 0.6 * Math.min(1, w[i] * 2); P[i * 3] += f * (ax / c - B[i * 3]); P[i * 3 + 1] += f * (ay / c - B[i * 3 + 1]); P[i * 3 + 2] += f * (az / c - B[i * 3 + 2]); } }
+    pa.array.set(P); pa.needsUpdate = true; g0.computeVertexNormals(); kulit.geometry = g0; kulit.receiveShadow = false; }
+  // brewok 3D bawaan (menutup mulut) dibuang; brewok digambar di tekstur wajah
+  if (opsi.brewok) { o.traverse((m) => { if (!m.isSkinnedMesh || m.material.name !== 'Hair') return; const g = m.geometry.clone(), idx = g.index.array, baru = [], q = v3();
+    const bawah = (i) => posDunia(m, i, q).sub(tengah).dot(up) < -0.022; for (let k = 0; k < idx.length; k += 3) if (!(bawah(idx[k]) && bawah(idx[k + 1]) && bawah(idx[k + 2]))) baru.push(idx[k], idx[k + 1], idx[k + 2]); g.setIndex(baru); m.geometry = g; }); }
   // buang mata/alis hitam bawaan
   buang(o, (mat, b) => mat === 'Eyes' && b === 'Head');
   // kulit wajah bagian depan → cangkang tipis bertekstur kanvas
-  const S = 0.17, B = 0.08, C = tengah.clone().addScaledVector(up, -0.03), inti = tengah.clone().addScaledVector(fwd, -0.085);
+  const S = 0.4, B = 0.19, C = tengah.clone().addScaledVector(up, -0.03), inti = tengah.clone().addScaledVector(fwd, -0.085);
   const g = kulit.geometry, idx = g.index.array, pos = [], uv = [], ind = [], peta = new Map();
   const ambil = (i) => { if (peta.has(i)) return peta.get(i); const q = posDunia(kulit, i, v3()), d = q.clone().sub(C);
     const n = q.clone().sub(inti).normalize(); q.addScaledVector(n, 0.0012); const lok = head.worldToLocal(q.clone());
     pos.push(lok.x, lok.y, lok.z); uv.push(0.5 + d.dot(right) / S, 0.5 + d.dot(up) / S); peta.set(i, pos.length / 3 - 1); return pos.length / 3 - 1; };
-  for (let k = 0; k < idx.length; k += 3) { const t = [idx[k], idx[k + 1], idx[k + 2]]; if (!t.every((i) => tulangUtama(kulit, i) === 'Head')) continue;
-    const ok = t.every((i) => { const d = posDunia(kulit, i, p).sub(C); return d.dot(fwd) > -0.02 && Math.abs(d.dot(right)) < B && Math.abs(d.dot(up)) < B; });
+  for (let k = 0; k < idx.length; k += 3) { const t = [idx[k], idx[k + 1], idx[k + 2]]; if (!t.every((i) => /^(Head|Neck)$/.test(tulangUtama(kulit, i)))) continue;
+    const ok = t.every((i) => { const d = posDunia(kulit, i, p).sub(C); return d.dot(fwd) > -0.05 && Math.abs(d.dot(right)) < B && Math.abs(d.dot(up)) < B; });
     if (ok) ind.push(...t.map(ambil)); }
   { const baru = []; for (let k = 0; k < ind.length; k += 3) { const t = [ind[k], ind[k + 1], ind[k + 2]]; if (t.every((i) => uv[i * 2] > 0.01 && uv[i * 2] < 0.99 && uv[i * 2 + 1] > 0.01 && uv[i * 2 + 1] < 0.99)) baru.push(...t); } ind.length = 0; ind.push(...baru); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind); geo.computeVertexNormals();
   const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false });
-  const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 2; head.add(mesh);
+  const mesh = new THREE.Mesh(geo, window.__merah ? new THREE.MeshBasicMaterial({ color: 'red', wireframe: true }) : mat); mesh.renderOrder = 2; head.add(mesh);
   const gaya = { kulit: opsi.kulit || '#d2a274', alis: opsi.alis || '#2a1d14', iris: opsi.iris || '#5a3a22', tua: !!opsi.tua };
   let akhir = '';
   function gambar(e = {}) {
@@ -84,16 +94,28 @@ export function pasangWajah(o, opsi = {}) {
     }
     if (gaya.tua) { c.strokeStyle = 'rgba(90,55,35,0.35)'; c.lineWidth = 1.6; for (const k of [0, 1, 2]) { c.beginPath(); c.moveTo(X0 - 34, Y - 52 - k * 9); c.quadraticCurveTo(X0, Y - 56 - k * 9, X0 + 34, Y - 52 - k * 9); c.stroke(); }
       for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(X0 + sx * 20, Y + 50); c.quadraticCurveTo(X0 + sx * 30, Y + 72, X0 + sx * 27, Y + 90); c.stroke(); } }
+    if (opsi.brewok) { const my0 = Y + jarakMata * 0.87 * D; c.save(); c.filter = 'blur(1.5px)'; c.fillStyle = opsi.brewok; c.beginPath();
+      c.moveTo(X0 - 84, Y + 12); c.quadraticCurveTo(X0 - 90, Y + 150, X0, Y + 178); c.quadraticCurveTo(X0 + 90, Y + 150, X0 + 84, Y + 12); c.lineTo(X0 + 66, Y + 22);
+      c.quadraticCurveTo(X0 + 58, my0 - 30, X0 + 26, my0 - 22); c.quadraticCurveTo(X0, my0 - 30, X0 - 26, my0 - 22); c.quadraticCurveTo(X0 - 58, my0 - 30, X0 - 66, Y + 22); c.closePath(); c.fill();
+      c.filter = 'none'; c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.ellipse(X0, my0 + 2, 27, 9, 0, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over';
+      c.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 260; i++) { const a = Math.random() * 6.28, r = Math.random(); c.fillRect(X0 + Math.cos(a) * 80 * r, my0 + 10 + Math.sin(a) * 55 * r, 1.4, 2.2); } c.restore(); }
     // mulut
     const my = Y + jarakMata * 0.87 * D, lebar = ek === 'kaget' ? 10 : 22, lk = P.lk || 0;
-    c.lineCap = 'round'; c.lineJoin = 'round';
+    let m = c; if (tempel) { c.restore(); m = cv2.getContext('2d'); m.clearRect(0, 0, cv2.width, cv2.height); m.save(); if (opsi.brewok) { m.fillStyle = opsi.brewok; m.beginPath(); m.roundRect(4, 4, cv2.width - 8, cv2.height - 8, 60); m.fill(); } m.translate(cv2.width / 2, cv2.height / 2); m.scale(cv2.width / (LM * D), cv2.width / (LM * D)); m.translate(-X0, -my); }
+    m.lineCap = 'round'; m.lineJoin = 'round';
     if (bk > 0.05 || P.o) { const h = P.o ? 22 + bk * 8 : 6 + bk * 22, w = P.o ? 12 : lebar + bk * 3;
-      c.fillStyle = '#5a1e1e'; c.beginPath(); c.moveTo(X0 - w, my - lk * 0.3); c.quadraticCurveTo(X0, my + lk * 0.4 - h * 0.25, X0 + w, my - lk * 0.3); c.quadraticCurveTo(X0, my + h, X0 - w, my - lk * 0.3); c.fill();
-      c.save(); c.clip(); c.fillStyle = '#f4f0ea'; c.fillRect(X0 - w, my - 12, w * 2, 12 + h * 0.18); c.fillStyle = '#c8605a'; c.beginPath(); c.ellipse(X0, my + h * 0.85, w * 0.6, h * 0.4, 0, 0, 7); c.fill(); c.restore();
-      c.strokeStyle = '#4a1e18'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(X0 - w, my - lk * 0.3); c.quadraticCurveTo(X0, my + h, X0 + w, my - lk * 0.3); c.quadraticCurveTo(X0, my + lk * 0.4 - h * 0.25, X0 - w, my - lk * 0.3); c.stroke();
-    } else { c.strokeStyle = '#5a2620'; c.lineWidth = 3.6; c.beginPath(); c.moveTo(X0 - lebar, my - lk * 0.45); c.quadraticCurveTo(X0, my + lk * 0.75, X0 + lebar, my - lk * 0.45); c.stroke(); }
+      m.fillStyle = '#5a1e1e'; m.beginPath(); m.moveTo(X0 - w, my - lk * 0.3); m.quadraticCurveTo(X0, my + lk * 0.4 - h * 0.25, X0 + w, my - lk * 0.3); m.quadraticCurveTo(X0, my + h, X0 - w, my - lk * 0.3); m.fill();
+      m.save(); m.clip(); m.fillStyle = '#f4f0ea'; m.fillRect(X0 - w, my - 12, w * 2, 12 + h * 0.18); m.fillStyle = '#c8605a'; m.beginPath(); m.ellipse(X0, my + h * 0.85, w * 0.6, h * 0.4, 0, 0, 7); m.fill(); m.restore();
+      m.strokeStyle = '#4a1e18'; m.lineWidth = 2.4; m.beginPath(); m.moveTo(X0 - w, my - lk * 0.3); m.quadraticCurveTo(X0, my + h, X0 + w, my - lk * 0.3); m.quadraticCurveTo(X0, my + lk * 0.4 - h * 0.25, X0 - w, my - lk * 0.3); m.stroke();
+    } else { m.strokeStyle = '#5a2620'; m.lineWidth = 3.6; m.beginPath(); m.moveTo(X0 - lebar, my - lk * 0.45); m.quadraticCurveTo(X0, my + lk * 0.75, X0 + lebar, my - lk * 0.45); m.stroke(); }
+    if (tempel) { m.restore(); tex2.needsUpdate = true; c.save(); }
     c.restore(); tex.needsUpdate = true;
   }
+  // mulut tempel: untuk wajah yang mulutnya tertutup brewok/lapisan lain, mulut digambar di lempeng kecil yang ditempel di permukaan terdepan
+  const tempel = !!opsi.mulutTempel, LM = opsi.lebarMulut || 0.05, cv2 = document.createElement('canvas'); cv2.width = 256; cv2.height = 192; const tex2 = new THREE.CanvasTexture(cv2); tex2.colorSpace = THREE.SRGBColorSpace;
+  if (tempel) { const pm = tengah.clone().addScaledVector(up, -jarakMata * 0.87); let titik = pm.clone(), terbaik = -1; { const q = v3(); for (let i = 0; i < kulit.geometry.attributes.position.count; i++) { const d = posDunia(kulit, i, q).clone().sub(pm), maju = d.dot(fwd); const samping = d.clone().addScaledVector(fwd, -maju).length(); if (samping < 0.008 && maju > terbaik) { terbaik = maju; titik = q.clone(); } } }
+    const lem = new THREE.Mesh(new THREE.PlaneGeometry(LM, LM * cv2.height / cv2.width), new THREE.MeshStandardMaterial({ map: tex2, transparent: true, roughness: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+    lem.position.copy(titik).addScaledVector(fwd, 0.002); lem.lookAt(lem.position.clone().add(fwd)); lem.renderOrder = 3; head.attach(lem); }
   gambar({});
   return { atur: gambar, mesh, kanvas: cv };
 }
