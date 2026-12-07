@@ -17,7 +17,7 @@ const EKSTRA = { e1: { expr: 'curiga', pegang: 'uang', pose: 'angkat' }, e2: { e
 export const SHOTS = [
   // ===== BABAK 0: PENGAIT =====
   { id: 'P1', ...G, subY: 1640, lines: ['h1'], sisipan: 'kontrak', pre: 0.3, post: 0.4, hud: { tawaran: 1000000000 }, sfx: [['dum', 0.3]] },
-  { id: 'P2', ...G, lines: ['p2'], kamera: ['ecu', 'oyen'], hud: { sembunyi: true }, pre: 0.5, post: 0.6, sfx: [['desis', 0.25]],
+  { id: 'P2', ...G, subY: 1660, lines: ['p2'], kamera: ['ecu', 'oyen'], hud: { sembunyi: true }, pre: 0.5, post: 0.6, sfx: [['desis', 0.25]],
     tokoh: { oyen: { pose: 'takut', desis: true, ekor: 'kembang', look: 0.2 } } },
   // ===== BABAK 1: MONTASE 47 HARI =====
   { id: 'M1', ...G, lines: ['b1'], kamera: ['wide'], pusat: -0.6, pre: 0.6, hud: false, sfx: [['whoosh', 0.0], ['meong', 3.6]],
@@ -68,7 +68,7 @@ export const SHOTS = [
     gerak: { pemburu: { dari: [2.6, 0.6], t: [0.8, 1.7], lari: true }, pemuda: { dari: [3.2, 0.7], t: [1.0, 1.9], lari: true } },
     kunci: { pemburu: [[1.8, { pose: 'angkat' }]], nisa: [[0.6, { expr: 'terkejut' }]], asing: [[2.0, { expr: 'kesal' }]] },
     tokoh: { pemburu: { expr: 'senang', pose: 'diam', pegang: 'hp', look: -0.6 }, pemuda: { expr: 'senang', pose: 'tunjuk', look: -0.6 }, asing: { expr: 'curiga', look: 0.6 }, nisa: { expr: 'bingung', look: 0.6 }, oyen: { expr: 'gugup', look: 0.6 } } },
-  { id: 'K9', ...G, dur: 1.9, kamera: ['ecu', 'oyen'], sfx: [['motor', 0.15], ['desis', 0.4]],
+  { id: 'K9', ...G, subY: 1660, dur: 1.9, kamera: ['ecu', 'oyen'], sfx: [['motor', 0.15], ['desis', 0.4]],
     gerak: { oyen: { ke: [0.38, -2.3], t: [0.35, 0.7], mundur: true } },
     kunci: { oyen: [[0.3, { pose: 'takut', expr: 'takut', ekor: 'kembang' }], [0.4, { desis: true }], [1.3, { desis: false }]] },
     tokoh: { oyen: { expr: 'senang', look: 0.6 } } },
@@ -89,7 +89,7 @@ export const SHOTS = [
   { id: 'B2', ...G, lines: ['d10'], kamera: ['closeup', 'bram'], pre: 0.7, post: 0.9, hud: { tawaran: 1000000000 }, sfx: [['dum', 0.1]],
     kunci: { bram: [[0, { expr: 'curiga', look: -0.4 }], [3.4, { expr: 'senang', look: -0.3 }]] },
     tokoh: { bram: { expr: 'curiga' } } },
-  { id: 'B3', ...G, dur: 2.0, kamera: ['ecu', 'oyen'], sfx: [['desis', 0.3]],
+  { id: 'B3', ...G, subY: 1660, dur: 2.0, kamera: ['ecu', 'oyen'], sfx: [['desis', 0.3]],
     kunci: { oyen: [[0.25, { desis: true, pose: 'takut', ekor: 'kembang' }]] },
     tokoh: { oyen: { expr: 'curiga', look: 0.5, ekor: 'kibas' } } },
   { id: 'B4', ...G, lines: ['e1', 'e2'], kamera: ['ots', 'bram', 'nisa'], post: 0.4, sfx: [['kertas', 2.3]],

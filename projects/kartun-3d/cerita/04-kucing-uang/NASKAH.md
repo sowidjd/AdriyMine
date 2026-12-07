@@ -74,7 +74,7 @@ Video Oyen yang diunggah Nisa kemarin **viral**. Di kolom komentar, orang menemu
 | Klimaks | Kurang | Keputusan Nisa terburu-buru, tidak ada momen emosional dengan Oyen | Oyen menggosok kaki Nisa sebelum pergi. Nisa ribut dengan ibunya soal utang |
 | Akhir | Lemah | Pilihan A/B formalitas; Part 2 tetap berjalan seperti pilihan B | Pilihan punya harga jelas, dan Part 2 dibuat dalam dua versi (lihat Konsekuensi pilihan) |
 
-## PART 1 — versi 3 (BERLAKU, menunggu oke pemilik) "Kucingmu ditawar 1 miliar" (±2:50)
+## PART 1 — versi 3 (BERLAKU, disetujui pemilik 7 Des, video 2:58) "Kucingmu ditawar 1 miliar" (±2:50)
 
 **Musik per babak:** pembuka = denting tegang → montase = ringan dan lucu (ukulele/pizzicato) → hari ke-47 = makin tegang setiap babak → hening total saat 1 miliar dan saat jam 16.59 → detak jam + dentum di klimaks.
 **Suara lingkungan sore:** ayam, motor lewat di kejauhan, anak-anak main. Suara ini mengecil ketika kerumunan datang.
