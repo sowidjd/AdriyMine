@@ -3,6 +3,8 @@
 Aturan tetap untuk semua video di folder `projects/kartun-3d/`. **Wajib dibaca sebelum membuat adegan apa pun.**
 Proyek ini terpisah dari konten Adriy: **tidak memakai `aturan.md`** di akar repo (permintaan pemilik). Yang berlaku di sini adalah file ini.
 
+**Cerita, akting, kamera, dan suara:** ikuti juga **`SUTRADARA.md`** (pedoman sutradara dari pemilik). Wajib dibaca sebelum menulis naskah atau menyusun shot.
+
 Gaya visual: **tokoh kartun 2D bergaris tepi hitam tebal** yang berdiri di **lingkungan 3D bergaya kartunis**, dengan cahaya sinematik yang hangat. Hasil akhirnya harus terlihat seperti serial animasi profesional dengan identitas visual yang konsisten.
 
 > **Prioritas utama** bukan membuat gambar makin ramai atau realistis, melainkan meningkatkan **penyutradaraan, integrasi visual, dan pengalaman menonton**, tanpa kehilangan kesederhanaan dan daya tarik tokoh asli.

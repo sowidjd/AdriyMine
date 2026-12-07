@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- Uji rangka gerak Oyen gaya 2: buka lewat server render (lihat render-film.mjs) atau node uji-kucing.mjs -->
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#9fd27a}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+import { drawCharacter, setGaya } from '../pustaka/tokoh2d.js';
+setGaya(2);
+const P = [
+  ['duduk', {}], ['duduk', { telinga: { putar: 1 }, look: 0.8, ekor: 'goyang', t: 1 }], ['takut', { expr: 'takut' }], ['takut', { desis: true, ekor: 'kembang', telinga: { rebah: 1 } }],
+  ['berdiri', { look: 0.6 }], ['jalan', { fase: 0.3 }], ['jalan', { fase: 2.0 }], ['lari', { fase: 0.6 }],
+  ['lari', { fase: 2.4 }], ['regang', { expr: 'senang', kedip: true }], ['duduk', { ekor: 'kibas', expr: 'kesal', t: 0.3 }], ['duduk', { ekor: 'lilit', expr: 'senang', kedip: true }],
+];
+const c = document.createElement('canvas'); c.width = 4 * 360; c.height = 3 * 420; document.body.append(c); const g = c.getContext('2d');
+P.forEach(([pose, o], i) => { g.save(); g.translate((i % 4) * 360, Math.floor(i / 4) * 420); g.fillStyle = '#000'; g.font = '22px sans-serif'; g.fillText(pose + ' ' + JSON.stringify(o).slice(0, 26), 8, 24); g.translate(30, 40); g.scale(0.3, 0.3); drawCharacter(g, 'kucing-oyen', { pose, ...o }); g.restore(); });
+window.__ok = true;
+</script></body></html>

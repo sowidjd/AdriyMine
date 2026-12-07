@@ -1,7 +1,7 @@
 # Naskah 04: Kucingmu Ditawar 1 Miliar (Oyen)
 
 - **Format:** 3 part bersambung, ±60–75 detik per part, video tegak 1080 × 1920.
-- **Status:** naskah versi 2 (gaya video rujukan pemilik), **menunggu oke pemilik**.
+- **Status:** Part 1 **versi 3** (mengikuti `SUTRADARA.md`), menunggu oke pemilik. Part 2–3 masih versi 2 dan akan disesuaikan setelah pilihan penonton.
 - **Gaya cerita (meniru POLA video rujukan, bukan ceritanya):**
   - Narasi orang kedua: **"kamu"**. Penonton = tokoh utama (Nisa).
   - Taruhan naik terus setiap beberapa detik (tawaran 5 juta → 20 juta → 100 juta → 1 miliar → 10 miliar).
@@ -38,7 +38,113 @@
 
 ---
 
-## PART 1: "Kucingmu ditawar 1 miliar" (±65 dtk)
+## Lembar kepribadian Oyen (wajib konsisten di semua part)
+
+- **Cuek dan agak sombong.** Jalan pelan dengan ekor tegak. Tidak mau digendong orang asing.
+- **Sangat tepat waktu.** Setiap hari berdiri jam 16.59, meregangkan badan, lalu pergi ke ujung gang. Pulang lewat jam lima membawa uang segitiga.
+- **Manja hanya ke Nisa.** Menggosokkan kepala ke kaki Nisa dan mendengkur. Inilah momen emosional antara keduanya.
+- **Penakut terhadap suara keras.** Kaget berarti mundur, badan merendah, dan telinga rebah.
+- **Bisa "membaca" orang.** Tertarik pada orang baik dan **mendesis ke orang berniat jahat** (Pak Bram). Ini petunjuk untuk penonton.
+- **Bahasa tubuh:** ekor tegak saat senang dan pede; ujung ekor bergoyang saat penasaran; ekor mengibas keras saat kesal. Telinga berputar ke arah suara.
+
+## Kenapa semua orang mau Oyen (motivasi berbeda, tetap sesuai rahasia di Part 2–3)
+
+Video Oyen yang diunggah Nisa kemarin **viral**. Di kolom komentar, orang menemukan dua hal: nomor seri uangnya aneh (Part 2: uang perampokan Bank Pasar, ada hadiah dari bank), dan **"kucingnya selalu pergi jam lima, ikutin dia!"** Karena itu batas waktunya jam lima. Siapa yang memegang Oyen sebelum jam lima bisa membuntutinya ke sumber uang. HP Nisa mati, jadi cuma dia yang tidak tahu.
+
+| Penawar | Alasan sebenarnya | Petunjuk yang terlihat di Part 1 |
+|---|---|---|
+| **Mas Gondrong** (5 juta) | **Pemburu hadiah.** Dia curiga uangnya uang lama yang dicari bank. | Memegang cetakan foto uang 5.000 dengan nomor seri dilingkari merah. Yang ditanyakan **asal uangnya**, bukan kucingnya. |
+| **Mbak Warung** (20 juta) | **Terdesak dan percaya takhayul.** Warungnya mau ditutup rentenir, dan dia yakin Oyen "kucing pembawa rezeki". Dia juga yang selama ini menagih utang Bu Wati. | Membawa surat tagihan, dan bilang "Kucing pembawa rezeki, Nis!" |
+| **Dua pemuda bermotor** (100 juta) | **Konten kreator.** Mau "kucing sultan" untuk siaran langsung, demi penonton. | HP dengan tanda **LIVE** dan angka penonton yang terus naik, jadi popularitas Oyen terlihat. |
+| **Pak Bram** (1 miliar) | **Menutupi rahasia.** Dia harus memiliki Oyen sebelum jam lima supaya tidak ada yang membuntutinya ke rumah no. 13. | Satu-satunya yang tenang. Kerumunan minggir untuknya. **Oyen mendesis kepadanya.** |
+
+## Penilaian jujur Part 1 versi 2 (video 3:06 tanggal 6 Des)
+
+| Pemeriksaan | Nilai | Masalah | Solusi di versi 3 |
+|---|---|---|---|
+| Pembukaan | Cukup | Kalimat pengait bagus, tapi baris "cuma kamu yang nggak tahu" diulang lagi di shot 11 | Pengait cukup sekali. Pembuka langsung menunjukkan pena, tangan gemetar, dan Oyen mendesis |
+| Konflik | Kurang | Penawar datang tanpa alasan; yang naik hanya angka | Tiap penawar punya alasan dan petunjuk berbeda (tabel di atas) |
+| Tujuan adegan | Kurang | Ada adegan pengisi untuk mengejar durasi: orang mondar-mandir (8b), menunggu jam (f1b). Shot 11 mengulang pembuka | Adegan pengisi dibuang dan diganti adegan yang memajukan konflik |
+| Motivasi | Lemah | Semua tokoh mau uang dengan cara yang sama | Lihat tabel motivasi |
+| Gerakan | Kaku | Gerak tangan saat bicara memakai pola gelombang yang sama untuk semua tokoh. Tidak ada ancang-ancang, berat badan, atau gerak susulan. Tokoh meluncur. Oyen hanya gambar diam yang melompat-lompat | Rangka gerak Oyen baru dan sistem akting dengan kunci gerak per shot (lihat bagian teknis) |
+| Ekspresi | Kurang | Satu ekspresi untuk satu shot penuh | Ekspresi berubah di dalam shot (contoh: senang lalu kaget lalu curiga) |
+| Kamera | Cukup | Close-up terlalu banyak. Posisi tokoh dipindah diam-diam saat shot dari balik bahu, jadi geografinya tidak konsisten | Jenis shot dipilih sesuai fungsinya; geografi tetap |
+| Perpindahan | Cukup | Semuanya potongan keras | Potongan mengikuti gerak (match cut), whip pan saat ganti hari, hening sebelum Pak Bram datang |
+| Suara | Kurang | "Ka-ching" di setiap tawaran hanya hiasan. Tidak ada suara lingkungan. Musik terus-menerus | Suara kampung sore (ayam, motor jauh, anak main). Ka-ching hanya di tawaran pertama. Musik berganti per babak. Hening di 1 miliar dan di jam 16.59 |
+| Klimaks | Kurang | Keputusan Nisa terburu-buru, tidak ada momen emosional dengan Oyen | Oyen menggosok kaki Nisa sebelum pergi. Nisa ribut dengan ibunya soal utang |
+| Akhir | Lemah | Pilihan A/B formalitas; Part 2 tetap berjalan seperti pilihan B | Pilihan punya harga jelas, dan Part 2 dibuat dalam dua versi (lihat Konsekuensi pilihan) |
+
+## PART 1 — versi 3 (BERLAKU, menunggu oke pemilik) "Kucingmu ditawar 1 miliar" (±2:50)
+
+**Musik per babak:** pembuka = denting tegang → montase = ringan dan lucu (ukulele/pizzicato) → hari ke-47 = makin tegang setiap babak → hening total saat 1 miliar dan saat jam 16.59 → detak jam + dentum di klimaks.
+**Suara lingkungan sore:** ayam, motor lewat di kejauhan, anak-anak main. Suara ini mengecil ketika kerumunan datang.
+
+| # | Kamera (fungsi) | Aksi & akting | Suara | HUD / SFX |
+|---|---|---|---|---|
+| **BABAK 0: PENGAIT (0–12 dtk)** |||||
+| P1 | **Extreme close-up** pena di atas kontrak (benda pusat konflik) | Tangan Nisa mendekat, **gemetar**, lalu berhenti | **N:** "Ada orang mau beli kucing kampungmu satu miliar. Harus sebelum jam lima sore." | TAWARAN **Rp1.000.000.000**; hening, satu dentum |
+| P2 | **Close-up** Oyen | Telinga rebah, badan merendah, **mendesis** ke arah kamera (ke Pak Bram) | **N:** "Dan Oyen… nggak suka orang itu." | desis kucing |
+| **BABAK 1: MONTASE 47 HARI (12–50 dtk)** — teks "47 HARI SEBELUMNYA" |||||
+| M1 | **Wide** halaman sore | Oyen jalan pulang, **ekor tegak**, menaruh uang segitiga di kaki Nisa lalu duduk dengan bangga | **N:** "Semua mulai empat puluh tujuh hari lalu. Oyen pulang bawa uang lima ribu. Dilipat segitiga." | kicau, ayam jauh |
+| M2 | **Close-up** Nisa | Kaget, lalu tertawa, lalu jongkok mengelus Oyen | **Nisa:** "Ya ampun, Oyen! Kamu nemu di mana?" | |
+| M3 | **Medium**, ruang tengah | Oyen **menggosok kepala ke kaki Nisa** (momen manja); Nisa memasukkan uang ke toples | **N:** "Besoknya, dia bawa lagi. Lusanya, lagi. Selalu lima ribu. Selalu pulang lewat jam lima." | dengkur, "ting" koin; teks "HARI KE-2", "HARI KE-3" |
+| M4 | **Wide**, gang | Jam 16.59: Oyen berdiri, meregangkan badan, lalu pergi. Nisa membuntuti dengan berjinjit. Oyen **menoleh ke belakang**, lalu menghilang di ujung gang. Nisa garuk kepala | **N:** "Kamu pernah coba buntutin dia. Tapi tiap sampai ujung gang… Oyen selalu hilang." | langkah jinjit (efek lucu) |
+| M5 | **Close-up** toples (whip pan per hari) | Toples makin penuh; kalender berganti halaman | **N:** "Empat puluh enam hari. Dua ratus tiga puluh ribu. Dan kamu masih nggak tahu uang itu dari mana." | teks "HARI KE-20", "HARI KE-46" |
+| M6 | **Over the shoulder** Nisa → Bu Wati | Nisa menunjukkan toples. Bu Wati **tidak kaget**; dia menutup toples dan melirik ke ujung gang | **Nisa:** "Bu, Oyen kerja di mana sih? Masa tiap hari gajian?" → **Bu Wati:** "Simpan aja. Jangan dibelanjain. Jangan cerita ke siapa-siapa." | musik berhenti sebentar |
+| M7 | **Close-up** surat tagihan di meja (benda) lalu Bu Wati memijat tangan | Petunjuk utang dan beban ibu; ini yang membuat godaan nanti terasa | **N:** "Ibumu kerja dari subuh. Utangnya ke rentenir belum lunas juga." | |
+| M8 | **Sisipan HP** | Nisa mengunggah video Oyen. Penonton 120, lalu 4.000; baterai 1%; layar mati | **N:** "Kemarin, kamu iseng upload video Oyen. Terus HP-mu mati." | getar HP, "tut" mati |
+| **BABAK 2: HARI KE-47, TAWARAN BERTAHAP (50–2:05)** |||||
+| K1 | **Wide**, halaman sore (posisi semua tokoh) | Mas Gondrong berdiri di pagar memegang kertas foto uang. Oyen **berhenti melangkah**, telinga berputar ke arahnya | **N:** "Hari ke empat puluh tujuh, orang asing udah nunggu di depan pagarmu." | suara kampung |
+| K2 | **Extreme close-up** kertas di tangan Mas Gondrong | Foto uang 5.000; nomor seri **dilingkari merah** (petunjuk Part 2) | **Mas Gondrong:** "Uang yang dibawa kucing itu… dari mana?" | |
+| K3 | **Over the shoulder** Mas Gondrong → Nisa | Nisa tertawa, mengangkat Oyen; Oyen memalingkan muka dari Mas Gondrong | **Nisa:** "Mas, ini kucing kampung. Saya mungut dari got." | |
+| K4 | **Close-up** Mas Gondrong | Ancang-ancang: menarik napas, lalu menyodorkan uang | **Mas Gondrong:** "Saya beli. Lima juta." | TAWARAN **Rp5.000.000**; ka-ching (satu-satunya) |
+| K5 | **Reaction** Nisa | Senyum hilang, berubah curiga, lalu mundur setengah langkah | **N:** "Dia nggak bercanda." | |
+| K6 | **Medium wide** | Mbak Warung **lari** dari kiri (ancang-ancang, lari, mengerem dengan badan condong) sambil melambaikan surat tagihan | **Mbak Warung:** "Dua puluh juta! Kucing pembawa rezeki, Nis! Utang ibumu juga lunas!" | TAWARAN **Rp20.000.000** |
+| K7 | **Close-up** Nisa | Terkejut, lalu **kecewa**: orang yang selama ini menagih ibunya sekarang menawar | **N:** "Orang yang tiap minggu nagih utang ibumu… sekarang mau bayar dua puluh juta." | |
+| K8 | **Wide** | Motor mengerem; dua pemuda melompat turun. Satu memegang HP dengan tanda **LIVE** | **N:** "Motor berhenti. Dua orang loncat turun." → **Pemuda:** "Seratus juta! Gaes, ini dia kucing sultannya!" | TAWARAN **Rp100.000.000**; angka penonton LIVE naik |
+| K9 | **Close-up** Oyen | Kaget mendengar knalpot: **mundur**, badan merendah, ekor mengembang, bersembunyi di balik kaki Nisa | (efek) | knalpot, desis kecil |
+| K10 | **Medium** Nisa memeluk Oyen | Sikap berubah: dari bingung menjadi **melindungi** dan kesal | **Nisa:** "Kenapa semua orang tiba-tiba mau Oyen?!" | |
+| K11 | **Wide** halaman penuh | Sepuluh orang; semua melihat HP lalu jam tangan | **N:** "Nggak lama, sepuluh orang asing ada di halamanmu. Semuanya ngecek HP… terus ngecek jam." | suara kampung tenggelam oleh riuh |
+| K12 | **Sisipan HP mati** | Nisa menekan tombol; layar tetap hitam | **N:** "Dan HP-mu mati. Cuma kamu yang nggak tahu apa yang mereka baca." | |
+| **BABAK 3: PAK BRAM & GODAAN (2:05–2:30)** |||||
+| B1 | **Wide** | **Hening.** Mobil hitam berhenti; kerumunan menyingkir. Pak Bram turun dengan tenang | **N:** "Lalu mobil hitam berhenti." | jam muncul **MENUJU JAM 5 SORE 00:03:00** |
+| B2 | **Close-up** Pak Bram | Melepas kacamata perlahan dan tersenyum tipis | **Pak Bram:** "Satu miliar. Tapi kucingnya saya bawa sebelum jam lima." | TAWARAN **Rp1.000.000.000**; satu dentum, lalu hening |
+| B3 | **Reaction** Oyen | Telinga rebah, punggung melengkung, **mendesis** ke Pak Bram | (desis) | |
+| B4 | **Over the shoulder** Pak Bram → Nisa | Kontrak dan pena disodorkan | **Nisa:** "Kenapa harus sebelum jam lima, Pak?" → **Pak Bram:** "Itu urusan saya. Kamu cukup tanda tangan." | |
+| B5 | **Close-up** Nisa | Matanya beralih ke surat tagihan dan ke ibunya; tangannya mendekati pena (ancang-ancang) | **N:** "Satu miliar. Utang ibumu lunas. Kamu bisa kuliah tanpa kerja sambilan." | musik godaan pelan |
+| B6 | **Medium wide** | Bu Wati menarik tangan Nisa (badan condong, menyentak) | **Bu Wati:** "Jangan dijual sebelum jam lima!" | |
+| B7 | **Over the shoulder** Bu Wati → Nisa | Nisa membentak, **pertama kalinya marah ke ibunya**, dengan mata berkaca-kaca | **Nisa:** "Bu, ini satu miliar! Utang kita lunas!" | |
+| B8 | **Close-up** Bu Wati | Menahan tangis lalu menatap ujung gang | **Bu Wati:** "Oyen nggak pernah telat, Nis." | |
+| **BABAK 4: KLIMAKS (2:30–2:50)** |||||
+| C1 | **Close-up** jam | Jarum ke 16.59 | **N:** "Jam empat lewat lima puluh sembilan." | jam **00:01:00**; detak, lalu hening |
+| C2 | **Medium** Oyen | Berdiri, meregangkan badan, **menggosok kaki Nisa sekali**, lalu berjalan ke ujung gang dengan ekor tegak | **N:** "Oyen berdiri. Gosokin kepalanya ke kakimu… kayak pamit. Terus jalan ke ujung gang." | dengkur pelan |
+| C3 | **Close-up** Pak Bram | Senyumnya hilang | **Pak Bram:** "Kejar kucing itu!" | dentum |
+| C4 | **Wide** | Kerumunan berlari (ancang-ancang, lari, debu) | **Pemuda:** "Jangan sampai lolos!" | langkah ramai |
+| C5 | **Close-up** Pak Bram, pena menekan dada Nisa | | **Pak Bram:** "Tanda tangan sekarang… atau kucingmu nggak akan pulang lagi." | |
+| C6 | **Over the shoulder** Nisa → ujung gang | Oyen berhenti di ujung gang, **menoleh ke Nisa**, menunggu | **N:** "Di ujung gang, Oyen berhenti. Noleh ke kamu. Kayak lagi nungguin." | meong pelan |
+| C7 | **Kartu pilihan** | | **N:** "A, tanda tangan. Utang lunas, tapi Oyen jadi punya Pak Bram. B, kejar Oyen. Satu miliar hangus, dan Pak Bram jadi musuhmu. Komen A atau B!" | **A: TANDA TANGAN** / **B: KEJAR OYEN** |
+| C8 | Layar penutup | | | PART 2 → CEK PROFIL · FOLLOW |
+
+## Konsekuensi pilihan (Part 2 dibuat sesuai komentar terbanyak)
+
+- **A (tanda tangan):** utang lunas, tapi Pak Bram memasukkan Oyen ke kandang. Oyen meronta dan kabur lewat celah jam 17.00 tepat. Nisa mengejar dengan rasa bersalah. Pak Bram sekarang **pemilik sah** Oyen, sehingga di Part 3 Nisa harus membuktikan rahasia Pak Bram untuk mendapatkan Oyen kembali.
+- **B (kejar Oyen):** isinya seperti Part 2 di bawah. Satu miliar hangus, dan Pak Bram yang marah menaikkan tekanan (10 miliar dan ancaman).
+- Kedua jalan bertemu di rumah no. 13, jadi rahasia Part 3 tetap sama. Bedanya ada di harga yang dibayar Nisa.
+
+## Teknis yang harus dibangun dulu (supaya akting sesuai pedoman)
+
+1. **Rangka gerak Oyen baru:** pose duduk, berdiri, jalan, lari, merunduk takut, mundur, dan meregang. Ekor punya sudut dan gelombang sendiri (gerak susulan). Telinga bisa berputar, rebah, dan berkedut. Kepala menoleh, mata bereaksi, dan badan bisa memampat dan meregang.
+2. **Kunci gerak per shot:** ekspresi, pose, arah pandang, dan posisi bisa berubah pada detik tertentu, dengan ease in/out.
+3. **Prinsip gerak manusia:** ancang-ancang sebelum jalan/lari, badan condong saat mulai dan mengerem, rambut/kuncir/rok bergerak susulan, kepala bergerak lebih dulu dari badan, tangan bergestur sesuai kata kunci (bukan gelombang terus-menerus).
+4. **Extreme close-up** dan geografi tetap untuk shot dari balik bahu.
+5. **Subtitle menghindari wajah:** posisi subtitle bisa diatur per shot.
+6. **Suara:** lapisan suara lingkungan, musik berganti per babak, dan jeda hening.
+
+---
+
+## PART 1 — versi 2 (DIGANTI oleh versi 3 di atas)
+
+### (catatan lama) PART 1: "Kucingmu ditawar 1 miliar" (±65 dtk)
 
 HUD aktif: TAWARAN TERTINGGI (kiri atas), jam MENUJU JAM 5 SORE (muncul dari shot 9).
 

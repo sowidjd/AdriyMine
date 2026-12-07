@@ -788,6 +788,122 @@ function drawCat(g, K, { expr = 'senang', look = 0.4, lookY = 0, mulut = 0, kedi
   symbols(g, cx, 330, expr);
 }
 
+
+// ---------- KUCING GAYA 2: rangka gerak (SUTRADARA.md §2) ----------
+// opts: pose 'duduk'|'takut'|'berdiri'|'jalan'|'lari'|'regang', fase (siklus langkah, rad), t (detik, untuk gerak susulan),
+// ekor: 'tegak'|'goyang'|'kibas'|'kembang'|'rendah'|'lilit', telinga: { rebah 0..1, putar -1..1, kedut 0..1 }, sq (squash + / stretch -),
+// desis (mulut terbuka bertaring), expr/look/lookY/mulut/kedip seperti tokoh lain, pegang 'segitiga'.
+function ekorKucing(g, K, x, y, d, o) {
+  const bulu = K.bulu || '#f0a040', belang = K.belang || '#d27a24', t = o.t || 0, gaya = o.ekor || 'goyang';
+  const P = { tegak: [-1.45, 0.9, 0.10, 2.0], goyang: [-1.1, 1.2, 0.22, 2.4], kibas: [-1.0, 0.5, 0.75, 7], kembang: [-1.35, 0.35, 0.08, 9], rendah: [-0.15, 0.6, 0.12, 1.6], lilit: [0.35, 2.4, 0.05, 1.2] }[gaya] || [-1.1, 1.2, 0.22, 2.4];
+  const [a0, curl, amp, w] = P, n = 9, L = (gaya === 'lilit' ? 380 : 430) / n;
+  let px = x, py = y, a = a0; const pts = [[px, py]];
+  for (let i = 1; i <= n; i++) {   // ujung ekor tertinggal (follow through): fase bergeser per ruas
+    const k = i / n; a = a0 + curl * k * k + Math.sin(t * w - i * 0.55) * amp * k;
+    px += Math.cos(a) * L * -d; py += Math.sin(a) * L; pts.push([px, py]);
+  }
+  const p = new Path2D(); p.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) { const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]; p.quadraticCurveTo(...pts[i], ...m); } p.lineTo(...pts[n]);
+  const tebal = gaya === 'kembang' ? 96 : 56;
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = tebal + 22; g.stroke(p); g.strokeStyle = bulu; g.lineWidth = tebal; g.stroke(p);
+  g.strokeStyle = belang; g.lineWidth = 10; for (const i of [3, 5, 7]) { const [qx, qy] = pts[i], [rx, ry] = pts[i + 1], an = Math.atan2(ry - qy, rx - qx) + Math.PI / 2, r = tebal * 0.42; g.beginPath(); g.moveTo(qx + Math.cos(an) * r, qy + Math.sin(an) * r); g.lineTo(qx - Math.cos(an) * r, qy - Math.sin(an) * r); g.stroke(); }
+}
+function kepalaKucing(g, K, hx, hy, s, o) {
+  const bulu = K.bulu || '#f0a040', belang = K.belang || '#d27a24', krem = K.krem || '#fbe3bf';
+  const { expr = 'senang', look = 0.4, lookY = 0, mulut = 0, kedip = false, back = false, t = 0 } = o, tl = o.telinga || {};
+  const d = look < 0 ? -1 : 1, lx = back ? 0 : look * 22;
+  g.save(); g.translate(hx, hy); g.scale(s, s); g.rotate((o.miring || 0) * Math.PI / 180); g.translate(-350, -420);
+  const cx = 350, y0 = 420;
+  for (const sd of [-1, 1]) {   // telinga: rebah (takut/marah), putar (mendengar), kedut (berkedut sesaat)
+    const ang = sd * (tl.rebah || 0) * 1.05 + (tl.putar || 0) * 0.35 + sd * (tl.kedut || 0) * 0.3 * Math.sin(t * 40);
+    const bx = cx + lx + sd * 150, by = 290;
+    g.save(); g.translate(bx, by); g.rotate(ang); g.translate(-bx, -by);
+    const e = new Path2D(); e.moveTo(cx + lx + sd * 205, 330); e.lineTo(cx + lx + sd * 215, 150); e.lineTo(cx + lx + sd * 80, 250); e.closePath();
+    g.fillStyle = bulu; g.fill(e); ink(g, e, 10);
+    if (!back) { const i = new Path2D(); i.moveTo(cx + lx + sd * 185, 300); i.lineTo(cx + lx + sd * 196, 196); i.lineTo(cx + lx + sd * 112, 258); i.closePath(); g.fillStyle = '#f5a3ad'; g.fill(i); }
+    g.restore();
+  }
+  const head = ellipse(cx + lx, y0, 250, 205); g.fillStyle = bulu; g.fill(head);
+  g.save(); g.clip(head); g.strokeStyle = belang; g.lineWidth = 16; g.lineCap = 'round';
+  for (const dx of [-40, 0, 40]) { g.beginPath(); g.moveTo(cx + lx + dx, 222); g.lineTo(cx + lx + dx * 0.8, 290); g.stroke(); }
+  for (const sd of [-1, 1]) for (const y of [400, 450]) { g.beginPath(); g.moveTo(cx + lx + sd * 250, y); g.lineTo(cx + lx + sd * 196, y + 8); g.stroke(); }
+  if (!back) { const m = new Path2D(); m.ellipse(cx + lx * 1.1, y0 + 92, 128, 82, 0, 0, 7); g.fillStyle = krem; g.fill(m); }
+  g.restore();
+  shade(g, head, [cx - 250 + lx, y0 - 205, cx + 250 + lx, y0 + 205], 0.7); ink(g, head);
+  if (!back) {
+    face(g, cx + lx, y0 - 10, o.desis ? 'marah' : expr, look, lookY, bulu, 22, { mulut: o.desis ? 0 : mulut, kedip });
+    const mx = cx + lx * 1.1;
+    if (o.desis) {   // mulut mendesis: terbuka lebar, dua taring
+      const m = new Path2D(); m.moveTo(mx - 70, y0 + 96); m.quadraticCurveTo(mx, y0 + 70, mx + 70, y0 + 96); m.quadraticCurveTo(mx + 50, y0 + 170, mx, y0 + 172); m.quadraticCurveTo(mx - 50, y0 + 170, mx - 70, y0 + 96); m.closePath();
+      g.fillStyle = '#7a1f2a'; g.fill(m); ink(g, m, 7);
+      for (const sd of [-1, 1]) { const f = new Path2D(); f.moveTo(mx + sd * 44, y0 + 88); f.lineTo(mx + sd * 30, y0 + 88); f.lineTo(mx + sd * 37, y0 + 120); f.closePath(); g.fillStyle = '#fff'; g.fill(f); ink(g, f, 4); }
+    }
+    const n = new Path2D(); n.moveTo(mx - 18, y0 + 52); n.lineTo(mx + 18, y0 + 52); n.lineTo(mx, y0 + 70); n.closePath();
+    g.fillStyle = '#f28b9a'; g.fill(n); ink(g, n, 5);
+    g.strokeStyle = INK; g.lineWidth = 5; g.lineCap = 'round';
+    const kk = o.desis ? -12 : 0;
+    for (const sd of [-1, 1]) for (const [dy, ey] of [[0, -14], [16, 10]]) { g.beginPath(); g.moveTo(mx + sd * 120, y0 + 80 + dy); g.lineTo(mx + sd * 225, y0 + 66 + ey + dy + kk); g.stroke(); }
+    if (o.pegang === 'segitiga') segitiga(g, mx + d * 30, y0 + 140, 1.5);
+    symbols(g, cx, 330, o.desis ? 'marah' : expr);
+  }
+  g.restore();
+}
+function kalungKucing(g, K, x0, y0, x1, y1, xm, ym) {
+  g.strokeStyle = INK; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(xm, ym, x1, y1); g.stroke();
+  g.strokeStyle = K.kalung || '#d9483b'; g.lineWidth = 20; g.stroke();
+  const bx = (x0 + x1) / 4 + xm / 2, by = (y0 + y1) / 4 + ym / 2 + 26; const bell = ellipse(bx, by, 26, 26); g.fillStyle = '#f2c14e'; g.fill(bell); ink(g, bell, 6);
+}
+function drawCat2(g, K, o = {}) {
+  const pose = o.pose && ['duduk', 'takut', 'berdiri', 'jalan', 'lari', 'regang'].includes(o.pose) ? o.pose : 'duduk';
+  const bulu = K.bulu || '#f0a040', belang = K.belang || '#d27a24', krem = K.krem || '#fbe3bf';
+  const look = o.look ?? 0.4, d = (o.arah ?? (look < 0 ? -1 : 1)) < 0 ? -1 : 1, t = o.t || 0, fase = o.fase ?? t * 6;
+  const sq = (o.sq || 0) + (pose === 'takut' ? 0.12 : 0) + (pose === 'duduk' ? Math.sin(t * 2.2) * 0.012 : 0);   // napas
+  g.save(); g.translate(350, 1190); g.scale(1 + sq * 0.6, 1 - sq); g.translate(-350, -1190);
+  const cx = 350;
+  if (pose === 'duduk' || pose === 'takut') {
+    const takut = pose === 'takut', top = takut ? 740 : 600, hy = takut ? 600 : 420;
+    ekorKucing(g, K, cx - d * 150, 1140, d, { ...o, ekor: o.ekor || (takut ? 'kembang' : 'goyang') });
+    const body = eggPath(cx, top, 1190, takut ? 235 : 215);
+    g.fillStyle = bulu; g.fill(body); g.save(); g.clip(body);
+    if (!o.back) { const perut = new Path2D(); perut.ellipse(cx, 960 + (takut ? 60 : 0), 115, 200, 0, 0, 7); g.fillStyle = krem; g.fill(perut); }
+    g.strokeStyle = belang; g.lineWidth = 16; g.lineCap = 'round';
+    for (const y of [760, 850, 940, 1030]) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 215, y + (takut ? 60 : 0)); g.quadraticCurveTo(cx + s * 170, y + 10, cx + s * 140, y + 34); g.stroke(); }
+    g.restore(); shade(g, body, [cx - 215, top, cx + 215, 1190]); ink(g, body);
+    if (!o.back) for (const s of [-1, 1]) { const p = new Path2D(); p.ellipse(cx + s * 70, 1160, 62, 36, 0, 0, 7); g.fillStyle = krem; g.fill(p); ink(g, p, 8);
+      g.strokeStyle = INK; g.lineWidth = 4; for (const k of [-16, 16]) { g.beginPath(); g.moveTo(cx + s * 70 + k, 1172); g.lineTo(cx + s * 70 + k, 1190); g.stroke(); } }
+    kalungKucing(g, K, cx - 150, top + 12, cx + 150, top + 12, cx, top + 60);
+    const tl = { rebah: takut ? 0.9 : 0, ...(o.telinga || {}) };
+    kepalaKucing(g, K, cx, hy + (o.angguk || 0), 1, { ...o, telinga: tl, expr: o.expr || (takut ? 'takut' : 'senang') });
+  } else {
+    // badan samping menghadap d; kepala menoleh ke kamera (gaya kartun)
+    const lari = pose === 'lari', regang = pose === 'regang', jalan = pose === 'jalan';
+    const ayun = lari ? 0.75 : jalan ? 0.38 : 0, bob = lari ? Math.abs(Math.sin(fase)) * -40 : jalan ? Math.abs(Math.sin(fase)) * -10 : 0;
+    const by = 900 + bob + (regang ? 40 : 0), rot = regang ? d * 0.22 : lari ? d * Math.sin(fase) * 0.06 : 0;
+    const rx = lari ? 265 + Math.sin(fase * 2) * 18 : 245, ry = lari ? 118 - Math.sin(fase * 2) * 8 : 132;   // badan memanjang-memendek saat lari
+    const kaki = (sisi, depan, jauh) => {   // sisi: fase offset; jauh: kaki di balik badan (lebih gelap)
+      const hx = cx + d * (depan ? 150 : -165), hy = by + 40;
+      let a = Math.sin(fase + sisi) * ayun; if (regang && depan) a = -d * 0.9;
+      const panjang = 1180 - hy, px = hx + Math.sin(a) * panjang * d * (regang && depan ? -1 : 1), py = hy + Math.cos(a) * panjang - Math.max(0, Math.sin(fase + sisi + 1.2)) * (ayun ? 46 : 0);
+      const p = new Path2D(); p.moveTo(hx, hy); p.lineTo(px, py);
+      g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 78; g.stroke(p); g.strokeStyle = jauh ? belang : bulu; g.lineWidth = 56; g.stroke(p);
+      const paw = ellipse(px + d * 14, py + 4, 44, 26); g.fillStyle = jauh ? belang : krem; g.fill(paw); ink(g, paw, 8);
+    };
+    g.save(); g.translate(cx, by); g.rotate(rot); g.translate(-cx, -by);
+    kaki(Math.PI, true, true); kaki(0, false, true);
+    ekorKucing(g, K, cx - d * 225, by - 40, d, { ...o, ekor: o.ekor || (lari ? 'rendah' : jalan ? 'tegak' : 'goyang') });
+    const body = ellipse(cx, by, rx, ry); g.fillStyle = bulu; g.fill(body);
+    g.save(); g.clip(body); const perut = new Path2D(); perut.ellipse(cx + d * 30, by + ry * 0.75, rx * 0.7, ry * 0.45, 0, 0, 7); g.fillStyle = krem; g.fill(perut);
+    g.strokeStyle = belang; g.lineWidth = 16; g.lineCap = 'round'; for (const k of [-0.5, -0.15, 0.2]) { const x = cx + d * k * rx; g.beginPath(); g.moveTo(x, by - ry); g.quadraticCurveTo(x + d * 14, by - ry * 0.5, x - d * 6, by - ry * 0.1); g.stroke(); }
+    g.restore(); shade(g, body, [cx - rx, by - ry, cx + rx, by + ry]); ink(g, body);
+    kaki(0, true, false); kaki(Math.PI, false, false);
+    const hx = cx + d * (rx - 20), hy = by - ry - (regang ? -40 : 90) + (o.angguk || 0);
+    kalungKucing(g, K, hx - 110, hy + 160, hx + 110, hy + 160, hx, hy + 200);
+    g.restore();
+    const hp = [cx + (hx - cx) * Math.cos(rot) - (hy - by) * Math.sin(rot), by + (hx - cx) * Math.sin(rot) + (hy - by) * Math.cos(rot)];
+    kepalaKucing(g, K, hp[0], hp[1] - 300 * 0.72 + 300 * 0.72, 0.72, { ...o, look: o.look ?? d * 0.5, expr: o.expr || 'senang', telinga: { rebah: lari ? 0.35 : 0, ...(o.telinga || {}) } });
+  }
+  g.restore();
+}
+
 // ================= PUSTAKA & 3D =================
 import { KARAKTER } from './karakter.js';
 import { drawPerson2 } from './tokoh2d-v2.js';
@@ -798,7 +914,7 @@ export function setGaya(n) { GAYA = n || 1; clearTextureCache(); }
 const cache = new Map();
 export function drawCharacter(g, id, opts) {
   const K = KARAKTER[id]; if (!K) throw new Error('Tokoh tidak ada di pustaka: ' + id);
-  if (K.jenis === 'kucing') return drawCat(g, K, opts);
+  if (K.jenis === 'kucing') return (K.gaya || GAYA) === 2 ? drawCat2(g, K, opts || {}) : drawCat(g, K, opts);
   if ((K.gaya || GAYA) === 2) return drawPerson2(g, K, opts || {});
   drawPerson(g, K, opts);
 }
