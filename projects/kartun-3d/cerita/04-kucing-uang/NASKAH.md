@@ -1,7 +1,7 @@
 # Naskah 04: Kucingmu Ditawar 1 Miliar (Oyen)
 
 - **Format:** 3 part bersambung, ±60–75 detik per part, video tegak 1080 × 1920.
-- **Status:** Part 1 **versi 4** (masukan pemilik 7 Des: narator lebih muda, orang asing jelas laki-laki, alasan tiap penawar datang, alasan Bu Wati, akhir menggantung + CTA). Part 2–3 masih versi 2 dan akan disesuaikan setelah pilihan penonton.
+- **Status:** **SELESAI (7 Des 2026).** Part 1 v4 (2:58), Part 2 jalur A (2:39), Part 3 jalur B (2:31). Judul & tag di bagian akhir naskah.
 - **Gaya cerita (meniru POLA video rujukan, bukan ceritanya):**
   - Narasi orang kedua: **"kamu"**. Penonton = tokoh utama (Nisa).
   - Taruhan naik terus setiap beberapa detik (tawaran 5 juta → 20 juta → 100 juta → 1 miliar → 10 miliar).
