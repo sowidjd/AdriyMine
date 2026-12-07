@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 const root = path.resolve('.'); const [ep, only] = process.argv.slice(2);
 const FOTO = process.env.FOTO ? parseFloat(process.env.FOTO) : null;   // uji: simpan satu gambar per shot pada detik ini
 const TL = JSON.parse(fs.readFileSync(`cerita/${ep}/timeline.json`, 'utf8'));
-const MODE2D = /mode:\s*'2d'/.test(fs.readFileSync(`cerita/${ep}/shots.js`, 'utf8'));   // latar ilustrasi 2D (film2d.html)
+const SRC = fs.readFileSync(`cerita/${ep}/shots.js`, 'utf8'), MODE3D = /mode:\s*'3d'/.test(SRC), MODE2D = MODE3D || /mode:\s*'2d'/.test(SRC);   // 2D ilustrasi (film2d.html) / 3D penuh (film3d.html): satu halaman
 const outDir = `cerita/${ep}/hasil/klip`; fs.mkdirSync(outDir, { recursive: true });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => {
@@ -24,8 +24,8 @@ for (const gk of grup) {
   if (!todo.length) continue;
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.log('[err]', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('[page]', m.text()));
-  await p.goto(`http://localhost:${port}/film/${MODE2D ? 'film2d' : 'film'}.html?ep=${ep}&waktu=${waktu}&tempat=${tempat}`);
-  await p.waitForFunction(() => window.__ready, null, { timeout: 300000 });
+  await p.goto(`http://localhost:${port}/film/${MODE3D ? 'film3d' : MODE2D ? 'film2d' : 'film'}.html?ep=${ep}&waktu=${waktu}&tempat=${tempat}`);
+  await p.waitForFunction(() => window.__ready, null, { timeout: 600000 });
   await p.evaluate((tl) => window.setTimeline(tl), TL);
   for (const i of todo) {
     if (FOTO !== null) { const t0 = Date.now(); const url = await p.evaluate(([i, t]) => window.renderFrame(i, t), [i, Math.min(FOTO, TL.shots[i].dur - 0.05)]); fs.writeFileSync(`${outDir}/../foto-${TL.shots[i].id}.jpg`, Buffer.from(url.split(',')[1], 'base64')); console.log('foto', TL.shots[i].id, Date.now() - t0, 'ms'); continue; }

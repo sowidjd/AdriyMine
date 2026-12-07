@@ -21,3 +21,19 @@ Part 1 dibuat dan dievaluasi dulu, baru Part 2 dan Part 3 (keputusan pemilik).
 6. Pintu dibuka: "Siapa kamu?" / "Aku sudah bilang melalui pesan. Aku adalah kamu." / "Bagaimana mungkin?" / "Tidak ada waktu untuk menjelaskan semuanya. Kamu harus ikut denganku." / "Kenapa aku harus percaya?" / pria tua terdiam / "Sepuluh tahun dari sekarang, kamu akan melakukan sesuatu yang menghancurkan hidup kita."
 
 Latar: `kamar7` (+ benda depan `kasur07`), `halte`, `ruangdepan`. Sisipan: `chat07`, `berita07`, `fotoibu07`, `jendela07`, `lanjut`.
+
+## Part 2: Dua Diri dari Masa Depan (Adegan 5–6 pemilik)
+
+Dialog `../07-pesan-part2/dialog.json` (b1–b40). Lanjut langsung dari pintu depan, malam yang sama.
+Kalimat yang **ditulis dari poin kerangka pemilik** (bukan dialog asli pemilik): b3 "Tolong jelasin semuanya.", b4–b7 (penjelasan mesin), b18 "Jangan pernah membuat mesin itu.", b25 (Raka mulai curiga).
+Isi pesan nomor tak dikenal: "Jangan percaya dia." / "Bagus. Sekarang kamu sudah tidak bersama dia." / "Aku adalah kamu. Sepuluh tahun dari sekarang." / "Tapi kali ini, aku adalah masa depan yang berbeda."
+
+## Part 3: Laboratorium (Adegan 7–9 pemilik, akhir musim pertama)
+
+Dialog `../07-pesan-part3/dialog.json` (c1–c27). Hampir seluruhnya ditulis dari poin kerangka pemilik, termasuk ucapan diri kedua c11–c14 dan rekaman Raka c23.
+Tokoh tambahan: **diri kedua** (rambut beruban, kemeja merah tua, hanya tampil di layar mesin), suara dimas nada −3, tempo 0,95.
+
+## Versi 3D penuh (dipakai untuk unggahan)
+
+Folder `../07-3d-part1/`, `../07-3d-part2/`, `../07-3d-part3/` (shots.js + rakit.json; dialog.json = tautan ke naskah di atas). Mesin: `film/film3d.js` (+ `tokoh3d.js`, `dunia3d.js`, `rapi3d.js`).
+Tempat 3D: `kamar`, `halte`, `ruangdepan`, `lab`. Sisipan 2D yang tetap dipakai: `chat07`, `berita07`, `lanjut`.

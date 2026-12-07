@@ -1,0 +1,199 @@
+{
+ "ejaan": {
+  "Sepuluh tahun": "10 tahun",
+  "sepuluh tahun": "10 tahun",
+  "delapan lima belas": "08.15",
+  "sembilan belas tiga puluh": "19.30",
+  "jam tujuh tiga puluh": "jam 19.30",
+  "tiga tahun": "3 tahun",
+  "HP": "HP",
+  "...": "…",
+  "Lanjut Part 3.": "Lanjut Part 3."
+ },
+ "pojok": "PART 2",
+ "pojok_pos": [
+  64,
+  418
+ ],
+ "kunci": [
+  "10 tahun",
+  "ngehancurin hidup kita",
+  "sebuah mesin",
+  "dua waktu",
+  "kejadian tragis",
+  "akibat yang baru",
+  "rekaman",
+  "ruangan gelap",
+  "sudah mencoba",
+  "lebih buruk",
+  "Jangan pernah",
+  "Jangan percaya dia",
+  "panik",
+  "tidak boleh",
+  "curiga",
+  "berkedip",
+  "digital",
+  "menghilang",
+  "sendirian",
+  "masa depan yang berbeda",
+  "Part 3"
+ ],
+ "teks": [],
+ "musik": [
+  {
+   "dari": "P1",
+   "sampai": "P17",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "P18",
+   "sampai": "P30",
+   "file": "vgma-challenge-30.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "P31",
+   "sampai": "P38",
+   "file": "ludum-dare-28-07.ogg",
+   "gain": -18
+  }
+ ],
+ "efek": {
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "langkah": {
+   "file": "impacts/impact-light-soft.wav",
+   "gain": -13,
+   "ulang": 8,
+   "jarak": 0.22
+  },
+  "jam": {
+   "file": "time/time-clock.wav",
+   "gain": -8
+  },
+  "pintu": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -6,
+   "ulang": 3,
+   "jarak": 0.45
+  },
+  "ting": {
+   "file": "mixkit:message-pop-alert",
+   "gain": -6
+  },
+  "kilau": {
+   "file": "shimmers/shimmer-long-soft.wav",
+   "gain": -8
+  },
+  "palu": {
+   "file": "impacts/impact-medium-hard.wav",
+   "gain": -8,
+   "ulang": 4,
+   "jarak": 0.42
+  },
+  "ketuk": {
+   "file": "foley/foley-wood-touch.wav",
+   "gain": -2,
+   "ulang": 3,
+   "jarak": 0.28
+  },
+  "getar": {
+   "file": "phone/phone-vibrate-hand.wav",
+   "gain": -4
+  },
+  "ketik": {
+   "file": "mixkit:smartphone-typing",
+   "gain": -8,
+   "maks": 1.5
+  },
+  "jalan": {
+   "file": "mixkit:street-ambience-with-walking-people",
+   "gain": -16,
+   "maks": 24
+  },
+  "pintubus": {
+   "file": "mixkit:hydraulic-bus-door",
+   "gain": -6
+  },
+  "buspergi": {
+   "file": "mixkit:bus-passing-by-in-a-city",
+   "gain": -10,
+   "maks": 6
+  },
+  "sirene": {
+   "file": "mixkit:city-alert-siren-loop",
+   "gain": -22,
+   "maks": 5
+  },
+  "ruang": {
+   "file": "mixkit:cinematic-room-tone-loop",
+   "gain": -12,
+   "maks": 12
+  },
+  "jantung": {
+   "file": "mixkit:hard-horror-hit-drum",
+   "gain": -6
+  },
+  "gemuruh": {
+   "file": "mixkit:bass-rumble-hum",
+   "gain": -8
+  },
+  "listrik": {
+   "file": "mixkit:electric-buzz-glitch",
+   "gain": -8
+  },
+  "glitch": {
+   "file": "digital/digital-corrupt.wav",
+   "gain": -6
+  },
+  "hilang": {
+   "file": "digital/digital-signal-drop.wav",
+   "gain": -4
+  },
+  "mesin": {
+   "file": "mixkit:electronics-power-up",
+   "gain": -6
+  },
+  "dengungmesin": {
+   "file": "mixkit:electricity-reactor-buzz",
+   "gain": -20,
+   "maks": 10
+  },
+  "layar": {
+   "file": "digital/digital-power-up.wav",
+   "gain": -6
+  },
+  "statis": {
+   "file": "digital/digital-static.wav",
+   "gain": -14
+  }
+ },
+ "hening": [
+  "P17",
+  "P30"
+ ],
+ "suasana": [
+  {
+   "dari": "P25",
+   "sampai": "P38",
+   "jenis": "dengung",
+   "gain": 0
+  }
+ ],
+ "efek_tambahan": []
+}

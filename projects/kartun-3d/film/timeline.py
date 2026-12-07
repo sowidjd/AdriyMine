@@ -47,7 +47,7 @@ def build(scale):
             d = cur - t + post
         else: d = s['dur']
         d = max(d, s.get('min', 0.9))
-        out.append({'id': s['id'], 'waktu': s['waktu'], 'tempat': s.get('tempat', 'gang'), 'start': round(t, 3), 'dur': round(round(d * FPS) / FPS, 4), 'speaker': spk})
+        out.append({'id': s['id'], 'waktu': s.get('waktu', 'malam'), 'tempat': s.get('tempat', 'gang'), 'start': round(t, 3), 'dur': round(round(d * FPS) / FPS, 4), 'speaker': spk})
         t += out[-1]['dur']
     return out, lines, t
 scale = 1.0

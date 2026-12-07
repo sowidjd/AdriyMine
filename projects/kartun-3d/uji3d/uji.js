@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { pasangWajah, pasangTangan } from './rapi.js';
+import { pasangWajah, pasangTangan } from '../film/rapi3d.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 const W = 1080, H = 1920, q = new URLSearchParams(location.search);
 const ren = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); ren.setSize(W, H); ren.setPixelRatio(1);
@@ -97,7 +97,8 @@ window.__dbg = () => { const out = []; tua.o.traverse((m) => { if (m.isMesh) out
 window.frame = (S) => {
   if (S.pintu != null) engsel.rotation.y = S.pintu;
   for (const [nama, k] of [['raka', raka], ['tua', tua]]) { const o = S[nama]; if (!o) continue; if (o.pos) { k.o.position.set(o.pos[0], 0, o.pos[1]); k.o.rotation.y = o.pos[2]; } if (o.e) k.wajah.atur(o.e); if (o.tangan) { k.tangan.L.atur(o.tangan); k.tangan.R.atur(o.tangan); } k.o.visible = o.sembunyi ? false : true; }
-  for (const k of [raka, tua]) { k.mix.setTime(S.t + (k === tua ? 0.7 : 0)); k.o.updateMatrixWorld(true); }
+  for (const k of [raka, tua]) { if (!k.rest) { k.rest = []; k.o.traverse((b) => { if (b.isBone) k.rest.push([b, b.quaternion.clone()]); }); } for (const [b, q] of k.rest) b.quaternion.copy(q); k.mix.setTime(S.t + (k === tua ? 0.7 : 0)); const tl = S[k === raka ? 'raka' : 'tua']?.tulang || {};
+    for (const [n, e] of Object.entries(tl)) { const b = k.o.getObjectByName(n); if (b) b.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e))); } k.o.updateMatrixWorld(true); }
   const [p, l, fov] = S.cam; cam.position.set(...p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...l); ikutKamera();
   ren.render(scene, cam); return ren.domElement.toDataURL('image/jpeg', 0.9);
 };

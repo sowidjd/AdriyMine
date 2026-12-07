@@ -1,0 +1,336 @@
+[
+ {
+  "id": "b1",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 3,
+  "teks": "Pria di depan pintu itu ngaku sebagai gue. Sepuluh tahun dari sekarang."
+ },
+ {
+  "id": "b2",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dan dia bilang, gue bakal ngehancurin hidup kita sendiri."
+ },
+ {
+  "id": "b3",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Tolong jelasin semuanya."
+ },
+ {
+  "id": "b4",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Aku datang dari sepuluh tahun yang akan datang.",
+  "naik": -2
+ },
+ {
+  "id": "b5",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Di masa depan, kamu akan menciptakan sebuah mesin. Mesin yang bisa menghubungkan dua waktu.",
+  "naik": -2
+ },
+ {
+  "id": "b6",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Awalnya, mesin itu dibuat untuk memperbaiki sebuah kejadian tragis.",
+  "naik": -2
+ },
+ {
+  "id": "b7",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Tapi setiap perubahan pada masa lalu, menciptakan akibat yang baru.",
+  "naik": -2
+ },
+ {
+  "id": "b8",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dia ngeluarin HP-nya. Terus nunjukin sebuah rekaman."
+ },
+ {
+  "id": "b9",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di rekaman itu, ada gue. Di sebuah ruangan gelap."
+ },
+ {
+  "id": "b10",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di depan gue ada mesin besar. Layarnya nunjukin tanggal sepuluh tahun lagi."
+ },
+ {
+  "id": "b11",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Apa itu?"
+ },
+ {
+  "id": "b12",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Mesin yang membuat semua ini terjadi.",
+  "naik": -2
+ },
+ {
+  "id": "b13",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Kenapa kamu tidak menghancurkannya saja?"
+ },
+ {
+  "id": "b14",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.96,
+  "takes": 1,
+  "teks": "Dia natap gue."
+ },
+ {
+  "id": "b15",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Karena aku sudah mencoba.",
+  "naik": -2
+ },
+ {
+  "id": "b16",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Lalu?"
+ },
+ {
+  "id": "b17",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 3,
+  "teks": "Setiap kali aku mencoba mengubah masa lalu, sesuatu yang lebih buruk terjadi.",
+  "naik": -2
+ },
+ {
+  "id": "b18",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Jangan pernah membuat mesin itu.",
+  "naik": -2
+ },
+ {
+  "id": "b19",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiba-tiba, HP gue bergetar. Ada pesan masuk."
+ },
+ {
+  "id": "b20",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Jangan percaya dia.",
+  "pesan": true
+ },
+ {
+  "id": "b21",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Gue pelan-pelan ngangkat kepala. Natap dia."
+ },
+ {
+  "id": "b22",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 1,
+  "teks": "Siapa yang mengirim pesan ini?"
+ },
+ {
+  "id": "b23",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Mukanya langsung panik."
+ },
+ {
+  "id": "b24",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Kamu tidak boleh membacanya!",
+  "naik": -2
+ },
+ {
+  "id": "b25",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Saat itu, gue mulai curiga. Ada yang dia sembunyiin."
+ },
+ {
+  "id": "b26",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiba-tiba, lampu rumah berkedip."
+ },
+ {
+  "id": "b27",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Badannya kelihatan kayak gambar digital yang rusak."
+ },
+ {
+  "id": "b28",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue mundur ketakutan."
+ },
+ {
+  "id": "b29",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 3,
+  "teks": "Dengarkan aku! Jangan biarkan dia menghubungimu!",
+  "naik": -2
+ },
+ {
+  "id": "b30",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.04,
+  "takes": 1,
+  "teks": "Dia siapa?!"
+ },
+ {
+  "id": "b31",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Sebelum sempat jawab... dia menghilang."
+ },
+ {
+  "id": "b32",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Rumah kembali sunyi. Gue berdiri sendirian, megang HP."
+ },
+ {
+  "id": "b33",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lalu, pesan baru masuk."
+ },
+ {
+  "id": "b34",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Bagus. Sekarang kamu sudah tidak bersama dia.",
+  "pesan": true
+ },
+ {
+  "id": "b35",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue ngetik, dengan tangan gemetar."
+ },
+ {
+  "id": "b36",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 0.9,
+  "takes": 1,
+  "teks": "Siapa kamu?"
+ },
+ {
+  "id": "b37",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Aku adalah kamu. Sepuluh tahun dari sekarang.",
+  "pesan": true
+ },
+ {
+  "id": "b38",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lalu muncul satu pesan terakhir."
+ },
+ {
+  "id": "b39",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 3,
+  "teks": "Tapi kali ini, aku adalah masa depan yang berbeda.",
+  "pesan": true
+ },
+ {
+  "id": "b40",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lanjut Part 3."
+ }
+]

@@ -30,7 +30,8 @@ export function pasangWajah(o, opsi = {}) {
   const pusat = (L) => L.reduce((a, b) => a.add(b), v3()).multiplyScalar(1 / L.length);
   const jarakMata = pusat(ka).sub(pusat(ki)).dot(right);
   // ratakan bibir pahatan bawaan (bentuknya bikin mulut kartun terlihat aneh): haluskan titik di sekitar mulut
-  { const g0 = kulit.geometry.clone(), pa = g0.attributes.position, n = pa.count, idx = g0.index.array, mulut = tengah.clone().addScaledVector(up, -jarakMata * 0.87), w = new Float32Array(n), q = v3();
+  kulit.receiveShadow = false;
+  if (opsi.rataBibir !== false) { const g0 = kulit.geometry.clone(), pa = g0.attributes.position, n = pa.count, idx = g0.index.array, mulut = tengah.clone().addScaledVector(up, -jarakMata * 0.87), w = new Float32Array(n), q = v3();
     for (let i = 0; i < n; i++) { if (tulangUtama(kulit, i) !== 'Head') continue; const d = posDunia(kulit, i, q).sub(mulut); if (d.dot(fwd) < -0.03) continue;
       const e = (d.dot(right) / (jarakMata * 0.8)) ** 2 + (d.dot(up) / (jarakMata * 0.34)) ** 2; if (e < 1) w[i] = (1 - e) ** 1.5; }
     const tetangga = Array.from({ length: n }, () => new Set()); for (let k = 0; k < idx.length; k += 3) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) if (a !== b) tetangga[idx[k + a]].add(idx[k + b]);
@@ -156,7 +157,7 @@ export function pasangTangan(o, opsi = {}) {
     const atur = (nama) => { const p = typeof nama === 'string' ? POSE[nama] || POSE.santai : nama;
       jariObj.forEach((J, f) => { const t = p.j[f]; bentuk(J, [t * 1.4, t * 1.6, t * 1.1]); });
       bentuk(jempol, [0.08 + p.jp * 0.5, p.jp * 0.55, p.jp * 0.5]); jp.rotation.z = -0.5 + p.jp * 0.25; };
-    atur(opsi.pose?.[sisi] || opsi.pose || 'santai'); tangan[sisi] = { atur, akar };
+    atur(opsi.pose?.[sisi] || opsi.pose || 'santai'); tangan[sisi] = { atur, akar, sp };
   }
   return tangan;
 }

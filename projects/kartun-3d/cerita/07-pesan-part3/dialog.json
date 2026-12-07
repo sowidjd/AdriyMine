@@ -1,0 +1,224 @@
+[
+ {
+  "id": "c1",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 3,
+  "teks": "Ternyata, ada dua diri gue dari masa depan. Dan mereka saling bertentangan."
+ },
+ {
+  "id": "c2",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Malam itu, pesan dari diri gue yang kedua masuk lagi."
+ },
+ {
+  "id": "c3",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Datanglah ke lokasi ini.",
+  "pesan": true
+ },
+ {
+  "id": "c4",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lokasi itu ternyata sebuah laboratorium tua."
+ },
+ {
+  "id": "c5",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Dan di dalamnya... ada mesin itu. Mesin yang sama kayak di rekaman."
+ },
+ {
+  "id": "c6",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di sana juga ada banyak rekaman. Semuanya berisi gue. Dengan versi yang berbeda-beda."
+ },
+ {
+  "id": "c7",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dari rekaman itu gue tahu, dua diri gue dari masa depan punya tujuan yang beda."
+ },
+ {
+  "id": "c8",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dan mesin ini, pernah menyebabkan sebuah kejadian besar. Kejadian yang sampai sekarang belum terungkap."
+ },
+ {
+  "id": "c9",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiba-tiba, layar mesin menyala."
+ },
+ {
+  "id": "c10",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Diri gue yang kedua muncul di layar."
+ },
+ {
+  "id": "c11",
+  "suara": "dimas",
+  "tokoh": "kedua",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Akhirnya kamu datang.",
+  "naik": -3
+ },
+ {
+  "id": "c12",
+  "suara": "dimas",
+  "tokoh": "kedua",
+  "tempo": 0.95,
+  "takes": 3,
+  "teks": "Dengar baik-baik. Raka yang menemuimu ingin mempertahankan sebuah kejadian.",
+  "naik": -3
+ },
+ {
+  "id": "c13",
+  "suara": "dimas",
+  "tokoh": "kedua",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Sedangkan aku, ingin mengubahnya.",
+  "naik": -3
+ },
+ {
+  "id": "c14",
+  "suara": "dimas",
+  "tokoh": "kedua",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Aktifkan mesin itu. Hanya itu satu-satunya cara.",
+  "naik": -3
+ },
+ {
+  "id": "c15",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tapi gue inget peringatan dia yang pertama."
+ },
+ {
+  "id": "c16",
+  "suara": "dimas",
+  "tokoh": "tua",
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Jangan pernah membuat mesin itu.",
+  "naik": -2
+ },
+ {
+  "id": "c17",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Dua diri gue. Dua peringatan yang saling bertentangan."
+ },
+ {
+  "id": "c18",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Sekarang gue harus milih. Hancurin mesin ini... atau nyalain."
+ },
+ {
+  "id": "c19",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 3,
+  "teks": "Gue... nyalain mesinnya."
+ },
+ {
+  "id": "c20",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Cahaya memenuhi ruangan. Semua layar nunjukin waktu yang berbeda."
+ },
+ {
+  "id": "c21",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lalu muncul satu rekaman yang belum pernah gue lihat."
+ },
+ {
+  "id": "c22",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di rekaman itu, gue sendiri lagi ngomong."
+ },
+ {
+  "id": "c23",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kalau kamu sudah sampai di sini, berarti semuanya berjalan sesuai rencana."
+ },
+ {
+  "id": "c24",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Gue terdiam."
+ },
+ {
+  "id": "c25",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Layar mesin nunjukin sebuah tanggal."
+ },
+ {
+  "id": "c26",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 3,
+  "teks": "Tanggal itu... hari ini."
+ },
+ {
+  "id": "c27",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Akhir musim pertama. Follow, biar nggak ketinggalan kelanjutannya."
+ }
+]
