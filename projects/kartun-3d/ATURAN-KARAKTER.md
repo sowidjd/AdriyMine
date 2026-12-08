@@ -129,8 +129,74 @@ Gambarnya tidak disalin ke repo karena milik pembuatnya masing-masing (mis. Anat
 
 ---
 
+## Bagian 3 — Wajah dan struktur kepala
+
+### Kata pemilik (8 Des 2026, utuh)
+> 3. Wajah dan struktur kepala
+>
+> Bagian wajah harus memiliki struktur yang jelas.
+> - Mata memiliki kedalaman, bukan sekadar bola yang ditempelkan.
+> - Hidung memiliki batang, ujung, dan lubang hidung.
+> - Mulut memiliki bentuk bibir yang alami.
+> - Telinga memiliki struktur anatomi.
+> - Rahang tidak boleh terlalu tajam atau terlalu bulat tanpa alasan desain.
+> - Kedua mata harus simetris secara proporsional.
+> - Jangan lupa memperhatikan jarak antarmata, posisi alis, dan ukuran hidung.
+
+### Gambar rujukan yang dikirim pemilik
+12 gambar kepala: render realistis pria dari depan/3/4/samping/belakang, *wireframe* topologi wajah (pria muda, pria tua, wanita), pahatan kepala pria Asia, kepala pria kulit gelap, serta foto dekat mata & hidung (wanita dan pria). Gambar tidak disalin ke repo; pelajarannya:
+- **Mata ada di dalam rongga.** Tulang alis menaungi mata dari atas, kelopak atas menutupi bagian atas iris dan menebarkan bayangan, ada lipatan kelopak di atasnya, kelopak bawah tipis, dan sudut dalam mata (merah muda kecil) dekat hidung. Bola mata basah: ada kilau dan garis air di kelopak bawah. Iris punya pola dan cincin gelap di tepinya.
+- **Hidung** = pangkal di antara mata → batang → ujung membulat → cuping kiri-kanan → 2 lubang yang menghadap ke bawah. Dari samping, hidung punya sudut jelas terhadap bibir atas.
+- **Mulut**: bibir atas berbentuk busur (*cupid's bow*) dengan lekuk *philtrum* di atasnya, bibir bawah lebih penuh, sudut mulut sedikit masuk ke pipi, garis pipi-hidung (*nasolabial*) samar. Ada lekuk di bawah bibir bawah sebelum dagu.
+- **Telinga**: lingkar luar (*helix*), lekuk dalam berbentuk Y, lubang telinga dengan tonjolan kecil di depannya (*tragus*), dan cuping di bawah. Telinga menempel miring sedikit ke belakang, di belakang garis tengah kepala.
+- **Kepala dari samping** lebih panjang ke belakang daripada yang dikira: tengkorak belakang besar, telinga di tengah, dan rahang membentuk sudut di bawah telinga.
+- **Topologi**: lingkaran rapat di sekitar mata dan mulut (otot melingkar), garis dari hidung ke sudut mulut, dan wajah dibagi rapi. Ini membuat ekspresi menekuk dengan benar.
+- **Perbedaan suku & usia** harus terlihat dari bentuk dasar (contoh di gambar: Asia, Afrika, Eropa): tulang pipi, lebar hidung, tebal bibir, bentuk kelopak (lipatan kelopak orang Asia lebih tipis/rendah). Orang tua: kulit turun, kerutan dahi & sudut mata, lipatan pipi lebih dalam.
+
+### Patokan proporsi wajah dewasa (tampak depan)
+- Mata ada di **pertengahan tinggi kepala** (ubun-ubun–dagu), bukan di sepertiga atas.
+- Wajah dibagi **3 bagian sama**: garis rambut → alis → dasar hidung → dagu.
+- **Jarak antarmata = lebar satu mata.** Lebar kepala ≈ 5 lebar mata.
+- **Lebar hidung ≈ jarak antar sudut dalam mata.**
+- **Sudut mulut sejajar pupil/iris bagian dalam** (lebar mulut ≈ jarak antar pupil).
+- **Telinga** setinggi **alis sampai dasar hidung**.
+- **Alis** ± 1 lebar iris di atas mata; ujung dalam alis sejajar sudut dalam mata/cuping hidung, puncak alis di atas tepi luar iris.
+- Bibir bawah ada di ± sepertiga jarak dasar hidung–dagu.
+- Leher dari depan selebar ± rahang (pria) atau lebih ramping (wanita).
+
+### Aturan yang bisa dicek (W1–W16)
+| # | Aturan | Cara cek |
+|---|---|---|
+| W1 | Mata punya kedalaman: tulang alis dan kelopak menaungi, ada bayangan kelopak di atas iris, sudut dalam mata, kilau basah. **Bukan stiker/bola yang ditempel** | foto dekat, cahaya dari atas |
+| W2 | Kelopak atas menutup ±10–20% iris saat santai; ada lipatan kelopak; kelopak bawah tipis | foto dekat |
+| W3 | Kedua mata simetris (ukuran, tinggi, arah pandang sama kecuali disengaja) | garis bantu horizontal |
+| W4 | Jarak antarmata = 1 lebar mata (kartun boleh sedikit lebih lebar, maks 1,3×) | ukur |
+| W5 | Mata di pertengahan tinggi kepala | garis bantu |
+| W6 | Hidung punya pangkal, batang, ujung, cuping, dan **2 lubang menghadap bawah**; lebar ≈ jarak sudut dalam mata | depan & samping |
+| W7 | Bibir alami: busur bibir atas, philtrum, bibir bawah lebih penuh, sudut mulut masuk ke pipi; lebar mulut ≈ jarak antar pupil | depan |
+| W8 | Telinga punya lingkar luar, lekuk dalam, lubang, tragus, cuping; setinggi alis–dasar hidung; posisinya di tengah kepala dari samping | samping |
+| W9 | Alis di tempat yang benar (± 1 iris di atas mata), **hanya satu pasang**, bentuk ikut tokoh | depan |
+| W10 | Rahang tidak terlalu tajam/bulat tanpa alasan desain; sudut rahang di bawah telinga; pria lebih tegas, wanita & anak lebih lembut | depan & samping |
+| W11 | Wajah terbagi 3 sama (dahi, hidung, bawah hidung) | garis bantu |
+| W12 | Tengkorak belakang cukup besar dari samping (kepala tidak gepeng di belakang) | samping |
+| W13 | Pipi, tulang pipi, dagu, dan lekuk di bawah bibir terlihat lewat cahaya (bukan wajah rata) | cahaya samping |
+| W14 | Ciri suku/usia sesuai tokoh (Indonesia: hidung lebih lebar & rendah, kelopak lebih tipis, kulit sawo matang) | bandingkan dengan deskripsi tokoh |
+| W15 | Ekspresi menggerakkan seluruh wajah (alis, kelopak, pipi, mulut), bukan hanya mulut | lembar ekspresi |
+| W16 | Wajah kartun boleh disederhanakan, tetapi **setiap struktur di atas tetap ada** (disederhanakan ≠ dihapus) | foto dekat |
+
+### Prosedur wajib untuk wajah
+1. Render **lembar kepala**: depan, 3/4, samping, belakang, plus foto dekat mata & mulut, dengan cahaya dari atas-samping (supaya kedalaman terlihat).
+2. Tarik garis bantu (pertengahan kepala, 3 bagian wajah, lebar mata) lalu cek W1–W16.
+3. Buat lembar ekspresi (senang, sedih, kaget, takut, marah, curiga) dan cek W15.
+
+### Catatan untuk sistem 3D sekarang (`film/rapi3d.js`)
+Mata, alis, dan mulut di tokoh 3D Ep07 masih **dilukis di kanvas** yang ditempel di wajah, sehingga belum punya kedalaman sesuai W1. Untuk karakter berikutnya: tambah bayangan rongga mata & kelopak (tekstur bayangan + geometri kelopak), atau pakai bola mata 3D di dalam rongga dengan kelopak yang menutup. Hidung dan telinga sudah dari model; cek W6 & W8 dari samping.
+
+---
+
 ## Riwayat
 | # | Tanggal | Isi |
 |---|---|---|
 | 1 | 8 Des 2026 | Anatomi & proporsi tubuh + 14 gambar rujukan turnaround/otot/kerangka/topologi |
 | 2 | 8 Des 2026 | Tangan & jari + 13 gambar rujukan (punggung/telapak, otot-tendon, topologi, pose) |
+| 3 | 8 Des 2026 | Wajah & struktur kepala + 12 gambar rujukan (kepala 4 arah, topologi, mata & hidung dekat, berbagai suku) |
