@@ -99,9 +99,11 @@ export function pasangWajah(o, opsi = {}) {
       else {
         c.lineWidth = 4.2; c.beginPath();
         if (lid < 1) { c.moveTo(dalamX, tepi2 - sx * sx * m2 * (sx > 0 ? 1 : -1) * 0 + (sx > 0 ? m2 : -m2) * 0); c.moveTo(cx - rx, tepi2 + sx * m2); c.lineTo(cx + rx, tepi2 - sx * m2); }
-        else c.ellipse(cx, Yc, rx, ry, 0, Math.PI + 0.12, -0.12);
+        else c.ellipse(cx, Yc, rx, ry, 0, Math.PI + 0.28, -0.28);   // ujung garis di atas garis tengah mata (tidak melorot ke bawah)
         c.stroke();
-        if (gaya.wanita) c.lineWidth = 3.2, c.beginPath(), c.moveTo(luarX - sx * 1, (lid < 1 ? tepi2 - sx * m2 * sx * 0 : Yc - 3)); c.lineTo(luarX + sx * 5, (lid < 1 ? tepi2 : Yc) - 6), c.stroke();   // ujung luar (perempuan)
+        if (gaya.wanita) {   // ujung luar (perempuan): menyambung dari ujung garis bulu mata, mengarah ke atas-luar
+          const ux = cx + sx * rx * Math.cos(0.28), uy = lid < 1 ? tepi2 - sx * m2 : Yc - ry * Math.sin(0.28);
+          c.lineWidth = 3.2; c.beginPath(); c.moveTo(ux, uy); c.lineTo(ux + sx * 6, uy - 7); c.stroke(); }
         if (gaya.wanita) { c.lineWidth = 1.8; for (const k of [0, 1, 2]) { const a = -0.35 - k * 0.32, bx = cx + sx * Math.cos(a) * rx, by = Math.min(Yc + Math.sin(a) * ry, tepi2 + 2); c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + sx * (4 + k), by - 6 + k); c.stroke(); } }
         c.strokeStyle = 'rgba(60,35,25,0.45)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(cx, Yc, rx, ry, 0, 0.35, Math.PI - 0.35); c.stroke();
       }

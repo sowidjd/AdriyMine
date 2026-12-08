@@ -22,6 +22,10 @@ export async function muat(jenis) {
 const v3 = () => new THREE.Vector3();
 
 // def = { model, warna: {Shirt:..}, wajah: {kulit, alis, iris, tua, mulutTempel}, tinggi }
+// koreksi proporsi badan model aset (tulang: sumbu y = panjang tulang). Nilai anak = koreksi relatif terhadap induknya.
+// [x, y, z] dikalikan ke skala tulang setelah animasi. Lihat ATURAN-KARAKTER.md bagian 1 (A) & riwayat.
+export const SKALA_PRIA = {};
+export const SKALA_WANITA = {};
 export async function buatTokoh(scene, def) {
   const G = await muat(def.model || 'casual');
   const o = SU.clone(G.scene); const box3 = new THREE.Box3().setFromObject(o); o.scale.setScalar((def.tinggi || 1.72) / (box3.max.y - box3.min.y));
@@ -31,6 +35,8 @@ export async function buatTokoh(scene, def) {
   const mix = new THREE.AnimationMixer(o), aksi = {};
   for (const c of G.animations) aksi[c.name.replace(/^(Man|Female)_/, '')] = mix.clipAction(c);
   const T = { o, mix, aksi, def, mats, anim: null };
+  { const wn = (def.model || '').startsWith('wanita'), K = { ...(wn ? SKALA_WANITA : SKALA_PRIA), ...(def.badan || {}) };
+    T.skala = Object.entries(K).map(([n, v]) => [o.getObjectByName(n), ...v]).filter((a) => a[0]); }
   setAnim(T, 'Idle', 0.5); o.updateMatrixWorld(true);
   const wanita = (def.model || '').startsWith('wanita');
   // kepala sedikit lebih besar (proporsi kartun modern: lebih ramah & ekspresif, bukan 'manekin')
@@ -78,6 +84,7 @@ export function setAnim(T, nama, t) {
   const a = T.aksi[nama] || T.aksi.Idle;
   T.mix.stopAllAction(); a.reset().play(); T.anim = a;   // selalu ulang: tanpa ini pose bisa bergeser antar shot
   T.mix.setTime(t);
+  for (const [b, x, y, z] of T.skala || []) b.scale.set(b.scale.x * x, b.scale.y * y, b.scale.z * z);   // koreksi proporsi (ATURAN-KARAKTER A)
 }
 // ---- pose ----
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
