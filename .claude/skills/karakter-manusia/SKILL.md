@@ -29,6 +29,7 @@ Gagal di sini = pemilik marah ("gak membaca dan gak mempelajari aturan"). Jangan
 
   Dasar ini hanya boleh dipakai untuk figuran jauh.
 - Dasar yang dipakai: mesh manusia dengan topologi alur otot. Contohnya Blender **Human Base Meshes** (CC0, `download.blender.org/demo/asset-bundles/human-base-meshes/`). Ini mesh realistis/kartun dengan lingkaran mata-mulut, jari bersendi, serta lutut dan siku bertopologi rapat.
+- **Pemilik (8 Des 2026): "Cukup gak usah menggunakan blender".** Jangan pakai Blender untuk tokoh, kecuali pemilik memintanya lagi. Alat utama tetap mesin film sendiri (three.js di browser). Catatan lama:
 - Alat: Blender di `/root/alat/blender-4.2.9-linux-x64/blender` (diizinkan pemilik 8 Des 2026; unduh ulang dari download.blender.org/release/Blender4.2/ bila hilang). Bundel model: `/root/alat/hbm/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend`.
 - Skrip render & ukur: `projects/kartun-3d/uji3d/blender/render-dasar.py`. Catatan:
   - mata adalah anak objek badan, jadi jangan digeser sendiri;
