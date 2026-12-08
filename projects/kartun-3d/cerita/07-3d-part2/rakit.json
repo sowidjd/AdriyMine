@@ -302,6 +302,30 @@
   "llab": {
    "file": "mixkit:sci-fi-machine-deep-hum",
    "gain": -26
+  },
+  "batuk": {
+   "file": "mixkit:man-coughing",
+   "gain": -10
+  },
+  "menguap": {
+   "file": "mixkit:man-yawns-quietly",
+   "gain": -12
+  },
+  "kain": {
+   "file": "foley/foley-fabric-slide.wav",
+   "gain": -14
+  },
+  "lramai": {
+   "file": "mixkit:city-downtown-crowd-ambience",
+   "gain": -24
+  },
+  "ljalan": {
+   "file": "mixkit:street-ambience-with-walking-people",
+   "gain": -22
+  },
+  "lkotamalam": {
+   "file": "mixkit:urban-city-sounds-and-light-car-traffic",
+   "gain": -30
   }
  },
  "hening": [

@@ -1,6 +1,6 @@
 // Tempat 3D tambahan Ep07 (versi panjang): kantor, jalan, gang (gedung tua), lorong. Format sama dengan dunia3d.js.
 import * as THREE from 'three';
-import { std, kotak, silinder, kanvasTex, teksLantai, lantai, dinding, dindingSamping, lampuGantung, jam } from './dunia3d.js';
+import { std, kotak, silinder, kanvasTex, teksLantai, lantai, dinding, dindingSamping, lampuGantung, jam, mobilAset } from './dunia3d.js';
 
 // hujan: garis-garis tipis jatuh (Points dengan tekstur garis)
 function buatHujan(G, lebar, dalam, cx, cz, n = 2500) {
@@ -10,11 +10,6 @@ function buatHujan(G, lebar, dalam, cx, cz, n = 2500) {
   const P = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.25, map: tx, transparent: true, depthWrite: false, opacity: 0.7 })); P.userData.tembus = true; P.visible = false; G.add(P);
   return { P, atur(t, on) { P.visible = !!on; if (!on) return; for (let i = 0; i < n; i++) pos[i * 3 + 1] = ((awal[i * 3 + 1] - t * 9) % 6 + 6) % 6; geo.attributes.position.needsUpdate = true; } };
 }
-function mobil(G, x, z, warna, ry = 0) { const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; G.add(c);
-  kotak(c, 4.0, 0.7, 1.75, warna, 0, 0.6, 0); kotak(c, 2.2, 0.6, 1.6, warna, -0.2, 1.2, 0); kotak(c, 2.25, 0.5, 1.62, '', -0.2, 1.2, 0, { mat: std('#1a2430', 0.15) });
-  for (const xx of [-1.3, 1.3]) for (const zz of [-0.8, 0.8]) silinder(c, 0.32, 0.25, '#111', xx, 0.32, zz, { rx: Math.PI / 2 });
-  const lb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 0.3), new THREE.MeshBasicMaterial({ color: '#ff3030' })); for (const zz of [-0.65, 0.65]) { const l = lb.clone(); l.position.set(-2.02, 0.75, zz); c.add(l); }
-  return c; }
 function rumah(G, x, z, w, warna, jendelaNyala = true) { const h = 3.2; kotak(G, w, h, 4, warna, x, h / 2, z, { cast: false }); kotak(G, w + 0.4, 0.25, 4.6, '#7a3a2a', x, h + 0.1, z, { cast: false });
   const kaca = new THREE.MeshBasicMaterial({ color: jendelaNyala ? '#ffd890' : '#1a2030' }); for (const dx of [-w / 4, w / 4]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.9), kaca); m.position.set(x + dx, 1.7, z - 2.01); m.rotation.y = Math.PI; G.add(m); }
   kotak(G, 0.9, 2.0, 0.05, '#5a3a24', x, 1.0, z - 2.02); }
@@ -86,7 +81,9 @@ export const TEMPAT07 = {
     const pohon = []; for (const x of [-14, -4, 8]) { const p = new THREE.Group(); p.position.set(x, 0, 5.4); G.add(p); silinder(p, 0.18, 3.2, '#5a4028', 0, 1.6, 0); const d = new THREE.Mesh(new THREE.SphereGeometry(1.4, 14, 10), std('#3f7a34')); d.position.set(0, 3.6, 0); d.castShadow = true; p.add(d); pohon.push(p); }
     // mobil macet
     const macet = new THREE.Group(); G.add(macet); const wm = ['#c83a3a', '#e8e8e8', '#3a5a8a', '#2a2a2a', '#d8b040', '#6a8a6a', '#e8e8e8', '#8a3a5a'];
-    for (let i = 0; i < 8; i++) mobil(macet, -26 + i * 5.2, -1.5, wm[i], 0); for (let i = 0; i < 6; i++) mobil(macet, -22 + i * 5.6, 1.5, wm[(i + 3) % 8], Math.PI);
+    for (let i = 0; i < 8; i++) mobilAset(macet, -26 + i * 5.2, -1.5, i, 0); for (let i = 0; i < 6; i++) mobilAset(macet, -22 + i * 5.6, 1.5, i + 3, Math.PI);
+    // lalu lintas siang (tidak saat macet / malam): dua lajur berlawanan arah
+    const lalu = [0, 1, 2, 3].map((i) => mobilAset(G, 0, i % 2 ? 1.5 : -1.5, i + 1, i % 2 ? Math.PI : 0));
     // motor ojek
     const motor = new THREE.Group(); G.add(motor); kotak(motor, 1.5, 0.35, 0.3, '#b8282c', 0, 0.62, 0); kotak(motor, 0.6, 0.12, 0.32, '#111', -0.2, 0.86, 0); silinder(motor, 0.3, 0.1, '#111', 0.62, 0.3, 0, { rx: Math.PI / 2 }); silinder(motor, 0.3, 0.1, '#111', -0.62, 0.3, 0, { rx: Math.PI / 2 });
     silinder(motor, 0.025, 0.6, '#888', 0.6, 0.95, 0, { rz: 0.3 }); kotak(motor, 0.05, 0.04, 0.6, '#333', 0.68, 1.22, 0); const lampuMotor = new THREE.SpotLight('#fff4d0', 0, 12, 0.5, 0.5, 1.5); lampuMotor.position.set(0.8, 0.9, 0); lampuMotor.target.position.set(6, 0, 0); motor.add(lampuMotor, lampuMotor.target);
@@ -97,6 +94,7 @@ export const TEMPAT07 = {
       const malam = !!op.malam; obj.latar = malam ? '#070a14' : op.sore ? '#e8a868' : '#a8cfee';
       hemi.intensity = malam ? 0.35 : 1.3; hemi.color.set(malam ? '#5a6aa0' : op.sore ? '#ffd0a0' : '#cfe4ff'); mat.intensity = malam ? 0 : op.sore ? 1.6 : 2.4; mat.color.set(op.sore ? '#ffb070' : '#fff0d8'); bulan.intensity = malam ? 0.5 : 0;
       lampu.forEach((l, i) => { let k = malam ? 1 : 0; if (malam && op.kedip && i === 1) k = (Math.sin(t * 23) > 0.3 || Math.sin(t * 7.1) > 0.7) ? 0.08 : 1; l.L.intensity = 30 * k; l.kap.material.color.set(k > 0.5 ? '#ffe8b0' : '#3a3a3a'); });
+      lalu.forEach((m, i) => { m.visible = !malam && !op.macet && op.lalu !== false; const x = ((t * 8 + i * 17.3) % 64) - 32; m.position.x = i % 2 ? -x : x; });
       macet.visible = !!op.macet; pohon[1].rotation.x = op.macet ? -Math.PI / 2.1 : 0; pohon[1].position.z = op.macet ? 4.6 : 5.4;
       motor.visible = op.motorX != null; if (op.motorX != null) { motor.position.set(typeof op.motorX === 'function' ? op.motorX(t) : op.motorX, 0, 1.6); lampuMotor.intensity = malam ? 40 : 0; }
     } };

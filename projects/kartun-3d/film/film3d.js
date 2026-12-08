@@ -4,10 +4,10 @@
 //   kunci: { k: [[detik, {...}]] }, gerak: { k: { dari|ke:[x,z], t:[a,b], anim } }, kamera: ['dekat'|'sedang'|'ots'|'bebas', a, b],
 //   cam: [[x,y,z],[lx,ly,lz],fov], cam2 (posisi akhir), fx: ['zoom','goyang','glitch','rekaman','putih','hitam'], sisipan }
 import * as THREE from 'three';
-import { TEMPAT as TEMPAT0 } from './dunia3d.js';
+import { TEMPAT as TEMPAT0, MUATAN } from './dunia3d.js';
 import { TEMPAT07 } from './dunia3d07.js';
 const TEMPAT = { ...TEMPAT0, ...TEMPAT07 };
-import { buatTokoh, terapkan, transparan } from './tokoh3d.js';
+import { buatTokoh, terapkan, transparan, LAMA_AKSI } from './tokoh3d.js';
 import { draw as drawSisipan } from './sisipan.js';
 import { drawHUD, hudState } from './hud.js';
 
@@ -15,17 +15,20 @@ const q = new URLSearchParams(location.search), EP = q.get('ep'), W = 1080, H = 
 await document.fonts.load('900 40px Inter');
 const { SHOTS, CAST3D } = await import(`../cerita/${EP}/shots.js`);
 const ren = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); ren.setSize(W, H); ren.setPixelRatio(1);
-ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.outputColorSpace = THREE.SRGBColorSpace; ren.toneMapping = THREE.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
+ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.outputColorSpace = THREE.SRGBColorSpace; ren.toneMapping = THREE.NeutralToneMapping; ren.toneMappingExposure = 1.0;   // Neutral: warna kartun tetap cerah (ACES membuat kusam/kelabu)
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, W / H, 0.05, 80);
 const kanvas = document.createElement('canvas'); kanvas.width = W; kanvas.height = H; const g = kanvas.getContext('2d'); window.__g = g; document.body.append(kanvas);
 const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const gt = tmp.getContext('2d');
 // cahaya wajah: lembut dari arah kamera, tanpa bayangan (§14)
 const wajahL = new THREE.DirectionalLight('#fff0e0', 0.8); scene.add(wajahL, wajahL.target);
+// cahaya tepi (rim) dari belakang tokoh: memisahkan tokoh dari latar, kesan 3D kartun modern
+const rimL = new THREE.DirectionalLight('#dfe8ff', 1.1); scene.add(rimL, rimL.target);
 // tempat
 const dipakai = new Set(SHOTS.map((s) => s.tempat).filter(Boolean)), tempat = {};
 for (const n of dipakai) { tempat[n] = TEMPAT[n](scene); tempat[n].grup.visible = false; }
+await Promise.all(MUATAN);   // perabot/kendaraan model CC0 selesai dimuat
 // tokoh
-const tokoh = {};
+const tokoh = {}, inst = {};   // inst: peran → kunci cast yang dipakai di shot ini (varian pakaian)
 for (const [k, def] of Object.entries(CAST3D)) { tokoh[k] = await buatTokoh(scene, def); tokoh[k].o.visible = false; }
 // layar wajah (tokoh tampil di layar mesin): kamera + render target
 const rt = new THREE.WebGLRenderTarget(1024, 576, { colorSpace: THREE.SRGBColorSpace }); const camRT = new THREE.PerspectiveCamera(24, 1024 / 576, 0.05, 20);
@@ -35,6 +38,16 @@ const rtCanvas = document.createElement('canvas'); rtCanvas.width = 1024; rtCanv
 let TL = null; window.setTimeline = (tl) => { TL = tl; };
 const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 const seedOf = (k) => [...k].reduce((a, c) => a + c.charCodeAt(0), 0);
+// acak tetap (deterministik) supaya render ulang sama persis
+const acak = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+// kedip hidup: jeda acak 1,8–5 dtk, sesekali kedip ganda; tutup cepat (~70 ms), buka lebih pelan (~120 ms)
+function kedipOtomatis(T, sd, lambat) { let t0 = -acak(sd) * 3, i = 0; while (t0 < T + 1) { const lama = lambat ? 0.32 : 0.19, x = T - t0; if (x >= 0 && x < lama) { const c = lambat ? 0.12 : 0.07; return x < c ? x / c : 1 - (x - c) / (lama - c); }
+    const ganda = acak(sd + i * 7.3) < 0.18; if (ganda && x >= lama && x < lama + 0.08 + lama) { const y = x - lama - 0.08; if (y >= 0) { return y < 0.07 ? y / 0.07 : Math.max(0, 1 - (y - 0.07) / 0.12); } }
+    t0 += 1.8 + acak(sd + i * 3.1) * 3.2 + (ganda ? 0.4 : 0); i++; } return 0; }
+// lirikan mata (saccade): titik pandang berganti tiap 0,6–2 dtk, pindah cepat (~3 frame)
+function lirik(T, sd, skala) { let t0 = -acak(sd + 5) * 2, i = 0, a = [0, 0], b = [0, 0]; while (t0 <= T) { a = b; b = acak(sd + i * 1.7) < 0.45 ? [0, 0] : [(acak(sd + i * 2.3) - 0.5) * 0.7 * skala, (acak(sd + i * 4.1) - 0.5) * 0.35 * skala]; const nx = t0 + 0.6 + acak(sd + i * 9.7) * 1.4; if (nx > T) { const k = Math.min(1, (T - t0) / 0.12); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } t0 = nx; i++; } return b; }
+// aksi aktif dari daftar [[jenis, mulai], ...]; status HP sesudah ambil/simpan
+function aksiAktif(daftar, t) { let akt = null, hp; for (const [jenis, t0] of daftar || []) { if (t < t0) continue; const L = LAMA_AKSI[jenis] || 1.5; if (t - t0 < L) akt = { jenis, u: t - t0 }; if (jenis === 'ambilHp' && t - t0 >= L) hp = true; if (jenis === 'simpanHp' && t - t0 >= L) hp = false; if (jenis === 'telepon') hp = true; } return { akt, hp }; }
 function mulut(k, T) {   // 0..1 dari selubung suara (rata-rata 2 frame supaya halus)
   k = window.__suaraDari?.[k] || k;
   for (const L of TL.lines) if (L.char === k && T >= L.start && T < L.start + L.env.length / TL.fps) { const i = Math.floor((T - L.start) * TL.fps); return ((L.env[i] || 0) + (L.env[i - 1] ?? L.env[i] ?? 0)) / 4; }
@@ -45,8 +58,8 @@ function bicara(k, T) { k = window.__suaraDari?.[k] || k; for (const L of TL.lin
 function keadaan(S, k, t, dasar) { let st = { ...dasar }; for (const [tk, ub] of S.kunci?.[k] || []) if (t >= tk) st = { ...st, ...ub }; return st; }
 const EKS = { gugup: 'cemas', bingung: 'cemas', terkejut: 'kaget', 'tidak-percaya': 'kaget', marah: 'curiga' };
 const v3 = (a) => new THREE.Vector3(...a);
-function kepala(k) { return tokoh[k].o.getObjectByName('Head').getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.07, 0)); }
-function arahTokoh(k) { const r = tokoh[k].o.rotation.y; return [new THREE.Vector3(Math.sin(r), 0, Math.cos(r)), new THREE.Vector3(-Math.cos(r), 0, Math.sin(r))]; }   // depan, kanan-tokoh
+function kepala(k) { return tokoh[inst[k] || k].o.getObjectByName('Head').getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.07, 0)); }
+function arahTokoh(k) { const r = tokoh[inst[k] || k].o.rotation.y; return [new THREE.Vector3(Math.sin(r), 0, Math.cos(r)), new THREE.Vector3(-Math.cos(r), 0, Math.sin(r))]; }   // depan, kanan-tokoh
 const ray = new THREE.Raycaster();
 function tampak(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
 function kamera(S, t, dur) {
@@ -69,6 +82,7 @@ function kamera(S, t, dur) {
   const hidup = 0.004; p.x += Math.sin(t * 0.9) * hidup; p.y += Math.sin(t * 0.7 + 1) * hidup;   // kamera "dipegang", sedikit hidup
   cam.position.copy(p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(l);
   const d = new THREE.Vector3(); cam.getWorldDirection(d); wajahL.position.copy(p).addScaledVector(d, -1).add(new THREE.Vector3(0.4, 0.6, 0)); wajahL.target.position.copy(p).addScaledVector(d, 3); wajahL.target.updateMatrixWorld();
+  { const P = tempat[S.tempat]; rimL.color.set(P?.rim || '#dfe8ff'); rimL.intensity = P?.rimKuat ?? 1.1; rimL.position.copy(l).addScaledVector(d, 3).add(new THREE.Vector3(0, 2.2, 0)); rimL.target.position.copy(l); rimL.target.updateMatrixWorld(); }
 }
 function efekGlitch(kuat, t) {   // gambar digital rusak: irisan bergeser + warna terpisah
   gt.drawImage(kanvas, 0, 0); const n = Math.floor(t * 24);
@@ -93,17 +107,25 @@ window.renderFrame = (idx, t) => {
   // tokoh
   window.__suaraDari = S.suaraDari;   // tokoh di layar memakai suara tokoh lain (mis. rekaman Raka)
   const spk = info.speaker;
-  for (const [k, T3] of Object.entries(tokoh)) {
-    const d0 = S.tokoh?.[k]; if (!d0) { T3.o.visible = false; continue; }
+  // pakaian sesuai situasi: S.pakaian {peran: kunciCast} atau CAST3D[peran].varian {tempat: kunciCast}; figuran (orang latar) muncul otomatis di tempatnya
+  const peran = {}; for (const kk in inst) delete inst[kk];
+  for (const [k, d] of Object.entries(S.tokoh || {})) { const ki = S.pakaian?.[k] || CAST3D[k]?.varian?.[S.tempat] || k; peran[ki] = [k, d]; inst[k] = ki; }
+  for (const [ki, def] of Object.entries(CAST3D)) { const F = def.figuran; if (F && S.figuran !== false && !peran[ki] && [].concat(F.tempat).includes(S.tempat) && (!F.waktu || [].concat(F.waktu).includes(S.waktu || info.waktu)) && !(S.tanpa || []).includes(ki)) peran[ki] = [ki, F.st]; }
+  for (const [ki, T3] of Object.entries(tokoh)) {
+    const pr0 = peran[ki]; if (!pr0) { T3.o.visible = false; continue; } const [k, d0] = pr0;
     const st = keadaan(S, k, t, d0); for (const [kk, v] of Object.entries(st)) if (typeof v === 'function') st[kk] = v(t, dur); let pos = [...(st.pos || [0, 0, 0])], anim = st.anim || 'Idle';
     const gr = S.gerak?.[k]; if (gr) { const D = Math.max(0.01, gr.t[1] - gr.t[0]), e = (gr.linear ? Math.max(0, Math.min(1, (t - gr.t[0]) / D)) : ease((t - gr.t[0]) / D)), a0 = gr.dari || pos, a1 = gr.ke || pos;
       pos = [a0[0] + (a1[0] - a0[0]) * e, a0[1] + (a1[1] - a0[1]) * e, pos[2]]; if (t >= gr.t[0] && t <= gr.t[1]) { anim = gr.anim || 'Walk'; if (gr.hadap !== false) pos[2] = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]); } }
+    if (st.jalan) { const J = st.jalan, f = (((T + (J.mulai || 0)) % J.lama) + J.lama) % J.lama / J.lama, bolak = J.bolak && f > 0.5, ff = J.bolak ? (f < 0.5 ? f * 2 : 2 - f * 2) : f;   // pejalan kaki berulang
+      const a0 = J.dari, a1 = J.ke; pos = [a0[0] + (a1[0] - a0[0]) * ff, a0[1] + (a1[1] - a0[1]) * ff, bolak ? Math.atan2(a0[0] - a1[0], a0[1] - a1[1]) : Math.atan2(a1[0] - a0[0], a1[1] - a0[1])]; anim = J.anim || 'Walk'; }
     // menoleh otomatis ke yang bicara
     let tengok = st.tengok;
     if (tengok === undefined && spk && spk !== k && S.tokoh?.[spk]) { const sp = S.tokoh[spk].pos, ang = Math.atan2(sp[0] - pos[0], sp[1] - pos[1]) - pos[2]; tengok = Math.max(-0.7, Math.min(0.7, Math.atan2(Math.sin(ang), Math.cos(ang)))); }
-    const sd = seedOf(k), u = (T + sd * 0.37) % 3.3, kedip = st.kedip ?? (u < 0.16 ? 1 - Math.abs(u - 0.08) / 0.08 : 0);
+    const sd = seedOf(k), kedip = st.kedip ?? kedipOtomatis(T, sd, st.lelah);
+    const AK = aksiAktif(st.aksi, t); if (AK.hp !== undefined && st.hp === undefined) st.hp = AK.hp; if (AK.akt?.jenis === 'telepon' || (st.aksi || []).some(([jn, t0]) => jn === 'telepon' && t >= t0)) st.aksiTetap = { jenis: 'telepon', u: Math.max(0, t - (st.aksi.find(([jn]) => jn === 'telepon')[1])) };
+    if (!st.lihat) st.lihat = lirik(T, sd, bicara(k, T) ? 0.6 : 1);
     const bk = S.diam ? 0 : mulut(k, T);
-    terapkan(T3, { ...st, pos, anim, t: (st.animT ?? T) + sd * 0.1, tengok: (tengok || 0) + (bicara(k, T) ? Math.sin(T * 1.7 + sd) * 0.05 : Math.sin(T * 0.5 + sd) * 0.04), tunduk: (st.tunduk || 0) + (bicara(k, T) ? Math.sin(T * 2.3) * 0.03 : 0), buka: bk, kedip, bicara: tingkatBicara(k, T), air: st.air, eks: EKS[st.eks] || st.eks || 'datar' });
+    terapkan(T3, { ...st, pos, anim, t: (st.animT ?? T) + sd * 0.1, tengok: (tengok || 0) + (bicara(k, T) ? Math.sin(T * 1.7 + sd) * 0.05 : Math.sin(T * 0.5 + sd) * 0.04), tunduk: (st.tunduk || 0) + (bicara(k, T) ? Math.sin(T * 2.3) * 0.03 : 0), buka: bk, kedip, bicara: tingkatBicara(k, T), aksi: AK.akt && AK.akt.jenis !== 'telepon' ? AK.akt : st.aksiTetap || AK.akt, air: st.air, eks: EKS[st.eks] || st.eks || 'datar' });
     if (st.alpha != null) transparan(T3, st.alpha); else if (T3._alpha) transparan(T3, 1); T3._alpha = st.alpha != null;
     if (st.hilang) T3.o.visible = false;
   }

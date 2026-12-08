@@ -9,7 +9,7 @@ const lt = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandar
 const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50);
 const q = new URLSearchParams(location.search), models = (q.get('m') || 'casual,kemeja,panjang').split(',');
 const T = [];
-for (const [i, m] of models.entries()) { const t = await buatTokoh(scene, { model: m, warna: { Skin: '#c98e5c', Shirt: '#8fb8d8', Pants: '#3a3f4a' } }); T.push(t); }
+for (const [i, m] of models.entries()) { const t = await buatTokoh(scene, { model: m, aksesori: JSON.parse(q.get('a') || '[]')[i] || [], warna: { Skin: '#c98e5c', Shirt: '#8fb8d8', Pants: '#3a3f4a', ...(window.__warna?.[i] || JSON.parse(q.get('w') || '[]')[i] || {}) } }); T.push(t); }
 const st = (i, x) => ({ anim: 'Idle', t: 1.2, pos: [x, 0, 0], ...(window.__st || {}) });
 window.foto = (nama, extra = {}) => {
   window.__st = extra.st; const n = T.length;

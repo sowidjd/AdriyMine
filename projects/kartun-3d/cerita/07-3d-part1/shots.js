@@ -2,11 +2,31 @@
 // Susunan shot sama dengan versi 2D (../07-pesan-part1/shots.js), mengikuti cerita pemilik apa adanya.
 export const SET = { mode: '3d' };
 export const CAST3D = {
-  raka: { model: 'panjang', warna: { Shirt: '#8fb8d8', Pants: '#3a3f4a', Hair: '#1f1712', Skin: '#d2a274' }, wajah: { alis: '#1f1712', iris: '#4a2e1a' } },
+  // Raka (25-an, pekerja kantoran): model 'kemeja' (rambut quiff modern). Pakaian ikut situasi — lihat ATURAN-GAYA §Pakaian.
+  // rumah: kaos + overshirt sage; kantor: overshirt navy + kaos putih + chino krem + sneakers putih + lanyard + jam.
+  raka: { model: 'kemeja', warna: { Shirt: '#7f9a82', Shirt2: '#eef0ea', Pants: '#3a3f4a', Socks: '#e8e8e8', Shoes: '#f0f0ee', Hair: '#1f1712', Hair2: '#1f1712', Skin: '#d2a274' }, wajah: { alis: '#1f1712', iris: '#4a2e1a' },
+    varian: { halte: 'raka_kantor', kantor: 'raka_kantor', jalan: 'raka_kantor' } },
+  raka_kantor: { model: 'kemeja', warna: { Shirt: '#2f4058', Shirt2: '#f4f4f0', Pants: '#c4b08a', Socks: '#eeeeee', Shoes: '#f2f2f2', Hair: '#1f1712', Hair2: '#1f1712', Skin: '#d2a274' }, wajah: { alis: '#1f1712', iris: '#4a2e1a' }, aksesori: ['lanyard', ['jam', '#2a2a2e']] },
   tua: { model: 'jas', warna: { Shirt: '#4a4f45', Pants: '#2a2e36', Hair: '#9a948c', Skin: '#c09060', TieTexture: 'sembunyi', Details: '#3a3e36' }, wajah: { alis: '#8a847c', iris: '#4a3a2a', tua: true, mulutTempel: true, lebarMulut: 0.042, rataBibir: false } },
-  p1: { model: 'wanita', warna: { Shirt: '#c86a5a', Pants: '#3a3550', Hair: '#2a1a12', Skin: '#c89468' }, wajah: { alis: '#2a1a12', iris: '#3a2a1a' }, tinggi: 1.6 },
-  bima: { model: 'kemeja', warna: { Shirt: '#e8e0d0', Pants: '#2a2e3a', Hair: '#1a1410', Hair2: '#1a1410', Shirt2: '#3e4a5e', Socks: '#222', Skin: '#b88458' }, wajah: { alis: '#1a1410', iris: '#3a2a1a' }, tinggi: 1.68 },
-  p2: { model: 'panjang', warna: { Shirt: '#7a8a50', Pants: '#4a4036', Hair: '#2a2420', Skin: '#b88a5c', Socks: '#222' }, wajah: { alis: '#2a2420', iris: '#3a2a1a' }, tinggi: 1.7 },
+  // penumpang perempuan: model perempuan (rambut panjang, bulu mata, bibir) — bentuknya jelas beda dari Raka
+  p1: { model: 'wanitaTank', warna: { Shirt: '#e8d9c4', Pants: '#3d4a6a', Hair: '#3a2418', HairBase: '#3a2418', Skin: '#e0b48c' }, wajah: { alis: '#3a2418', iris: '#3a2416', bibir: '#c46a64' }, tinggi: 1.58 },
+  // Bima (rekan kantor): rambut lurus panjang, kacamata, kemeja merah marun, lanyard — siluet beda dari Raka
+  bima: { model: 'panjang', warna: { Shirt: '#6e2b3a', Pants: '#2a2e3a', Hair: '#141010', Skin: '#b88458' }, wajah: { alis: '#141010', iris: '#2a1a10' }, tinggi: 1.72, aksesori: ['kacamata', 'lanyard'] },
+  // ---- figuran (orang latar): muncul otomatis di tempatnya; bentuk & pakaian beda-beda, tidak menyerupai Raka ----
+  fHalte1: { model: 'wanitaAlt', warna: { Jacket: '#c9a227', LightJacket: '#f1e9d8', Pants: '#2e3440', Hair: '#1a1210', HairBase: '#1a1210', Skin: '#c99a70' }, wajah: { alis: '#1a1210', iris: '#2a1a10' }, tinggi: 1.6,
+    figuran: { tempat: 'halte', st: { jalan: { dari: [-11, 2.7], ke: [9, 2.7], lama: 16, mulai: 3 }, eks: 'datar' } } },
+  fHalte2: { model: 'casual', warna: { Shirt: '#3e5c76', Pants: '#7d6b57', Hair: '#120e0c', Skin: '#a8754c' }, wajah: { alis: '#120e0c', iris: '#2a1a10' }, tinggi: 1.74, aksesori: [['jam', '#444']],
+    figuran: { tempat: 'halte', st: { jalan: { dari: [9, 3.2], ke: [-11, 3.2], lama: 18, mulai: 11 }, hp: true, tunduk: 0.25, eks: 'datar' } } },
+  fJalan1: { model: 'wanitaGaun', warna: { Dress: '#7a9e7e', Shoes: '#f0ebe3', Hair: '#2a1a14', Skin: '#d6a77c' }, wajah: { alis: '#2a1a14', iris: '#2a1a10' }, tinggi: 1.58,
+    figuran: { tempat: 'jalan', st: { jalan: { dari: [-14, 5.05], ke: [12, 5.05], lama: 20, mulai: 4 }, eks: 'datar' } } },
+  fJalan2: { model: 'casual', warna: { Shirt: '#d9d4c7', Pants: '#33363d', Hair: '#1c1612', Skin: '#b5835a' }, wajah: { alis: '#1c1612', iris: '#2a1a10' }, tinggi: 1.7,
+    figuran: { tempat: 'jalan', st: { jalan: { dari: [12, -4.4], ke: [-14, -4.4], lama: 22, mulai: 9 }, eks: 'datar' } } },
+  // rekan kantor yang sedang bekerja di mejanya
+  fKantor1: { model: 'wanitaTank', warna: { Shirt: '#6d8fb3', Pants: '#2e2e35', Hair: '#1a120e', HairBase: '#1a120e', Skin: '#d9ad86' }, wajah: { alis: '#1a120e', iris: '#2a1a10' }, tinggi: 1.6, aksesori: ['lanyard'],
+    figuran: { tempat: 'kantor', st: { pos: [-2.0, -0.5, Math.PI], anim: 'Sitting', animT: 1.2, naik: 0.0, tunduk: 0.12, eks: 'datar' } } },
+  fKantor2: { model: 'casual', warna: { Shirt: '#5b4a6e', Pants: '#3b3f46', Hair: '#0f0c0a', Skin: '#a06c46' }, wajah: { alis: '#0f0c0a', iris: '#2a1a10' }, tinggi: 1.72, aksesori: ['kacamata', 'lanyard'],
+    figuran: { tempat: 'kantor', st: { pos: [1.8, 2.1, Math.PI], anim: 'Sitting', animT: 1.2, naik: 0.0, hp: true, tunduk: 0.3, eks: 'datar' } } },
+  p2: { model: 'panjang', warna: { Shirt: '#7a8a50', Pants: '#4a4036', Hair: '#2a2420', Skin: '#b88a5c' }, wajah: { alis: '#2a2420', iris: '#3a2a1a' }, tinggi: 1.7, aksesori: [['jam', '#888']] },
 };
 const e = (t) => t * t * (3 - 2 * t), cl = (x) => Math.max(0, Math.min(1, x));
 const C1 = 'Besok pukul 08.15, jangan naik bus yang biasa kamu naiki.';
@@ -45,12 +65,12 @@ export const SHOTS = [
   { id: 'K2', ...KM, lines: ['a3'], ...DEKAT_K, pre: 0.5, post: 0.2, tokoh: { raka: { ...KASUR, eks: 'senang' } }, kunci: { raka: [[0.35, { eks: 'curiga', tunduk: 0.25 }]] } },
   { id: 'K3', ...KM, lines: ['a4'], sisipan: 'chat07', chat: [dia(C1, 0.2)], pre: 0.6, post: 0.4 },
   { id: 'K4', ...KM, lines: ['a5'], ...DEKAT_K, pre: 0.2, post: 0.3, tokoh: { raka: { ...KASUR, eks: 'curiga', tunduk: 0.2 } } },
-  { id: 'K5', ...KM, lines: ['a6'], ...LEBAR_K, pre: 0.2, post: 0.4, tokoh: { raka: { ...KASUR, eks: 'senang' } } },
+  { id: 'K5', ...KM, lines: ['a6'], ...LEBAR_K, pre: 0.2, post: 0.4, tokoh: { raka: { ...KASUR, eks: 'senang', aksi: [['menguap', 0.9]] } } },
   // ===== PAGI: HALTE =====
   { id: 'B1', ...HL, opsi: BUS, lines: ['a7'], ...SISI_H, pre: 0.2, post: 0.3,
     gerak: { raka: { dari: [-6.5, -0.9], ke: [-0.6, -0.9], t: [0, 2.4], anim: 'Run', linear: true } }, tokoh: { ...ORANG, raka: { pos: RK_H, eks: 'cemas' } } },
   { id: 'B2', ...HL, opsi: BUS, lines: ['a8'], ...SISI_H, pre: 0.2, post: 0.3, tokoh: { ...ORANG, raka: { pos: RK_H, eks: 'senang', tengok: 0.4 } } },
-  { id: 'B3', ...HL, opsi: BUS, lines: ['a9'], kamera: ['dekat', 'raka'], pre: 0.2, post: 0.4, tokoh: { raka: { pos: RK_H, eks: 'senang' } }, kunci: { raka: [[0.4, { eks: 'cemas', tunduk: 0.2 }]] } },
+  { id: 'B3', ...HL, opsi: BUS, lines: ['a9'], kamera: ['dekat', 'raka'], pre: 0.2, post: 0.4, tokoh: { raka: { pos: RK_H, eks: 'senang', aksi: [['ambilHp', 0.5]] } }, kunci: { raka: [[0.4, { eks: 'cemas', tunduk: 0.2 }]] } },
   { id: 'B4', ...HL, lines: ['a10'], opsi: { busX: (t) => -1 + (t < 1.6 ? 0 : (t - 1.6) ** 2 * 4), busPintu: (t) => 1 - cl((t - 1.0) / 0.4) }, ...SISI_H, pre: 0.2, post: 1.2,
     gerak: { raka: { ke: [-0.8, -0.5], t: [0.2, 0.9], hadap: false } }, tokoh: { ...ORANG, raka: { pos: RK_H, eks: 'cemas' } } },
   { id: 'B5', ...HL, lines: ['a11'], kamera: ['bebas'], cam: [[0.4, 1.5, -2.6], [-1.2, 1.15, -0.4], 34], pre: 0.3, post: 0.2,
@@ -64,9 +84,9 @@ export const SHOTS = [
     kunci: { bima: [[1.6, { tunduk: 0, eks: 'kaget' }]] } },
   { id: 'C2', ...KT, lines: ['a13b'], kamera: ['dekat', 'bima', null, { jarak: 1.25, sisi: 0.2 }], pre: 0.15, post: 0.25, tokoh: { raka: { pos: RK_KT, eks: 'cemas' }, bima: { pos: BM_KT, eks: 'kaget', hp: true, hpTinggi: 0.08 } } },
   { id: 'C3', ...KT, lines: ['a13c'], kamera: ['dekat', 'raka', null, { jarak: 1.1, sisi: -0.2 }], pre: 0.4, post: 0.4, fx: ['zoom'], tokoh: { raka: { pos: RK_KT, eks: 'kaget', tunduk: 0.1 }, bima: { pos: BM_KT, eks: 'kaget', hp: true } } },
-  { id: 'C4', ...KT, lines: ['a13d'], kamera: ['ots', 'raka', 'bima', { sisi: 0.62, mundur: 0.7 }], pre: 0.15, post: 0.3, tokoh: { raka: { pos: RK_KT, eks: 'sedih' }, bima: { pos: BM_KT, eks: 'cemas', hp: true } } },
+  { id: 'C4', ...KT, lines: ['a13d'], kamera: ['ots', 'raka', 'bima', { sisi: 0.62, mundur: 0.7 }], pre: 0.15, post: 0.3, tokoh: { raka: { pos: RK_KT, eks: 'sedih' }, bima: { pos: BM_KT, eks: 'cemas', hp: true, aksi: [['garuk', 0.5]] } } },
   { id: 'C5', ...KT, lines: ['a13e'], kamera: ['dekat', 'raka', null, { jarak: 1.2, sisi: 0.3 }], pre: 0.2, post: 0.2,
-    tokoh: { raka: { ...RK_DUDUK, eks: 'cemas', hp: true, tunduk: 0.35, hpTinggi: 0.05 } } },
+    tokoh: { raka: { ...RK_DUDUK, eks: 'cemas', hp: true, tunduk: 0.35, hpTinggi: 0.05, aksi: [['telepon', 2.6]] } } },
   { id: 'C6', ...KT, lines: ['a13f'], sisipan: 'telepon07', tolak: 1.3, pre: 1.3, post: 0.5 },
   { id: 'C7', ...KT, lines: ['a13g'], kamera: ['dekat', 'raka', null, { jarak: 1.15, sisi: 0.15 }], dorong: 0.12, pre: 0.3, post: 0.8, tokoh: { raka: { ...RK_DUDUK, eks: 'curiga', hp: true, tunduk: 0.15 } } },
   // ===== MALAM BERIKUTNYA =====
@@ -126,5 +146,5 @@ export const SHOTS = [
   { id: 'R12', ...RD, lines: ['a41'], sisipan: 'lanjut', part: 'PART 2', pre: 0.2, post: 1.0 },
 ];
 // efek suara per shot (dibaca rakit.py), sama dengan versi 2D
-const SFX = {"C1": [["pintukantor", 0.1]], "C5": [["ketik", 0.8]], "C6": [["dering", 0.05], ["gagal", 1.3]], "C7": [["tegang", 0.4]], "D1": [["ting", 0.2]], "D3": [["petir", 0.45]], "D4": [["ting", 0.2]], "D5": [["klakson", 0.5], ["klakson2", 1.6]], "D6": [["dum", 0.2]], "E1": [["kunci", 0.4], ["gorden", 3.7]], "E2": [["jarum", 0.3]], "H1": [["ting", 0.3], ["dum", 0.5]], "K2": [["ting", 0.2]], "B1": [["jalan", 0], ["langkah", 0.1]], "B3": [["tegang", 0]], "B4": [["pintubus", 1], ["buspergi", 1.5]], "B5": [["ting", 0.2]], "B6": [["dum", 0.3], ["sirene", 0]], "M1": [["ting", 1.2]], "M3": [["ketik", 0]], "M4": [["dum", 0.3]], "M6": [["getar", 0.9]], "M7": [["tegang", 0.3]], "M9": [["kilau", 0.2]], "M11": [["ting", 1.3]], "M12": [["tegang", 0.2]], "M13": [["ketik", 0]], "M14": [["dum", 0.3]], "R1": [["ketuk", 2.4], ["ruang", 0]], "R4": [["jantung", 1]], "R5": [["pintu", 0.1]], "R11": [["dum", 0.2], ["gemuruh", 0.1]]};
+const SFX = { K5: [['menguap', 0.95]],"C1": [["pintukantor", 0.1]], "C5": [["ketik", 0.8]], "C6": [["dering", 0.05], ["gagal", 1.3]], "C7": [["tegang", 0.4]], "D1": [["ting", 0.2]], "D3": [["petir", 0.45]], "D4": [["ting", 0.2]], "D5": [["klakson", 0.5], ["klakson2", 1.6]], "D6": [["dum", 0.2]], "E1": [["kunci", 0.4], ["gorden", 3.7]], "E2": [["jarum", 0.3]], "H1": [["ting", 0.3], ["dum", 0.5]], "K2": [["ting", 0.2]], "B1": [["jalan", 0], ["langkah", 0.1]], "B3": [['kain', 0.5], ["tegang", 0]], "B4": [["pintubus", 1], ["buspergi", 1.5]], "B5": [["ting", 0.2]], "B6": [["dum", 0.3], ["sirene", 0]], "M1": [["ting", 1.2]], "M3": [["ketik", 0]], "M4": [["dum", 0.3]], "M6": [["getar", 0.9]], "M7": [["tegang", 0.3]], "M9": [["kilau", 0.2]], "M11": [["ting", 1.3]], "M12": [["tegang", 0.2]], "M13": [["ketik", 0]], "M14": [["dum", 0.3]], "R1": [["ketuk", 2.4], ["ruang", 0]], "R4": [["jantung", 1]], "R5": [["pintu", 0.1]], "R11": [["dum", 0.2], ["gemuruh", 0.1]]};
 for (const s of SHOTS) if (SFX[s.id]) s.sfx = SFX[s.id];

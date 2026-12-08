@@ -41,7 +41,8 @@ export function pasangWajah(o, opsi = {}) {
   if (opsi.brewok) { o.traverse((m) => { if (!m.isSkinnedMesh || m.material.name !== 'Hair') return; const g = m.geometry.clone(), idx = g.index.array, baru = [], q = v3();
     const bawah = (i) => posDunia(m, i, q).sub(tengah).dot(up) < -0.022; for (let k = 0; k < idx.length; k += 3) if (!(bawah(idx[k]) && bawah(idx[k + 1]) && bawah(idx[k + 2]))) baru.push(idx[k], idx[k + 1], idx[k + 2]); g.setIndex(baru); m.geometry = g; }); }
   // alis 3D bawaan (bagian dari 'Hair') dibuang: alis sudah digambar di wajah (kalau tidak, alis jadi dobel)
-  o.traverse((m) => { if (!m.isSkinnedMesh || m.material.name !== 'Hair') return; const g = m.geometry.clone(), idx = g.index.array, baru = [], q = v3();
+  o.traverse((m) => { if (m.isMesh && m.material.name === 'Eyebrows') m.visible = false; });   // model yang punya material alis tersendiri
+  o.traverse((m) => { if (!m.isSkinnedMesh || !/^Hair\d*$/.test(m.material.name)) return; const g = m.geometry.clone(), idx = g.index.array, baru = [], q = v3();
     const alis = (i) => { const d = posDunia(m, i, q).sub(tengah); return d.dot(up) > -0.005 && d.dot(up) < 0.05 && Math.abs(d.dot(right)) < 0.08 && d.dot(fwd) > -0.03; };
     for (let k = 0; k < idx.length; k += 3) if (!(alis(idx[k]) && alis(idx[k + 1]) && alis(idx[k + 2]))) baru.push(idx[k], idx[k + 1], idx[k + 2]); g.setIndex(baru); m.geometry = g; });
   // buang mata/alis hitam bawaan
@@ -60,7 +61,8 @@ export function pasangWajah(o, opsi = {}) {
   const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false });
   const mesh = new THREE.Mesh(geo, window.__merah ? new THREE.MeshBasicMaterial({ color: 'red', wireframe: true }) : mat); mesh.renderOrder = 2; head.add(mesh);
-  const gaya = { kulit: opsi.kulit || '#d2a274', alis: opsi.alis || '#2a1d14', iris: opsi.iris || '#5a3a22', tua: !!opsi.tua };
+  const gaya = { kulit: opsi.kulit || '#d2a274', alis: opsi.alis || '#2a1d14', iris: opsi.iris || '#5a3a22', tua: !!opsi.tua, wanita: !!opsi.wanita, bibir: opsi.bibir || (opsi.wanita ? '#c0605e' : null) };
+  { const c0 = new THREE.Color(gaya.iris); gaya.irisTerang = '#' + c0.clone().lerp(new THREE.Color('#e0b070'), 0.35).getHexString(); gaya.irisGelap = '#' + c0.clone().multiplyScalar(0.45).getHexString(); }
   let akhir = '';
   function gambar(e = {}) {
     const kunci = JSON.stringify(e); if (kunci === akhir) return; akhir = kunci;
@@ -69,36 +71,48 @@ export function pasangWajah(o, opsi = {}) {
     c.save(); c.translate(W / 2, W / 2); c.scale(f, f); c.translate(-256, -256);   // satuan gambar: 1280 per meter
     const X0 = 256, Y = 256 - 0.03 * D, dx = (jarakMata / 2) * D, ek = e.ekspresi || 'datar', bk = Math.max(0, Math.min(1, e.buka || 0));
     const P = { // bukaan kelopak atas (0 tutup..1 lebar), miring kelopak, alis: naik, miring (+ = ujung dalam turun = marah/curiga), mulut: lengkung (+ senyum)
-      senang: { lid: 1.0, lidMiring: 0, aN: 4, aM: -2, lk: 14, pipi: 0.24, pipiNaik: 5 }, datar: { lid: 0.8, lidMiring: 0, aN: 0, aM: 0, lk: 2, pipi: 0.1 },
+      senang: { lid: 1.0, lidMiring: 0, aN: 4, aM: -2, lk: 14, pipi: 0.24, pipiNaik: 5 }, datar: { lid: 0.86, lidMiring: 0, aN: 0, aM: 0, lk: 5, pipi: 0.12 },
       sedih: { lid: 0.62, lidMiring: -5, aN: 3, aM: -9, lk: -7, pipi: 0.05 }, kaget: { lid: 1.05, lidMiring: 0, aN: 12, aM: -3, lk: 0, pipi: 0.05, o: 1 },
       curiga: { lid: 0.5, lidMiring: 4, aN: -3, aM: 8, lk: -2, pipi: 0.05 }, takut: { lid: 1.0, lidMiring: -3, aN: 9, aM: -10, lk: -5, pipi: 0.02 },
       cemas: { lid: 0.78, lidMiring: -3, aN: 6, aM: -7, lk: -3, pipi: 0.05 } }[ek] || {};
     const lid = (P.lid ?? 0.8) * (1 - (e.kedip || 0)), [lx, ly] = e.lihat || [0, 0];
     // pipi merona tipis (ramah)
     for (const sx of [-1, 1]) { const gr = c.createRadialGradient(X0 + sx * dx * 1.05, Y + 42, 2, X0 + sx * dx * 1.05, Y + 42, 26); gr.addColorStop(0, `rgba(230,110,100,${P.pipi ?? 0.1})`); gr.addColorStop(1, 'rgba(230,110,100,0)'); c.fillStyle = gr; c.fillRect(X0 + sx * dx - 40, Y + 10, 80, 70); }
-    for (const sx of [-1, 1]) {   // sx -1 = mata kiri gambar
-      const cx = X0 + sx * dx, rx = 15.5, ry = 13;
-      c.save(); c.beginPath(); c.ellipse(cx, Y, rx, ry, 0, 0, Math.PI * 2); c.clip();
-      c.fillStyle = '#fbf8f1'; c.fillRect(cx - rx, Y - ry, rx * 2, ry * 2);
-      const ix = cx + lx * 5, iy = Y + ly * 4 + 1; c.fillStyle = gaya.iris; c.beginPath(); c.arc(ix, iy, 9, 0, 7); c.fill();
-      c.fillStyle = '#120c08'; c.beginPath(); c.arc(ix, iy, 4.6, 0, 7); c.fill();
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(ix - 3, iy - 3.5, 2.6, 0, 7); c.fill(); c.beginPath(); c.arc(ix + 3, iy + 2.5, 1.1, 0, 7); c.fill();
-      if (P.pipiNaik) { c.save(); c.restore(); c.fillStyle = gaya.kulit; c.beginPath(); c.ellipse(cx, Y + ry * 1.75 - P.pipiNaik, rx * 1.6, ry, 0, 0, Math.PI * 2); c.fill(); }
-      // kelopak atas (warna kulit) — miring: ujung dalam lebih rendah bila lidMiring > 0
-      const tepi = Y - ry + (1 - Math.min(lid, 1)) * ry * 2, m = (P.lidMiring || 0) * (lid < 1 ? 1 : 0);
-      c.fillStyle = gaya.kulit; c.beginPath(); c.moveTo(cx - rx - 2, Y - ry - 4); c.lineTo(cx + rx + 2, Y - ry - 4); c.lineTo(cx + rx + 2, tepi + sx * -m); c.lineTo(cx - rx - 2, tepi + sx * m); c.closePath(); c.fill();
+    for (const sx of [-1, 1]) {   // sx -1 = mata kiri gambar. Mata besar & bulat (gaya kartun modern: ramah, tidak 'mati')
+      const cx = X0 + sx * dx, rx = gaya.wanita ? 19 : 18, ry = gaya.wanita ? 17.5 : 16, Yc = Y + 1;
+      c.save(); c.beginPath(); c.ellipse(cx, Yc, rx, ry, 0, 0, Math.PI * 2); c.clip();
+      c.fillStyle = '#fdfbf6'; c.fillRect(cx - rx, Yc - ry, rx * 2, ry * 2);
+      c.fillStyle = 'rgba(120,90,70,0.16)'; c.fillRect(cx - rx, Yc - ry, rx * 2, 6);   // bayangan kelopak di bola mata (memberi kedalaman)
+      const ix = cx + lx * 6, iy = Yc + ly * 5 + 1, ir = 11.5;
+      const gi = c.createRadialGradient(ix, iy - 2, 2, ix, iy, ir); gi.addColorStop(0, gaya.irisTerang); gi.addColorStop(0.75, gaya.iris); gi.addColorStop(1, gaya.irisGelap);
+      c.fillStyle = gi; c.beginPath(); c.arc(ix, iy, ir, 0, 7); c.fill();
+      c.fillStyle = '#100a07'; c.beginPath(); c.arc(ix, iy, 5.6, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(ix - 4, iy - 4.5, 3.4, 0, 7); c.fill(); c.globalAlpha = 0.85; c.beginPath(); c.arc(ix + 4, iy + 3.5, 1.5, 0, 7); c.fill(); c.globalAlpha = 1;
+      if (P.pipiNaik) { c.fillStyle = gaya.kulit; c.beginPath(); c.ellipse(cx, Yc + ry * 1.7 - P.pipiNaik, rx * 1.6, ry, 0, 0, Math.PI * 2); c.fill(); }
+      const tepi = Yc - ry + (1 - Math.min(lid, 1)) * ry * 2, m = (P.lidMiring || 0) * (lid < 1 ? 1 : 0);
+      c.fillStyle = gaya.kulit; c.beginPath(); c.moveTo(cx - rx - 2, Yc - ry - 4); c.lineTo(cx + rx + 2, Yc - ry - 4); c.lineTo(cx + rx + 2, tepi + sx * -m); c.lineTo(cx - rx - 2, tepi + sx * m); c.closePath(); c.fill();
       c.restore();
-      // garis kelopak (bulu mata) + garis luar
-      const tepi2 = Y - ry + (1 - Math.min(lid, 1)) * ry * 2, m2 = P.lidMiring || 0;
-      c.strokeStyle = '#2a1a12'; c.lineWidth = 3.2; c.lineCap = 'round';
-      if (lid < 0.08) { c.beginPath(); c.moveTo(cx - rx, Y + 1); c.quadraticCurveTo(cx, Y + (ek === 'senang' ? -6 : 5), cx + rx, Y + 1); c.stroke(); }
-      else if (lid < 1) { c.beginPath(); c.moveTo(cx - rx, tepi2 + sx * m2); c.lineTo(cx + rx, tepi2 - sx * m2); c.stroke(); c.lineWidth = 1.6; c.beginPath(); c.ellipse(cx, Y, rx, ry, 0, 0.15, Math.PI - 0.15); c.stroke(); }
-      else { c.beginPath(); c.ellipse(cx, Y, rx, ry, 0, Math.PI + 0.1, -0.1); c.stroke(); if (!P.pipiNaik) { c.lineWidth = 1.6; c.beginPath(); c.ellipse(cx, Y, rx, ry, 0, 0.15, Math.PI - 0.15); c.stroke(); } }
-      // alis: tebal membulat
-      const ay = Y - 27 - (P.aN || 0), dalam = cx - sx * 13, luar = cx + sx * 15, mi = P.aM || 0;
-      c.strokeStyle = gaya.alis; c.lineWidth = 6.5; c.beginPath(); c.moveTo(dalam, ay + mi * 0.5); c.quadraticCurveTo(cx, ay - 4 - mi * 0.1, luar, ay + 1 - mi * 0.5); c.stroke();
-      if (gaya.tua) { c.strokeStyle = 'rgba(90,55,35,0.45)'; c.lineWidth = 1.5; for (const k of [0, 1]) { c.beginPath(); c.moveTo(cx + sx * (rx + 3), Y - 3 + k * 6); c.lineTo(cx + sx * (rx + 10), Y - 6 + k * 9); c.stroke(); } }
+      // garis bulu mata atas (tebal, ujung luar sedikit naik) + garis bawah tipis
+      const tepi2 = Yc - ry + (1 - Math.min(lid, 1)) * ry * 2, m2 = P.lidMiring || 0, luarX = cx + sx * rx, dalamX = cx - sx * rx;
+      c.strokeStyle = '#24160f'; c.lineCap = 'round'; c.lineJoin = 'round';
+      if (lid < 0.08) { c.lineWidth = 3.6; c.beginPath(); c.moveTo(cx - rx, Yc + 2); c.quadraticCurveTo(cx, Yc + (ek === 'senang' ? -7 : 6), cx + rx, Yc + 2); c.stroke(); }
+      else {
+        c.lineWidth = 4.2; c.beginPath();
+        if (lid < 1) { c.moveTo(dalamX, tepi2 - sx * sx * m2 * (sx > 0 ? 1 : -1) * 0 + (sx > 0 ? m2 : -m2) * 0); c.moveTo(cx - rx, tepi2 + sx * m2); c.lineTo(cx + rx, tepi2 - sx * m2); }
+        else c.ellipse(cx, Yc, rx, ry, 0, Math.PI + 0.12, -0.12);
+        c.stroke();
+        if (gaya.wanita) c.lineWidth = 3.2, c.beginPath(), c.moveTo(luarX - sx * 1, (lid < 1 ? tepi2 - sx * m2 * sx * 0 : Yc - 3)); c.lineTo(luarX + sx * 5, (lid < 1 ? tepi2 : Yc) - 6), c.stroke();   // ujung luar (perempuan)
+        if (gaya.wanita) { c.lineWidth = 1.8; for (const k of [0, 1, 2]) { const a = -0.35 - k * 0.32, bx = cx + sx * Math.cos(a) * rx, by = Math.min(Yc + Math.sin(a) * ry, tepi2 + 2); c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + sx * (4 + k), by - 6 + k); c.stroke(); } }
+        c.strokeStyle = 'rgba(60,35,25,0.45)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(cx, Yc, rx, ry, 0, 0.35, Math.PI - 0.35); c.stroke();
+      }
+      // alis: bentuk berisi meruncing ke luar (pangkal dalam lebih tebal); perempuan lebih tipis & melengkung
+      const ay = Yc - ry - 13 - (P.aN || 0), mi = P.aM || 0, tb = gaya.wanita ? 4.2 : 6.5;
+      const ax0 = cx - sx * (rx * 0.75), ax1 = cx + sx * (rx + 4), ay0 = ay + mi * 0.5, ay1 = ay + 3 - mi * 0.5, puncak = ay - (gaya.wanita ? 7 : 4) - mi * 0.1;
+      c.fillStyle = gaya.alis; c.beginPath(); c.moveTo(ax0, ay0 - tb * 0.5); c.quadraticCurveTo(cx + sx * 2, puncak - tb * 0.6, ax1, ay1); c.quadraticCurveTo(cx + sx * 2, puncak + tb * 0.55, ax0, ay0 + tb * 0.55); c.closePath(); c.fill();
+      if (gaya.tua) { c.strokeStyle = 'rgba(90,55,35,0.45)'; c.lineWidth = 1.5; for (const k of [0, 1]) { c.beginPath(); c.moveTo(cx + sx * (rx + 3), Yc - 3 + k * 6); c.lineTo(cx + sx * (rx + 10), Yc - 6 + k * 9); c.stroke(); } }
     }
+    // lubang hidung (bayangan lembut di bawah ujung hidung)
+    { const ny = Y + jarakMata * 0.6 * D; c.save(); c.filter = 'blur(1.2px)'; c.fillStyle = 'rgba(80,35,25,0.5)'; for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(X0 + sx * 6.5, ny, 3.6, 2.2, sx * 0.35, 0, 7); c.fill(); } c.restore(); }
     if (gaya.tua) { c.strokeStyle = 'rgba(90,55,35,0.35)'; c.lineWidth = 1.6; for (const k of [0, 1, 2]) { c.beginPath(); c.moveTo(X0 - 34, Y - 52 - k * 9); c.quadraticCurveTo(X0, Y - 56 - k * 9, X0 + 34, Y - 52 - k * 9); c.stroke(); }
       for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(X0 + sx * 20, Y + 50); c.quadraticCurveTo(X0 + sx * 30, Y + 72, X0 + sx * 27, Y + 90); c.stroke(); } }
     if (opsi.brewok) { const my0 = Y + jarakMata * 0.87 * D; c.save(); c.filter = 'blur(1.5px)'; c.fillStyle = opsi.brewok; c.beginPath();
@@ -119,8 +133,12 @@ export function pasangWajah(o, opsi = {}) {
     if (bk > 0.05 || P.o) { const h = P.o ? 22 + bk * 8 : 6 + bk * 22, w = P.o ? 12 : lebar + bk * 3;
       m.fillStyle = '#5a1e1e'; m.beginPath(); m.moveTo(X0 - w, my - lk * 0.3); m.quadraticCurveTo(X0, my + lk * 0.4 - h * 0.25, X0 + w, my - lk * 0.3); m.quadraticCurveTo(X0, my + h, X0 - w, my - lk * 0.3); m.fill();
       m.save(); m.clip(); m.fillStyle = '#f4f0ea'; m.fillRect(X0 - w, my - 12, w * 2, 12 + h * 0.18); m.fillStyle = '#c8605a'; m.beginPath(); m.ellipse(X0, my + h * 0.85, w * 0.6, h * 0.4, 0, 0, 7); m.fill(); m.restore();
-      m.strokeStyle = '#4a1e18'; m.lineWidth = 2.4; m.beginPath(); m.moveTo(X0 - w, my - lk * 0.3); m.quadraticCurveTo(X0, my + h, X0 + w, my - lk * 0.3); m.quadraticCurveTo(X0, my + lk * 0.4 - h * 0.25, X0 - w, my - lk * 0.3); m.stroke();
-    } else { m.strokeStyle = '#5a2620'; m.lineWidth = 3.6; m.beginPath(); m.moveTo(X0 - lebar, my - lk * 0.45); m.quadraticCurveTo(X0, my + lk * 0.75, X0 + lebar, my - lk * 0.45); m.stroke(); }
+      m.strokeStyle = gaya.bibir || '#4a1e18'; m.lineWidth = gaya.bibir ? 3.4 : 2.4; m.beginPath(); m.moveTo(X0 - w, my - lk * 0.3); m.quadraticCurveTo(X0, my + h, X0 + w, my - lk * 0.3); m.quadraticCurveTo(X0, my + lk * 0.4 - h * 0.25, X0 - w, my - lk * 0.3); m.stroke();
+    } else {
+      if (gaya.bibir) { m.fillStyle = gaya.bibir; m.beginPath(); m.moveTo(X0 - lebar, my - lk * 0.45); m.quadraticCurveTo(X0 - 8, my - 8, X0, my - 5); m.quadraticCurveTo(X0 + 8, my - 8, X0 + lebar, my - lk * 0.45); m.quadraticCurveTo(X0, my + 12 + lk * 0.4, X0 - lebar, my - lk * 0.45); m.fill(); }
+      else { m.strokeStyle = 'rgba(110,50,40,0.28)'; m.lineWidth = 3; m.beginPath(); m.moveTo(X0 - 9, my + 9); m.quadraticCurveTo(X0, my + 12, X0 + 9, my + 9); m.stroke(); }   // bayangan bibir bawah
+      m.strokeStyle = '#5a2620'; m.lineWidth = 3.4; m.beginPath(); m.moveTo(X0 - lebar, my - lk * 0.45); m.quadraticCurveTo(X0, my + lk * 0.75, X0 + lebar, my - lk * 0.45); m.stroke();
+      m.lineWidth = 2; for (const sx of [-1, 1]) { m.beginPath(); m.moveTo(X0 + sx * (lebar - 1), my - lk * 0.45); m.lineTo(X0 + sx * (lebar + 3), my - lk * 0.45 - 2 - Math.max(0, lk) * 0.2); m.stroke(); } }   // sudut bibir
     if (tempel) { m.restore(); tex2.needsUpdate = true; c.save(); }
     c.restore(); tex.needsUpdate = true;
   }
@@ -130,7 +148,7 @@ export function pasangWajah(o, opsi = {}) {
     const lem = new THREE.Mesh(new THREE.PlaneGeometry(LM, LM * cv2.height / cv2.width), new THREE.MeshStandardMaterial({ map: tex2, transparent: true, roughness: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
     lem.position.copy(titik).addScaledVector(fwd, 0.002); lem.lookAt(lem.position.clone().add(fwd)); lem.renderOrder = 3; head.attach(lem); }
   gambar({});
-  return { atur: gambar, mesh, kanvas: cv };
+  return { atur: gambar, mesh, kanvas: cv, tengah: tengah.clone(), jarakMata, fwd: fwd.clone(), up: up.clone(), right: right.clone() };
 }
 
 // ---------------- TANGAN ----------------

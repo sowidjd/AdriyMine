@@ -242,6 +242,121 @@ Berlaku bila video memakai tokoh 3D penuh (uji: `uji3d/`, kode: `uji3d/rapi.js`)
 - Tangan menggantung wajar: telapak menghadap paha, jempol di depan. Cek dari depan dan samping sebelum render.
 - Saat shot dekat tangan, periksa: jari tidak menembus benda/badan, tidak ada sambungan pergelangan yang bolong.
 
+## 15. Gaya 3D penuh: menarik, modern, manusiawi, hidup
+
+Berlaku untuk semua video tokoh 3D penuh (`film/film3d.js`, `film/tokoh3d.js`, `film/rapi3d.js`). Tujuannya: penonton betah menonton karena tokohnya **menarik, tidak kaku, tidak seram, dan terasa nyata**. Semua poin di bawah wajib dicek sebelum render akhir.
+
+Rujukan gaya yang dipelajari (bukan untuk ditiru persis): film pendek Blender Studio *Sprite Fright* & *Charge* (bentuk kepala bulat sederhana, mata besar bercahaya), artikel 80.lv tentang karakter stylized (siluet jelas, detail sedikit tapi rapi), riset Disney Research tentang mata & kedipan yang terasa hidup, pelajaran Animation Mentor/Bloop Animation (12 prinsip animasi, *secondary action*, *overlap*), serta diskusi forum three.js tentang tone mapping & cahaya.
+
+### 15.1 Daya tarik (appeal), bukan seram
+- **Bentuk sederhana dan bersih:** kepala bulat lembut, pipi sedikit penuh, dagu tidak runcing. Hindari wajah "setengah realistis" (kulit kusam, mata kecil, mulut garis kaku): itulah sumber kesan creepy (*uncanny valley*).
+- **Mata menjadi pusat:** mata cukup besar, iris bergradasi dengan **dua titik kilau**, pupil jelas, garis kelopak atas tebal, kelopak bawah tipis. Mata tidak boleh melotot terus: kelopak atas menutup ±10–15% iris saat santai.
+- **Satu pasang alis saja.** Alis bawaan model (material `Eyebrows`, dan alis yang tercetak di tekstur rambut) wajib disembunyikan sebelum alis kartun digambar. Cek di foto uji: tidak boleh ada alis ganda.
+- **Warna kulit hangat** (jangan abu-abu/kehijauan). Pipi sedikit merona. Bibir sedikit lebih gelap dari kulit.
+- **Cahaya lembut + cahaya tepi (rim)** dari belakang tokoh supaya tokoh terpisah dari latar. Tone mapping `NeutralToneMapping` (warna tidak pudar seperti ACES).
+- Bila satu foto uji terasa "aneh" atau seram, **perbaiki dulu**, jangan dirender.
+
+### 15.2 Anatomi manusia yang benar (cek satu per satu)
+| Bagian | Aturan |
+|---|---|
+| Rambut | Bentuk ikut model zaman sekarang (quiff/undercut, rambut lurus belah samping, bob, rambut panjang lurus). Warna rambut alami (hitam kecokelatan, cokelat tua); uban hanya untuk tokoh tua. Tepi rambut menutup dahi atas dengan rapi, tidak ada kulit kepala bolong. |
+| Telinga | Selalu ada di kedua sisi kepala, sejajar antara alis dan ujung hidung, tidak tertutup aksesori secara aneh. |
+| Hidung | Punya batang hidung dan **dua lubang hidung** kecil (bayangan lembut), bukan satu titik. |
+| Mulut | Saat diam: bibir tertutup dengan sudut mulut kecil; perempuan memakai warna bibir. Saat bicara: mulut membuka sesuai suku kata (lebar/sempit/bundar), **gigi atas terlihat** saat mulut terbuka lebar, lidah gelap di dalam. Mulut tidak boleh membuka di luar suara. |
+| Leher | Leher tidak terlalu panjang/kurus; menyambung halus ke kerah. |
+| Jakun | Pria dewasa punya jakun kecil di leher depan (halus, tidak menonjol berlebihan). Perempuan dan anak tidak. |
+| Tangan | 5 jari, pose sesuai kegiatan (lihat §14). |
+| Proporsi | Tinggi dewasa ±1,65–1,80 m (perempuan ±1,55–1,65 m). Kepala ±1/7 tinggi badan. Anak lebih kecil dengan kepala relatif lebih besar. |
+
+### 15.3 Pakaian modern sesuai situasi
+- **Pakaian zaman sekarang** (gaya 2020-an), bukan gaya tahun 2000-an ke bawah: kaos polos + *overshirt* terbuka, kemeja lengan pendek dengan kaos dalam, hoodie/jaket bomber, celana chino/jogger, jeans potongan lurus, sneakers putih. Tidak ada celana cutbray, rompi rajut jadul, atau kemeja motif norak (kecuali cerita memang menuntut).
+- **Pakaian ikut tempat & waktu** (gunakan `varian` per tempat atau `pakaian` per shot):
+  - Rumah/malam: kaos santai, *overshirt* lembut, warna tenang (sage, krem, abu muda).
+  - Kantor: kemeja/overshirt rapi (navy, abu, putih), chino krem/abu, sneakers bersih, **lanyard ID** + jam tangan.
+  - Keluar malam / tempat berbahaya: jaket gelap (zaitun, hitam, navy), kaos gelap, celana gelap.
+  - Hujan: jaket/hoodie, payung. Panas/siang: lengan pendek, warna terang.
+  - Ojek/kurir: jaket hijau/hitam + **helm** (selalu, kalau sedang di motor).
+- **Kesinambungan:** pakaian hanya boleh berganti bila waktunya berganti (hari lain, pulang, berangkat). Dalam satu adegan pakaian tetap sama.
+- Palet tiap tokoh dibuat beda supaya penonton langsung mengenali (Raka: sage/navy; Bima: marun + kacamata; dll.). **Warna baju tidak boleh mirip warna kulit** (tokoh terlihat telanjang).
+
+### 15.4 Tokoh pendukung harus berbeda dari tokoh utama
+- Hanya "kembaran" atau "diri dari masa depan" yang boleh berwajah sama dengan tokoh utama. Tokoh lain wajib beda **minimal 3 dari 5**: model tubuh, gaya rambut, warna rambut/kulit, pakaian, aksesori (kacamata, jam, helm, lanyard, topi).
+- **Perempuan memakai model perempuan** (`wanita`, `wanitaTank`, `wanitaAlt`, `wanitaGaun`), rambut panjang/bob, **bulu mata** di ujung mata, alis lebih tipis & melengkung, warna bibir, tinggi lebih pendek. Jangan memakai tubuh/kepala pria untuk tokoh perempuan.
+- Diri dari masa depan dibedakan dengan uban, kerutan halus, pakaian lebih gelap/formal.
+
+### 15.5 Orang latar (figuran) & tempat ramai
+- Tempat umum (halte, jalan, kantor, pasar, kafe) **tidak boleh kosong**: ada 2–4 figuran yang berjalan, duduk bekerja, atau main HP. Tulis di cast dengan `figuran: { tempat, st }`; pejalan memakai `st.jalan { dari, ke, lama, mulai }`.
+- Figuran tidak menarik perhatian: ekspresi datar, warna pakaian lebih kalem, jalur jalan tidak melewati tokoh utama (cek `PERIKSA=1`).
+- Kendaraan: pakai model mobil/bus (`mobilAset`), bergerak pelan di lajur, bukan kotak.
+- Adegan sepi yang **sengaja** (jalan kosong malam, lorong) boleh tanpa figuran, dan itu harus jadi bagian cerita.
+
+### 15.6 Suara tempat ramai (wajib)
+- Tempat ramai memakai **lapisan suasana** di `rakit.json` → `latar`: halte/jalan siang = keramaian kota (orang bicara) + lalu lintas; kantor = suara ruangan kantor + ketikan; hujan = hujan; malam = lalu lintas jauh yang pelan.
+- Volume suasana kecil (−20 s/d −30 dB) supaya dialog tetap jelas. Mulai & berhenti bersama adegannya.
+- Aksi tubuh punya suara: batuk, menguap, kain saat mengambil HP dari saku, langkah, pintu.
+
+### 15.7 Gerak pendukung (supaya tokoh tidak kaku)
+Setiap shot yang lebih dari 2 detik minimal punya **satu gerak kecil** selain bicara. Daftar aksi (`aksi: [['nama', detik]]`):
+`ambilHp` (mengeluarkan HP dari saku), `simpanHp`, `telepon` (HP ke telinga), `ketik` (dua jempol mengetik), `batuk`, `bersin`, `menguap`, `garuk` (garuk kepala: bingung/canggung/bohong), `lambai`, `usapMata` (lelah/mengantuk/sedih), `angkatBahu`; keadaan `lelah: true` (bahu turun, kelopak berat).
+- **HP tidak muncul tiba-tiba:** sebelum membaca pesan, tokoh mengeluarkannya dari saku (`ambilHp`) atau HP sudah di tangan sejak shot sebelumnya.
+- Aksi harus punya alasan cerita: lelah setelah tidak tidur → `usapMata`/`menguap`; tempat berdebu → `batuk`; bingung/bohong → `garuk`; menelepon → `telepon`. **Jangan menempel aksi lucu di momen tegang** (misalnya bersin saat klimaks).
+- Contoh lain yang boleh dikembangkan: membetulkan kacamata, menyisir rambut dengan jari, melipat tangan saat menunggu, mengetuk meja saat cemas, menarik napas panjang sebelum bicara penting, menoleh ke sumber suara, mundur selangkah saat kaget, memeluk diri saat dingin, menyeka keringat saat panas.
+
+### 15.8 Mata, pandangan, dan kepala
+- **Kedipan acak**, bukan berirama: jeda 1,8–5 dtk, kadang kedip ganda; durasi kedip ±0,15–0,25 dtk. Kedip lebih jarang saat tegang/fokus, lebih sering & lambat saat lelah, dan berkedip saat menoleh.
+- **Lirikan (saccade):** mata berpindah titik pandang cepat setiap 0,8–2,5 dtk dengan simpangan kecil; saat berpikir mata melirik ke samping atas.
+- Arah pandang: tokoh melihat lawan bicara, benda yang dibicarakan, atau sumber suara. Kepala mengikuti mata dengan sedikit terlambat. Menoleh kiri-kanan saat cemas/mencari.
+- Tidak boleh menatap kosong ke kamera kecuali disengaja (momen menyeramkan/kejutan).
+
+### 15.9 Tangan saat bicara
+- Tangan **tidak boleh diam menggantung** sepanjang kalimat panjang. Saat menjelaskan: tangan naik ke depan dada, telapak terbuka, bergantian kanan-kiri, mengikuti tekanan kata. Saat menunjuk: `tunjuk: [x,y,z]`.
+- Gerak tangan secukupnya (tidak seperti dirigen). Orang tua/tenang: gerak pelan & kecil; orang panik: gerak cepat & tidak beraturan.
+- Jari ikut hidup: menggenggam, membuka, mengetuk. Saat diam tangan boleh di saku, memegang tali tas, atau terlipat.
+
+### 15.10 Penempatan benda & HP
+- Benda berdiri **di atas** permukaan (tidak melayang, tidak tenggelam). Laptop di meja, HP di tangan/meja/saku, gelas di meja.
+- HP dipegang di depan dada dengan layar menghadap wajah, tinggi ±perut atas–dada; saat mengetik dipegang dua tangan dan sedikit ke tengah; saat menelepon di telinga.
+- Rumah harus terasa ditinggali: sofa model asli, meja, karpet, rak buku, tanaman, lampu lantai, foto keluarga, kalender, jam dinding, AC, saklar, rak sepatu. Kamar: lemari, rak, laptop menyala, lampu tumblr, tanaman. Hindari dinding polos besar tanpa apa-apa.
+
+### 15.11 Kamera sesuai situasi
+| Situasi | Kamera |
+|---|---|
+| Pembuka/mengenalkan tempat | wide/establishing, kamera agak tinggi, gerak dorong pelan |
+| Dialog biasa | medium atau OTS bergantian, mata tokoh di sepertiga atas |
+| Emosi kuat / reaksi | close-up, dorong pelan masuk |
+| Ancaman/misteri | sudut rendah atau dari belakang punggung, banyak ruang kosong di belakang tokoh |
+| Tokoh lemah/takut | sudut sedikit tinggi (kamera melihat ke bawah) |
+| Membaca HP | sisipan layar chat, atau OTS melihat layar |
+| Berjalan | kamera mengikuti dari depan/samping, jangan menembus tembok |
+| Jeda/hening | shot sunyi 3–5 dtk dengan suasana suara (bukan layar diam) |
+- Jangan memakai sudut yang sama dua kali berturut-turut tanpa alasan. Kamera tidak boleh berada di dalam benda (cek `PERIKSA=1`).
+
+### 15.12 Cahaya, warna, dan waktu (jangan asal)
+| Waktu/suasana | Cahaya utama | Warna | Catatan |
+|---|---|---|---|
+| Pagi (06–09) | matahari rendah, hangat | kuning-oranye lembut + langit biru muda | bayangan panjang |
+| Siang | matahari tinggi, putih | netral cerah | bayangan pendek, kontras sedang |
+| Sore | matahari rendah oranye | oranye/merah muda | langit jingga, lampu belum menyala |
+| Malam di rumah | lampu ruangan kuning hangat + lampu meja | hangat di dalam, biru di jendela | jangan gelap total; wajah tetap terbaca |
+| Malam di luar | lampu jalan kuning + cahaya bulan biru | kontras hangat-dingin | ada genangan cahaya di bawah lampu |
+| Hujan | langit abu, cahaya datar | dingin kebiruan | titik hujan di kaca |
+| Tegang/misteri | satu sumber cahaya kuat dari samping/bawah | biru tua/teal | boleh lampu berkedip; wajah tokoh utama tetap terlihat |
+| Lab/sci-fi | cahaya mesin biru/cyan + rim | biru-ungu | jangan sampai hitam total |
+- Kantor siang: lampu panel putih + cahaya jendela. Kamar malam: lampu tumblr hangat + layar laptop.
+- Jam di dinding, langit di jendela, dan teks waktu ("19.21") harus cocok dengan cahaya.
+
+### 15.13 Musik
+- Pakai musik **bebas hak cipta** (CC0) lewat `projects/musik/ambil_musik.py`. Musik ganti mengikuti suasana (tenang → tegang → klimaks), volume −16 s/d −20 dB di bawah dialog.
+
+### 15.14 Prosedur uji sebelum render penuh
+1. Uji pemeran di bangku uji: `M=... W=... A=... node uji3d/badan.mjs <jobs.json>` (lihat wajah depan, samping, seluruh badan).
+2. Foto uji shot: `FOTO=<detik> node render-film.mjs <ep> <id,...>`; cek alis ganda, wajah, tangan, HP, pakaian, figuran, cahaya.
+3. `PERIKSA=1` untuk tabrakan tokoh/kamera dengan tembok/benda.
+4. Setelah render: lembar kontak + cek LUFS.
+
+### 15.15 Aset 3D
+- Model CC0 Quaternius dari dataset Hugging Face `codepawl/quaternius-glb` (`objects/<nama>/<nama>.glb`): furnitur, mobil, bus, lampu jalan, tanaman, dll. Daftar di `aset3d/SUMBER.md`. Pasang lewat `aset(G, nama, {x, z, ry, tinggi|panjang, warna})` (ukuran dinormalkan otomatis).
+
 ## Catatan teknis (pelajaran dari uji gaya, supaya tidak terulang)
 
 - **Bayangan tokoh 2D:** papan tokoh menghadap kamera, sehingga sering hampir sejajar dengan sinar matahari dan bayangannya hanya garis tipis. Karena itu dipakai papan kedua (`caster`) yang tidak terlihat dan selalu menghadap matahari (`faceSun`).
@@ -268,3 +383,4 @@ Berlaku bila video memakai tokoh 3D penuh (uji: `uji3d/`, kode: `uji3d/rapi.js`)
 | 6 | 5 Des 2026 | Bukan cerita lucu: ikuti pola cerita viral TikTok. Tambah suara pembawa acara dan perbanyak narasi supaya video tidak kosong | §12 (Pembawa acara), §13, §11 |
 | 7 | 7 Des 2026 | Mixkit boleh dipakai; efek suara menyesuaikan kebutuhan dan adegan | §12 (Efek suara) |
 | 8 | 7 Des 2026 | Gaya 3D: wajah jangan seram, harus ada ekspresi; jari dan tangan harus bagus | §14 |
+| 9 | 8 Des 2026 | Alis ganda, rumah membosankan, gaya creepy → gaya 3D menarik & modern; anatomi manusia benar (rambut, telinga, lubang hidung, mulut, gigi, leher, jakun); pakaian modern sesuai situasi; suara keramaian; penempatan benda & HP; gerak pendukung (HP dari saku, telepon, ketik, batuk, bersin, menguap, lelah); kedipan & lirikan hidup; kamera & cahaya sesuai situasi/waktu; musik bebas hak cipta; tokoh pendukung & perempuan berbeda dari tokoh utama; tangan hidup saat bicara | §15 |

@@ -97,3 +97,15 @@ Bila butuh bagian yang belum ada (misalnya tas, topi bayi, kerudung bayi), tamba
 | nayla | Nayla, anak 7 th, rambut kuncir pita kuning, baju pink titik, rok biru (ep06) |
 | arka | Arka, anak 10 th, kaos garis merah, celana biru (ep06) |
 | ayah-muda / ibu-muda-raka / raka-balita | keluarga Raka tahun 2014: ayah kaos biru, ibu jilbab oranye, Raka balita kaos kuning (ep06) |
+
+## Pemeran 3D penuh (Ep07, `cerita/07-3d-part1/shots.js` → `CAST3D`)
+| Kunci | Tokoh | Model | Ciri |
+|---|---|---|---|
+| raka / raka_kantor / raka_pergi | Raka, 25-an, pekerja kantoran | kemeja (quiff) | rumah: overshirt sage + kaos putih; kantor: overshirt navy, chino krem, sneakers putih, lanyard, jam; malam keluar: jaket zaitun + kaos hitam |
+| tua | Raka 10 tahun lagi | jas | uban, kerutan halus, jas abu tua |
+| kedua | diri Raka yang kedua | panjang | uban, kemeja merah tua |
+| bima | rekan kantor | panjang | rambut lurus, kacamata bulat, baju marun, lanyard |
+| p1 | penumpang perempuan | wanitaTank | rambut panjang cokelat tua, bulu mata, bibir, atasan krem |
+| p2 | penumpang pria | panjang | kaos hijau zaitun, jam |
+| ojek | tukang ojek | panjang | jaket hijau + helm hijau |
+| fHalte1/2, fJalan1/2, fKantor1/2 | figuran | wanitaAlt, casual, wanitaGaun, wanitaTank | pejalan kaki & rekan kantor; muncul otomatis di tempatnya |

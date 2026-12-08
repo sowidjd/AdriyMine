@@ -58,3 +58,10 @@ Setiap part punya momen paling kuat (ketegangan, ekspresi, musik, tempo, kamera,
 1. Pembukaan menarik? 2. Konflik mudah dipahami? 3. Setiap adegan punya tujuan? 4. Tokoh punya motivasi? 5. Gerakan alami? 6. Ekspresi sesuai dialog? 7. Kamera mendukung cerita? 8. Perpindahan adegan mulus? 9. Musik & efek suara sesuai? 10. Klimaks berdampak emosional? 11. Akhir membuat penasaran?
 
 Kalau ada kekurangan: jelaskan masalahnya dan beri solusi konkret. Jangan menyetujui ide lemah hanya untuk menyenangkan pemilik.
+
+## 12. Gaya 3D penuh (ringkas, rinciannya di ATURAN-GAYA §15)
+- Setiap shot >2 dtk punya satu gerak kecil yang beralasan (HP dari saku, mengetik, menguap, garuk kepala, batuk di tempat berdebu, dsb.).
+- Kamera dipilih dari situasinya (tabel §15.11), cahaya & warna dari waktunya (tabel §15.12).
+- Tempat umum selalu ada figuran + suara keramaian; tempat sepi hanya bila cerita butuh sepi.
+- Tokoh lain tidak boleh mirip tokoh utama; perempuan memakai model perempuan.
+- Pakaian modern dan ganti sesuai tempat/waktu, tetap sama dalam satu adegan.
