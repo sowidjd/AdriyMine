@@ -6,7 +6,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { pasangWajah, pasangTangan } from './rapi3d.js';
 
-const MODEL = { casual: '/aset3d/animatedmen__Smooth_Male_Casual.glb', jas: '/aset3d/animatedmen__Smooth_Male_Suit.glb', wanita: '/aset3d/animatedwomen__Smooth_Female_Casual.glb' };
+const MODEL = { casual: '/aset3d/animatedmen__Smooth_Male_Casual.glb', kemeja: '/aset3d/animatedmen__Smooth_Male_Shirt.glb', panjang: '/aset3d/animatedmen__Smooth_Male_LongSleeve.glb', jas: '/aset3d/animatedmen__Smooth_Male_Suit.glb', wanita: '/aset3d/animatedwomen__Smooth_Female_Casual.glb' };
 const cache = {};
 function polos(geo) {   // atribut terkuantisasi (meshopt) → Float32 supaya bisa digabung & dihaluskan
   const g = new THREE.BufferGeometry(); g.setIndex(geo.index ? Array.from(geo.index.array) : null);
@@ -25,7 +25,7 @@ export async function buatTokoh(scene, def) {
   const G = await muat(def.model || 'casual');
   const o = SU.clone(G.scene); const box3 = new THREE.Box3().setFromObject(o); o.scale.setScalar((def.tinggi || 1.72) / (box3.max.y - box3.min.y));
   const mats = [];
-  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.material = m.material.clone(); const c = def.warna?.[m.material.name]; if (c === 'sembunyi') m.visible = false; else if (c) m.material.color.set(c); m.material.roughness = 0.75; mats.push(m.material); } });
+  o.traverse((m) => { if (m.isMesh) { m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.material = m.material.clone(); const c = def.warna?.[m.material.name]; if (c === 'sembunyi') m.visible = false; else if (c) m.material.color.set(c); m.material.roughness = 0.75; mats.push(m.material); } });
   scene.add(o);
   const mix = new THREE.AnimationMixer(o), aksi = {};
   for (const c of G.animations) aksi[c.name.replace(/^(Man|Female)_/, '')] = mix.clipAction(c);
@@ -33,11 +33,12 @@ export async function buatTokoh(scene, def) {
   setAnim(T, 'Idle', 0.5); o.updateMatrixWorld(true);
   T.wajah = pasangWajah(o, { kulit: def.warna?.Skin, ...(def.wajah || {}) });
   T.tangan = pasangTangan(o, { kulit: def.warna?.Skin });
+  o.traverse((m) => { m.frustumCulled = false; });   // rambut/kulit tidak boleh 'hilang': batas bawaan SkinnedMesh dihitung dari pose awal
   T.rest = []; o.traverse((b) => { if (b.isBone) T.rest.push([b, b.quaternion.clone(), b.position.clone()]); });
   // HP (dipasang di telapak kanan saat dipakai)
   const hp = new THREE.Group(), badan = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.15, 0.009), new THREE.MeshStandardMaterial({ color: '#1c1f26', roughness: 0.4 }));
   const layar = new THREE.Mesh(new THREE.PlaneGeometry(0.064, 0.138), new THREE.MeshBasicMaterial({ color: '#cfe6ff' })); layar.position.z = 0.0047; hp.add(badan, layar);
-  const tR = T.tangan.R; hp.position.set(-0.004, 0.068, tR.sp * 0.024); if (tR.sp < 0) hp.rotation.y = Math.PI; hp.visible = false; tR.akar.add(hp); T.hp = hp; T.hpLayar = layar;
+  const tR = T.tangan.R; hp.position.set(-0.01, 0.046, tR.sp * 0.0215); hp.rotation.z = Math.PI / 2; if (tR.sp < 0) hp.rotation.y = Math.PI; hp.visible = false; tR.akar.add(hp); T.hp = hp; T.hpLayar = layar;
   return T;
 }
 export function setAnim(T, nama, t) {
@@ -87,11 +88,23 @@ export function terapkan(T, st) {
   T.o.updateMatrixWorld(true);
   const fwd = new THREE.Vector3(Math.sin(T.o.rotation.y), 0, Math.cos(T.o.rotation.y)), kanan = new THREE.Vector3(-fwd.z, 0, fwd.x);   // kanan tokoh
   const dada = T.o.getObjectByName('Torso').getWorldPosition(v3());
+  // lengan santai: siku sedikit menekuk (bukan lurus kaku); saat bicara tangan bebas ikut bergerak (gestur)
+  if (['Idle', 'Standing'].includes(st.anim || 'Idle') && st.lengan !== false) {
+    const g = st.bicara || 0;
+    for (const sisi of ['L', 'R']) {
+      if (sisi === 'R' && (st.hp || st.tunjuk)) continue;
+      const luar = kanan.clone().multiplyScalar(sisi === 'R' ? 1 : -1), H = T.o.getObjectByName('Palm' + sisi).getWorldPosition(v3());
+      const aktif = sisi === (st.hp || st.tunjuk ? 'L' : 'R') ? g : g * 0.35, w = (st.t || 0) * 2.2 + (sisi === 'L' ? 0 : 1.9);
+      const gs = aktif * (0.55 + 0.45 * Math.sin(w));
+      const tgt = H.clone().addScaledVector(fwd, 0.07 + gs * 0.2).add(new THREE.Vector3(0, 0.045 + gs * 0.24 + aktif * 0.03 * Math.sin(w * 1.7), 0)).addScaledVector(luar, -0.03 + gs * 0.02);
+      ikLengan(T, sisi, tgt, new THREE.Vector3(0, -0.3, 0).addScaledVector(fwd, -1).addScaledVector(luar, 0.12));
+    }
+  }
   if (st.hp) {   // HP di tangan kanan, di depan dada, layar menghadap muka
     const leher = neck.getWorldPosition(v3()); const tgt = leher.clone().addScaledVector(fwd, 0.3).addScaledVector(kanan, 0.12).add(new THREE.Vector3(0, -0.27 + (st.hpTinggi ?? 0) + (st.gemetar ? Math.sin(st.t * 37) * 0.006 : 0), 0));
     ikLengan(T, 'R', tgt, new THREE.Vector3(0, -1, 0).addScaledVector(kanan, 0.5).addScaledVector(fwd, -0.8));
     const muka = head.getWorldPosition(v3()).sub(tgt).normalize();
-    aturTelapak(T, 'R', fwd.clone().multiplyScalar(0.75).add(new THREE.Vector3(0, 0.55, 0)).addScaledVector(kanan, 0.35), muka);
+    aturTelapak(T, 'R', kanan.clone().multiplyScalar(-0.85).add(new THREE.Vector3(0, 0.2, 0)).addScaledVector(fwd, 0.15), muka);
   }
   if (st.tunjuk) {   // menunjuk ke titik dunia
     const sh = T.o.getObjectByName('UpperArmR').getWorldPosition(v3()), d = new THREE.Vector3(...st.tunjuk).sub(sh).normalize();
@@ -99,8 +112,8 @@ export function terapkan(T, st) {
     aturTelapak(T, 'R', d, new THREE.Vector3(0, -1, 0));
   }
   T.hp.visible = !!st.hp; if (st.hp) T.hpLayar.material.color.set(st.hpNyala === false ? '#111318' : '#cfe6ff');
-  const pose = st.hp ? 'pegang' : st.tunjuk ? 'tunjuk' : st.tangan || 'santai';
-  if (T._pose !== pose) { T.tangan.R.atur(pose); T.tangan.L.atur(st.tanganKiri || (pose === 'tunjuk' || pose === 'pegang' ? 'santai' : pose)); T._pose = pose; }
+  const pose = st.hp ? 'hp' : st.tunjuk ? 'tunjuk' : st.tangan || 'santai';
+  if (T._pose !== pose) { T.tangan.R.atur(pose); T.tangan.L.atur(st.tanganKiri || (pose === 'tunjuk' || pose === 'hp' ? 'santai' : pose)); T._pose = pose; }
   T.wajah.atur({ ekspresi: st.eks || 'datar', buka: Math.round((st.buka || 0) * 20) / 20, kedip: st.kedip || 0, lihat: st.lihat || [0, 0] });
   T.o.visible = !st.hilang;
   T.o.updateMatrixWorld(true);

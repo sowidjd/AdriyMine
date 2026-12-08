@@ -40,6 +40,10 @@ export function pasangWajah(o, opsi = {}) {
   // brewok 3D bawaan (menutup mulut) dibuang; brewok digambar di tekstur wajah
   if (opsi.brewok) { o.traverse((m) => { if (!m.isSkinnedMesh || m.material.name !== 'Hair') return; const g = m.geometry.clone(), idx = g.index.array, baru = [], q = v3();
     const bawah = (i) => posDunia(m, i, q).sub(tengah).dot(up) < -0.022; for (let k = 0; k < idx.length; k += 3) if (!(bawah(idx[k]) && bawah(idx[k + 1]) && bawah(idx[k + 2]))) baru.push(idx[k], idx[k + 1], idx[k + 2]); g.setIndex(baru); m.geometry = g; }); }
+  // alis 3D bawaan (bagian dari 'Hair') dibuang: alis sudah digambar di wajah (kalau tidak, alis jadi dobel)
+  o.traverse((m) => { if (!m.isSkinnedMesh || m.material.name !== 'Hair') return; const g = m.geometry.clone(), idx = g.index.array, baru = [], q = v3();
+    const alis = (i) => { const d = posDunia(m, i, q).sub(tengah); return d.dot(up) > -0.005 && d.dot(up) < 0.05 && Math.abs(d.dot(right)) < 0.08 && d.dot(fwd) > -0.03; };
+    for (let k = 0; k < idx.length; k += 3) if (!(alis(idx[k]) && alis(idx[k + 1]) && alis(idx[k + 2]))) baru.push(idx[k], idx[k + 1], idx[k + 2]); g.setIndex(baru); m.geometry = g; });
   // buang mata/alis hitam bawaan
   buang(o, (mat, b) => mat === 'Eyes' && b === 'Head');
   // kulit wajah bagian depan → cangkang tipis bertekstur kanvas
@@ -123,7 +127,7 @@ export function pasangWajah(o, opsi = {}) {
 
 // ---------------- TANGAN ----------------
 // pose per jari [telunjuk, tengah, manis, kelingking] = tekuk 0..1 ; jempol: tekuk 0..1
-const POSE = { santai: { j: [0.22, 0.28, 0.32, 0.36], jp: 0.2 }, genggam: { j: [1, 1, 1, 1], jp: 0.9 }, tunjuk: { j: [0, 1, 1, 1], jp: 0.8 }, pegang: { j: [0.55, 0.62, 0.68, 0.72], jp: 0.55 }, buka: { j: [0, 0, 0, 0], jp: 0 } };
+const POSE = { santai: { j: [0.22, 0.28, 0.32, 0.36], jp: 0.2 }, genggam: { j: [1, 1, 1, 1], jp: 0.9 }, tunjuk: { j: [0, 1, 1, 1], jp: 0.8 }, pegang: { j: [0.55, 0.62, 0.68, 0.72], jp: 0.55 }, hp: { sudut: [[1.5, 1.25, 0.35], [1.5, 1.3, 0.35], [1.5, 1.3, 0.4], [1.45, 1.25, 0.4]], jpSudut: [0.15, 0.25, 0.2], jpRot: -0.15 }, buka: { j: [0, 0, 0, 0], jp: 0 } };
 export function pasangTangan(o, opsi = {}) {
   o.updateMatrixWorld(true);
   buang(o, (mat, b) => mat === 'Skin' && /^(Palm|MiddleHand|Fingers|Thumb1|Thumb2)[LR]$/.test(b));
@@ -137,7 +141,7 @@ export function pasangTangan(o, opsi = {}) {
     const akar = new THREE.Group(); akar.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(dX, dY, dZ));
     const ws = palm.getWorldScale(v3()).x; akar.scale.setScalar(1 / ws); palm.add(akar);
     const mesh = (geo, m = kulit) => { const x = new THREE.Mesh(geo, m); x.castShadow = true; x.receiveShadow = true; return x; };
-    const pergelangan = mesh(new THREE.CapsuleGeometry(0.026, 0.03, 6, 14)); pergelangan.scale.set(1.15, 1, 0.8); pergelangan.position.y = -0.005; akar.add(pergelangan);
+    const pergelangan = mesh(new THREE.CapsuleGeometry(0.022, 0.03, 6, 14)); pergelangan.scale.set(1.15, 1, 0.75); pergelangan.position.y = -0.005; akar.add(pergelangan);
     const gt = new THREE.SphereGeometry(1, 28, 20), pt = gt.attributes.position; for (let i = 0; i < pt.count; i++) { const sg = (a, e) => Math.sign(a) * Math.pow(Math.abs(a), e); let x = sg(pt.getX(i), 0.45) * 0.037, y = sg(pt.getY(i), 0.55) * 0.043, z = sg(pt.getZ(i), 0.8) * 0.016; const k = (y + 0.043) / 0.086; x *= 0.82 + 0.18 * k; z *= 1.1 - 0.2 * k; pt.setXYZ(i, x, y, z); } gt.computeVertexNormals(); const telapak = mesh(gt); telapak.position.set(0, 0.046, 0); akar.add(telapak);
     // buku jari (kecil) supaya telapak menyambung ke jari
     for (const [x, y, r] of [[0.026, 0.082, 0.0092], [0.009, 0.085, 0.0095], [-0.009, 0.083, 0.0092], [-0.025, 0.077, 0.0083]]) { const k = mesh(new THREE.SphereGeometry(r, 14, 10)); k.position.set(x, y, 0); akar.add(k); }
@@ -145,16 +149,17 @@ export function pasangTangan(o, opsi = {}) {
     const daftarJari = [];   // {g: group pangkal, L: [ruas], r, m: mesh, k: kuku}
     const tambahJari = (induk, L, r) => { const m = mesh(new THREE.BufferGeometry()), k = mesh(new THREE.SphereGeometry(r * 0.72, 10, 8), kuku), u = mesh(new THREE.SphereGeometry(r * 0.8, 12, 10)); induk.add(m, k, u); const o2 = { m, k, u, L, r }; daftarJari.push(o2); return o2; };
     const bentuk = (J, sudut) => { const pts = [new THREE.Vector3()]; let th = 0, p0 = new THREE.Vector3(); J.L.forEach((L, i) => { th += sudut[i]; const d = new THREE.Vector3(0, Math.cos(th), sp * Math.sin(th)); const mid = p0.clone().addScaledVector(d, L * 0.5); p0 = p0.clone().addScaledVector(d, L); pts.push(mid, p0.clone()); });
-      const ujungR = J.r * 0.8, kurva = new THREE.CatmullRomCurve3(pts), TS = 30, RS = 14, g = new THREE.TubeGeometry(kurva, TS, J.r, RS, false), pa = g.attributes.position, c = new THREE.Vector3(), q = new THREE.Vector3();
-      for (let i = 0; i <= TS; i++) { kurva.getPointAt(i / TS, c); const sk = 1 - 0.2 * (i / TS); for (let j = 0; j <= RS; j++) { const n = i * (RS + 1) + j; q.fromBufferAttribute(pa, n).sub(c); q.z *= 0.92; q.multiplyScalar(sk).add(c); pa.setXYZ(n, q.x, q.y, q.z); } }
+      const ujungR = J.r * 0.66, kurva = new THREE.CatmullRomCurve3(pts), TS = 30, RS = 14, g = new THREE.TubeGeometry(kurva, TS, J.r, RS, false), pa = g.attributes.position, c = new THREE.Vector3(), q = new THREE.Vector3();
+      for (let i = 0; i <= TS; i++) { kurva.getPointAt(i / TS, c); const sk = 1 - 0.34 * (i / TS); for (let j = 0; j <= RS; j++) { const n = i * (RS + 1) + j; q.fromBufferAttribute(pa, n).sub(c); q.z *= 0.92; q.multiplyScalar(sk).add(c); pa.setXYZ(n, q.x, q.y, q.z); } }
       g.computeVertexNormals(); J.m.geometry.dispose(); J.m.geometry = g; J.u.position.copy(p0); J.u.scale.setScalar(ujungR / (J.r * 0.8));
       const tg = kurva.getTangentAt(0.93), bel = new THREE.Vector3(0, tg.z * sp, -tg.y * sp).normalize(); J.k.position.copy(kurva.getPointAt(0.93)).addScaledVector(bel, ujungR * 0.62); J.k.lookAt(J.k.position.clone().add(bel)); J.k.scale.set(0.85, 1, 0.3); J.k.rotateX(Math.PI / 2); J.k.scale.set(0.85, 1.2, 0.32); };
-    const jariObj = [[0.026, 0.084, 0.074, 0.0092, -0.06], [0.009, 0.087, 0.081, 0.0095, -0.01], [-0.009, 0.085, 0.076, 0.009, 0.04], [-0.025, 0.079, 0.061, 0.0081, 0.1]].map(([x, y, L, r, mi]) => { const g = new THREE.Group(); g.position.set(x, y, 0); g.rotation.z = mi; akar.add(g); return tambahJari(g, [L * 0.46, L * 0.31, L * 0.25], r); });
+    const jariObj = [[0.026, 0.084, 0.074, 0.0082, -0.06], [0.009, 0.087, 0.081, 0.0085, -0.01], [-0.009, 0.085, 0.076, 0.008, 0.04], [-0.025, 0.079, 0.061, 0.0071, 0.1]].map(([x, y, L, r, mi]) => { const g = new THREE.Group(); g.position.set(x, y, 0); g.rotation.z = mi; akar.add(g); return tambahJari(g, [L * 0.46, L * 0.31, L * 0.25], r); });
     // jempol
     const jp = new THREE.Group(); jp.position.set(0.028, 0.016, sp * 0.006); jp.rotation.set(sp * 0.12, 0, -0.5); akar.add(jp);
-    const jpPangkal = mesh(new THREE.SphereGeometry(0.0145, 14, 10)); jpPangkal.scale.set(1, 1.4, 0.9); jpPangkal.position.y = 0.012; jp.add(jpPangkal);
-    const jempol = tambahJari(jp, [0.034, 0.03, 0.026], 0.0108); if (window.__warnaUji) { jempol.m.material = new THREE.MeshStandardMaterial({ color: 'red' }); jariObj[0].m.material = new THREE.MeshStandardMaterial({ color: 'lime' }); }
+    const jpPangkal = mesh(new THREE.SphereGeometry(0.0115, 14, 10)); jpPangkal.scale.set(0.95, 1.7, 0.85); jpPangkal.position.set(-0.004, 0.008, 0); jp.add(jpPangkal);
+    const jempol = tambahJari(jp, [0.034, 0.03, 0.026], 0.0098); if (window.__warnaUji) { jempol.m.material = new THREE.MeshStandardMaterial({ color: 'red' }); jariObj[0].m.material = new THREE.MeshStandardMaterial({ color: 'lime' }); }
     const atur = (nama) => { const p = typeof nama === 'string' ? POSE[nama] || POSE.santai : nama;
+      if (p.sudut) { jariObj.forEach((J, f) => bentuk(J, p.sudut[f])); bentuk(jempol, p.jpSudut); jp.rotation.z = p.jpRot; return; }
       jariObj.forEach((J, f) => { const t = p.j[f]; bentuk(J, [t * 1.4, t * 1.6, t * 1.1]); });
       bentuk(jempol, [0.08 + p.jp * 0.5, p.jp * 0.55, p.jp * 0.5]); jp.rotation.z = -0.5 + p.jp * 0.25; };
     atur(opsi.pose?.[sisi] || opsi.pose || 'santai'); tangan[sisi] = { atur, akar, sp };

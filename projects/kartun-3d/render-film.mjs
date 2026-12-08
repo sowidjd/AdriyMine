@@ -3,7 +3,8 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 const root = path.resolve('.'); const [ep, only] = process.argv.slice(2);
-const FOTO = process.env.FOTO ? parseFloat(process.env.FOTO) : null;   // uji: simpan satu gambar per shot pada detik ini
+const FOTO = process.env.FOTO ? parseFloat(process.env.FOTO) : null;
+const PERIKSA = !!process.env.PERIKSA;   // periksa tabrakan kamera/kepala tiap 0,2 dtk tanpa merender video   // uji: simpan satu gambar per shot pada detik ini
 const TL = JSON.parse(fs.readFileSync(`cerita/${ep}/timeline.json`, 'utf8'));
 const SRC = fs.readFileSync(`cerita/${ep}/shots.js`, 'utf8'), MODE3D = /mode:\s*'3d'/.test(SRC), MODE2D = MODE3D || /mode:\s*'2d'/.test(SRC);   // 2D ilustrasi (film2d.html) / 3D penuh (film3d.html): satu halaman
 const outDir = `cerita/${ep}/hasil/klip`; fs.mkdirSync(outDir, { recursive: true });
@@ -20,7 +21,7 @@ const grup = MODE2D ? ['semua|semua'] : [...new Set(TL.shots.map((s) => `${s.wak
 for (const gk of grup) {
   const [waktu, tempat] = gk.split('|');
   const idxs = TL.shots.map((s, i) => i).filter((i) => (MODE2D || TL.shots[i].waktu === waktu && (TL.shots[i].tempat || 'gang') === tempat) && (!want || want.includes(TL.shots[i].id)));
-  const todo = FOTO !== null ? idxs : idxs.filter((i) => !fs.existsSync(`${outDir}/${String(i).padStart(2, '0')}-${TL.shots[i].id}.mp4`));
+  const todo = FOTO !== null || PERIKSA ? idxs : idxs.filter((i) => !fs.existsSync(`${outDir}/${String(i).padStart(2, '0')}-${TL.shots[i].id}.mp4`));
   if (!todo.length) continue;
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.log('[err]', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('[page]', m.text()));
@@ -28,6 +29,9 @@ for (const gk of grup) {
   await p.waitForFunction(() => window.__ready, null, { timeout: 600000 });
   await p.evaluate((tl) => window.setTimeline(tl), TL);
   for (const i of todo) {
+    if (PERIKSA) { if (TL.shots[i].sisipan || SRC.includes(`id: '${TL.shots[i].id}', sisipan`)) continue; await p.evaluate(() => { window.__periksa = true; }); const masalah = {};
+      for (let t = 0; t < TL.shots[i].dur; t += 0.2) { const r = await p.evaluate(([i, t]) => window.renderFrame(i, t), [i, t]); if (Array.isArray(r)) for (const m of r) (masalah[m.replace(/\d+\.\d+ m\b/, '')] ||= []).push(t.toFixed(1)); }
+      for (const [m, ts] of Object.entries(masalah)) console.log(`MASALAH ${TL.shots[i].id}: ${m} @ ${ts[0]}–${ts.at(-1)} (${ts.length}x)`); continue; }
     if (FOTO !== null) { const t0 = Date.now(); const url = await p.evaluate(([i, t]) => window.renderFrame(i, t), [i, Math.min(FOTO, TL.shots[i].dur - 0.05)]); fs.writeFileSync(`${outDir}/../foto-${TL.shots[i].id}.jpg`, Buffer.from(url.split(',')[1], 'base64')); console.log('foto', TL.shots[i].id, Date.now() - t0, 'ms'); continue; }
     const s = TL.shots[i], n = Math.round(s.dur * TL.fps), file = `${outDir}/${String(i).padStart(2, '0')}-${s.id}.mp4`;
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(TL.fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-frames:v', String(n), file + '.tmp.mp4']);

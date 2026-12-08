@@ -5,7 +5,7 @@ export const SET = { mode: '3d' };
 export const CAST3D = {
   raka: C1.raka, tua: C1.tua,
   // diri Raka yang kedua (tampil di layar mesin): rambut beruban, kemeja merah tua, tanpa jas
-  kedua: { model: 'casual', warna: { Shirt: '#6a2a2a', Pants: '#2a2a30', Hair: '#8a847c', Skin: '#c09060', Socks: '#222' }, wajah: { alis: '#7a746c', iris: '#4a3a2a', tua: true } },
+  kedua: { model: 'panjang', warna: { Shirt: '#6a2a2a', Pants: '#2a2a30', Hair: '#8a847c', Skin: '#c09060', Socks: '#222' }, wajah: { alis: '#7a746c', iris: '#4a3a2a', tua: true } },
   rekam: C1.raka,   // Raka di rekaman (tampil di layar mesin)
 };
 const dia = (s, t = 0) => ({ d: 'dia', s, t });

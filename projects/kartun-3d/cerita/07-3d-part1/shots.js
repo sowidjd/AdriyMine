@@ -2,10 +2,10 @@
 // Susunan shot sama dengan versi 2D (../07-pesan-part1/shots.js), mengikuti cerita pemilik apa adanya.
 export const SET = { mode: '3d' };
 export const CAST3D = {
-  raka: { model: 'casual', warna: { Shirt: '#8fb8d8', Pants: '#3a3f4a', Hair: '#1f1712', Skin: '#d2a274', Socks: '#2a2a2a' }, wajah: { alis: '#1f1712', iris: '#4a2e1a' } },
+  raka: { model: 'panjang', warna: { Shirt: '#8fb8d8', Pants: '#3a3f4a', Hair: '#1f1712', Skin: '#d2a274' }, wajah: { alis: '#1f1712', iris: '#4a2e1a' } },
   tua: { model: 'jas', warna: { Shirt: '#4a4f45', Pants: '#2a2e36', Hair: '#9a948c', Skin: '#c09060', TieTexture: 'sembunyi', Details: '#3a3e36' }, wajah: { alis: '#8a847c', iris: '#4a3a2a', tua: true, mulutTempel: true, lebarMulut: 0.042, rataBibir: false } },
   p1: { model: 'wanita', warna: { Shirt: '#c86a5a', Pants: '#3a3550', Hair: '#2a1a12', Skin: '#c89468' }, wajah: { alis: '#2a1a12', iris: '#3a2a1a' }, tinggi: 1.6 },
-  p2: { model: 'casual', warna: { Shirt: '#7a8a50', Pants: '#4a4036', Hair: '#2a2420', Skin: '#b88a5c', Socks: '#222' }, wajah: { alis: '#2a2420', iris: '#3a2a1a' }, tinggi: 1.7 },
+  p2: { model: 'panjang', warna: { Shirt: '#7a8a50', Pants: '#4a4036', Hair: '#2a2420', Skin: '#b88a5c', Socks: '#222' }, wajah: { alis: '#2a2420', iris: '#3a2a1a' }, tinggi: 1.7 },
 };
 const e = (t) => t * t * (3 - 2 * t), cl = (x) => Math.max(0, Math.min(1, x));
 const C1 = 'Besok pukul 08.15, jangan naik bus yang biasa kamu naiki.';
@@ -79,7 +79,7 @@ export const SHOTS = [
   { id: 'R4', ...RD, opsi: { intip: true }, lines: ['a32', 'a33'], kamera: ['dekat', 'tua', null, { jarak: 1.3, naik: 0.05 }], pre: 0.3, post: 0.5, diam: true,
     tokoh: { tua: { pos: [-1.2, -4.6, 0.15], eks: 'sedih', tunduk: 0.45 } }, kunci: { tua: [[1.0, { tunduk: 0.2 }], [1.3, { tunduk: 0, lihat: [0, 0.1] }]] } },
   // ===== PINTU DIBUKA =====
-  { id: 'R5', ...RD, lines: ['a34'], opsi: { pintu: (t) => -1.42 * e(cl(t / 1.4)) }, kamera: ['bebas'], cam: [[1.6, 1.6, -0.3], [0.85, 1.35, -3.5], 40], cam2: [[1.45, 1.58, -0.95], [0.85, 1.35, -3.5], 40], pre: 0.6, post: 0.3,
+  { id: 'R5', ...RD, tembus: true, lines: ['a34'], opsi: { pintu: (t) => -1.42 * e(cl(t / 1.4)) }, kamera: ['bebas'], cam: [[1.6, 1.6, -0.3], [0.85, 1.35, -3.5], 40], cam2: [[1.45, 1.58, -0.95], [0.85, 1.35, -3.5], 40], pre: 0.6, post: 0.3,
     tokoh: { raka: { pos: RK_P, eks: 'takut' }, tua: { pos: TU_P, eks: 'sedih' } } },
   { id: 'R6', ...RD, lines: ['a35'], opsi: BUKA, kamera: ['dekat', 'tua'], pre: 0.2, post: 0.3, tokoh: { raka: { pos: RK_P, eks: 'takut' }, tua: { pos: TU_P, eks: 'sedih' } } },
   { id: 'R7', ...RD, lines: ['a36'], opsi: BUKA, kamera: ['ots', 'tua', 'raka', { sisi: -0.3 }], pre: 0.2, post: 0.3,

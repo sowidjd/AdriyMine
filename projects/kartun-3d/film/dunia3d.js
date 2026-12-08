@@ -51,7 +51,7 @@ export const TEMPAT = {
     const gagang = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), std('#c8a24a', 0.4)); gagang.position.set(0.44, -0.08, 0.05); daun.add(gagang);
     // jendela: kusen, kaca tipis, gorden
     for (const [w, h, x, y] of [[1.6, 0.08, JX, 2.29], [1.6, 0.08, JX, 1.01], [0.08, 1.3, JX - 0.79, 1.65], [0.08, 1.3, JX + 0.79, 1.65]]) kotak(G, w, h, 0.14, '#f4efe2', x, y, -3.2);
-    const kaca = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.2), new THREE.MeshStandardMaterial({ color: '#9ab4d0', transparent: true, opacity: 0.12, roughness: 0.1 })); kaca.position.set(JX, 1.65, -3.2); G.add(kaca);
+    const kaca = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.2), new THREE.MeshStandardMaterial({ color: '#9ab4d0', transparent: true, opacity: 0.12, roughness: 0.1 })); kaca.position.set(JX, 1.65, -3.2); kaca.userData.tembus = true; G.add(kaca);
     const gorden = []; for (const s of [-1, 1]) gorden.push(kotak(G, 0.45, 1.65, 0.05, '#b8463a', JX + s * 0.62, 1.62, -3.08));
     // perabot
     kotak(G, 1.9, 0.45, 0.85, '#5a7a8a', -2.2, 0.23, -0.4); kotak(G, 1.9, 0.55, 0.2, '#4a6a7a', -2.2, 0.7, -0.75); kotak(G, 0.2, 0.65, 0.85, '#4a6a7a', -3.1, 0.33, -0.4); kotak(G, 0.2, 0.65, 0.85, '#4a6a7a', -1.3, 0.33, -0.4);

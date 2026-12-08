@@ -38,12 +38,15 @@ function mulut(k, T) {   // 0..1 dari selubung suara (rata-rata 2 frame supaya h
   for (const L of TL.lines) if (L.char === k && T >= L.start && T < L.start + L.env.length / TL.fps) { const i = Math.floor((T - L.start) * TL.fps); return ((L.env[i] || 0) + (L.env[i - 1] ?? L.env[i] ?? 0)) / 4; }
   return 0;
 }
+function tingkatBicara(k, T) { k = window.__suaraDari?.[k] || k; let m = 0; for (const L of TL.lines) if (L.char === k) { const a = L.start, b = L.start + L.env.length / TL.fps; m = Math.max(m, Math.min(1, Math.max(0, (T - a + 0.2) / 0.5), Math.max(0, (b + 0.3 - T) / 0.5))); } return m; }
 function bicara(k, T) { k = window.__suaraDari?.[k] || k; for (const L of TL.lines) if (L.char === k && T >= L.start - 0.1 && T < L.start + L.env.length / TL.fps + 0.1) return true; return false; }
 function keadaan(S, k, t, dasar) { let st = { ...dasar }; for (const [tk, ub] of S.kunci?.[k] || []) if (t >= tk) st = { ...st, ...ub }; return st; }
 const EKS = { gugup: 'cemas', bingung: 'cemas', terkejut: 'kaget', 'tidak-percaya': 'kaget', marah: 'curiga' };
 const v3 = (a) => new THREE.Vector3(...a);
 function kepala(k) { return tokoh[k].o.getObjectByName('Head').getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.07, 0)); }
 function arahTokoh(k) { const r = tokoh[k].o.rotation.y; return [new THREE.Vector3(Math.sin(r), 0, Math.cos(r)), new THREE.Vector3(-Math.cos(r), 0, Math.sin(r))]; }   // depan, kanan-tokoh
+const ray = new THREE.Raycaster();
+function tampak(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
 function kamera(S, t, dur) {
   const [tipe, a, b, o = {}] = S.kamera || ['bebas'];
   let p, l, fov;
@@ -52,9 +55,13 @@ function kamera(S, t, dur) {
     const h = kepala(a), [f, kn] = arahTokoh(a), sisi = o.sisi ?? 0.15;
     if (tipe === 'dekat') { p = h.clone().addScaledVector(f, o.jarak ?? 1.2).addScaledVector(kn, -sisi).add(new THREE.Vector3(0, o.naik ?? 0.02, 0)); l = h.clone().add(new THREE.Vector3(0, -0.04, 0)); fov = o.fov ?? 26; }
     else if (tipe === 'sedang') { const d = h.clone().add(new THREE.Vector3(0, -0.35, 0)); p = d.clone().addScaledVector(f, o.jarak ?? 2.0).addScaledVector(kn, -(o.sisi ?? 0.3)).add(new THREE.Vector3(0, 0.12, 0)); l = d.clone().add(new THREE.Vector3(0, 0.08, 0)); fov = o.fov ?? 30; }
-    else if (tipe === 'ots') { const hb = kepala(b); p = h.clone().addScaledVector(f, -0.55).addScaledVector(kn, o.sisi ?? 0.32).add(new THREE.Vector3(0, 0.12, 0)); l = hb.clone().add(new THREE.Vector3(0, -0.12, 0)); fov = o.fov ?? 32; }
+    else if (tipe === 'ots') { const hb = kepala(b); p = h.clone().addScaledVector(f, -(o.mundur ?? 0.85)).addScaledVector(kn, o.sisi ?? 0.42).add(new THREE.Vector3(0, 0.1, 0)); l = hb.clone().add(new THREE.Vector3(0, -0.12, 0)); fov = o.fov ?? 32; }
   }
   const dorong = (S.dorong ?? 0.05) * (t / Math.max(dur, 0.1)); p.lerp(l, dorong);
+  // kamera tidak boleh masuk tembok/benda: bila ada penghalang antara sasaran dan kamera, kamera maju ke depan penghalang
+  if (!S.tembus && S.tempat) { tempat[S.tempat].grup.updateMatrixWorld(true); const arah = p.clone().sub(l), D = arah.length(); arah.normalize(); ray.set(l, arah); ray.far = D + 0.12;
+    const kena = ray.intersectObject(tempat[S.tempat].grup, true).find((h) => tampak(h.object) && !h.object.userData.tembus && h.object.material?.visible !== false);
+    if (kena) { const baru = Math.max(0.25, kena.distance - 0.15); window.__tabrak = Math.max(window.__tabrak || 0, D - baru); window.__tabrakApa = nama(kena.object); p.copy(l).addScaledVector(arah, baru); } }
   if (S.fx?.includes('zoom')) fov /= 1 + 0.22 * ease(t / 0.25);
   if (S.fx?.includes('goyang')) { const s = 0.015 * Math.max(0, 1 - t / 1.2); p.x += Math.sin(t * 61) * s; p.y += Math.cos(t * 53) * s; }
   const hidup = 0.004; p.x += Math.sin(t * 0.9) * hidup; p.y += Math.sin(t * 0.7 + 1) * hidup;   // kamera "dipegang", sedikit hidup
@@ -94,7 +101,7 @@ window.renderFrame = (idx, t) => {
     if (tengok === undefined && spk && spk !== k && S.tokoh?.[spk]) { const sp = S.tokoh[spk].pos, ang = Math.atan2(sp[0] - pos[0], sp[1] - pos[1]) - pos[2]; tengok = Math.max(-0.7, Math.min(0.7, Math.atan2(Math.sin(ang), Math.cos(ang)))); }
     const sd = seedOf(k), u = (T + sd * 0.37) % 3.3, kedip = st.kedip ?? (u < 0.16 ? 1 - Math.abs(u - 0.08) / 0.08 : 0);
     const bk = S.diam ? 0 : mulut(k, T);
-    terapkan(T3, { ...st, pos, anim, t: (st.animT ?? T) + sd * 0.1, tengok: (tengok || 0) + (bicara(k, T) ? Math.sin(T * 1.7 + sd) * 0.05 : Math.sin(T * 0.5 + sd) * 0.04), tunduk: (st.tunduk || 0) + (bicara(k, T) ? Math.sin(T * 2.3) * 0.03 : 0), buka: bk, kedip, eks: EKS[st.eks] || st.eks || 'datar' });
+    terapkan(T3, { ...st, pos, anim, t: (st.animT ?? T) + sd * 0.1, tengok: (tengok || 0) + (bicara(k, T) ? Math.sin(T * 1.7 + sd) * 0.05 : Math.sin(T * 0.5 + sd) * 0.04), tunduk: (st.tunduk || 0) + (bicara(k, T) ? Math.sin(T * 2.3) * 0.03 : 0), buka: bk, kedip, bicara: tingkatBicara(k, T), eks: EKS[st.eks] || st.eks || 'datar' });
     if (st.alpha != null) transparan(T3, st.alpha); else if (T3._alpha) transparan(T3, 1); T3._alpha = st.alpha != null;
     if (st.hilang) T3.o.visible = false;
   }
@@ -106,6 +113,7 @@ window.renderFrame = (idx, t) => {
     ren.readRenderTargetPixels(rt, 0, 0, 1024, 576, rtBuf); for (let y = 0; y < 576; y++) rtImg.data.set(rtBuf.subarray((575 - y) * 4096, (576 - y) * 4096), y * 4096); rtG.putImageData(rtImg, 0, 0); ctx.wajahCanvas = rtCanvas; }
   P.update(t, op, ctx);
   kamera(S, t, dur);
+  if (window.__periksa) return periksa(S);
   ren.render(scene, cam);
   g.drawImage(ren.domElement, 0, 0);
   // efek layar
@@ -120,4 +128,20 @@ window.renderFrame = (idx, t) => {
   const hs = hudState(SHOTS, TL, idx, t); if (hs) drawHUD(g, hs);
   return kanvas.toDataURL('image/jpeg', 0.92);
 };
+// pemeriksaan otomatis: kepala tokoh menembus benda/tembok, kamera terlalu dekat tokoh, tokoh menembus kamera
+const _b = new THREE.Box3(), _s = new THREE.Sphere();
+function nama(m) { const b = new THREE.Box3().setFromObject(m), c = b.getCenter(new THREE.Vector3()), u = b.getSize(new THREE.Vector3()); return `${m.name || m.geometry.type}[${c.toArray().map((x) => x.toFixed(2))} uk ${u.toArray().map((x) => x.toFixed(2))}]`; }
+function periksa(S) {
+  const msg = []; if (window.__tabrak > 0.05) msg.push(`kamera digeser ${window.__tabrak.toFixed(2)} m (terhalang ${window.__tabrakApa})`); window.__tabrak = 0;
+  const benda = []; if (S.tempat) tempat[S.tempat].grup.traverse((m) => { if (m.isMesh && tampak(m) && !m.userData.tembus) benda.push(m); });
+  const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+  for (const [k, T3] of Object.entries(tokoh)) { if (!T3.o.visible) continue; const h = kepala(k).add(new THREE.Vector3(0, -0.02, 0)); _s.set(h, 0.11);
+    if (!fr.intersectsSphere(_s)) continue;
+    for (const m of benda) { _b.setFromObject(m); const uk = _b.getSize(new THREE.Vector3()); if (Math.min(uk.x, uk.y, uk.z) > 3) continue; if (_b.intersectsSphere(_s)) { msg.push(`kepala ${k} menembus ${nama(m)}`); break; } }
+    const pr = h.clone().project(cam), dk0 = cam.position.distanceTo(h), uk = 0.11 / (dk0 * Math.tan(cam.fov * Math.PI / 360));   // jari-jari kepala di layar (satuan setengah tinggi)
+    const ots = S.kamera?.[0] === 'ots' && S.kamera[1] === k; if (!ots && pr.z < 1 && Math.abs(pr.y) < 1 + uk && (Math.abs(pr.x) > 0.72 || pr.y > 0.8) && uk > 0.05) msg.push(`kepala ${k} terpotong tepi layar`);
+    const dk = dk0; if (dk < 0.6) msg.push(`kamera terlalu dekat kepala ${k} (${dk.toFixed(2)} m)`);
+    T3.o.traverse((m) => { if (m.isSkinnedMesh && !msg.some((x) => x.includes('dalam kamera ' + k))) { _b.setFromObject(m); if (_b.containsPoint(cam.position)) msg.push('kamera di dalam badan ' + k); } }); }
+  return msg;
+}
 window.__tokoh = tokoh; window.__ready = true;
