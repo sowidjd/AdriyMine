@@ -194,9 +194,92 @@ Mata, alis, dan mulut di tokoh 3D Ep07 masih **dilukis di kanvas** yang ditempel
 
 ---
 
+## Bagian 4 — Persendian dan sambungan tubuh
+
+### Kata pemilik (8 Des 2026, utuh)
+> 4. Persendian dan sambungan tubuh
+> Ini sangat penting ketika karakter mulai bergerak.
+> Perhatikan:
+> Bahu harus bisa berputar secara alami.
+> Siku harus menekuk pada arah yang benar.
+> Lutut tidak boleh menekuk ke belakang.
+> Pergelangan tangan tidak boleh terputar secara ekstrem.
+> Pinggul harus memungkinkan kaki bergerak.
+> Leher tidak boleh berputar secara berlebihan.
+> Kesalahan pada bagian ini bisa membuat karakter terlihat seperti boneka rusak.
+
+### Gambar rujukan yang dikirim pemilik (13 gambar, tidak disimpan di repo)
+1. **Kaki lurus vs menekuk dengan jendela tembus pandang ke tulang lutut.** Tulang paha berguling di atas tulang kering, dan tempurung lutut tetap di depan. Paha belakang dan betis tertekan tetapi **tidak hilang**.
+2. **Rig Blender berwarna otot.** Setiap kelompok otot punya pengendali (lingkaran dan panah) tepat di sendinya.
+3. **Ligamen lutut dekat.** Sendi diikat dari samping, jadi lutut hanya bisa menekuk ke satu arah.
+4. **Default vs UNBM (morf koreksi).** Tanpa koreksi, lutut yang menekuk jadi bulat lembek seperti balon. Dengan koreksi, tempurung dan tepi tulang tetap tegas. **Volume dan bentuk sendi harus dijaga saat menekuk.**
+5. **Kerangka tulang di dalam badan (depan dan belakang).** Titik putar tiap tulang tepat di sendi anatomis: bahu, siku, pergelangan, pinggul, lutut, dan pergelangan kaki.
+6. **Tulang siku dari 4 arah.** Ujung siku (olekranon) menonjol ke belakang. Sendi engsel hanya menekuk ke depan, dan putaran lengan bawah terjadi pada dua tulang lengan bawah, bukan di engsel.
+7. **Topologi lutut menekuk 90°.** Garis mesh rapat di lutut. Lipatan belakang lutut menyatu rapi tanpa saling tembus, dan bentuk tempurung tetap terlihat.
+8. **Kerangka dengan titik sendi hijau** di bahu, siku, pergelangan, lutut, dan pergelangan kaki dalam pose T.
+9. **Model otot sendi (bahu, lutut, siku).** Tendon dan otot melintasi sendi, jadi bentuk luar sendi ikut otot, bukan sekadar bola.
+10. **Hierarki sendi (Maya):** head → neck → spine_TOP → spine_MID → pelvis → hip → knee → foot, dan shoulder → elbow → hand.
+11. **Siku menekuk (pahatan).** Ujung siku tajam terlihat, biseps menggembung di depan, lengan bawah tetap bervolume, dan lipatan dalam siku jelas.
+12. **Slide "Skeleton Rigging": Bones, Joints, DOF's, Limits.** Setiap sendi punya **derajat kebebasan** dan **batas**.
+13. **Manusia dengan 6 sendi utama berlabel** (bahu, siku, pergelangan, pinggul, lutut, pergelangan kaki) beserta tulangnya.
+
+### Batas gerak sendi orang dewasa (patokan, derajat dari posisi berdiri netral)
+| Sendi | Gerak yang boleh | Batas aman animasi |
+|---|---|---|
+| Bahu | angkat ke depan, ke samping, ke belakang, putar | depan 0–180, samping 0–180 (di atas ±90 tulang belikat dan selangka **ikut naik**), belakang ≤ 50, putar dalam/luar ≤ 70/90 |
+| Siku | **hanya menekuk ke depan** (engsel) | 0–145; lurus maksimal 0–5 (tidak menekuk ke belakang) |
+| Lengan bawah | putar telapak menghadap atas ↔ bawah | ±80 (diputar oleh lengan bawah, bukan engsel siku/pergelangan) |
+| Pergelangan tangan | tekuk ke telapak/punggung, miring ke ibu jari/kelingking | telapak ≤ 75, punggung ≤ 65, ke ibu jari ≤ 20, ke kelingking ≤ 30; **tidak memelintir sendiri** |
+| Pinggul | angkat kaki ke depan/belakang/samping, putar | depan ≤ 120 (lutut menekuk) / ≤ 90 (lutut lurus), belakang ≤ 25, samping ≤ 45, menyilang ≤ 30, putar ±40 |
+| Lutut | **hanya menekuk ke belakang betis** (engsel) | 0–140; lurus maksimal 0–5; putar sedikit (≤ 10) hanya saat menekuk |
+| Pergelangan kaki | jinjit, tarik ujung kaki ke atas, miring | jinjit ≤ 45, ke atas ≤ 20, miring dalam/luar ≤ 20/15 |
+| Leher | tengok, tunduk, dongak, miring | tengok ±70 (lebih dari ±60 → **bahu/badan ikut berputar**), tunduk ≤ 45, dongak ≤ 55, miring ±35 |
+| Tulang belakang | bungkuk, miring, puntir | dibagi rata ke beberapa ruas (pinggang + dada), tidak menekuk di satu titik |
+
+### Aturan yang bisa dicek (J1–J16)
+| No | Aturan | Cara cek |
+|---|---|---|
+| J1 | **Lutut tidak pernah menekuk ke belakang.** Ujung lutut selalu menghadap ke depan searah jari kaki | pose duduk, jongkok, jalan; foto samping |
+| J2 | **Siku hanya menekuk ke depan.** Ujung siku menghadap ke belakang/bawah, tidak pernah menekuk terbalik | foto samping saat mengangkat HP/menelepon |
+| J3 | Setiap sudut sendi berada dalam tabel batas di atas. Pose yang melewati batas dilarang kecuali adegan cedera yang disengaja | baca sudut tulang tiap pose (skrip) |
+| J4 | Bahu berputar dari sendi bahu. Saat lengan naik di atas bahu, **tulang belikat dan selangka ikut naik**, jadi pundak tidak tetap datar | pose angkat tangan/melambai |
+| J5 | **Pergelangan tangan tidak memelintir sendiri.** Putaran telapak datang dari lengan bawah, dan kulit pergelangan tidak terpilin seperti permen | foto dekat pergelangan saat telapak dibalik |
+| J6 | Pinggul cukup bebas untuk duduk, jongkok, naik tangga, dan melangkah lebar tanpa paha menembus perut/badan | pose duduk & jongkok |
+| J7 | **Leher tidak menengok lebih dari ±70°.** Untuk menengok jauh, bahu lalu badan ikut berputar berurutan (mata → kepala → bahu → pinggang) | foto atas, sudut tengok |
+| J8 | **Volume sendi terjaga saat menekuk.** Tidak mengempis, mengecil, atau menggelembung seperti balon | bandingkan lebar sendi lurus vs menekuk (≤ ±15%) |
+| J9 | Bentuk tulang tetap terbaca saat menekuk: ujung siku menonjol, tempurung lutut di depan, mata kaki terlihat | foto dekat siku/lutut 90° |
+| J10 | Lipatan dalam (belakang lutut, dalam siku, ketiak, selangkangan) menyatu rapi, **tidak saling tembus**, dan tidak ada celah | uji tabrakan mesh pada pose ekstrem |
+| J11 | Otot di sisi yang menekuk **menggembung** (biseps, betis, paha belakang), sedangkan otot di sisi luar **meregang** | foto samping pose menekuk |
+| J12 | Titik putar setiap tulang tepat di pusat sendi anatomis, tidak di tengah otot atau di permukaan kulit | tampilkan kerangka, cek dari 2 arah |
+| J13 | Hierarki tulang benar: pinggul → tulang belakang → dada → leher → kepala, dada → selangka → bahu → siku → pergelangan → jari, dan pinggul → paha → lutut → pergelangan kaki → jari kaki | daftar hierarki |
+| J14 | Pada IK, arah kutub: **lutut menghadap depan, siku ke belakang-luar**. Tidak ada lompatan tiba-tiba (flip) saat target bergerak | animasi target bergerak melingkar |
+| J15 | Kiri dan kanan simetris (panjang tulang, letak sendi, batas gerak), kecuali disengaja oleh desain | bandingkan angka L/R |
+| J16 | Gerakan sendi berurutan seperti manusia (pangkal dulu, ujung menyusul), tidak semua sendi berputar bersamaan seperti robot | lihat kurva animasi |
+
+### Prosedur wajib sebelum karakter dipakai bergerak
+1. **Uji rentang gerak (ROM test):** satu lembar foto berisi pose:
+   - angkat lengan ke depan, ke samping, dan ke atas;
+   - siku 0/90/145;
+   - balik telapak;
+   - pergelangan tekuk;
+   - duduk, jongkok, dan melangkah lebar;
+   - lutut 0/90/140;
+   - jinjit;
+   - tengok kiri dan kanan 70;
+   - tunduk dan dongak.
+2. Untuk setiap pose, cek J1–J16 (sudut, volume, lipatan, dan tembus).
+3. Pasang batas sudut di kode sebelum animasi/IK dijalankan, supaya pose yang salah tidak mungkin terjadi.
+4. Simpan lembar ROM ke `hasil/` (tidak di-commit) dan catat temuan di riwayat karakter.
+
+### Catatan untuk sistem 3D sekarang (`film/tokoh3d.js`)
+- `ikLengan` memakai kutub ke bawah dan belakang-luar, jadi siku sudah menekuk ke arah yang benar (J2, J14).
+- **Belum ada batas sudut sendi.** Tengok/tunduk kepala (`tengok`, `tunduk`) dibagi ke leher dan kepala tanpa dibatasi, dan IK tidak dicek terhadap tabel batas. Sebelum karakter berikutnya, perlu ditambahkan fungsi penjepit sudut (J3, J7) dan uji ROM.
+- Badan bawaan dari model aset (tulang `UpperLeg`/`LowerLeg`) belum diuji untuk J8–J10 pada pose duduk dan jongkok.
+
 ## Riwayat
 | # | Tanggal | Isi |
 |---|---|---|
 | 1 | 8 Des 2026 | Anatomi & proporsi tubuh + 14 gambar rujukan turnaround/otot/kerangka/topologi |
 | 2 | 8 Des 2026 | Tangan & jari + 13 gambar rujukan (punggung/telapak, otot-tendon, topologi, pose) |
 | 3 | 8 Des 2026 | Wajah & struktur kepala + 12 gambar rujukan (kepala 4 arah, topologi, mata & hidung dekat, berbagai suku) |
+| 4 | 8 Des 2026 | Persendian & sambungan tubuh + 13 gambar rujukan (lutut/siku tulang & topologi, rig, hierarki sendi, batas gerak) |
