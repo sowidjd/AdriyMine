@@ -341,6 +341,116 @@ Mata, alis, dan mulut di tokoh 3D Ep07 masih **dilukis di kanvas** yang ditempel
 - Jari dan siku dari model aset belum diuji dengan P6–P9.
 - Untuk karakter baru yang memenuhi aturan ini, perlu **model dengan topologi yang alurnya mengikuti otot** (dibuat sendiri, atau dari aset berlisensi bebas yang topologinya baik). Model itu juga harus diuji deformasinya sebelum dipakai.
 
+## Bagian 6 — Ekspresi dan gerakan
+
+### Kata pemilik (8 Des 2026, utuh)
+> 6. Ekspresi dan gerakan
+>
+> Karakter yang bagus bukan hanya bagus ketika berdiri diam.
+> Uji karakter dengan beberapa gerakan:
+> Berjalan.
+> Berlari.
+> Melompat.
+> Duduk.
+> Membungkuk.
+> Mengangkat tangan.
+> Memegang benda.
+> Menoleh.
+> Berbicara.
+> Tertawa dan marah.
+> Kalau bentuk tubuh berubah aneh ketika melakukan gerakan tersebut, kemungkinan ada masalah pada model, rigging, atau pengaturan deformasi.
+
+### Gambar rujukan yang dikirim pemilik (14 gambar, tidak disimpan di repo)
+1. **Lembar ekspresi 10 wajah pria (realistis):** netral, mata terpejam, kedip satu mata, alis naik, bibir manyun, curiga/marah, senyum tipis, senyum lebar dengan gigi, teriak, dan menguap. **Seluruh wajah ikut bergerak**:
+   - pipi naik saat senyum dan muncul kerut mata;
+   - dahi berkerut saat alis naik;
+   - rahang turun saat mulut terbuka, jadi tidak hanya bibir yang bergerak.
+2. **Rig jalan kartun (3 pose + hasil):**
+   - badan sedikit condong ke depan;
+   - lengan berayun berlawanan dengan kaki;
+   - pinggul dan bahu berputar berlawanan arah;
+   - tumit mendarat dulu.
+3. **Lembar 20 pose tubuh berotot:** kuda-kuda, tendang, lari, angkat tangan, silang tangan, pukul, dan jongkok lebar. Siluet setiap pose jelas, dan berat badan selalu bertumpu pada kaki yang menahan.
+4. **Lembar ekspresi pria berambut hitam:** tertawa, bicara sambil bergerak tangan, curiga, ragu, menatap lembut, berpikir dengan tangan di dagu, senyum puas, dan pusing dengan tangan di kepala. **Tangan ikut berakting** dan menyentuh wajah/kepala tanpa tembus.
+5. **Siklus jalan Contact – Up – Passing – Down – Contact:**
+   - **Contact:** kaki terbuka paling lebar;
+   - **Down:** badan paling rendah, lutut depan menahan berat;
+   - **Passing:** kaki bersilang, badan naik;
+   - **Up:** badan paling tinggi, mendorong dengan jari kaki.
+6. **Pose lambai dari 6 arah (depan, samping, belakang):** pose dicek dari semua sisi. Bahu dan punggung ikut terangkat saat lengan naik.
+7. **Lembar ekspresi pria berkulit gelap:** marah dengan gigi terkatup, senyum, sinis, kaget dengan mata membelalak, bingung, marah sambil menunjuk, mata terpejam tenang, dan cemas. Ekspresinya **kuat dan mudah dibaca dari jauh**.
+8. **8 pose wanita:**
+   - menunjuk, melambai, bicara, dan merentang;
+   - membungkuk;
+   - menoleh ke belakang;
+   - berlari;
+   - menyentuh ujung kaki.
+
+   Lutut, pinggul, dan punggung menekuk wajar.
+9. **3 pose pria bercelana pendek:** tangan menyatu di atas kepala, pose A, dan bertumpu satu kaki dengan tangan di pinggang. Bahu, ketiak, dan lutut tetap berbentuk saat ditekuk.
+10. **Panduan siklus jalan 3D:** pose → Contact → Down → Passing → Up → ulang. Panah menandai putaran bahu dan pinggul tiap fase.
+11. **Lembar ekspresi pria tua botak:**
+    - marah sambil menunjuk, tertawa, dan datar;
+    - berteriak dengan kepalan tangan;
+    - lelah dengan dagu bertumpu tangan;
+    - sedih;
+    - sakit leher dengan tangan memegang tengkuk;
+    - lesu.
+
+    **Kerut kulit tua ikut bergerak.**
+12. **5 pose santai wanita:** bersandar di bangku tinggi, duduk di kotak, berdiri melangkah, duduk satu kaki naik, dan bersandar ke dinding. Badan benar-benar **bertumpu** pada benda (pinggul menempel, punggung menyandar), tidak melayang atau tembus.
+13. **Siklus jalan per bingkai 00–06–12–18–24:** satu langkah sekitar 12 bingkai pada 24 fps. Kepala naik-turun sedikit, dan tangan rileks menggantung.
+14. **Pose wanita berdiri dan berbaring:** silang tangan, berdiri malas, memberi hormat, membungkuk mengintip, terlentang dengan tangan di belakang kepala, dan miring. Di pose berbaring, badan menempel lantai dan berat badan terlihat.
+
+### Daftar uji gerak wajib (G1–G12)
+| No | Gerakan | Yang harus benar |
+|---|---|---|
+| G1 | **Berjalan** | Fase Contact → Down → Passing → Up lengkap. Lengan berayun berlawanan kaki. Bahu dan pinggul berputar berlawanan. Kepala naik-turun ±2–3 cm. Tumit mendarat dulu. **Kaki tidak meluncur di lantai** |
+| G2 | **Berlari** | Ada fase melayang (kedua kaki lepas tanah). Badan condong ke depan. Siku menekuk ±90°. Ayunan lebih besar daripada jalan |
+| G3 | **Melompat** | Ancang-ancang menekuk (antisipasi) → dorong → melayang → **mendarat menekuk meredam**. Tidak langsung kaku |
+| G4 | **Duduk** | Pinggul benar-benar menempel kursi. Paha tidak tembus kursi. Punggung menyandar kalau ada sandaran. Lutut di depan, tidak menembus meja |
+| G5 | **Membungkuk** | Tekuk dibagi ke pinggul dan punggung (lihat J tulang belakang). Lutut sedikit menekuk. Keseimbangan dijaga (pinggul mundur) |
+| G6 | **Mengangkat tangan** | Bahu dan tulang belikat ikut naik (J4, P9). Ketiak tidak penyok. Pose dicek dari depan, samping, dan belakang |
+| G7 | **Memegang benda** | Jari membungkus benda tanpa tembus (lihat T). Benda menempel ke telapak saat bergerak. Berat benda terasa di bahu/lengan |
+| G8 | **Menoleh** | Urutan mata → kepala → bahu. Batas leher ±70° (J7) |
+| G9 | **Berbicara** | Rahang turun, jadi tidak hanya bibir yang bergerak. Bentuk mulut sesuai bunyi (a/i/u/e/o, m-b-p tertutup). Alis dan kepala ikut bergerak kecil. Tangan ikut berakting |
+| G10 | **Tertawa** | Pipi naik, mata menyipit, ada kerut mata. Mulut terbuka dengan gigi terlihat. Bahu atau badan ikut berguncang |
+| G11 | **Marah** | Alis turun dan mengerut ke tengah. Mata menyipit/menatap tajam. Gigi terkatup atau berteriak dengan rahang terbuka. Tangan bisa menunjuk atau mengepal |
+| G12 | **Ekspresi lain wajib:** senang, sedih, kaget, takut, curiga/sinis, bingung, lelah, sakit | Masing-masing mudah dibaca dari jauh dan dari ukuran layar HP. **Seluruh wajah ikut bergerak**, bukan hanya mulut |
+
+### Aturan yang bisa dicek (E1–E12)
+| No | Aturan | Cara cek |
+|---|---|---|
+| E1 | Setiap tokoh wajib lulus G1–G12 **sebelum dipakai di film**. Hasilnya berupa satu lembar uji gerak dan satu lembar ekspresi | lembar foto di `hasil/` |
+| E2 | Saat bergerak, **bentuk tubuh tidak berubah aneh**: tidak ada penyok, lonjong, mengempis, tembus, atau sobek | periksa setiap pose |
+| E3 | Kalau ada bentuk aneh, **cari penyebabnya**, lalu perbaiki sumbernya. Jangan ditutupi kamera. Penyebabnya bisa: model/topologi (P1–P14), rig/titik sendi (J12–J14), atau bobot kulit/deformasi (J8–J10) | catat penyebab |
+| E4 | Setiap pose punya siluet yang jelas. Tangan tidak tertutup badan kecuali disengaja | tampilkan siluet hitam |
+| E5 | Berat badan terasa: titik berat di atas kaki penahan. Saat duduk atau bersandar, badan benar-benar bertumpu pada benda | lihat garis keseimbangan |
+| E6 | Kaki yang menapak **tidak meluncur** di lantai | lacak posisi telapak per bingkai |
+| E7 | Gerak punya antisipasi sebelum aksi dan redaman sesudahnya, jadi tidak mulai atau berhenti mendadak | lihat kurva gerak |
+| E8 | Ekspresi melibatkan alis, kelopak, pipi, mulut, dan rahang sekaligus. Ekspresi yang hanya mengubah garis mulut dilarang | bandingkan wajah netral vs ekspresi |
+| E9 | Tangan ikut berakting saat bicara dan beremosi (menunjuk, mengepal, memegang dagu/kepala), dan **menyentuh wajah tanpa tembus** | foto dekat |
+| E10 | Ekspresi diuji di 3 sudut: depan, tiga perempat, dan samping | lembar ekspresi 3 sudut |
+| E11 | Tokoh tua punya kerut yang ikut bergerak saat berekspresi. Tokoh muda punya kulit yang lebih halus | lembar ekspresi |
+| E12 | Gerak menghormati batas sendi (Bagian 4) dan tetap terlihat baik pada ukuran layar HP | putar video di layar kecil |
+
+### Prosedur wajib
+1. Buat **lembar uji gerak**: jalan (4 fase), lari, lompat (4 fase), duduk, bungkuk, angkat tangan dari 3 arah, pegang HP/gelas, dan menoleh kiri/kanan.
+2. Buat **lembar ekspresi**: netral, bicara (a/i/u/e/o/m), tertawa, marah, senang, sedih, kaget, takut, curiga, bingung, lelah, dan sakit. Masing-masing dari 3 sudut.
+3. Buat video uji jalan dan lari 3 detik dari samping dan depan, lalu cek E6 (kaki meluncur).
+4. Kalau ada yang gagal, perbaiki sesuai E3, lalu ulangi uji.
+
+### Catatan untuk sistem 3D sekarang
+- **Gerak:**
+  - Ep07 memakai animasi bawaan model aset: Walk, Run, Sitting, Idle, ditambah aksi kecil buatan sendiri.
+  - Lompat dan membungkuk belum ada.
+  - Duduk dan jalan belum diuji dengan E5 dan E6.
+- **Wajah:**
+  - Ekspresi masih dilukis (`film/rapi3d.js`: senang, datar, sedih, kaget, curiga, takut, cemas).
+  - **Marah dan tertawa belum ada.**
+  - Pipi dan rahang tidak bergerak, jadi E8 dan G9–G11 belum terpenuhi.
+- Untuk karakter berikutnya, perlu model dengan bentuk wajah yang bisa bergerak (blendshape/morph: rahang, pipi, alis, kelopak), ditambah lembar uji di atas.
+
 ## Riwayat
 | # | Tanggal | Isi |
 |---|---|---|
@@ -349,3 +459,4 @@ Mata, alis, dan mulut di tokoh 3D Ep07 masih **dilukis di kanvas** yang ditempel
 | 3 | 8 Des 2026 | Wajah & struktur kepala + 12 gambar rujukan (kepala 4 arah, topologi, mata & hidung dekat, berbagai suku) |
 | 4 | 8 Des 2026 | Persendian & sambungan tubuh + 13 gambar rujukan (lutut/siku tulang & topologi, rig, hierarki sendi, batas gerak) |
 | 5 | 8 Des 2026 | Topologi + 1 gambar rujukan (wireframe badan, tangan, kepala dengan alur otot) |
+| 6 | 8 Des 2026 | Ekspresi & gerakan + 14 gambar rujukan (lembar ekspresi 4 tokoh, siklus jalan, lembar pose, pose duduk/bersandar/berbaring) |
