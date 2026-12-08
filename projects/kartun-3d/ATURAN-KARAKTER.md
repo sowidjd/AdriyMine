@@ -276,6 +276,71 @@ Mata, alis, dan mulut di tokoh 3D Ep07 masih **dilukis di kanvas** yang ditempel
 - **Belum ada batas sudut sendi.** Tengok/tunduk kepala (`tengok`, `tunduk`) dibagi ke leher dan kepala tanpa dibatasi, dan IK tidak dicek terhadap tabel batas. Sebelum karakter berikutnya, perlu ditambahkan fungsi penjepit sudut (J3, J7) dan uji ROM.
 - Badan bawaan dari model aset (tulang `UpperLeg`/`LowerLeg`) belum diuji untuk J8–J10 pada pose duduk dan jongkok.
 
+## Bagian 5 — Topologi (susunan permukaan model)
+
+### Kata pemilik (8 Des 2026, utuh)
+> 5. Topologi atau susunan permukaan model
+>
+> Topologi adalah susunan garis dan bidang yang membentuk permukaan karakter 3D.
+> Topologi yang baik diperlukan agar:
+> Wajah tidak rusak ketika berekspresi.
+> Mulut bisa membuka dan menutup.
+> Jari bisa ditekuk.
+> Siku bisa menekuk tanpa bentuk aneh.
+> Bahu tidak berubah bentuk secara berlebihan ketika tangan diangkat.
+> Usahakan memiliki alur garis yang mengikuti otot dan persendian, terutama di sekitar mata, mulut, bahu, siku, dan lutut.
+
+### Gambar rujukan yang dikirim pemilik (1 gambar, 3 panel, tidak disimpan di repo)
+1. **Badan penuh:**
+   - Garis biru (alur utama) melingkari mata, mulut, leher, dada, perut, pinggul, bahu, siku, lutut, dan pergelangan.
+   - Kotaknya hampir semua **segi empat** dengan ukuran merata.
+   - Garisnya lebih rapat di sendi dan wajah, dan lebih jarang di paha, betis, dan lengan atas.
+2. **Tangan:**
+   - Setiap jari punya lingkaran garis sendiri dan 3 cincin rapat di setiap ruas.
+   - Alur ibu jari (merah) berputar dari punggung tangan ke telapak.
+   - Garis punggung tangan mengalir lurus ke tiap jari tanpa bertabrakan.
+3. **Kepala:**
+   - Cincin konsentris mengelilingi mata dan mulut.
+   - Ada alur dari cuping hidung turun melewati sudut mulut ke dagu (garis senyum/nasolabial).
+   - Alur dahi dan alis (merah) mengikuti otot pengerut dahi.
+   - Garis leher mengalir ke bahu dan selangka. Telinga punya lingkarannya sendiri.
+
+### Aturan yang bisa dicek (P1–P14)
+| No | Aturan | Cara cek |
+|---|---|---|
+| P1 | Permukaan hampir seluruhnya **segi empat** (quad). Segitiga hanya di tempat yang tidak menekuk dan tidak terlihat | hitung jenis bidang (skrip) |
+| P2 | **Lingkaran konsentris di sekitar mata** (minimal 3 cincin), sehingga kelopak bisa menutup dan menyipit tanpa robek | wireframe wajah + uji kedip/menyipit |
+| P3 | **Lingkaran konsentris di sekitar mulut** (minimal 3 cincin) dan bibir terpisah atas/bawah, sehingga mulut bisa **membuka dan menutup** | uji mulut tertutup / bicara / terbuka lebar |
+| P4 | Alur garis senyum dari cuping hidung melewati sudut mulut ke dagu, sehingga pipi terangkat saat tersenyum | uji ekspresi senang |
+| P5 | Alur dahi dan alis mengikuti otot, sehingga alis bisa naik dan mengerut | uji ekspresi kaget/marah |
+| P6 | **Setiap ruas jari punya ≥ 3 cincin garis**, rapat di buku jari, sehingga jari menekuk tanpa mengempis | uji kepal tangan, foto dekat |
+| P7 | Alur ibu jari berputar dari punggung ke telapak, sehingga ibu jari bisa menyilang ke telapak | uji genggam HP |
+| P8 | **Siku dan lutut punya ≥ 3 cincin rapat** di lipatan (pola "tambahan garis di sisi luar"), sehingga volume terjaga saat menekuk (lihat J8–J10) | uji 90° / maks |
+| P9 | **Bahu dan ketiak punya alur melingkar** yang menyambung ke dada dan punggung, sehingga bentuk bahu tidak penyok atau menggembung saat lengan diangkat | uji lengan 0/90/180 |
+| P10 | Pinggul dan selangkangan punya alur melingkar, sehingga paha bisa diangkat untuk duduk/jongkok tanpa tembus | uji duduk & jongkok |
+| P11 | Kerapatan garis sesuai kebutuhan: **rapat di wajah, tangan, dan sendi**, jarang di bagian yang tidak menekuk | lihat wireframe |
+| P12 | Kotak berukuran merata dan tidak gepeng/memanjang ekstrem. Tidak ada bidang yang sangat kecil di samping bidang besar | lihat wireframe |
+| P13 | Titik bintang (titik yang bertemu 3 atau 5 garis) diletakkan di bagian yang datar dan tidak banyak bergerak, bukan di lipatan sendi | lihat wireframe |
+| P14 | Tidak ada lubang, bidang ganda, atau bidang terbalik. Kiri dan kanan simetris | pemeriksaan mesh (skrip) |
+
+### Prosedur wajib untuk topologi
+1. Tampilkan wireframe tokoh: badan depan, tangan, dan kepala tiga perempat, seperti gambar rujukan. Lalu cek P1–P14.
+2. Lakukan uji deformasi, satu lembar foto berisi:
+   - mata (kedip, sipit), mulut (tertutup, bicara, terbuka lebar), senyum, dan alis naik/mengerut;
+   - kepal tangan dan genggam;
+   - siku dan lutut 90° serta maksimal;
+   - lengan diangkat 90° dan 180°;
+   - duduk dan jongkok.
+3. Kalau ada yang robek, penyok, atau tembus, perbaiki topologinya dulu. Jangan ditutupi dengan sudut kamera.
+
+### Catatan untuk sistem 3D sekarang
+- Tokoh Ep07 memakai **model aset low-poly**. Ekspresi wajah dilukis di permukaan, bukan dari garis mesh yang bisa bergerak. Akibatnya:
+  - P2–P5 belum terpenuhi;
+  - mulut belum benar-benar membuka;
+  - kelopak belum benar-benar menutup.
+- Jari dan siku dari model aset belum diuji dengan P6–P9.
+- Untuk karakter baru yang memenuhi aturan ini, perlu **model dengan topologi yang alurnya mengikuti otot** (dibuat sendiri, atau dari aset berlisensi bebas yang topologinya baik). Model itu juga harus diuji deformasinya sebelum dipakai.
+
 ## Riwayat
 | # | Tanggal | Isi |
 |---|---|---|
@@ -283,3 +348,4 @@ Mata, alis, dan mulut di tokoh 3D Ep07 masih **dilukis di kanvas** yang ditempel
 | 2 | 8 Des 2026 | Tangan & jari + 13 gambar rujukan (punggung/telapak, otot-tendon, topologi, pose) |
 | 3 | 8 Des 2026 | Wajah & struktur kepala + 12 gambar rujukan (kepala 4 arah, topologi, mata & hidung dekat, berbagai suku) |
 | 4 | 8 Des 2026 | Persendian & sambungan tubuh + 13 gambar rujukan (lutut/siku tulang & topologi, rig, hierarki sendi, batas gerak) |
+| 5 | 8 Des 2026 | Topologi + 1 gambar rujukan (wireframe badan, tangan, kepala dengan alur otot) |
