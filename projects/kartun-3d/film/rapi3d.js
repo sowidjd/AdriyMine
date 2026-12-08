@@ -64,7 +64,9 @@ export function pasangWajah(o, opsi = {}) {
   let akhir = '';
   function gambar(e = {}) {
     const kunci = JSON.stringify(e); if (kunci === akhir) return; akhir = kunci;
-    const c = cv.getContext('2d'), W = cv.width, D = 1280, f = (W / S) / D; c.clearRect(0, 0, W, W); c.save(); c.translate(W / 2, W / 2); c.scale(f, f); c.translate(-256, -256);   // satuan gambar: 1280 per meter
+    const c = cv.getContext('2d'), W = cv.width, D = 1280, f = (W / S) / D; c.clearRect(0, 0, W, W);
+    if (opsi.polos) { tex.needsUpdate = true; return; }   // sosok tanpa wajah (bayangan)
+    c.save(); c.translate(W / 2, W / 2); c.scale(f, f); c.translate(-256, -256);   // satuan gambar: 1280 per meter
     const X0 = 256, Y = 256 - 0.03 * D, dx = (jarakMata / 2) * D, ek = e.ekspresi || 'datar', bk = Math.max(0, Math.min(1, e.buka || 0));
     const P = { // bukaan kelopak atas (0 tutup..1 lebar), miring kelopak, alis: naik, miring (+ = ujung dalam turun = marah/curiga), mulut: lengkung (+ senyum)
       senang: { lid: 1.0, lidMiring: 0, aN: 4, aM: -2, lk: 14, pipi: 0.24, pipiNaik: 5 }, datar: { lid: 0.8, lidMiring: 0, aN: 0, aM: 0, lk: 2, pipi: 0.1 },
@@ -104,6 +106,12 @@ export function pasangWajah(o, opsi = {}) {
       c.quadraticCurveTo(X0 + 58, my0 - 30, X0 + 26, my0 - 22); c.quadraticCurveTo(X0, my0 - 30, X0 - 26, my0 - 22); c.quadraticCurveTo(X0 - 58, my0 - 30, X0 - 66, Y + 22); c.closePath(); c.fill();
       c.filter = 'none'; c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.ellipse(X0, my0 + 2, 27, 9, 0, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over';
       c.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 260; i++) { const a = Math.random() * 6.28, r = Math.random(); c.fillRect(X0 + Math.cos(a) * 80 * r, my0 + 10 + Math.sin(a) * 55 * r, 1.4, 2.2); } c.restore(); }
+    // luka: plester di dahi + goresan di pipi
+    if (opsi.luka) { c.save(); c.translate(X0 + 38, Y - 70); c.rotate(-0.4); c.fillStyle = '#e8c8a0'; c.beginPath(); c.roundRect(-34, -11, 68, 22, 8); c.fill(); c.fillStyle = '#d4ae86'; c.fillRect(-10, -9, 20, 18); c.restore();
+      c.strokeStyle = 'rgba(150,40,40,0.75)'; c.lineWidth = 2.5; for (const k of [0, 1, 2]) { c.beginPath(); c.moveTo(X0 - 62 + k * 7, Y + 30 + k * 4); c.lineTo(X0 - 36 + k * 7, Y + 52 + k * 4); c.stroke(); }
+      c.fillStyle = 'rgba(110,60,120,0.25)'; c.beginPath(); c.ellipse(X0 + dx, Y + 4, 26, 21, 0, 0, 7); c.fill(); }
+    // air mata
+    if (e.air) { c.fillStyle = 'rgba(140,200,255,0.75)'; for (const sx of [-1, 1]) { const cx = X0 + sx * dx; c.beginPath(); c.moveTo(cx + sx * 6, Y + 12); c.quadraticCurveTo(cx + sx * 12, Y + 45, cx + sx * 8, Y + 70); c.lineTo(cx + sx * 3, Y + 70); c.quadraticCurveTo(cx + sx * 6, Y + 40, cx + sx * 6, Y + 12); c.fill(); c.beginPath(); c.arc(cx + sx * 6, Y + 72, 5, 0, 7); c.fill(); } }
     // mulut
     const my = Y + jarakMata * 0.87 * D, lebar = ek === 'kaget' ? 10 : 22, lk = P.lk || 0;
     let m = c; if (tempel) { c.restore(); m = cv2.getContext('2d'); m.clearRect(0, 0, cv2.width, cv2.height); m.save(); if (opsi.brewok) { m.fillStyle = opsi.brewok; m.beginPath(); m.roundRect(4, 4, cv2.width - 8, cv2.height - 8, 60); m.fill(); } m.translate(cv2.width / 2, cv2.height / 2); m.scale(cv2.width / (LM * D), cv2.width / (LM * D)); m.translate(-X0, -my); }

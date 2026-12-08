@@ -37,3 +37,20 @@ Tokoh tambahan: **diri kedua** (rambut beruban, kemeja merah tua, hanya tampil d
 
 Folder `../07-3d-part1/`, `../07-3d-part2/`, `../07-3d-part3/` (shots.js + rakit.json; dialog.json = tautan ke naskah di atas). Mesin: `film/film3d.js` (+ `tokoh3d.js`, `dunia3d.js`, `rapi3d.js`).
 Tempat 3D: `kamar`, `halte`, `ruangdepan`, `lab`. Sisipan 2D yang tetap dipakai: `chat07`, `berita07`, `lanjut`.
+
+## Perpanjangan 8 Des 2026 (permintaan pemilik: tiap part ≥ 2:45, pindah tempat, lebih banyak SFX, akhir Part 3 bikin penasaran)
+
+Alur dan dialog asli pemilik **tidak diubah**. Kalimat dan adegan di bawah **ditulis Claude** dari arahan pemilik ("dia ke tempat lain, misal tempat kerja, lalu mendapat ini dan itu"):
+
+- **Part 1** (`07-3d-part1`): adegan kantor C1–C7 (rekan kerja **Bima** membaca berita kecelakaan bus, Raka menelepon balik nomor tak dikenal → "nomor tidak terdaftar"), kalimat a13a–a13g;
+  pesan "Bawa payung hari ini." dan "Jangan lewat jalan biasa." terbukti (D1–D6: hujan deras di kantor, pohon tumbang dan macet di jalan biasa), a23a–a23f;
+  persiapan 19.21–19.30 (E1–E2: kunci pintu, tutup gorden, jarum jam), a28a–a28b.
+- **Part 2** (`07-3d-part2`): Raka keluar mencari pria tua di jalan (F1–F3b), menemukan **kartu identitas terbakar** "PROYEK DUA WAKTU — RAKA, KEPALA PENELITI" (F4–F6), tidak bisa tidur (F6b),
+  besoknya di kantor menemukan **buku catatan kuliahnya** berisi sketsa mesin cincin (F7a–F11), kalimat b32a–b32m. Percakapan pesan P32–P38 dipindah ke kantor; P38b: Raka membeku.
+- **Part 3** (`07-3d-part3`): naik **ojek** ke gang tua (G1–G3), papan "DITUTUP SEJAK 2016", lorong dan pintu besi (G4–G7), c3a–c4b;
+  rekaman diri-diri Raka lain (berjenggot, menangis, terluka; G8–G9), c6a–c6b; tuas mesin + pesan peringatan (G10–G13), c18a–c18d;
+  akhir baru (G14–G18): layar berubah "LANGSUNG", di siaran langsung muncul **sosok tanpa wajah** tepat di belakang Raka, bisikan "Akhirnya kita ketemu, Raka.", Raka menoleh pelan → gelap. c26a–c26e.
+
+Tokoh tambahan 3D: `bima` (rekan kerja, kemeja), `ojek`, `rekJ`/`rekN`/`rekL` (rekaman Raka lain), `sosok` (bayangan hitam tanpa wajah).
+Tempat 3D tambahan (`film/dunia3d07.js`): `kantor` (bisa hujan, laci), `jalan` (siang/sore/malam, macet, motor), `gang` (gerbang berkarat), `lorong` (pintu besi).
+Sisipan tambahan (`film/sisipan07.js`): `telepon07`, `kartu07`, `buku07`.

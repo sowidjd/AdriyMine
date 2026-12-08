@@ -4,7 +4,9 @@
 //   kunci: { k: [[detik, {...}]] }, gerak: { k: { dari|ke:[x,z], t:[a,b], anim } }, kamera: ['dekat'|'sedang'|'ots'|'bebas', a, b],
 //   cam: [[x,y,z],[lx,ly,lz],fov], cam2 (posisi akhir), fx: ['zoom','goyang','glitch','rekaman','putih','hitam'], sisipan }
 import * as THREE from 'three';
-import { TEMPAT } from './dunia3d.js';
+import { TEMPAT as TEMPAT0 } from './dunia3d.js';
+import { TEMPAT07 } from './dunia3d07.js';
+const TEMPAT = { ...TEMPAT0, ...TEMPAT07 };
 import { buatTokoh, terapkan, transparan } from './tokoh3d.js';
 import { draw as drawSisipan } from './sisipan.js';
 import { drawHUD, hudState } from './hud.js';
@@ -87,13 +89,13 @@ window.renderFrame = (idx, t) => {
   if (S.sisipan) { drawSisipan(S.sisipan, g, t, dur, S); const hs0 = hudState(SHOTS, TL, idx, t); if (hs0) drawHUD(g, hs0); return kanvas.toDataURL('image/jpeg', 0.92); }
   for (const [n, P] of Object.entries(tempat)) P.grup.visible = n === S.tempat;
   const P = tempat[S.tempat]; scene.background = new THREE.Color(P.latar);
-  const op = { ...(S.opsi || {}) }; for (const [k, v] of Object.entries(op)) if (typeof v === 'function' && !['layar', 'busX'].includes(k)) op[k] = v(t, dur);
+  const op = { ...(S.opsi || {}) }; for (const [k, v] of Object.entries(op)) if (typeof v === 'function' && !['layar', 'busX', 'motorX', 'jam'].includes(k)) op[k] = v(t, dur);
   // tokoh
   window.__suaraDari = S.suaraDari;   // tokoh di layar memakai suara tokoh lain (mis. rekaman Raka)
   const spk = info.speaker;
   for (const [k, T3] of Object.entries(tokoh)) {
     const d0 = S.tokoh?.[k]; if (!d0) { T3.o.visible = false; continue; }
-    const st = keadaan(S, k, t, d0); if (typeof st.alpha === 'function') st.alpha = st.alpha(t, dur); let pos = [...(st.pos || [0, 0, 0])], anim = st.anim || 'Idle';
+    const st = keadaan(S, k, t, d0); for (const [kk, v] of Object.entries(st)) if (typeof v === 'function') st[kk] = v(t, dur); let pos = [...(st.pos || [0, 0, 0])], anim = st.anim || 'Idle';
     const gr = S.gerak?.[k]; if (gr) { const D = Math.max(0.01, gr.t[1] - gr.t[0]), e = (gr.linear ? Math.max(0, Math.min(1, (t - gr.t[0]) / D)) : ease((t - gr.t[0]) / D)), a0 = gr.dari || pos, a1 = gr.ke || pos;
       pos = [a0[0] + (a1[0] - a0[0]) * e, a0[1] + (a1[1] - a0[1]) * e, pos[2]]; if (t >= gr.t[0] && t <= gr.t[1]) { anim = gr.anim || 'Walk'; if (gr.hadap !== false) pos[2] = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]); } }
     // menoleh otomatis ke yang bicara
@@ -101,17 +103,22 @@ window.renderFrame = (idx, t) => {
     if (tengok === undefined && spk && spk !== k && S.tokoh?.[spk]) { const sp = S.tokoh[spk].pos, ang = Math.atan2(sp[0] - pos[0], sp[1] - pos[1]) - pos[2]; tengok = Math.max(-0.7, Math.min(0.7, Math.atan2(Math.sin(ang), Math.cos(ang)))); }
     const sd = seedOf(k), u = (T + sd * 0.37) % 3.3, kedip = st.kedip ?? (u < 0.16 ? 1 - Math.abs(u - 0.08) / 0.08 : 0);
     const bk = S.diam ? 0 : mulut(k, T);
-    terapkan(T3, { ...st, pos, anim, t: (st.animT ?? T) + sd * 0.1, tengok: (tengok || 0) + (bicara(k, T) ? Math.sin(T * 1.7 + sd) * 0.05 : Math.sin(T * 0.5 + sd) * 0.04), tunduk: (st.tunduk || 0) + (bicara(k, T) ? Math.sin(T * 2.3) * 0.03 : 0), buka: bk, kedip, bicara: tingkatBicara(k, T), eks: EKS[st.eks] || st.eks || 'datar' });
+    terapkan(T3, { ...st, pos, anim, t: (st.animT ?? T) + sd * 0.1, tengok: (tengok || 0) + (bicara(k, T) ? Math.sin(T * 1.7 + sd) * 0.05 : Math.sin(T * 0.5 + sd) * 0.04), tunduk: (st.tunduk || 0) + (bicara(k, T) ? Math.sin(T * 2.3) * 0.03 : 0), buka: bk, kedip, bicara: tingkatBicara(k, T), air: st.air, eks: EKS[st.eks] || st.eks || 'datar' });
     if (st.alpha != null) transparan(T3, st.alpha); else if (T3._alpha) transparan(T3, 1); T3._alpha = st.alpha != null;
     if (st.hilang) T3.o.visible = false;
   }
   // tokoh di layar mesin (render target)
   const ctx = {};
-  if (op.layar === 'wajah' && S.layarTokoh) { const k = S.layarTokoh, h = kepala(k), [f] = arahTokoh(k); camRT.position.copy(h).addScaledVector(f, 1.0).add(new THREE.Vector3(0, 0.0, 0)); camRT.lookAt(h.clone().add(new THREE.Vector3(0, -0.05, 0)));
+  const layarTokoh = typeof S.layarTokoh === 'function' ? S.layarTokoh(t, dur) : S.layarTokoh;
+  if (op.layar === 'wajah' && S.layarCam) {   // siaran langsung: kamera tetap di dalam ruangan
+    camRT.position.set(...S.layarCam[0]); camRT.lookAt(...S.layarCam[1]); camRT.fov = S.layarCam[2] || 40; camRT.updateProjectionMatrix();
+    const lama = scene.background; scene.background = new THREE.Color('#05080c'); ren.setRenderTarget(rt); ren.render(scene, camRT); ren.setRenderTarget(null); scene.background = lama;
+    ren.readRenderTargetPixels(rt, 0, 0, 1024, 576, rtBuf); for (let y = 0; y < 576; y++) rtImg.data.set(rtBuf.subarray((575 - y) * 4096, (576 - y) * 4096), y * 4096); rtG.putImageData(rtImg, 0, 0); ctx.wajahCanvas = rtCanvas; }
+  else if (op.layar === 'wajah' && layarTokoh) { camRT.fov = 24; camRT.updateProjectionMatrix(); const k = layarTokoh, h = kepala(k), [f] = arahTokoh(k); camRT.position.copy(h).addScaledVector(f, 1.0).add(new THREE.Vector3(0, 0.0, 0)); camRT.lookAt(h.clone().add(new THREE.Vector3(0, -0.05, 0)));
     rtL.position.copy(camRT.position).add(new THREE.Vector3(0.4, 0.5, 0)); rtL2.position.copy(h).add(new THREE.Vector3(-0.8, 0.2, -0.6)); rtL.intensity = 6; rtL2.intensity = 3;
     const lama = scene.background; scene.background = new THREE.Color('#0a2a40'); ren.setRenderTarget(rt); ren.render(scene, camRT); ren.setRenderTarget(null); scene.background = lama; rtL.intensity = rtL2.intensity = 0;
     ren.readRenderTargetPixels(rt, 0, 0, 1024, 576, rtBuf); for (let y = 0; y < 576; y++) rtImg.data.set(rtBuf.subarray((575 - y) * 4096, (576 - y) * 4096), y * 4096); rtG.putImageData(rtImg, 0, 0); ctx.wajahCanvas = rtCanvas; }
-  P.update(t, op, ctx);
+  P.update(t, op, ctx); scene.background = new THREE.Color(P.latar);
   kamera(S, t, dur);
   if (window.__periksa) return periksa(S);
   ren.render(scene, cam);

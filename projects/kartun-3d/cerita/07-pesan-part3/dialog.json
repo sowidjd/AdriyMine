@@ -25,12 +25,69 @@
   "pesan": true
  },
  {
+  "id": "c3a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lokasinya di pinggir kota. Jam sebelas malam, gue berangkat."
+ },
+ {
+  "id": "c3b",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ojek nurunin gue di ujung gang. Dia nggak mau masuk lebih jauh."
+ },
+ {
+  "id": "c3c",
+  "suara": "dimas",
+  "tokoh": "ojek",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Saya sampai sini aja ya, Mas. Tempat itu angker.",
+  "naik": 1
+ },
+ {
+  "id": "c3d",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue jalan sendirian. Di ujung gang, ada gedung tua. Gerbangnya berkarat."
+ },
+ {
+  "id": "c3e",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Ada papan tulisan: ditutup sejak tahun dua ribu enam belas."
+ },
+ {
   "id": "c4",
   "suara": "dimas",
   "tokoh": null,
   "tempo": 1.02,
   "takes": 1,
   "teks": "Lokasi itu ternyata sebuah laboratorium tua."
+ },
+ {
+  "id": "c4a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lorongnya gelap. Lampunya cuma nyala setengah."
+ },
+ {
+  "id": "c4b",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Di ujung lorong ada pintu besi. Dan pintunya... udah kebuka sedikit."
  },
  {
   "id": "c5",
@@ -47,6 +104,23 @@
   "tempo": 1.02,
   "takes": 1,
   "teks": "Di sana juga ada banyak rekaman. Semuanya berisi gue. Dengan versi yang berbeda-beda."
+ },
+ {
+  "id": "c6a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Ada gue yang berjenggot. Ada gue yang nangis. Ada gue yang mukanya penuh luka."
+ },
+ {
+  "id": "c6b",
+  "suara": "dimas",
+  "tokoh": "rekam2",
+  "tempo": 0.93,
+  "takes": 2,
+  "teks": "Jangan percaya siapa pun. Termasuk dirimu sendiri.",
+  "naik": -1
  },
  {
   "id": "c7",
@@ -150,6 +224,38 @@
   "teks": "Sekarang gue harus milih. Hancurin mesin ini... atau nyalain."
  },
  {
+  "id": "c18a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tangan gue udah megang tuas mesin."
+ },
+ {
+  "id": "c18b",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Tiba-tiba, HP gue bergetar. Pesan dari dia yang pertama."
+ },
+ {
+  "id": "c18c",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Jangan. Kalau kamu menyalakannya, kamu tidak akan bisa kembali."
+ },
+ {
+  "id": "c18d",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Tangan gue gemetar."
+ },
+ {
   "id": "c19",
   "suara": "dimas",
   "tokoh": null,
@@ -212,6 +318,47 @@
   "tempo": 0.95,
   "takes": 3,
   "teks": "Tanggal itu... hari ini."
+ },
+ {
+  "id": "c26a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Lalu rekamannya berganti."
+ },
+ {
+  "id": "c26b",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Layar nunjukin ruangan ini. Dari belakang punggung gue. Saat ini juga."
+ },
+ {
+  "id": "c26c",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Dan di rekaman itu... ada seseorang berdiri tepat di belakang gue."
+ },
+ {
+  "id": "c26d",
+  "suara": "dimas",
+  "tokoh": "bisik",
+  "tempo": 0.9,
+  "takes": 2,
+  "teks": "Akhirnya kita ketemu, Raka.",
+  "naik": -4
+ },
+ {
+  "id": "c26e",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.93,
+  "takes": 1,
+  "teks": "Gue noleh, pelan-pelan."
  },
  {
   "id": "c27",

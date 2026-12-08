@@ -23,8 +23,8 @@ function bingkaiFoto(G, x, y, z, ry, w, h, gambar) { const f = kotak(G, w + 0.05
 function jam(G, x, y, z, ry = 0, hh = 19, mm = 30) { const c = new THREE.Group(); c.position.set(x, y, z); c.rotation.y = ry; G.add(c);
   const muka = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 32), std('#fafafa', 0.5)); muka.rotation.x = Math.PI / 2; c.add(muka);
   const tepi = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 32), std('#3a2a1a', 0.5)); c.add(tepi);
-  const jarum = (l, w, a) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, l, 0.01), std('#1a1a1a')); m.geometry.translate(0, l / 2, 0); m.position.z = 0.03; m.rotation.z = -a; c.add(m); };
-  jarum(0.11, 0.022, ((hh % 12) + mm / 60) / 12 * Math.PI * 2); jarum(0.16, 0.014, mm / 60 * Math.PI * 2); return c; }
+  const jarum = (l, w, a) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, l, 0.01), std('#1a1a1a')); m.geometry.translate(0, l / 2, 0); m.position.z = 0.03; m.rotation.z = -a; c.add(m); return m; };
+  const j1 = jarum(0.11, 0.022, 0), j2 = jarum(0.16, 0.014, 0); c.atur = (h, m) => { j1.rotation.z = -((h % 12) + m / 60) / 12 * Math.PI * 2; j2.rotation.z = -m / 60 * Math.PI * 2; }; c.atur(hh, mm); return c; }
 function lampuGantung(G, x, y, z, warna = '#ffe2b0', kuat = 20, jarak = 9) {
   const L = new THREE.PointLight(warna, kuat, jarak, 1.6); L.position.set(x, y, z); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.0008; L.shadow.normalBias = 0.03; L.shadow.radius = 4; G.add(L);
   const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff2c0' })); b.position.set(x, y, z); G.add(b);
@@ -56,9 +56,14 @@ export const TEMPAT = {
     // perabot
     kotak(G, 1.9, 0.45, 0.85, '#5a7a8a', -2.2, 0.23, -0.4); kotak(G, 1.9, 0.55, 0.2, '#4a6a7a', -2.2, 0.7, -0.75); kotak(G, 0.2, 0.65, 0.85, '#4a6a7a', -3.1, 0.33, -0.4); kotak(G, 0.2, 0.65, 0.85, '#4a6a7a', -1.3, 0.33, -0.4);
     kotak(G, 0.9, 0.06, 0.5, '#7a4a2a', -2.1, 0.42, 0.5); for (const [x, z] of [[-2.5, 0.3], [-1.7, 0.3], [-2.5, 0.7], [-1.7, 0.7]]) kotak(G, 0.05, 0.4, 0.05, '#5a3a1a', x, 0.2, z);
-    jam(G, 2.3, 2.1, -3.13, 0, 19, 30);
+    const jamD = jam(G, 2.3, 2.1, -3.13, 0, 19, 30);
     bingkaiFoto(G, 2.3, 1.45, -3.13, 0, 0.5, 0.36, (g, w, h) => { g.fillStyle = '#c8d8b0'; g.fillRect(0, 0, w, h); g.fillStyle = '#7a9a6a'; g.beginPath(); g.moveTo(0, h); g.lineTo(w * 0.4, h * 0.3); g.lineTo(w, h); g.fill(); });
     kotak(G, 0.5, 1.1, 0.4, '#8a6a4a', 2.85, 0.55, -1.0); const pot = silinder(G, 0.12, 0.25, '#a85a3a', 2.85, 1.23, -1.0); const daunT = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10), std('#4a7a3a')); daunT.position.set(2.85, 1.55, -1.0); G.add(daunT);
+    // kartu setengah hangus di lantai (opsi.kartu)
+    const kartu = new THREE.Mesh(new THREE.PlaneGeometry(0.086, 0.054), new THREE.MeshStandardMaterial({ roughness: 0.6, map: kanvasTex(344, 216, (g, w, h) => { g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f3a5f'; g.fillRect(0, 0, w, 48); g.fillStyle = '#fff'; g.font = 'bold 22px sans-serif'; g.fillText('PROYEK DUA WAKTU', 70, 32);
+      g.fillStyle = '#9aa4b2'; g.fillRect(16, 64, 80, 110); g.fillStyle = '#161414'; g.font = 'bold 30px sans-serif'; g.fillText('RAKA', 112, 100); g.fillStyle = '#1f3a5f'; g.font = 'bold 18px sans-serif'; g.fillText('KEPALA PENELITI', 112, 130);
+      const gr = g.createLinearGradient(w, h, w * 0.45, h * 0.35); gr.addColorStop(0, '#120a04'); gr.addColorStop(0.45, '#2a1406'); gr.addColorStop(0.6, 'rgba(120,60,20,0.5)'); gr.addColorStop(0.75, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) }));
+    kartu.rotation.x = -Math.PI / 2; kartu.rotation.z = 0.5; kartu.position.set(0.75, 0.004, -2.9); kartu.visible = false; G.add(kartu);
     // cahaya
     const lampu = lampuGantung(G, 0, 2.6, -0.8);
     const hemi = new THREE.HemisphereLight('#9aa8d8', '#5a4a3a', 1.1); G.add(hemi);
@@ -66,10 +71,10 @@ export const TEMPAT = {
     const terasJ = new THREE.PointLight('#ffcf8a', 4, 4, 2); terasJ.position.set(JX + 0.4, 2.5, -4.0); G.add(terasJ);
     const bohlamT = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffe0a0' })); bohlamT.position.set(PX, 2.7, -3.35); G.add(bohlamT);
     return { grup: G, latar: '#0c0d14', update(t, op = {}) {
-      engsel.rotation.y = op.pintu ?? 0;
+      engsel.rotation.y = op.pintu ?? 0; if (op.jam) { const [h, m] = typeof op.jam === 'function' ? op.jam(t) : op.jam; jamD.atur(h, m); } else jamD.atur(19, 30);
       const kd = op.kedip ? (Math.sin(t * 37) > 0.2 || Math.sin(t * 13.3) > 0.6 ? 0.15 : 1) : 1;   // lampu berkedip
       lampu.L.intensity = lampu.kuat * kd * (op.redup ?? 1); lampu.b.material.color.set(kd < 1 ? '#555' : '#fff2c0'); hemi.intensity = 1.1 * (kd < 1 ? 0.4 : 1) * (op.redup ?? 1);
-      gorden[1].position.x = JX + 0.62 - (op.intip ? 0.25 : 0);
+      gorden[1].position.x = JX + 0.62 - (op.intip ? 0.25 : 0); kartu.visible = !!op.kartu;
     } };
   },
 
@@ -182,3 +187,4 @@ export const TEMPAT = {
     } };
   },
 };
+export { std, kotak, silinder, kanvasTex, teksLantai, lantai, dinding, dindingSamping, lampuGantung, jam };

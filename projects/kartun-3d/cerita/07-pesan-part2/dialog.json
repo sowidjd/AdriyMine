@@ -267,6 +267,111 @@
   "teks": "Rumah kembali sunyi. Gue berdiri sendirian, megang HP."
  },
  {
+  "id": "b32a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue lari keluar. Nyari dia."
+ },
+ {
+  "id": "b32b",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 1.0,
+  "takes": 2,
+  "teks": "Hei! Kamu di mana?!"
+ },
+ {
+  "id": "b32c",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Jalanan kosong. Cuma lampu jalan yang kedip-kedip."
+ },
+ {
+  "id": "b32d",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Pas gue balik ke dalam, ada sesuatu di lantai. Di tempat dia berdiri tadi."
+ },
+ {
+  "id": "b32e",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Sebuah kartu. Setengahnya hangus."
+ },
+ {
+  "id": "b32f",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Kepala peneliti. Proyek Dua Waktu."
+ },
+ {
+  "id": "b32g",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Dan nama di kartu itu... nama gue."
+ },
+ {
+  "id": "b32h",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Besoknya di kantor, gue nggak bisa fokus."
+ },
+ {
+  "id": "b32i",
+  "suara": "dimas",
+  "tokoh": "bima",
+  "tempo": 1.04,
+  "takes": 2,
+  "teks": "Ka, lo kenapa? Muka lo pucat banget.",
+  "naik": 2
+ },
+ {
+  "id": "b32j",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 0.97,
+  "takes": 2,
+  "teks": "Nggak apa-apa. Kurang tidur aja."
+ },
+ {
+  "id": "b32k",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue buka laci meja. Ada buku catatan lama, zaman kuliah."
+ },
+ {
+  "id": "b32l",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Di halaman terakhir, ada gambar mesin. Bentuknya bundar. Persis kayak di rekaman."
+ },
+ {
+  "id": "b32m",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Gue bahkan udah lupa, pernah gambar ini."
+ },
+ {
   "id": "b33",
   "suara": "dimas",
   "tokoh": null,

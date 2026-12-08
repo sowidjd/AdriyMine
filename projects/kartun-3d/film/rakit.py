@@ -204,6 +204,9 @@ def sintesis(nama, dur=None):
         n = int(dur * SR); t = np.arange(n) / SR; a = _bp(r.standard_normal(n), 180, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.13 * t) ** 2) * 0.06
     elif nama == 'dengung':   # dengung rendah yang janggal (kampung singgah)
         n = int((dur or 3.0) * SR); t = np.arange(n) / SR; a = (np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 82.4 * t + np.sin(t * 0.7)) * 0.3 + _lp(r.standard_normal(n), 300) * 0.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * t)) * 0.05
+    elif nama in ('langkah1', 'langkah2'):   # satu langkah kaki: hentakan tumit rendah + gesekan sol
+        n = int(0.22 * SR); t = np.arange(n) / SR; berat = 1.0 if nama == 'langkah1' else 0.8
+        a = _lp(r.standard_normal(n), 700) * np.exp(-t * 55) * 0.9 * berat + _bp(r.standard_normal(n), 1500, 5000) * np.exp(-((t - 0.035) * 60) ** 2) * 0.12 + np.sin(2 * np.pi * 85 * t) * np.exp(-t * 40) * 0.35 * berat
     elif nama == 'statis':    # desis TV tabung / kaset
         n = int((dur or 1.0) * SR); t = np.arange(n) / SR; a = _bp(r.standard_normal(n), 1500, 7000) * 0.05 * (1 + 0.3 * np.sin(2 * np.pi * 60 * t))
     else: raise KeyError(nama)
@@ -224,6 +227,21 @@ def efek(nama, t):
     for r in range(E.get('ulang', 1)): taruh(a * (1 - 0.15 * r if E.get('turun') else 1), t + r * E.get('jarak', 0))
 for s in TL['shots']:
     for nama, dt in SH[s['id']].get('sfx', []): efek(nama, s['start'] + dt)
+# langkah kaki otomatis dari 'gerak' di shots.js (Walk/Run), selang-seling kiri/kanan, sedikit acak
+rl = np.random.default_rng(11)
+for s in TL['shots']:
+    for k, G in (SH[s['id']].get('gerak') or {}).items():
+        anim = G.get('anim', 'Walk')
+        if anim not in ('Walk', 'Run') or G.get('senyap'): continue
+        jarak = 0.3 if anim == 'Run' else 0.5; tt = G['t'][0] + 0.12; i = 0
+        while tt < G['t'][1] - 0.05:
+            a = sintesis('langkah1' if i % 2 == 0 else 'langkah2') * 10 ** ((cfg.get('langkah_gain', -6) + rl.uniform(-2, 1) + (2 if anim == 'Run' else 0)) / 20); taruh(a, s['start'] + tt)
+            tt += jarak * rl.uniform(0.94, 1.06); i += 1
+# suara latar tempat: rakit.json "latar": [{dari, sampai, efek}] — efek diulang sepanjang rentang, ujung dipudarkan
+for B in cfg.get('latar', []):
+    a0, b0 = shot_at[B['dari']], shot_at[B['sampai']]; t0, t1 = a0['start'], b0['start'] + b0['dur']; E = EF[B['efek']]; f = E['file']
+    a = muat(f'{repo}/projects/sfx-saya/mixkit/normal/{f[7:]}.wav' if f.startswith('mixkit:') else f'{SFXDIR}/{f}', E.get('gain', 0)) if not f.startswith('sintesis:') else sintesis(f[9:], t1 - t0) * 10 ** (E.get('gain', 0) / 20)
+    n = int((t1 - t0) * SR); a = np.concatenate([a] * int(np.ceil(n / len(a))))[:n].copy(); fd = min(n // 2, int(0.6 * SR)); a[:fd] *= np.linspace(0, 1, fd)[:, None]; a[-fd:] *= np.linspace(1, 0, fd)[:, None]; taruh(a, t0)
 for nama, sid, dt in cfg.get('efek_tambahan', []): efek(nama, shot_at[sid]['start'] + dt)
 for sid in TL['pokoknya']:
     L = next(l for l in TL['lines'] if l['shot'] == sid); efek('ting', L['start'] + 0.08)

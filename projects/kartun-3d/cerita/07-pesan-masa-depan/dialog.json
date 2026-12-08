@@ -104,6 +104,64 @@
   "teks": "Gue terdiam."
  },
  {
+  "id": "a13a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue sampai di kantor, telat setengah jam."
+ },
+ {
+  "id": "a13b",
+  "suara": "dimas",
+  "tokoh": "bima",
+  "tempo": 1.04,
+  "takes": 2,
+  "teks": "Ka! Lo liat berita? Bus jurusan lo kecelakaan tadi pagi!",
+  "naik": 2
+ },
+ {
+  "id": "a13c",
+  "suara": "dimas",
+  "tokoh": "raka",
+  "tempo": 0.95,
+  "takes": 2,
+  "teks": "Harusnya... gue ada di bus itu."
+ },
+ {
+  "id": "a13d",
+  "suara": "dimas",
+  "tokoh": "bima",
+  "tempo": 1.04,
+  "takes": 2,
+  "teks": "Hah? Terus kok lo nggak naik?",
+  "naik": 2
+ },
+ {
+  "id": "a13e",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Gue nggak jawab. Gue buka lagi pesan semalam. Terus gue coba telepon nomornya."
+ },
+ {
+  "id": "a13f",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Nomornya... nggak terdaftar."
+ },
+ {
+  "id": "a13g",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.98,
+  "takes": 1,
+  "teks": "Siapa pun yang ngirim pesan itu, dia tahu sesuatu yang belum terjadi."
+ },
+ {
   "id": "a14",
   "suara": "dimas",
   "tokoh": null,
@@ -184,6 +242,54 @@
   "teks": "Hari-hari berikutnya, gue mulai ngikutin pesan itu."
  },
  {
+  "id": "a23a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Bawa payung hari ini."
+ },
+ {
+  "id": "a23b",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Padahal langit cerah banget."
+ },
+ {
+  "id": "a23c",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Siangnya... hujan deras."
+ },
+ {
+  "id": "a23d",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.97,
+  "takes": 1,
+  "teks": "Jangan lewat jalan biasa."
+ },
+ {
+  "id": "a23e",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Sorenya, jalan itu macet total. Ada pohon tumbang."
+ },
+ {
+  "id": "a23f",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Semuanya... selalu tepat."
+ },
+ {
   "id": "a24",
   "suara": "dimas",
   "tokoh": null,
@@ -222,6 +328,22 @@
   "tempo": 0.97,
   "takes": 1,
   "teks": "Gue makin takut."
+ },
+ {
+  "id": "a28a",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 1.02,
+  "takes": 1,
+  "teks": "Besoknya, gue pulang lebih cepat. Pintu gue kunci. Gorden gue tutup."
+ },
+ {
+  "id": "a28b",
+  "suara": "dimas",
+  "tokoh": null,
+  "tempo": 0.95,
+  "takes": 1,
+  "teks": "Jam tujuh lewat dua puluh sembilan."
  },
  {
   "id": "a29",

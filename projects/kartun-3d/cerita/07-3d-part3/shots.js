@@ -7,7 +7,14 @@ export const CAST3D = {
   // diri Raka yang kedua (tampil di layar mesin): rambut beruban, kemeja merah tua, tanpa jas
   kedua: { model: 'panjang', warna: { Shirt: '#6a2a2a', Pants: '#2a2a30', Hair: '#8a847c', Skin: '#c09060', Socks: '#222' }, wajah: { alis: '#7a746c', iris: '#4a3a2a', tua: true } },
   rekam: C1.raka,   // Raka di rekaman (tampil di layar mesin)
+  // versi-versi Raka lain di rekaman lama
+  rekJ: { ...C1.raka, wajah: { ...C1.raka.wajah, brewok: '#2a1d14', mulutTempel: true, lebarMulut: 0.042 } },
+  rekN: C1.raka,
+  rekL: { ...C1.raka, warna: { ...C1.raka.warna, Shirt: '#5a5e66' }, wajah: { ...C1.raka.wajah, luka: true } },
+  ojek: { model: 'panjang', warna: { Shirt: '#2e7d32', Pants: '#2a2a30', Hair: '#1a1410', Skin: '#b07a4e' }, wajah: { alis: '#1a1410', iris: '#3a2a1a' }, tinggi: 1.68 },
+  sosok: { model: 'jas', warna: { Shirt: '#0c0d10', Pants: '#08090b', Hair: '#08090b', Skin: '#121316', TieTexture: 'sembunyi', Details: '#0c0d10' }, wajah: { polos: true, kulit: '#121316' }, tinggi: 1.8 },
 };
+const e = (t) => t * t * (3 - 2 * t), cl = (x) => Math.max(0, Math.min(1, x));
 const dia = (s, t = 0) => ({ d: 'dia', s, t });
 const KASUR = { pos: [-1.6, -0.1, 0], anim: 'Sitting', animT: 1.2, naik: 0.1, hp: true, hpTinggi: 0.0, tunduk: 0.35 };
 const LEBAR_K = { kamera: ['bebas'], cam: [[-0.3, 1.4, 2.6], [-1.55, 0.9, -0.3], 38], cam2: [[-0.35, 1.38, 2.35], [-1.55, 0.9, -0.3], 38] };
@@ -18,16 +25,38 @@ const LAYAR_K = { opsi: { mesin: 1, layar: 'wajah' }, layarTokoh: 'kedua' };
 const LAYAR_R = { opsi: { mesin: 2, layar: 'wajah', semuaLayar: 1 }, layarTokoh: 'rekam' };
 const DEKAT_LAYAR = { kamera: ['bebas'], cam: [[0, 1.85, -1.45], [0, 1.85, -3.2], 40], cam2: [[0, 1.85, -1.6], [0, 1.85, -3.2], 40] };
 const BALIK = { kamera: ['bebas'], cam: [[0.3, 1.78, 1.1], [-0.05, 1.7, -3.2], 38], cam2: [[0.28, 1.78, 0.85], [-0.05, 1.7, -3.2], 36] };
+const JAUH3 = { rekJ: { pos: [50, 30, 0], eks: 'curiga' }, rekN: { pos: [60, 30, 0], eks: 'sedih', air: true }, rekL: { pos: [70, 30, 0], eks: 'takut' } };
+const JLM = { tempat: 'jalan', opsi: { malam: true, motorX: 1.0 } };
+const OJ = { pos: [0.75, 1.6, Math.PI / 2], anim: 'Sitting', animT: 1.2, naik: 0.42, eks: 'cemas' }, RK_J = [1.0, 2.75, -2.6];
+const GG = { tempat: 'gang' }, LR = { tempat: 'lorong' };
+const SOSOK = [0.05, 0.35, Math.PI];   // berdiri tepat di belakang Raka
 export const SHOTS = [
   // ===== PENGAIT =====
   { id: 'Q1', tempat: 'kamar', lines: ['c1'], ...LEBAR_K, pre: 0.4, post: 0.3, tokoh: { raka: { ...KASUR, eks: 'cemas' } } },
   { id: 'Q2', tempat: 'kamar', lines: ['c2'], kamera: ['dekat', 'raka', null, { jarak: 1.2, sisi: 0.2, naik: -0.03 }], pre: 0.2, post: 0.2, tokoh: { raka: { ...KASUR, eks: 'cemas', tunduk: 0.2 } } },
   { id: 'Q3', tempat: 'kamar', lines: ['c3'], sisipan: 'chat07', chat: [dia('Datanglah ke lokasi ini.', 0.3)], pre: 0.6, post: 0.5 },
+  // ===== BERANGKAT =====
+  { id: 'G1', tempat: 'ruangdepan', opsi: { pintu: -1.42 }, lines: ['c3a'], kamera: ['bebas'], cam: [[-0.5, 1.55, 1.8], [0.5, 1.3, -2.2], 40], pre: 0.2, post: 0.4,
+    gerak: { raka: { dari: [-0.2, -0.6], ke: [0.9, -4.6], t: [0.3, 3.2] } }, tokoh: { raka: { pos: [0.9, -4.6, Math.PI], eks: 'cemas' } } },
+  { id: 'G2', ...JLM, lines: ['c3b'], kamera: ['bebas'], cam: [[3.6, 1.5, 5.0], [0.8, 1.0, 1.8], 40], cam2: [[3.3, 1.5, 4.6], [0.8, 1.0, 1.8], 40], pre: 0.2, post: 0.3,
+    gerak: { raka: { dari: [0.9, 2.0], ke: [RK_J[0], RK_J[1]], t: [0.2, 1.2] } }, tokoh: { ojek: OJ, raka: { pos: RK_J, eks: 'cemas' } } },
+  { id: 'G3', ...JLM, lines: ['c3c'], kamera: ['dekat', 'ojek', null, { jarak: 1.3, sisi: 0.25 }], pre: 0.15, post: 0.4, tokoh: { ojek: { ...OJ, tengok: 0.6 }, raka: { pos: RK_J, eks: 'cemas' } } },
+  { id: 'G4', ...GG, lines: ['c3d'], kamera: ['bebas'], cam: [[0.5, 1.7, 6.0], [0, 1.3, -8], 44], cam2: [[0.4, 1.7, 3.6], [0, 1.3, -8], 44], pre: 0.2, post: 0.6,
+    gerak: { raka: { dari: [0, 4.6], ke: [0, -6.6], t: [0, 6.0], linear: true } }, tokoh: { raka: { pos: [0, -6.6, Math.PI], eks: 'cemas' } } },
+  { id: 'G5', ...GG, lines: ['c3e'], kamera: ['bebas'], cam: [[0.75, 1.55, -6.6], [0.55, 1.5, -7.95], 36], cam2: [[0.65, 1.52, -7.0], [0.55, 1.5, -7.95], 36], dorong: 0, pre: 0.3, post: 0.5, tokoh: {} },
+  { id: 'Q4', ...GG, tembus: true, opsi: { gerbang: (t) => 1.1 * e(cl((t - 0.3) / 1.6)) }, lines: ['c4'], kamera: ['bebas'], cam: [[0.7, 1.6, -4.2], [0, 1.4, -9.5], 46], pre: 0.3, post: 0.6,
+    gerak: { raka: { dari: [0, -6.8], ke: [-0.2, -10.5], t: [1.3, 3.8] } }, tokoh: { raka: { pos: [0, -6.8, Math.PI], eks: 'cemas' } } },
+  // ===== LORONG =====
+  { id: 'G6', ...LR, lines: ['c4a'], kamera: ['bebas'], cam: [[0.45, 1.55, 6.3], [0, 1.4, -8], 46], cam2: [[0.4, 1.55, 3.0], [0, 1.4, -8], 46], pre: 0.2, post: 0.5,
+    gerak: { raka: { dari: [0, 5.2], ke: [0, -1.0], t: [0, 5.0], linear: true } }, tokoh: { raka: { pos: [0, -1.0, Math.PI], eks: 'takut' } } },
+  { id: 'G7', ...LR, tembus: true, opsi: { pintuBesi: (t) => 0.12 + 0.6 * e(cl((t - 2.4) / 1.4)) }, lines: ['c4b'], kamera: ['bebas'], cam: [[1.0, 1.5, -4.2], [-0.1, 1.2, -8.1], 40], pre: 0.2, post: 0.8,
+    gerak: { raka: { dari: [0, -2.5], ke: [0.1, -7.3], t: [0, 2.4] } }, tokoh: { raka: { pos: [0.1, -7.3, Math.PI], eks: 'takut' } }, kunci: { raka: [[2.4, { tunjuk: [0.3, 1.1, -8.1] }]] } },
   // ===== LABORATORIUM =====
-  { id: 'Q4', ...LAB, opsi: { mesin: 0 }, lines: ['c4'], kamera: ['bebas'], cam: [[1.9, 1.6, 2.8], [0, 1.2, -1.5], 40], cam2: [[1.7, 1.6, 2.4], [0, 1.2, -1.5], 40], pre: 0.3, post: 0.3,
+  { id: 'Q5', ...LAB, opsi: { mesin: 0 }, lines: ['c5'], kamera: ['bebas'], cam: [[2.4, 1.7, 4.4], [0, 1.5, -2.6], 40], cam2: [[2.1, 1.7, 3.6], [0, 1.6, -2.6], 38], pre: 0.3, post: 0.3,
     gerak: { raka: { dari: [0.9, 2.6], ke: [RK[0], RK[1]], t: [0, 2.6], anim: 'Walk' } }, tokoh: { raka: { pos: RK, eks: 'cemas' } } },
-  { id: 'Q5', ...LAB, opsi: { mesin: 0 }, lines: ['c5'], kamera: ['bebas'], cam: [[0.5, 1.7, 1.2], [0, 1.6, -3.2], 42], cam2: [[0.45, 1.7, 0.7], [0, 1.65, -3.2], 38], pre: 0.2, post: 0.4, tokoh: { raka: { pos: RK, eks: 'kaget' } } },
   { id: 'Q6', ...LAB, opsi: { mesin: 0 }, lines: ['c6'], kamera: ['bebas'], cam: [[-1.1, 1.65, 1.6], [-4.9, 1.7, -0.6], 44], cam2: [[-1.3, 1.65, 1.3], [-4.9, 1.7, -0.6], 42], pre: 0.2, post: 0.3, tokoh: { raka: { pos: [-3.1, 0.3, -Math.PI / 2], eks: 'kaget' } } },
+  { id: 'G8', ...LAB, opsi: { mesin: 0, layar: 'wajah' }, layarTokoh: (t, d) => (t < d * 0.36 ? 'rekJ' : t < d * 0.68 ? 'rekN' : 'rekL'), lines: ['c6a'], fx: ['rekaman'], ...DEKAT_LAYAR, pre: 0.2, post: 0.3, tokoh: { ...JAUH3 } },
+  { id: 'G9', ...LAB, opsi: { mesin: 0, layar: 'wajah' }, layarTokoh: 'rekL', suaraDari: { rekL: 'rekam2' }, lines: ['c6b'], fx: ['rekaman'], ...DEKAT_LAYAR, dorong: 0.12, pre: 0.3, post: 0.6, tokoh: { rekL: { ...JAUH3.rekL, eks: 'takut' } } },
   { id: 'Q7', ...LAB, opsi: { mesin: 0 }, lines: ['c7'], kamera: ['dekat', 'raka'], pre: 0.2, post: 0.3, tokoh: { raka: { pos: [-3.1, 0.3, -Math.PI / 2], eks: 'cemas', tengok: 0.3 } } },
   { id: 'Q8', ...LAB, opsi: { mesin: 0 }, lines: ['c8'], kamera: ['bebas'], cam: [[1.8, 2.2, 2.6], [0, 1.5, -3.2], 40], cam2: [[1.5, 2.1, 1.9], [0, 1.55, -3.2], 38], pre: 0.2, post: 0.5, tokoh: { raka: { pos: RK, eks: 'cemas' } } },
   // ===== DIRI YANG KEDUA =====
@@ -42,6 +71,13 @@ export const SHOTS = [
     tokoh: { raka: { pos: [0.45, -1.35, 2.94] }, tua: { pos: [0.9, -3.5, -0.2], eks: 'curiga' } } },
   { id: 'Q17', ...LAB, ...LAYAR_K, lines: ['c17'], kamera: ['bebas'], cam: [[2.4, 1.6, 0.6], [-0.2, 1.55, -2.3], 36], pre: 0.2, post: 0.3, tokoh: { ...JAUH, raka: { pos: RK, eks: 'cemas' } } },
   { id: 'Q18', ...LAB, ...LAYAR_K, lines: ['c18'], kamera: ['dekat', 'raka'], pre: 0.2, post: 0.6, tokoh: { ...JAUH, raka: { pos: RK, eks: 'cemas' } }, kunci: { raka: [[1.6, { eks: 'curiga' }]] } },
+  // ===== PILIHAN =====
+  { id: 'G10', ...LAB, opsi: { mesin: 0 }, lines: ['c18a'], kamera: ['bebas'], cam: [[0.1, 1.6, -0.3], [1.5, 1.1, -2.7], 40], cam2: [[0.2, 1.58, -0.6], [1.5, 1.1, -2.7], 38], pre: 0.2, post: 0.3,
+    tokoh: { raka: { pos: [0.9, -2.2, Math.PI - 0.6], eks: 'cemas', tunjuk: [1.9, 1.2, -2.85] } } },
+  { id: 'G11', ...LAB, opsi: { mesin: 0 }, lines: ['c18b'], kamera: ['dekat', 'raka', null, { jarak: 1.2, sisi: 0.2 }], pre: 0.2, post: 0.2, tokoh: { raka: { pos: [0.9, -2.2, Math.PI - 0.6], eks: 'kaget' } }, kunci: { raka: [[0.6, { hp: true, tunduk: 0.3 }]] } },
+  { id: 'G12', ...LAB, lines: ['c18c'], sisipan: 'chat07', chat: [dia('Jangan percaya dia.'), dia('Jangan. Kalau kamu menyalakannya, kamu tidak akan bisa kembali.', 0.2)], pre: 0.6, post: 0.5 },
+  { id: 'G13', ...LAB, opsi: { mesin: 0 }, lines: ['c18d'], kamera: ['bebas'], cam: [[2.45, 1.4, -1.7], [1.7, 1.15, -2.8], 30], dorong: 0.1, pre: 0.2, post: 0.9, diam: true,
+    tokoh: { raka: { pos: [0.9, -2.2, Math.PI - 0.6], eks: 'takut', tunjuk: [1.9, 1.2, -2.85], gemetar: true } } },
   // ===== MESIN DINYALAKAN =====
   { id: 'Q19', ...LAB, opsi: { mesin: (t) => (t < 1.8 ? 1 : 2) }, lines: ['c19'], kamera: ['bebas'], cam: [[2.0, 1.6, 0.9], [0.4, 1.3, -2.4], 36], fx: ['kilat'], kilatT: 1.9, pre: 0.3, post: 0.5,
     tokoh: { raka: { pos: [0.9, -2.2, Math.PI - 0.6], eks: 'curiga' } }, kunci: { raka: [[0.9, { tunjuk: [1.9, 1.2, -2.85] }], [1.9, { eks: 'kaget' }]] } },
@@ -53,8 +89,17 @@ export const SHOTS = [
   { id: 'Q24', ...LAB, ...LAYAR_R, lines: ['c24'], kamera: ['dekat', 'raka'], diam: true, fx: ['zoom'], pre: 0.3, post: 0.9, tokoh: { ...JAUH_R, raka: { pos: RK, eks: 'kaget' } } },
   { id: 'Q25', ...LAB, opsi: { mesin: 2, semuaLayar: 1, layar: '07.12.2026', layarBesar: 110, layarKedip: true }, lines: ['c25'], kamera: ['bebas'], cam: [[0, 1.85, 1.2], [0, 1.85, -3.2], 36], cam2: [[0, 1.85, 0.2], [0, 1.85, -3.2], 36], pre: 0.2, post: 0.4, tokoh: {} },
   { id: 'Q26', ...LAB, opsi: { mesin: 2, semuaLayar: 1, layar: '07.12.2026', layarBesar: 110 }, lines: ['c26'], kamera: ['dekat', 'raka', null, { jarak: 1.0 }], fx: ['zoom'], pre: 0.3, post: 1.4, tokoh: { raka: { pos: RK, eks: 'takut' } } },
+  // ===== SESEORANG DI BELAKANG =====
+  { id: 'G14', ...LAB, opsi: { mesin: 2, layar: (t) => (t < 1.0 ? '07.12.2026' : t < 1.6 ? '▒▒▒▒' : 'LANGSUNG'), layarBesar: 110 }, lines: ['c26a'], ...DEKAT_LAYAR, fx: ['glitch'], glitch: (t) => (t > 0.9 && t < 1.7 ? 1 : 0), pre: 0.2, post: 0.3, tokoh: {} },
+  { id: 'G15', ...LAB, opsi: { mesin: 2, layar: 'wajah' }, layarCam: [[0.6, 2.4, 2.6], [0, 1.2, -1.4], 46], lines: ['c26b'], ...DEKAT_LAYAR, pre: 0.2, post: 0.4, tokoh: { raka: { pos: RK, eks: 'takut' } } },
+  { id: 'G16', ...LAB, opsi: { mesin: 2, layar: 'wajah' }, layarCam: [[0.6, 2.4, 2.6], [0, 1.2, -1.4], 40], lines: ['c26c'], kamera: ['bebas'], cam: [[0, 1.85, -1.5], [0, 1.85, -3.2], 40], cam2: [[0, 1.85, -2.1], [0, 1.85, -3.2], 40], pre: 0.3, post: 0.6,
+    tokoh: { raka: { pos: RK, eks: 'takut' }, sosok: { pos: SOSOK, alpha: (t) => cl((t - 0.8) / 0.6) } } },
+  { id: 'G17', ...LAB, opsi: { mesin: 2, semuaLayar: 1 }, lines: ['c26d'], kamera: ['dekat', 'raka', null, { jarak: 1.25, sisi: -0.12, naik: 0.08, fov: 30 }], dorong: 0.15, pre: 0.4, post: 0.6, diam: true,
+    tokoh: { raka: { pos: RK, eks: 'takut', gemetar: true, tengok: 0 }, sosok: { pos: SOSOK, tengok: 0 } } },
+  { id: 'G18', ...LAB, opsi: { mesin: 2, semuaLayar: 1 }, lines: ['c26e'], kamera: ['dekat', 'raka', null, { jarak: 1.25, sisi: -0.12, naik: 0.08, fov: 30 }], fx: ['hitam'], hitamT: 2.6, pre: 0.2, post: 1.6, diam: true,
+    tokoh: { raka: { pos: RK, eks: 'takut', gemetar: true, tengok: (t) => 0.95 * e(cl((t - 0.4) / 2.2)), lihat: (t) => [cl((t - 0.3) / 1.0), 0] }, sosok: { pos: SOSOK } } },
   { id: 'Q27', ...LAB, lines: ['c27'], sisipan: 'lanjut', part: 'TAMAT', pre: 0.2, post: 1.2 },
 ];
-const SFX = { Q1: [['dum', 0.3]], Q2: [['ting', 0.3]], Q3: [['ting', 0.3]], Q4: [['langkah', 0.1], ['dengungmesin', 0]], Q5: [['tegang', 0.2]], Q6: [['statis', 0]], Q8: [['gemuruh', 0]], Q9: [['layar', 0.1]], Q10: [['glitch', 0.2]],
+const SFX = { G1: [['pintu', 2.4], ['kunci', 3.0]], G2: [['motor', 0], ['motorpergi', 2.4]], G4: [['anjing', 3.0]], G5: [['tegang', 0.4]], Q4: [['gerbang', 0.3]], G6: [['neon', 0]], G7: [['pintubesi', 2.4], ['tegang', 0.5]], G8: [['statis', 0], ['glitch', 1.6], ['glitch', 3.3]], G9: [['statis', 0]], G11: [['getar', 0.2]], G12: [['ting', 0.3]], G13: [['jantung', 0.4], ['jantung', 1.4]], G14: [['glitch', 0.9], ['layar', 1.6]], G15: [['statis', 0]], G16: [['tegang', 0.6], ['dum', 1.2]], G17: [['napas', 0.1]], G18: [['jantung', 0.2], ['dum', 2.5]], Q1: [['dum', 0.3]], Q2: [['ting', 0.3]], Q3: [['ting', 0.3]], Q4: [['langkah', 0.1], ['dengungmesin', 0]], Q5: [['tegang', 0.2]], Q6: [['statis', 0]], Q8: [['gemuruh', 0]], Q9: [['layar', 0.1]], Q10: [['glitch', 0.2]],
   Q14: [['dum', 0.3]], Q16: [['kilau', 0]], Q18: [['jantung', 1.5]], Q19: [['mesin', 1.2], ['dum', 1.9]], Q20: [['dengungmesin', 0], ['kilau', 0.2]], Q21: [['glitch', 0.1]], Q24: [['jantung', 0.3]], Q25: [['tegang', 0.1]], Q26: [['dum', 0.4], ['gemuruh', 0.3]] };
 for (const s of SHOTS) if (SFX[s.id]) s.sfx = SFX[s.id];

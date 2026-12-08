@@ -24,7 +24,7 @@ for (const gk of grup) {
   const todo = FOTO !== null || PERIKSA ? idxs : idxs.filter((i) => !fs.existsSync(`${outDir}/${String(i).padStart(2, '0')}-${TL.shots[i].id}.mp4`));
   if (!todo.length) continue;
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  p.on('pageerror', (e) => console.log('[err]', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('[page]', m.text()));
+  p.on('pageerror', (e) => console.log('[err]', e.message, (e.stack || '').split('\n').slice(0, 4).join(' | '))); p.on('console', (m) => m.type() === 'error' && console.log('[page]', m.text()));
   await p.goto(`http://localhost:${port}/film/${MODE3D ? 'film3d' : MODE2D ? 'film2d' : 'film'}.html?ep=${ep}&waktu=${waktu}&tempat=${tempat}`);
   await p.waitForFunction(() => window.__ready, null, { timeout: 600000 });
   await p.evaluate((tl) => window.setTimeline(tl), TL);

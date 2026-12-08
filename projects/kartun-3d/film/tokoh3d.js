@@ -114,7 +114,7 @@ export function terapkan(T, st) {
   T.hp.visible = !!st.hp; if (st.hp) T.hpLayar.material.color.set(st.hpNyala === false ? '#111318' : '#cfe6ff');
   const pose = st.hp ? 'hp' : st.tunjuk ? 'tunjuk' : st.tangan || 'santai';
   if (T._pose !== pose) { T.tangan.R.atur(pose); T.tangan.L.atur(st.tanganKiri || (pose === 'tunjuk' || pose === 'hp' ? 'santai' : pose)); T._pose = pose; }
-  T.wajah.atur({ ekspresi: st.eks || 'datar', buka: Math.round((st.buka || 0) * 20) / 20, kedip: st.kedip || 0, lihat: st.lihat || [0, 0] });
+  T.wajah.atur({ ekspresi: st.eks || 'datar', buka: Math.round((st.buka || 0) * 20) / 20, kedip: st.kedip || 0, lihat: st.lihat || [0, 0], air: st.air ? 1 : 0 });
   T.o.visible = !st.hilang;
   T.o.updateMatrixWorld(true);
 }

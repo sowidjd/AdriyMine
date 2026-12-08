@@ -5,6 +5,7 @@ export const CAST3D = {
   raka: { model: 'panjang', warna: { Shirt: '#8fb8d8', Pants: '#3a3f4a', Hair: '#1f1712', Skin: '#d2a274' }, wajah: { alis: '#1f1712', iris: '#4a2e1a' } },
   tua: { model: 'jas', warna: { Shirt: '#4a4f45', Pants: '#2a2e36', Hair: '#9a948c', Skin: '#c09060', TieTexture: 'sembunyi', Details: '#3a3e36' }, wajah: { alis: '#8a847c', iris: '#4a3a2a', tua: true, mulutTempel: true, lebarMulut: 0.042, rataBibir: false } },
   p1: { model: 'wanita', warna: { Shirt: '#c86a5a', Pants: '#3a3550', Hair: '#2a1a12', Skin: '#c89468' }, wajah: { alis: '#2a1a12', iris: '#3a2a1a' }, tinggi: 1.6 },
+  bima: { model: 'kemeja', warna: { Shirt: '#e8e0d0', Pants: '#2a2e3a', Hair: '#1a1410', Hair2: '#1a1410', Shirt2: '#3e4a5e', Socks: '#222', Skin: '#b88458' }, wajah: { alis: '#1a1410', iris: '#3a2a1a' }, tinggi: 1.68 },
   p2: { model: 'panjang', warna: { Shirt: '#7a8a50', Pants: '#4a4036', Hair: '#2a2420', Skin: '#b88a5c', Socks: '#222' }, wajah: { alis: '#2a2420', iris: '#3a2a1a' }, tinggi: 1.7 },
 };
 const e = (t) => t * t * (3 - 2 * t), cl = (x) => Math.max(0, Math.min(1, x));
@@ -25,11 +26,17 @@ const RK_H = [-0.6, -0.9, Math.PI];   // Raka di trotoar, menghadap jalan
 const ORANG = { p1: { pos: [-2.4, -0.7, Math.PI + 0.3], eks: 'datar' }, p2: { pos: [-1.6, -0.3, Math.PI - 0.2], eks: 'datar' } };
 const ORANG_HP = { p1: { ...ORANG.p1, hp: true, tunduk: 0.3, eks: 'kaget' }, p2: { ...ORANG.p2, hp: true, tunduk: 0.3, eks: 'takut' } };
 const BUS = { busX: -1, busPintu: 1 };
-const SISI_H = { kamera: ['bebas'], cam: [[6, 1.6, 0.3], [-1.0, 1.25, -1.5], 32], cam2: [[5.6, 1.6, 0.25], [-1.0, 1.25, -1.5], 32] };
+const SISI_H = { kamera: ['bebas'], cam: [[5.4, 1.6, 0.7], [-1.8, 1.25, -1.1], 36], cam2: [[5.0, 1.6, 0.6], [-1.8, 1.25, -1.1], 36] };
 // ---- ruang depan (malam, 19.30) ----
 const RD = { tempat: 'ruangdepan' };
 const RK_P = [0.55, -1.75, 2.94], TU_P = [0.9, -3.5, -0.2];
 const BUKA = { pintu: -1.42 };
+// ---- kantor (pagi/siang): meja Raka di (0,-1.2), kursi di (-0.1,-0.55); Bima berdiri di samping ----
+const KT = { tempat: 'kantor', waktu: 'siang' };
+const RK_DUDUK = { pos: [-0.1, -0.5, Math.PI], anim: 'Sitting', animT: 1.2, naik: 0.0 };
+const RK_KT = [-0.25, 0.15, 1.95], BM_KT = [0.95, -0.25, -1.75];
+// ---- jalan ----
+const JL = { tempat: 'jalan', waktu: 'siang' };
 export const SHOTS = [
   // ===== PENGAIT =====
   { id: 'H1', ...KM, lines: ['a1'], sisipan: 'chat07', chat: [dia(C4, 0.3)], pre: 0.5, post: 0.5 },
@@ -51,6 +58,17 @@ export const SHOTS = [
   { id: 'B6', ...HL, lines: ['a12'], sisipan: 'berita07', pre: 0.3, post: 0.4 },
   { id: 'B7', ...HL, lines: ['a13'], kamera: ['dekat', 'raka'], pre: 0.2, post: 1.0, fx: ['zoom'], diam: true,
     tokoh: { raka: { pos: RK_H, eks: 'kaget', hp: true, tunduk: 0.15, gemetar: true } } },
+  // ===== KANTOR: KABAR DARI BIMA =====
+  { id: 'C1', ...KT, lines: ['a13a'], kamera: ['bebas'], cam: [[1.75, 1.5, 4.15], [0.3, 1.15, -0.1], 46], cam2: [[1.6, 1.5, 3.85], [0.3, 1.15, -0.1], 46], pre: 0.3, post: 0.3,
+    gerak: { raka: { dari: [-2.6, 1.0], ke: [RK_KT[0], RK_KT[1]], t: [0, 2.2] } }, tokoh: { raka: { pos: RK_KT, eks: 'cemas' }, bima: { pos: BM_KT, eks: 'datar', hp: true, tunduk: 0.3 } },
+    kunci: { bima: [[1.6, { tunduk: 0, eks: 'kaget' }]] } },
+  { id: 'C2', ...KT, lines: ['a13b'], kamera: ['dekat', 'bima', null, { jarak: 1.25, sisi: 0.2 }], pre: 0.15, post: 0.25, tokoh: { raka: { pos: RK_KT, eks: 'cemas' }, bima: { pos: BM_KT, eks: 'kaget', hp: true, hpTinggi: 0.08 } } },
+  { id: 'C3', ...KT, lines: ['a13c'], kamera: ['dekat', 'raka', null, { jarak: 1.1, sisi: -0.2 }], pre: 0.4, post: 0.4, fx: ['zoom'], tokoh: { raka: { pos: RK_KT, eks: 'kaget', tunduk: 0.1 }, bima: { pos: BM_KT, eks: 'kaget', hp: true } } },
+  { id: 'C4', ...KT, lines: ['a13d'], kamera: ['ots', 'raka', 'bima', { sisi: 0.62, mundur: 0.7 }], pre: 0.15, post: 0.3, tokoh: { raka: { pos: RK_KT, eks: 'sedih' }, bima: { pos: BM_KT, eks: 'cemas', hp: true } } },
+  { id: 'C5', ...KT, lines: ['a13e'], kamera: ['dekat', 'raka', null, { jarak: 1.2, sisi: 0.3 }], pre: 0.2, post: 0.2,
+    tokoh: { raka: { ...RK_DUDUK, eks: 'cemas', hp: true, tunduk: 0.35, hpTinggi: 0.05 } } },
+  { id: 'C6', ...KT, lines: ['a13f'], sisipan: 'telepon07', tolak: 1.3, pre: 1.3, post: 0.5 },
+  { id: 'C7', ...KT, lines: ['a13g'], kamera: ['dekat', 'raka', null, { jarak: 1.15, sisi: 0.15 }], dorong: 0.12, pre: 0.3, post: 0.8, tokoh: { raka: { ...RK_DUDUK, eks: 'curiga', hp: true, tunduk: 0.15 } } },
   // ===== MALAM BERIKUTNYA =====
   { id: 'M1', ...KM, lines: ['a14'], ...LEBAR_K, pre: 0.3, post: 0.2, tokoh: { raka: { ...KASUR, eks: 'cemas' } } },
   { id: 'M2', ...KM, lines: ['a15'], sisipan: 'chat07', chat: [dia(C1), dia(C2, 0.2)], pre: 0.5, post: 0.3 },
@@ -64,11 +82,26 @@ export const SHOTS = [
   { id: 'M9', ...KM, lines: ['a22'], kamera: ['bebas'], cam: [[1.35, 1.12, -1.35], [1.55, 0.95, -2.0], 30], cam2: [[1.42, 1.06, -1.6], [1.55, 0.95, -2.0], 30], dorong: 0, pre: 0.3, post: 0.8, tokoh: {} },
   { id: 'M10', ...HL, lines: ['a23'], kamera: ['bebas'], cam: [[0.4, 1.5, -2.6], [-1.2, 1.15, -0.4], 34], pre: 0.2, post: 0.2,
     tokoh: { ...ORANG, raka: { pos: RK_H, eks: 'curiga', hp: true, tunduk: 0.3 } } },
+  // ===== HARI-HARI BERIKUTNYA: PESAN SELALU TEPAT =====
+  { id: 'D1', ...JL, lines: ['a23a'], sisipan: 'chat07', chat: [dia('Bawa payung hari ini.', 0.2)], pre: 0.6, post: 0.3 },
+  { id: 'D2', ...JL, lines: ['a23b'], kamera: ['bebas'], cam: [[0.3, 0.75, 6.0], [-0.8, 1.75, 4.2], 46], cam2: [[0.2, 0.8, 5.8], [-0.8, 1.9, 4.2], 46], pre: 0.2, post: 0.4,
+    gerak: { raka: { dari: [-3.0, 4.3], ke: [-0.6, 4.3], t: [0, 1.9] } }, tokoh: { raka: { pos: [-0.6, 4.3, Math.PI / 2], eks: 'curiga', hp: true } }, kunci: { raka: [[2.0, { tunduk: -0.35, hp: false, eks: 'senang' }]] } },
+  { id: 'D3', tempat: 'kantor', waktu: 'siang', opsi: { hujan: true }, lines: ['a23c'], kamera: ['bebas'], cam: [[1.3, 1.5, 0.4], [-0.3, 1.5, -4.0], 40], cam2: [[1.1, 1.5, 0.1], [-0.3, 1.5, -4.0], 40], pre: 0.4, post: 0.6, fx: ['kilat'], kilatT: 0.5,
+    tokoh: { raka: { pos: [0.3, -2.9, Math.PI], eks: 'kaget' } } },
+  { id: 'D4', ...JL, lines: ['a23d'], sisipan: 'chat07', chat: [dia('Bawa payung hari ini.'), dia('Jangan lewat jalan biasa.', 0.2)], pre: 0.6, post: 0.3 },
+  { id: 'D5', ...JL, tembus: true, opsi: { sore: true, macet: true }, lines: ['a23e'], kamera: ['bebas'], cam: [[0.8, 2.2, 6.4], [-2.7, 1.1, 2.6], 50], cam2: [[0.6, 2.1, 6.1], [-2.7, 1.1, 2.6], 50], pre: 0.2, post: 0.4,
+    tokoh: { raka: { pos: [-1.8, 4.2, -2.3], eks: 'kaget' } } },
+  { id: 'D6', ...JL, opsi: { sore: true, macet: true }, lines: ['a23f'], kamera: ['dekat', 'raka', null, { jarak: 1.2, sisi: 0.2 }], dorong: 0.14, pre: 0.3, post: 0.8, diam: true,
+    tokoh: { raka: { pos: [-1.8, 4.2, -2.3], eks: 'takut', hp: true, tunduk: 0.1 } } },
   { id: 'M11', ...KM, lines: ['a24'], ...LEBAR_K, pre: 0.3, post: 0.2, tokoh: { raka: { ...KASUR, eks: 'cemas' } } },
   { id: 'M12', ...KM, lines: ['a25'], sisipan: 'chat07', chat: [dia(C7, 0.2)], pre: 0.6, post: 0.4 },
   { id: 'M13', ...KM, lines: ['a26'], sisipan: 'chat07', chat: [dia(C7), aku(C8, 0.1)], pre: 0.2, post: 0.3 },
   { id: 'M14', ...KM, lines: ['a27'], sisipan: 'chat07', chat: [dia(C7), aku(C8), dia(C9, 0.3)], pre: 0.6, post: 0.4 },
   { id: 'M15', ...KM, lines: ['a28'], ...DEKAT_K, pre: 0.2, post: 0.5, opsi: { redup: 0.7 }, tokoh: { raka: { ...KASUR, eks: 'takut', gemetar: true } } },
+  // ===== BESOKNYA: BERSIAP =====
+  { id: 'E1', ...RD, opsi: { intip: false, kunciPintu: true, jam: [19, 21] }, lines: ['a28a'], kamera: ['bebas'], cam: [[1.9, 1.55, 1.6], [-0.3, 1.3, -2.5], 52], pre: 0.2, post: 0.5,
+    gerak: { raka: { dari: [0.75, -2.45], ke: [-1.45, -2.55], t: [1.6, 3.6] } }, tokoh: { raka: { pos: [0.75, -2.45, Math.PI], eks: 'cemas' } }, kunci: { raka: [[3.7, { pos: [-1.45, -2.55, Math.PI] }]] } },
+  { id: 'E2', ...RD, tembus: true, opsi: { jam: (t) => [19, 29 + Math.min(1, Math.max(0, t - 2.6)) * 0.98] }, lines: ['a28b'], kamera: ['bebas'], cam: [[2.3, 2.0, -1.55], [2.3, 2.1, -3.13], 34], cam2: [[2.3, 2.05, -1.85], [2.3, 2.1, -3.13], 34], dorong: 0, pre: 0.3, post: 1.0, tokoh: {} },
   // ===== 19.30: KETUKAN =====
   { id: 'R1', ...RD, lines: ['a29'], kamera: ['bebas'], cam: [[-0.6, 1.5, 1.9], [0.2, 1.2, -1.6], 36], pre: 0.4, post: 0.6,
     tokoh: { raka: { pos: [-0.2, -0.6, 0.3], eks: 'cemas' } }, kunci: { raka: [[2.5, { eks: 'kaget', tengok: 0.7 }]] } },
@@ -93,5 +126,5 @@ export const SHOTS = [
   { id: 'R12', ...RD, lines: ['a41'], sisipan: 'lanjut', part: 'PART 2', pre: 0.2, post: 1.0 },
 ];
 // efek suara per shot (dibaca rakit.py), sama dengan versi 2D
-const SFX = {"H1": [["ting", 0.3], ["dum", 0.5]], "K2": [["ting", 0.2]], "B1": [["jalan", 0], ["langkah", 0.1]], "B3": [["tegang", 0]], "B4": [["pintubus", 1], ["buspergi", 1.5]], "B5": [["ting", 0.2]], "B6": [["dum", 0.3], ["sirene", 0]], "M1": [["ting", 1.2]], "M3": [["ketik", 0]], "M4": [["dum", 0.3]], "M6": [["getar", 0.9]], "M7": [["tegang", 0.3]], "M9": [["kilau", 0.2]], "M11": [["ting", 1.3]], "M12": [["tegang", 0.2]], "M13": [["ketik", 0]], "M14": [["dum", 0.3]], "R1": [["ketuk", 2.4], ["ruang", 0]], "R4": [["jantung", 1]], "R5": [["pintu", 0.1]], "R11": [["dum", 0.2], ["gemuruh", 0.1]]};
+const SFX = {"C1": [["pintukantor", 0.1]], "C5": [["ketik", 0.8]], "C6": [["dering", 0.05], ["gagal", 1.3]], "C7": [["tegang", 0.4]], "D1": [["ting", 0.2]], "D3": [["petir", 0.45]], "D4": [["ting", 0.2]], "D5": [["klakson", 0.5], ["klakson2", 1.6]], "D6": [["dum", 0.2]], "E1": [["kunci", 0.4], ["gorden", 3.7]], "E2": [["jarum", 0.3]], "H1": [["ting", 0.3], ["dum", 0.5]], "K2": [["ting", 0.2]], "B1": [["jalan", 0], ["langkah", 0.1]], "B3": [["tegang", 0]], "B4": [["pintubus", 1], ["buspergi", 1.5]], "B5": [["ting", 0.2]], "B6": [["dum", 0.3], ["sirene", 0]], "M1": [["ting", 1.2]], "M3": [["ketik", 0]], "M4": [["dum", 0.3]], "M6": [["getar", 0.9]], "M7": [["tegang", 0.3]], "M9": [["kilau", 0.2]], "M11": [["ting", 1.3]], "M12": [["tegang", 0.2]], "M13": [["ketik", 0]], "M14": [["dum", 0.3]], "R1": [["ketuk", 2.4], ["ruang", 0]], "R4": [["jantung", 1]], "R5": [["pintu", 0.1]], "R11": [["dum", 0.2], ["gemuruh", 0.1]]};
 for (const s of SHOTS) if (SFX[s.id]) s.sfx = SFX[s.id];

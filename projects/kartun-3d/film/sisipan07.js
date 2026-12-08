@@ -88,4 +88,45 @@ export const SISIPAN07 = {
     g.beginPath(); g.moveTo(W, 0); g.lineTo(W - 230, 0); g.quadraticCurveTo(W - 150, 900, W - 210, H); g.lineTo(W, H); g.closePath(); g.fill(); g.stroke();
     const v = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
   },
+  // menelepon nomor misterius → "nomor tidak terdaftar" (S.tolak: detik muncul)
+  telepon07: (g, t, dur, S) => hp(g, t, (g, x, y, w, h) => {
+    const tolak = S?.tolak ?? 1.6, e = ez((t - tolak) / 0.3);
+    const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#2a3446'); gr.addColorStop(1, '#10141c'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+    g.fillStyle = '#5a6476'; g.beginPath(); g.arc(x + w / 2, y + 380, 120, 0, 7); g.fill(); tulis(g, '?', x + w / 2, y + 385, 140, '#fff');
+    tulis(g, '+62 8•• •••• ••••', x + w / 2, y + 590, 52, '#fff', { w: 700 });
+    if (t < tolak) { const titik = '.'.repeat(1 + Math.floor(t * 3) % 3); tulis(g, 'Memanggil' + titik, x + w / 2, y + 670, 40, '#aab4c4', { w: 500 });
+      for (let k = 0; k < 3; k++) { const r = 130 + ((t * 120 + k * 60) % 180); g.strokeStyle = `rgba(160,190,230,${0.5 - (r - 130) / 360})`; g.lineWidth = 4; g.beginPath(); g.arc(x + w / 2, y + 380, r, 0, 7); g.stroke(); } }
+    else { g.save(); g.globalAlpha = e; g.fillStyle = '#c62828'; g.beginPath(); g.roundRect(x + 60, y + 660, w - 120, 190, 30); g.fill();
+      tulis(g, 'Nomor yang Anda tuju', x + w / 2, y + 720, 42, '#fff', { w: 800 }); tulis(g, 'tidak terdaftar', x + w / 2, y + 790, 50, '#fff'); g.restore(); }
+    g.fillStyle = '#e53935'; g.beginPath(); g.arc(x + w / 2, y + h - 230, 80, 0, 7); g.fill(); g.save(); g.translate(x + w / 2, y + h - 230); g.rotate(2.35); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-45, -14, 90, 28, 14); g.fill(); g.restore();
+  }),
+  // kartu identitas setengah hangus di lantai (S.balik: detik kartu dibalik/didekati)
+  kartu07: (g, t, dur) => {
+    latarGelap(g, ['#3a3226', '#0c0a08']); g.fillStyle = '#6a5a44'; g.fillRect(0, 1250, W, 670);
+    const s = 1 + 0.1 * ez(t / dur); g.save(); g.translate(540, 900); g.scale(s, s); g.rotate(-0.06); g.translate(-540, -900);
+    g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.roundRect(160, 640, 790, 500, 34); g.fill();
+    g.save(); g.beginPath(); g.moveTo(140, 610); g.lineTo(930, 610); g.lineTo(930, 840); for (let i = 0; i <= 16; i++) g.lineTo(930 - i * 49, 1000 + Math.sin(i * 2.3) * 60 + (i % 3) * 30); g.lineTo(140, 1110); g.closePath(); g.clip();
+    g.fillStyle = '#f2f0ea'; g.fillRect(140, 610, 790, 500); g.fillStyle = '#1f3a5f'; g.fillRect(140, 610, 790, 110); tulis(g, 'PROYEK DUA WAKTU', 535, 668, 46, '#fff');
+    g.fillStyle = '#c8ccd2'; g.fillRect(180, 760, 200, 250); g.fillStyle = '#8a96a6'; g.beginPath(); g.arc(280, 850, 55, 0, 7); g.fill(); g.fillRect(205, 920, 150, 90);
+    tulis(g, 'RAKA', 410, 790, 64, '#161414', { align: 'left' }); tulis(g, 'KEPALA PENELITI', 410, 860, 38, '#1f3a5f', { align: 'left', w: 800 }); tulis(g, 'ID 07-2036', 410, 920, 32, '#555', { align: 'left', w: 600 });
+    g.restore();
+    // pinggiran gosong
+    g.strokeStyle = '#1a1208'; g.lineWidth = 26; g.beginPath(); g.moveTo(930, 840); for (let i = 0; i <= 16; i++) g.lineTo(930 - i * 49, 1000 + Math.sin(i * 2.3) * 60 + (i % 3) * 30); g.stroke();
+    g.strokeStyle = 'rgba(120,60,20,0.6)'; g.lineWidth = 46; g.globalCompositeOperation = 'multiply'; g.stroke(); g.globalCompositeOperation = 'source-over';
+    g.restore(); const v = g.createRadialGradient(W / 2, 900, 300, W / 2, 900, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.7)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  },
+  // buku catatan kuliah: sketsa mesin cincin (tulisan tangan Raka)
+  buku07: (g, t, dur) => {
+    g.fillStyle = '#5a4630'; g.fillRect(0, 0, W, H);
+    const s = 1 + 0.12 * ez(t / dur); g.save(); g.translate(540, 960); g.scale(s, s); g.translate(-540, -960);
+    g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(110, 330, 880, 1300); g.fillStyle = '#f6f1e2'; g.fillRect(90, 300, 880, 1300);
+    g.strokeStyle = 'rgba(80,120,200,0.35)'; g.lineWidth = 2; for (let yy = 380; yy < 1600; yy += 48) { g.beginPath(); g.moveTo(90, yy); g.lineTo(970, yy); g.stroke(); } g.strokeStyle = 'rgba(200,60,60,0.45)'; g.beginPath(); g.moveTo(190, 300); g.lineTo(190, 1600); g.stroke();
+    const pena = '#22305a', p = Math.min(1, t / (dur * 0.6)); g.strokeStyle = pena; g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath(); g.arc(560, 860, 270, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.999, p)); g.stroke(); g.lineWidth = 4; g.beginPath(); g.arc(560, 860, 220, 0, 7); g.stroke();
+    g.lineWidth = 5; g.strokeRect(300, 1150, 520, 70); g.beginPath(); g.moveTo(260, 1220); g.lineTo(260, 620); g.moveTo(860, 1220); g.lineTo(860, 620); g.stroke();
+    g.fillStyle = pena; g.font = 'italic 46px "Patrick Hand", cursive'; g.textAlign = 'left'; g.fillText('mesin penghubung 2 waktu?', 230, 470); g.font = '38px "Patrick Hand", cursive';
+    g.fillText('→ inti cincin', 760, 640); g.fillText('panel daya', 640, 1300); g.fillText('jangan sampai terbalik!!', 230, 1420); g.fillText('— Raka, semester 3', 560, 1540);
+    g.beginPath(); g.moveTo(750, 630); g.lineTo(640, 760); g.stroke();
+    g.restore(); const v = g.createRadialGradient(W / 2, H / 2, 350, W / 2, H / 2, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  },
 };
