@@ -29,7 +29,16 @@ Gagal di sini = pemilik marah ("gak membaca dan gak mempelajari aturan"). Jangan
 
   Dasar ini hanya boleh dipakai untuk figuran jauh.
 - Dasar yang dipakai: mesh manusia dengan topologi alur otot. Contohnya Blender **Human Base Meshes** (CC0, `download.blender.org/demo/asset-bundles/human-base-meshes/`). Ini mesh realistis/kartun dengan lingkaran mata-mulut, jari bersendi, serta lutut dan siku bertopologi rapat.
-- Alat: Blender di `/root/alat/blender-*/blender` (unduh ulang dari download.blender.org bila hilang).
+- Alat: Blender di `/root/alat/blender-4.2.9-linux-x64/blender` (diizinkan pemilik 8 Des 2026; unduh ulang dari download.blender.org/release/Blender4.2/ bila hilang). Bundel model: `/root/alat/hbm/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend`.
+- Skrip render & ukur: `projects/kartun-3d/uji3d/blender/render-dasar.py`. Catatan:
+  - mata adalah anak objek badan, jadi jangan digeser sendiri;
+  - modifier MASK harus dibuang;
+  - iris memakai bahan prosedural.
+- Hasil ukur dasar realistis (8 Des 2026):
+  - tinggi 7,6 kepala;
+  - paha 18 cm vs betis 10,5 cm (≈1,7×);
+  - lutut dan jari terbentuk;
+  - kepala botak dan tanpa baju (dasar, bukan tokoh jadi).
 
 ## 3. Ukur, jangan menebak
 Sebelum menunjukkan gambar, **ukur** dari render atau mesh dengan skrip, lalu tulis angkanya:
