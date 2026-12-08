@@ -41,6 +41,11 @@ Gagal di sini = pemilik marah ("gak membaca dan gak mempelajari aturan"). Jangan
   - lutut dan jari terbentuk;
   - kepala botak dan tanpa baju (dasar, bukan tokoh jadi).
 
+### Dasar yang dipakai sekarang (8 Des 2026): Rocketbox
+- `def.rb: '<id>'` di CAST3D → `film/tokohrb.js` (bukan Quaternius). Unduh model ke `aset3d/rocketbox/` (lihat README di sana).
+- Variasi: `ganti` (warna pakaian), `uban`, `kerut`, `wajahDasar` (bentuk wajah tetap), `wanita: true`.
+- Uji: `node uji3d/jalankan.mjs uji3d/lembar-rb.js <badan|gerak|wajah|hp|visem|jajar> <dir>`.
+
 ## 3. Ukur, jangan menebak
 Sebelum menunjukkan gambar, **ukur** dari render atau mesh dengan skrip, lalu tulis angkanya:
 

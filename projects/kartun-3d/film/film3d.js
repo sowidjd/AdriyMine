@@ -115,9 +115,9 @@ window.renderFrame = (idx, t) => {
     const pr0 = peran[ki]; if (!pr0) { T3.o.visible = false; continue; } const [k, d0] = pr0;
     const st = keadaan(S, k, t, d0); for (const [kk, v] of Object.entries(st)) if (typeof v === 'function') st[kk] = v(t, dur); let pos = [...(st.pos || [0, 0, 0])], anim = st.anim || 'Idle';
     const gr = S.gerak?.[k]; if (gr) { const D = Math.max(0.01, gr.t[1] - gr.t[0]), e = (gr.linear ? Math.max(0, Math.min(1, (t - gr.t[0]) / D)) : ease((t - gr.t[0]) / D)), a0 = gr.dari || pos, a1 = gr.ke || pos;
-      pos = [a0[0] + (a1[0] - a0[0]) * e, a0[1] + (a1[1] - a0[1]) * e, pos[2]]; if (t >= gr.t[0] && t <= gr.t[1]) { anim = gr.anim || 'Walk'; if (gr.hadap !== false) pos[2] = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]); } }
+      pos = [a0[0] + (a1[0] - a0[0]) * e, a0[1] + (a1[1] - a0[1]) * e, pos[2]]; st.jarak = Math.hypot(a1[0] - a0[0], a1[1] - a0[1]) * e; if (t >= gr.t[0] && t <= gr.t[1]) { anim = gr.anim || 'Walk'; if (gr.hadap !== false) pos[2] = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]); } }
     if (st.jalan) { const J = st.jalan, f = (((T + (J.mulai || 0)) % J.lama) + J.lama) % J.lama / J.lama, bolak = J.bolak && f > 0.5, ff = J.bolak ? (f < 0.5 ? f * 2 : 2 - f * 2) : f;   // pejalan kaki berulang
-      const a0 = J.dari, a1 = J.ke; pos = [a0[0] + (a1[0] - a0[0]) * ff, a0[1] + (a1[1] - a0[1]) * ff, bolak ? Math.atan2(a0[0] - a1[0], a0[1] - a1[1]) : Math.atan2(a1[0] - a0[0], a1[1] - a0[1])]; anim = J.anim || 'Walk'; }
+      const a0 = J.dari, a1 = J.ke; pos = [a0[0] + (a1[0] - a0[0]) * ff, a0[1] + (a1[1] - a0[1]) * ff, bolak ? Math.atan2(a0[0] - a1[0], a0[1] - a1[1]) : Math.atan2(a1[0] - a0[0], a1[1] - a0[1])]; anim = J.anim || 'Walk'; st.jarak = Math.hypot(a1[0] - a0[0], a1[1] - a0[1]) * (J.bolak ? f * 2 : ff); }
     // menoleh otomatis ke yang bicara
     let tengok = st.tengok;
     if (tengok === undefined && spk && spk !== k && S.tokoh?.[spk]) { const sp = S.tokoh[spk].pos, ang = Math.atan2(sp[0] - pos[0], sp[1] - pos[1]) - pos[2]; tengok = Math.max(-0.7, Math.min(0.7, Math.atan2(Math.sin(ang), Math.cos(ang)))); }

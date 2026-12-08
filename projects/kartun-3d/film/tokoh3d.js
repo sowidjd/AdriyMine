@@ -5,6 +5,7 @@ import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { pasangWajah, pasangTangan } from './rapi3d.js';
+import { buatTokohRB, terapkanRB } from './tokohrb.js';
 
 const MODEL = { casual: '/aset3d/animatedmen__Smooth_Male_Casual.glb', kemeja: '/aset3d/animatedmen__Smooth_Male_Shirt.glb', panjang: '/aset3d/animatedmen__Smooth_Male_LongSleeve.glb', jas: '/aset3d/animatedmen__Smooth_Male_Suit.glb', wanita: '/aset3d/animatedwomen__Smooth_Female_Casual.glb',
   wanitaGaun: '/aset3d/animatedwomen__Smooth_Female_Dress.glb', wanitaTank: '/aset3d/animatedwomen__Smooth_Female_TankTop.glb', wanitaAlt: '/aset3d/animatedwomen__Smooth_Female_Alternative.glb' };
@@ -27,6 +28,7 @@ const v3 = () => new THREE.Vector3();
 export const SKALA_PRIA = {};
 export const SKALA_WANITA = {};
 export async function buatTokoh(scene, def) {
+  if (def.rb) return buatTokohRB(scene, def);   // tokoh Rocketbox (lulus aturan karakter lebih baik)
   const G = await muat(def.model || 'casual');
   const o = SU.clone(G.scene); const box3 = new THREE.Box3().setFromObject(o); o.scale.setScalar((def.tinggi || 1.72) / (box3.max.y - box3.min.y));
   const mats = [];
@@ -123,6 +125,7 @@ const sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x);
 const puncak = (u, c, w) => Math.exp(-(((u - c) / w) ** 2));
 export const LAMA_AKSI = { ambilHp: 1.3, simpanHp: 1.1, telepon: 0.9, batuk: 1.6, bersin: 1.9, menguap: 2.4, garuk: 1.8, lambai: 1.8, usapMata: 1.6, angkatBahu: 1.2 };
 export function terapkan(T, st) {
+  if (T.rb) return terapkanRB(T, st);
   for (const [b, q, p] of T.rest) { b.quaternion.copy(q); b.position.copy(p); }
   T.o.position.set(st.pos[0], st.naik || 0, st.pos[1]); T.o.rotation.y = st.pos[2] || 0;
   setAnim(T, st.anim || 'Idle', st.t);

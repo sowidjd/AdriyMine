@@ -54,3 +54,7 @@ Alur dan dialog asli pemilik **tidak diubah**. Kalimat dan adegan di bawah **dit
 Tokoh tambahan 3D: `bima` (rekan kerja, kemeja), `ojek`, `rekJ`/`rekN`/`rekL` (rekaman Raka lain), `sosok` (bayangan hitam tanpa wajah).
 Tempat 3D tambahan (`film/dunia3d07.js`): `kantor` (bisa hujan, laci), `jalan` (siang/sore/malam, macet, motor), `gang` (gerbang berkarat), `lorong` (pintu besi).
 Sisipan tambahan (`film/sisipan07.js`): `telepon07`, `kartu07`, `buku07`.
+
+## Versi Rocketbox (8 Des 2026, permintaan pemilik: "buat ulang part 1 dengan aset sekarang")
+Folder `../07-rb-part1/`: shot, suara, dan dialog sama dengan `07-3d-part1`. Tokoh diganti Rocketbox (Raka: male-adult-10; pria tua: model yang sama + uban, kerut, jaket gelap; Bima: business-male-02),
+perabot diganti/ditambah benda Poly Haven (CC0). Kamera C3, B5, M10 disesuaikan supaya wajah tidak tertutup/terpotong.

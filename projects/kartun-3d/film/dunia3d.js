@@ -11,7 +11,8 @@ const _gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), _cacheAset = {};
 // o = { x, y=0, z, ry=0, tinggi | panjang | lebar (meter, sumbu terbesar yang dipakai), warna: {namaMaterial: '#hex'}, cahaya: false }
 function aset(G, nama, o = {}) {
   const g = new THREE.Group(); g.position.set(o.x || 0, o.y || 0, o.z || 0); g.rotation.y = o.ry || 0; G.add(g);
-  const pr = (_cacheAset[nama] ||= _gl.loadAsync(`/aset3d/${nama}.glb`)).then((r) => {
+  const url = nama.startsWith('ph:') ? `/aset3d/polyhaven/${nama.slice(3)}/${nama.slice(3)}_1k.gltf` : `/aset3d/${nama}.glb`;   // ph: = Poly Haven (CC0, nyata)
+  const pr = (_cacheAset[nama] ||= _gl.loadAsync(url)).then((r) => {
     const s = r.scene.clone(true); const b = new THREE.Box3().setFromObject(s), uk = b.getSize(new THREE.Vector3());
     const k = o.tinggi ? o.tinggi / uk.y : o.panjang ? o.panjang / Math.max(uk.x, uk.z) : o.lebar ? o.lebar / Math.min(uk.x, uk.z) : 1; s.scale.multiplyScalar(k);
     const b2 = new THREE.Box3().setFromObject(s), c = b2.getCenter(new THREE.Vector3()); s.position.x -= c.x; s.position.z -= c.z; s.position.y -= b2.min.y;
@@ -82,14 +83,13 @@ export const TEMPAT = {
     const kaca = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.2), new THREE.MeshStandardMaterial({ color: '#9ab4d0', transparent: true, opacity: 0.12, roughness: 0.1 })); kaca.position.set(JX, 1.65, -3.2); kaca.userData.tembus = true; G.add(kaca);
     const gorden = []; for (const s of [-1, 1]) gorden.push(kotak(G, 0.45, 1.65, 0.05, '#b8463a', JX + s * 0.62, 1.62, -3.08));
     // perabot (model CC0 Quaternius + karpet): ruang tamu hangat, bukan kotak-kotak polos
-    aset(G, 'furniture__SofaLong', { x: -2.2, z: -0.35, ry: 0, panjang: 2.0, warna: { 'Sofa.004': '#4f6f7a' } });
-    aset(G, 'furniture__CoffeeTable', { x: -2.15, z: 0.65, panjang: 1.0 });
+    aset(G, 'ph:Sofa_01', { x: -2.2, z: -0.45, ry: 0, panjang: 1.9 });
+    aset(G, 'ph:coffee_table_round_01', { x: -2.15, z: 0.65, panjang: 0.95 }); aset(G, 'ph:ceramic_vase_01', { x: -2.0, y: 0.36, z: 0.6, tinggi: 0.28 }); aset(G, 'ph:throw_pillows_01', { x: -2.2, y: 0.42, z: -0.55, panjang: 1.2 });
     karpet(G, 2.6, 1.8, -2.15, 0.45, ['#8a4a3a', '#f0e2c4', '#2f5a68']);
-    aset(G, 'furniture__BookCaseBooks', { x: -3.05, z: 1.7, ry: Math.PI / 2, tinggi: 1.9 });
-    aset(G, 'furniture__Plant', { x: -3.0, z: -2.85, tinggi: 1.25 });
+    aset(G, 'ph:wooden_bookshelf_worn', { x: -3.0, z: 1.7, ry: Math.PI / 2, tinggi: 1.9 });
+    aset(G, 'ph:potted_plant_01', { x: -3.0, z: -2.75, tinggi: 1.3 });
     const lampuLantai = aset(G, 'furniture__Lamp', { x: -3.4 + 0.3, z: -1.25, tinggi: 1.55 });
-    aset(G, 'furniture__Vase', { x: 2.2, y: 0.82, z: -2.95, tinggi: 0.3 });
-    kotak(G, 1.0, 0.8, 0.35, '#7a5638', 2.2, 0.4, -2.98);   // bufet kecil dekat pintu
+    aset(G, 'ph:painted_wooden_cabinet', { x: 2.2, z: -2.88, panjang: 1.0 }); aset(G, 'ph:potted_plant_04', { x: 2.45, y: 0.99, z: -2.9, tinggi: 0.27 });   // bufet kecil dekat pintu
     // dinding pintu tidak boleh kosong: AC split di atas jendela, deretan foto keluarga, kalender, rak dinding + pot kecil, saklar
     kotak(G, 0.95, 0.3, 0.22, '#f4f4f2', JX, 2.58, -3.08, { r: 0.4 }); kotak(G, 0.8, 0.03, 0.02, '#c8c8c8', JX, 2.47, -2.97);
     const fotoK = [['#d8c0a0', '#8a6a4a'], ['#a8c0d8', '#4a6a8a'], ['#c8d8b0', '#6a8a4a']];
@@ -99,7 +99,9 @@ export const TEMPAT = {
     kotak(G, 0.9, 0.03, 0.2, '#6a4a30', 2.2, 1.75, -3.08); for (const [x, c] of [[1.9, '#5a8a4a'], [2.2, '#7aa05a'], [2.5, '#4a7a5a']]) { silinder(G, 0.05, 0.09, '#d8d0c4', x, 1.81, -3.06); const d = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), std(c)); d.position.set(x, 1.9, -3.06); G.add(d); }
     kotak(G, 0.08, 0.12, 0.02, '#f2f2f0', PX + 0.78, 1.3, -3.14);   // saklar
     kotak(G, 0.6, 0.05, 0.3, '#3a3a3a', 2.95, 0.08, -2.85); for (const [x, c] of [[2.8, '#e8e8e8'], [3.05, '#2a4a7a']]) kotak(G, 0.12, 0.08, 0.26, c, x, 0.14, -2.85);   // rak & sepatu
-    aset(G, 'furniture__ChairCushioned', { x: 1.9, z: 0.9, ry: -2.3, tinggi: 0.95 });
+    aset(G, 'ph:ArmChair_01', { x: 1.9, z: 0.9, ry: -2.3, tinggi: 0.95 });
+    for (const [x, ry] of [[-2.6, 0.3], [-1.9, -0.2]]) aset(G, 'ph:plastic_monobloc_chair_01', { x, z: -4.4, ry, tinggi: 0.84 });   // kursi plastik di teras
+    aset(G, 'ph:plastic_broom', { x: 3.6, z: -3.5, ry: 0.4, tinggi: 1.2 }); aset(G, 'ph:potted_plant_02', { x: 2.3, z: -4.0, tinggi: 0.85 });
     const jamD = jam(G, 2.3, 2.1, -3.13, 0, 19, 30);
     bingkaiFoto(G, 2.3, 1.45, -3.13, 0, 0.5, 0.36, (g, w, h) => { g.fillStyle = '#c8d8b0'; g.fillRect(0, 0, w, h); g.fillStyle = '#7a9a6a'; g.beginPath(); g.moveTo(0, h); g.lineTo(w * 0.4, h * 0.3); g.lineTo(w, h); g.fill(); });
     kotak(G, 0.5, 1.1, 0.4, '#8a6a4a', 2.85, 0.55, -1.0); const pot = silinder(G, 0.12, 0.25, '#a85a3a', 2.85, 1.23, -1.0); const daunT = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10), std('#4a7a3a')); daunT.position.set(2.85, 1.55, -1.0); G.add(daunT);
@@ -142,15 +144,17 @@ export const TEMPAT = {
     // meja + kursi + lampu meja + foto Ibu
     kotak(G, 1.2, 0.05, 0.6, '#8a5a3a', 1.7, 0.76, -1.9); for (const [x, z] of [[1.15, -2.15], [2.25, -2.15], [1.15, -1.65], [2.25, -1.65]]) kotak(G, 0.05, 0.74, 0.05, '#6a4028', x, 0.37, z);
     kotak(G, 0.45, 0.05, 0.45, '#6a4028', 1.6, 0.46, -1.2); kotak(G, 0.45, 0.5, 0.05, '#6a4028', 1.6, 0.72, -0.98);
-    silinder(G, 0.08, 0.03, '#333', 2.15, 0.8, -2.0); silinder(G, 0.012, 0.35, '#333', 2.15, 0.97, -2.0); const tud = silinder(G, 0.07, 0.14, '#f0d080', 2.15, 1.17, -2.0, { r2: 0.13 });
+    aset(G, 'ph:desk_lamp_arm_01', { x: 2.1, y: 0.785, z: -2.05, ry: -2.4, tinggi: 0.6 });
     const lMeja = new THREE.PointLight('#ffd890', 4, 3.5, 2); lMeja.position.set(2.15, 1.05, -1.9); lMeja.castShadow = true; lMeja.shadow.mapSize.set(512, 512); lMeja.shadow.normalBias = 0.03; G.add(lMeja);
     const foto = new THREE.Group(); foto.position.set(1.55, 0.93, -2.0); foto.rotation.y = 0.35; G.add(foto);
     const bf = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.02), std('#5a3a20')); foto.add(bf); const ft = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.26), new THREE.MeshStandardMaterial({ map: kanvasTex(200, 260, ibuFoto), roughness: 0.5 })); ft.position.z = 0.011; foto.add(ft); foto.rotation.x = -0.15;
     kotak(G, 0.25, 0.04, 0.18, '#ddd', 1.95, 0.8, -1.75);   // buku
     // lemari + poster
     aset(G, 'furniture__Closet', { x: 2.2, z: 0.9, ry: -Math.PI / 2, tinggi: 2.0 });
-    aset(G, 'furniture__Plant', { x: 1.0, z: -2.2, tinggi: 0.95 });
-    aset(G, 'furniture__BookCaseBooks', { x: -2.3, z: 1.2, ry: Math.PI / 2, tinggi: 1.5 });
+    aset(G, 'ph:potted_plant_02', { x: 0.95, z: -2.2, tinggi: 0.9 });
+    aset(G, 'ph:drawer_cabinet', { x: -2.25, z: 1.2, ry: Math.PI / 2, tinggi: 1.6 });
+    aset(G, 'ph:ClassicNightstand_01', { x: -0.62, z: -2.2, tinggi: 0.55 }); aset(G, 'ph:alarm_clock_01', { x: -0.62, y: 0.55, z: -2.2, ry: 0.4, tinggi: 0.16 });
+    aset(G, 'ph:cardboard_box_01', { x: 2.1, z: 2.0, ry: 0.3, tinggi: 0.45 }); aset(G, 'ph:wall_clock', { x: 0.1, y: 2.45, z: -2.44, panjang: 0.3 });
     karpet(G, 1.6, 1.1, -0.4, -0.6, ['#3e5a7a', '#e8e0d0', '#c88a4a']);
     // laptop di meja (layar menyala lembut) + rak dinding berisi buku
     kotak(G, 0.34, 0.015, 0.24, '#8a8e96', 1.75, 0.79, -1.85); const lap = kotak(G, 0.34, 0.22, 0.012, '#2a2c32', 1.75, 0.9, -1.98); lap.rotation.x = -0.25;
@@ -186,6 +190,8 @@ export const TEMPAT = {
       b.material = [std(warnaG[i % 6]), std(warnaG[i % 6]), std(warnaG[i % 6]), std(warnaG[i % 6]), new THREE.MeshStandardMaterial({ map: jt }), new THREE.MeshStandardMaterial({ map: jt })]; }
     for (let i = 0; i < 10; i++) { const x = -16 + i * 3.6, z = -7.8 - (i % 2); const b = kotak(G, 3, 6 + (i % 4), 2, warnaG[(i + 2) % 6], x, 3 + (i % 4) / 2, z - 1, { cast: false }); }
     for (const x of [-6, 4, 9]) { silinder(G, 0.12, 2.2, '#6a4a2a', x, 1.1, 0.9); const d = new THREE.Mesh(new THREE.SphereGeometry(1.0, 14, 10), std('#4f8a3a')); d.position.set(x, 2.7, 0.9); d.castShadow = true; G.add(d); }
+    aset(G, 'ph:metal_trash_can', { x: 2.2, y: 0.15, z: 0.3, panjang: 0.5 }); aset(G, 'ph:concrete_road_barrier', { x: -7, y: 0.15, z: -1.4, ry: 0, panjang: 1.5 });
+    for (const x of [-4, 3.5]) aset(G, 'ph:shrub_01', { x, y: 0.15, z: 2.4, panjang: 2.2 });
     // bus kota (opsi.busX: posisi; busPintu 0..1)
     const bus = new THREE.Group(); G.add(bus); const bb = kotak(bus, 10, 2.6, 2.5, '#e8e8e2', 0, 1.65, 0); kotak(bus, 10.02, 0.5, 2.52, '#2a8a5a', 0, 0.62, 0); kotak(bus, 10.02, 0.18, 2.52, '#2a8a5a', 0, 2.3, 0);
     const kacaB = std('#1a2a3a', 0.15); kotak(bus, 9.2, 0.95, 2.54, '', 0.2, 1.78, 0, { mat: kacaB }); kotak(bus, 0.05, 1.5, 2.2, '', 5.01, 1.6, 0, { mat: kacaB });

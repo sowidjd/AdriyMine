@@ -1,2 +1,4 @@
 node_modules/
-aset3d/rocketbox/*.glb
+aset3d/rocketbox/**/*.glb
+aset3d/rocketbox/**/*.json.gz
+aset3d/polyhaven/

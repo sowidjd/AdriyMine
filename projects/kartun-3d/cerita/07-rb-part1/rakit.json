@@ -1,0 +1,402 @@
+{
+ "ejaan": {
+  "Lanjut Part 2.": "Lanjut Part 2.",
+  "Sepuluh tahun": "10 tahun",
+  "sepuluh tahun": "10 tahun",
+  "delapan lima belas": "08.15",
+  "sembilan belas tiga puluh": "19.30",
+  "jam tujuh tiga puluh": "jam 19.30",
+  "tiga tahun": "3 tahun",
+  "HP": "HP",
+  "...": "…"
+ },
+ "pojok": "PART 1",
+ "pojok_pos": [
+  64,
+  418
+ ],
+ "kunci": [
+  "diri gue sendiri",
+  "10 tahun",
+  "nomor nggak dikenal",
+  "jangan naik bus",
+  "Orang iseng",
+  "bus berikutnya",
+  "kecelakaan",
+  "terdiam",
+  "mulai percaya",
+  "Siapa kamu",
+  "Aku adalah kamu",
+  "foto ibu",
+  "merasa bersalah",
+  "beneran ada",
+  "jangan percaya",
+  "mencarimu",
+  "ngetuk pintu",
+  "familiar",
+  "membeku",
+  "sama persis",
+  "jauh lebih tua",
+  "ikut denganku",
+  "menghancurkan hidup kita",
+  "Part 2"
+ ],
+ "teks": [
+  {
+   "shot": "B1",
+   "mulai": 0.0,
+   "sampai": 2.0,
+   "teks": "PAGINYA"
+  },
+  {
+   "shot": "M1",
+   "mulai": 0.0,
+   "sampai": 2.0,
+   "teks": "MALAM BERIKUTNYA"
+  },
+  {
+   "shot": "R1",
+   "mulai": 0.0,
+   "sampai": 2.4,
+   "teks": "19.30"
+  },
+  {
+   "shot": "C1",
+   "mulai": 0.0,
+   "sampai": 2.0,
+   "teks": "KANTOR"
+  },
+  {
+   "shot": "E1",
+   "mulai": 0.0,
+   "sampai": 2.0,
+   "teks": "19.21"
+  }
+ ],
+ "musik": [
+  {
+   "dari": "H1",
+   "sampai": "K5",
+   "file": "sketchbook-2024-03-20_02.ogg",
+   "gain": -19
+  },
+  {
+   "dari": "B1",
+   "sampai": "B5",
+   "file": "sketchbook-2024-02-14_l02.ogg",
+   "gain": -19
+  },
+  {
+   "dari": "M1",
+   "sampai": "M15",
+   "file": "vgma-challenge-30.ogg",
+   "gain": -17
+  },
+  {
+   "dari": "E1",
+   "sampai": "R10",
+   "file": "ludum-dare-32-05.ogg",
+   "gain": -16
+  },
+  {
+   "dari": "C1",
+   "sampai": "C7",
+   "file": "sketchbook-2024-02-14_l02.ogg",
+   "gain": -22
+  }
+ ],
+ "efek": {
+  "dum": {
+   "file": "booms-and-bass/boom-drop-soft.wav",
+   "gain": -4
+  },
+  "langkah": {
+   "file": "impacts/impact-light-soft.wav",
+   "gain": -13,
+   "ulang": 8,
+   "jarak": 0.22
+  },
+  "jam": {
+   "file": "time/time-clock.wav",
+   "gain": -8
+  },
+  "pintu": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -6
+  },
+  "tegang": {
+   "file": "risers-and-fallers/riser-1s-soft.wav",
+   "gain": -12
+  },
+  "kertas": {
+   "file": "foley/foley-paper-slide.wav",
+   "gain": -6
+  },
+  "detak": {
+   "file": "booms-and-bass/boom-hit-soft.wav",
+   "gain": -6,
+   "ulang": 3,
+   "jarak": 0.45
+  },
+  "ting": {
+   "file": "mixkit:message-pop-alert",
+   "gain": -6
+  },
+  "kilau": {
+   "file": "shimmers/shimmer-long-soft.wav",
+   "gain": -8
+  },
+  "palu": {
+   "file": "impacts/impact-medium-hard.wav",
+   "gain": -8,
+   "ulang": 4,
+   "jarak": 0.42
+  },
+  "ketuk": {
+   "file": "foley/foley-wood-touch.wav",
+   "gain": -2,
+   "ulang": 3,
+   "jarak": 0.28
+  },
+  "getar": {
+   "file": "phone/phone-vibrate-hand.wav",
+   "gain": -4
+  },
+  "ketik": {
+   "file": "mixkit:smartphone-typing",
+   "gain": -8,
+   "maks": 1.5
+  },
+  "jalan": {
+   "file": "mixkit:street-ambience-with-walking-people",
+   "gain": -16,
+   "maks": 24
+  },
+  "pintubus": {
+   "file": "mixkit:hydraulic-bus-door",
+   "gain": -6
+  },
+  "buspergi": {
+   "file": "mixkit:bus-passing-by-in-a-city",
+   "gain": -10,
+   "maks": 6
+  },
+  "sirene": {
+   "file": "mixkit:city-alert-siren-loop",
+   "gain": -22,
+   "maks": 5
+  },
+  "ruang": {
+   "file": "mixkit:cinematic-room-tone-loop",
+   "gain": -12,
+   "maks": 12
+  },
+  "jantung": {
+   "file": "mixkit:hard-horror-hit-drum",
+   "gain": -6
+  },
+  "gemuruh": {
+   "file": "mixkit:bass-rumble-hum",
+   "gain": -8
+  },
+  "pintukantor": {
+   "file": "mechanical/mechanical-latch-heavy.wav",
+   "gain": -8
+  },
+  "dering": {
+   "file": "mixkit:telephone-dial-tone",
+   "gain": -12,
+   "maks": 1.3
+  },
+  "gagal": {
+   "file": "mixkit:short-buzzer-sound",
+   "gain": -12
+  },
+  "petir": {
+   "file": "mixkit:thunder-strike-in-storm",
+   "gain": -6
+  },
+  "klakson": {
+   "file": "mixkit:car-horn",
+   "gain": -12
+  },
+  "klakson2": {
+   "file": "mixkit:truck-horn",
+   "gain": -14
+  },
+  "kunci": {
+   "file": "mechanical/mechanical-lock-heavy.wav",
+   "gain": -6
+  },
+  "gorden": {
+   "file": "foley/foley-fabric-slide.wav",
+   "gain": -6
+  },
+  "jarum": {
+   "file": "mixkit:tick-tock-clock-timer",
+   "gain": -8,
+   "maks": 4
+  },
+  "anjing": {
+   "file": "mixkit:dog-barking-twice",
+   "gain": -20
+  },
+  "angin": {
+   "file": "sintesis:angin",
+   "gain": -2
+  },
+  "dengunglampu": {
+   "file": "mixkit:electric-low-buzzer",
+   "gain": -22,
+   "maks": 3
+  },
+  "laci": {
+   "file": "mechanical/mechanical-slider-light.wav",
+   "gain": -6
+  },
+  "motor": {
+   "file": "mixkit:motorcycle-engine-working",
+   "gain": -14,
+   "maks": 2.6
+  },
+  "motorpergi": {
+   "file": "mixkit:motorcycle-hum-passing-by",
+   "gain": -12,
+   "maks": 4
+  },
+  "gerbang": {
+   "file": "mixkit:ship-hull-creak",
+   "gain": -8,
+   "maks": 2.5
+  },
+  "neon": {
+   "file": "mixkit:electricity-buzz-910",
+   "gain": -22,
+   "maks": 3
+  },
+  "pintubesi": {
+   "file": "mixkit:metal-tank-door-closing",
+   "gain": -10
+  },
+  "napas": {
+   "file": "mixkit:strong-breathing-of-a-person",
+   "gain": -14,
+   "maks": 2.5
+  },
+  "lkantor": {
+   "file": "mixkit:people-indoors-ambience",
+   "gain": -24
+  },
+  "lketik": {
+   "file": "mixkit:keyboard-typing",
+   "gain": -30
+  },
+  "lhujan": {
+   "file": "mixkit:heavy-rain-and-thunder-in-background",
+   "gain": -16
+  },
+  "lkota": {
+   "file": "mixkit:urban-city-sounds-and-light-car-traffic",
+   "gain": -20
+  },
+  "llorong": {
+   "file": "mixkit:electricity-buzz-910",
+   "gain": -30
+  },
+  "llab": {
+   "file": "mixkit:sci-fi-machine-deep-hum",
+   "gain": -26
+  },
+  "batuk": {
+   "file": "mixkit:man-coughing",
+   "gain": -10
+  },
+  "menguap": {
+   "file": "mixkit:man-yawns-quietly",
+   "gain": -12
+  },
+  "kain": {
+   "file": "foley/foley-fabric-slide.wav",
+   "gain": -14
+  },
+  "lramai": {
+   "file": "mixkit:city-downtown-crowd-ambience",
+   "gain": -24
+  },
+  "ljalan": {
+   "file": "mixkit:street-ambience-with-walking-people",
+   "gain": -22
+  },
+  "lkotamalam": {
+   "file": "mixkit:urban-city-sounds-and-light-car-traffic",
+   "gain": -30
+  }
+ },
+ "hening": [
+  "B7",
+  "R11"
+ ],
+ "suasana": [
+  {
+   "dari": "M12",
+   "sampai": "M15",
+   "jenis": "dengung",
+   "gain": 0
+  },
+  {
+   "dari": "R2",
+   "sampai": "R11",
+   "jenis": "dengung",
+   "gain": 0
+  }
+ ],
+ "efek_tambahan": [],
+ "latar": [
+  {
+   "dari": "C1",
+   "sampai": "C7",
+   "efek": "lkantor"
+  },
+  {
+   "dari": "C1",
+   "sampai": "C7",
+   "efek": "lketik"
+  },
+  {
+   "dari": "D1",
+   "sampai": "D2",
+   "efek": "lkota"
+  },
+  {
+   "dari": "D3",
+   "sampai": "D3",
+   "efek": "lhujan"
+  },
+  {
+   "dari": "D4",
+   "sampai": "D6",
+   "efek": "lkota"
+  },
+  {
+   "dari": "B1",
+   "sampai": "B7",
+   "efek": "lramai"
+  },
+  {
+   "dari": "B1",
+   "sampai": "B7",
+   "efek": "lkota"
+  },
+  {
+   "dari": "D1",
+   "sampai": "D2",
+   "efek": "ljalan"
+  },
+  {
+   "dari": "D4",
+   "sampai": "D6",
+   "efek": "ljalan"
+  }
+ ],
+ "langkah_gain": -8
+}

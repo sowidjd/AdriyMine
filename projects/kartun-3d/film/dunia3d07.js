@@ -1,6 +1,6 @@
 // Tempat 3D tambahan Ep07 (versi panjang): kantor, jalan, gang (gedung tua), lorong. Format sama dengan dunia3d.js.
 import * as THREE from 'three';
-import { std, kotak, silinder, kanvasTex, teksLantai, lantai, dinding, dindingSamping, lampuGantung, jam, mobilAset } from './dunia3d.js';
+import { std, kotak, silinder, kanvasTex, teksLantai, lantai, dinding, dindingSamping, lampuGantung, jam, mobilAset, aset } from './dunia3d.js';
 
 // hujan: garis-garis tipis jatuh (Points dengan tekstur garis)
 function buatHujan(G, lebar, dalam, cx, cz, n = 2500) {
@@ -49,7 +49,10 @@ export const TEMPAT07 = {
     const buku = kotak(laci, 0.22, 0.03, 0.3, '#3a5a8a', 0.02, -0.035, -0.04); buku.rotation.y = 0.12;
     kotak(G, 0.25, 0.3, 0.25, '#e8e8e8', -0.5, 0.92, -1.35);   // gelas/printer kecil
     // tanaman, dispenser, papan
-    for (const [x, z] of [[-4.3, -3.3], [4.3, -3.3]]) { silinder(G, 0.2, 0.4, '#a85a3a', x, 0.2, z); const d = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 10), std('#4a8a3a')); d.position.set(x, 0.85, z); G.add(d); }
+    for (const [x, z] of [[-4.3, -3.3], [4.3, -3.3]]) aset(G, 'ph:potted_plant_01', { x, z, tinggi: 1.35 });
+    aset(G, 'ph:steel_frame_shelves_01', { x: -4.1, z: 2.6, ry: Math.PI / 2, tinggi: 2.0 }); aset(G, 'ph:cardboard_box_01', { x: -3.9, z: 1.4, ry: 0.4, tinggi: 0.5 }); aset(G, 'ph:cardboard_box_01', { x: -3.85, y: 0.5, z: 1.45, ry: 1.1, tinggi: 0.4 });
+    for (const [x, z] of [[-1.9, -1.2], [1.9, 1.4], [0, 1.4]]) aset(G, 'ph:binder_notebook', { x: x + 0.5, y: 0.765, z: z - 0.15, ry: 0.3, panjang: 0.3 });
+    aset(G, 'ph:office_notepads', { x: -0.45, y: 0.765, z: -1.0, ry: 0.2, panjang: 0.25 }); aset(G, 'ph:metal_trash_can', { x: 0.75, z: -0.5, panjang: 0.32 }); aset(G, 'ph:potted_plant_04', { x: 0.55, y: 0.765, z: -1.4, tinggi: 0.22 });
     kotak(G, 0.35, 1.1, 0.35, '#e8eef4', 4.3, 0.55, 0.5); silinder(G, 0.14, 0.4, '#8ac0f0', 4.3, 1.3, 0.5);
     jam(G, -4.93, 2.3, 0.5, Math.PI / 2, 8, 45);
     // cahaya
@@ -79,6 +82,11 @@ export const TEMPAT07 = {
     const lampu = [tiangLampu(G, -8, 5.6, -1), tiangLampu(G, 3, 5.6, -1), tiangLampu(G, 14, 5.6, -1)];
     // pohon (satu bisa tumbang melintang jalan)
     const pohon = []; for (const x of [-14, -4, 8]) { const p = new THREE.Group(); p.position.set(x, 0, 5.4); G.add(p); silinder(p, 0.18, 3.2, '#5a4028', 0, 1.6, 0); const d = new THREE.Mesh(new THREE.SphereGeometry(1.4, 14, 10), std('#3f7a34')); d.position.set(0, 3.6, 0); d.castShadow = true; p.add(d); pohon.push(p); }
+    // benda trotoar (Poly Haven CC0): warung kecil dengan kursi plastik, galon, tabung gas, krat; tong sampah; pembatas beton
+    for (const [x, ry] of [[-6.2, 0.4], [-5.4, -0.3]]) aset(G, 'ph:plastic_monobloc_chair_01', { x, y: 0.15, z: 6.0, ry, tinggi: 0.84 });
+    aset(G, 'ph:plastic_bottle_gallon', { x: -7.0, y: 0.15, z: 6.1, tinggi: 0.42 }); aset(G, 'ph:small_lpg_tank', { x: -7.4, y: 0.15, z: 6.15, tinggi: 0.4 }); aset(G, 'ph:plastic_crate_01', { x: -4.7, y: 0.15, z: 6.2, ry: 0.2, tinggi: 0.3 });
+    for (const x of [-10, 6]) aset(G, 'ph:metal_trash_can', { x, y: 0.15, z: 3.6, panjang: 0.5 }); aset(G, 'ph:concrete_road_barrier', { x: 11, y: 0.15, z: 3.5, panjang: 1.5 });
+    for (const x of [-18, 1, 16]) aset(G, 'ph:shrub_01', { x, y: 0.15, z: 6.3, panjang: 2.4 });
     // mobil macet
     const macet = new THREE.Group(); G.add(macet); const wm = ['#c83a3a', '#e8e8e8', '#3a5a8a', '#2a2a2a', '#d8b040', '#6a8a6a', '#e8e8e8', '#8a3a5a'];
     for (let i = 0; i < 8; i++) mobilAset(macet, -26 + i * 5.2, -1.5, i, 0); for (let i = 0; i < 6; i++) mobilAset(macet, -22 + i * 5.6, 1.5, i + 3, Math.PI);
